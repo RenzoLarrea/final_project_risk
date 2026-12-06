@@ -17,11 +17,12 @@ Narrative file, not parsed by check_memory.py (facts live in the checked notes f
 - Resets at stage gates via memories/handoff.md. Patterns adopted: memories/anthropic_patterns.md.
 
 ## Stages (user approval gate after each)
-- S0 Scaffold, memory rules, patterns survey, agent definitions: built, awaiting gate.
-- S1a Compliance and practice audit (reg_checklist.md). S1b Bank data and USB profile (bank_profile.md); literature triage runs alongside.
+- S0 Scaffold, memory rules, patterns survey, agent definitions: approved.
+- S1 Compliance audit (reg_checklist.md), bank data and USB profile (bank_profile.md), literature triage (lit_matrix.md): built and verified, awaiting gate.
 - S2 Model spec. S3 Build and run. S4 Validation. S5 Paper and final check.
 
 ## Gate log
 | stage | date | outcome |
 |---|---|---|
-| S0 | 2026-12-06 | built; dreaming pass and user approval pending |
+| S0 | 2026-12-06 | approved by user; Verifier checked patterns file 25/27 |
+| S1 | 2026-12-06 | built and Verifier-checked; awaiting user gate. Changes made under spec 10b: USD shocks 200/300/225bp; LCR floor 85% (Category III, reduced). Open: LCR HQLA/outflow series (user to download), NII scenario names, OCC handbook text |
