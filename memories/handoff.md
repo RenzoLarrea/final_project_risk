@@ -1,7 +1,34 @@
 # Handoff
 
-Written by the Lead at each stage gate or mid-stage reset. The fresh Lead reads global_plan.md plus this file, then spot-checks a few claims against sources before acting.
+Written by the Lead at each stage gate or mid-stage reset. A fresh Lead reads `memories/global_plan.md` plus this file, then spot-checks 2-3 claims against sources (rule: spot-check, do not trust) before acting.
 
-Sections: Stage | Decisions made (with reasons) | Open questions | Next steps | File pointers | Do NOT redo.
+## Stage
+S3 in progress (written 2026-12-06). S0, S1, S2 approved by the user. Gate log in global_plan.md.
 
-(Empty until the first reset.)
+## What the project is
+Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buffer across reserves, T-bills, longer Treasuries to maximize 12-month accrual income under LCR (HQLA >= 0.85 x TNCO), stressed coverage, and a Basel-shock loss cap swept 0-15% of Tier 1. Design: docs/specs/2026-12-06-liquidity-buffer-paper-design.md. Plan: docs/plans/2026-12-06-liquidity-buffer-paper-plan.md. Model: memories/model_spec.md (approved). Decisions index: docs/decisions.md.
+
+## Decisions made (with reasons)
+- Standing authorization (spec 10b): apply evidence-backed design/number changes without asking, log them, report at the gate. Ask when evidence is missing or a goal/anti-goal would drop.
+- Provenance rule: every formula cites Hull (context/, 6th ed.), another named source, or is labeled custom; register at memories/formula_provenance.md. Humans must be able to follow the sources.
+- Asset set: the 3-asset pool came from ChatGPT's narrowing, not a firm requirement. The user wants it expanded (tenor buckets, agencies, HTM Treasuries, MBS later). Code must be asset-list-agnostic.
+- Pool: base 63.244 (agencies removed, provisional), upper bound 67.976. HQLA 118.656 (4Q25 avg).
+- Hull audit (inputs/audits/) triaged; applied items listed in docs/decisions.md.
+- Compliance/practice audit is done by the workflow itself, not during design.
+
+## Open questions
+- F30 (Feldberg claim) and F32 (Basel NII scenarios: SRP31.90 says two, DIS70 template shows six) Unverified; need raw text.
+- Consolidated agency Level 1/2A split unknown; OCC handbook text; Brent data not downloaded; Hull s.26.2.5 and Basel shape paragraphs not yet Verifier-checked.
+- Bank-subsidiary vs consolidated mismatch in the pool (A-06).
+
+## Next steps
+1. Task 5 (S3): quant-backtester was dispatched with .superpowers/sdd/*/task-5-brief.md; report at task-5-report.md. If the report or commits are missing, check `git log` and `workspace/scripts/`, then re-dispatch from the brief.
+2. Verifier re-runs the pipeline from scratch (`make all`), compares outputs, spot-checks inputs against bank_profile.md.
+3. Consolidation pass (add `consolidated:` to the S3 gate row, required by `make check-memory`), then user gate S3.
+4. Task 6 (S4 validation/replay), Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final whole-branch review.
+
+## File pointers
+memories/{global_plan,model_spec,formula_provenance,reg_checklist,bank_profile,lit_matrix,learning_log,anthropic_patterns,archive}.md; workspace/scripts; workspace/tests; SDD ledger .superpowers/sdd/*/progress.md (gitignored, local only); Makefile (`make test`, `make check-memory`, `make lcr`).
+
+## Do NOT redo
+Shock sizes (200/300/225bp, SRP31.90), LCR denominator form (85% adjusts outflows), agency treatment, LCR extraction (Verifier-confirmed), Hull citation check. Do not use the old 34.5% proxy buffer.
