@@ -27,7 +27,7 @@ Fields: source (file, page, section or URL), verified_on (YYYY-MM-DD), status (U
 | MBS share of securities, 31 Dec 2025 | HTM MBS fair value $66,146m plus AFS MBS fair value $45,759m. Of HTM total $67,079m, MBS is $66,146m; HTM is almost entirely MBS (agency vs non-agency split not retrieved; HQLA eligibility unknown). | Inferred | EX-13, Table 8 (reading; sums of cited cells) | 2026-12-06 | Verified |
 | HTM unrealized loss, 31 Dec 2025 | Cost 76,170 vs fair value 67,079 (difference shown in cells, not computed) | Observed | EX-13, Table 8, p. 29 | 2026-12-06 | Verified |
 | Investment portfolio yield (ending balance avg yield), 4Q24 to 4Q25 | 3.14%, 3.10%, 3.18%, 3.26%, 3.16%; quarter ordering inferred by summarizer from slide layout | Inferred | a4q25earningscallpresent.htm, slide 14 | 2026-12-06 | Unverified |
-| Investment securities average yield, Q4 2025 / Q3 2025 / FY2025 | 3.16% / 3.26% / 3.18% | Observed | a4q25earningssupplement.htm, average balance sheet pp. 5-7 | 2026-12-06 | Unverified |
+| Investment securities average yield, Q4 2025 / Q3 2025 / FY2025 | 3.16% / 3.26% / 3.18% | Observed | a4q25earningssupplement.htm, average balance sheet pp. 5-7 | 2026-12-06 | Verified |
 | HTM and AFS balances, 31 Dec 2024 / 30 Jun 2025 | HTM 78,634 / 77,879; AFS 85,992 / 90,577 ($m, balance sheet carrying values) | Observed | 4Q25 release balance sheet; 2Q26 release ending balance sheet | 2026-12-06 | Unverified |
 | Securities balances, other quarters | GAP: 31 Mar 2025, 30 Sep 2025, 31 Mar 2026 not retrieved; not interpolated. | Observed | n/a | 2026-12-06 | Unverified |
 | NII sensitivity, 31 Dec 2025 (vs 31 Dec 2024) | Down 50bp (0.02)% (0.25%); Up 50bp (0.07)% (0.17%); Down 200bp (1.83)% (0.01%); Up 200bp 0.80% (1.05%). Text: "relatively neutral to a parallel 50 basis point shift". Summarizer noted the table had no caption; column mapping inferred by order. | Observed | EX-13, "Table 20", p. 45 (spec calls it Table 9 for the 10-Q; 10-K number differs) | 2026-12-06 | Contradicted |
@@ -41,7 +41,7 @@ Fields: source (file, page, section or URL), verified_on (YYYY-MM-DD), status (U
 
 | item | value | kind | source | verified_on | status |
 |---|---|---|---|---|---|
-| Q2 2026 10-Q location | https://www.sec.gov/Archives/edgar/data/36104/000003610426000044/usb-20260630.htm (filed 2026-08-06) | Observed | EDGAR index 0000036104-26-000044 | 2026-12-06 | Unverified |
+| Q2 2026 10-Q location | https://www.sec.gov/Archives/edgar/data/36104/000003610426000044/usb-20260630.htm (filed 2026-08-06) | Observed | EDGAR index 0000036104-26-000044 | 2026-12-06 | Verified |
 | HTM, 30 Jun 2026 | Amortized cost $74,085m; fair value $64,622m; wtd-avg maturity 8.1 yrs; yield 2.35%. MBS 73,155 / 63,696 | Observed | 10-Q Table 4, p. 8 | 2026-12-06 | Verified |
 | AFS, 30 Jun 2026 | Amortized cost $93,526m; fair value $89,085m; 5.8 yrs; 3.73%. Treasury and agencies 30,120 / 28,755 (4.0; 3.11%); MBS 49,573 / 47,296 (6.3; 4.00%); ABS 5,530 / 5,535; state and political 8,166 / 7,361; other 137 / 138 | Observed | 10-Q Table 4, p. 8 | 2026-12-06 | Verified |
 | Tier 1 capital, 30 Jun 2026 | $60,802m (CET1 $53,575m); 31 Mar 2026: $59,899m (CET1 $52,648m). Tier 1 ratio 12.2% at 30 Jun 2026 | Observed | a2q26earningsrelease.htm Capital Position table; 10-Q Table 1, p. 3 | 2026-12-06 | Unverified |
