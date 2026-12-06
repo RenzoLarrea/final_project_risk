@@ -13,7 +13,15 @@ Plain-language notes: what a risk team does at each step and why. Append only; 5
 
 ## S1 - Audit, bank data, literature (2026-12-06)
 - Shock sizes and haircuts are not things you remember; a risk team looks them up in the current rule text and cites the paragraph. Ours changed (USD 200/300/225bp, not 400/500/300) the first time an independent check ran.
-- A bank's "LCR floor" depends on its size category: USB is Category III with a reduced 85% requirement, so a 100% floor would have been the wrong benchmark.
-- The HTM book is mostly MBS and cannot be sold in our rules, so only reserves and AFS Treasuries/agencies (about a third of the proxy buffer) can move. Real treasury teams call this the "movable" part of the buffer.
+- A bank's "LCR floor" depends on its size category: USB is Category III: the 85% reduction applies to the outflow side of the ratio (corrected in S2), so the published LCR is still held to 100%, and the constraint is HQLA >= 0.85 x net outflows.
+- The HTM book is mostly MBS and cannot be sold in our rules, so only reserves and AFS Treasuries/agencies (about 53% of real HQLA after the S2 correction) can move. Real treasury teams call this the "movable" part of the buffer.
 - Level 1 assets all have 0% haircut, so the regulatory LCR cannot tell reserves from Treasuries apart; the mix is decided by income and rate risk, with stressed coverage as the extra liquidity test.
 - Suggested readings: (1) Ihrig et al., FEDS 2017-092r1 (model section): the closest model to ours. (2) Feinstein, Hałaj, Sojmark, arXiv 2407.03285: HTM optimization after SVB. (3) Feldberg, Yale SOM note on SVB and the LCR: why the Level 1 mix does not move the LCR. (4) BCBS d578 (July 2024): what changed in the IRRBB shocks and why. (5) BCBS SRP31 IRRBB chapter: how EVE and NII are defined. (6) Drehmann and Fu, BIS WP 1372: how the LCR interacts with reserve demand. (7) Hałaj (2013) sections 3.2-3.3: the objective and constraint set we adapt. (8) Barr speech, Sep 2024: the supervisory view of reserves and Treasuries as same-day liquidity (snippet only, unverified).
+
+## S2-S3 - Model spec and first run (2026-12-06)
+- A spec is reviewed by people who did not write it: a Verifier on sources, a second model on formulas (the Hull audit), then a code reviewer. Each found something the author missed (wrong LCR form, a negative-budget rule, a wrong-tenor shock). That layered review is the point of model validation.
+- Every formula needs a pedigree: textbook (Hull), regulation (Basel), paper (Halaj) or custom. Custom formulas are fine if labeled; hiding them is not. See formula_provenance.md.
+- Duration and convexity are exact only for parallel shifts. Basel's shocks are not parallel, so we measure the error against full repricing (about 1% of price at 10 years) instead of assuming it is small.
+- One input can decide the result: the assumed duration of the fixed HQLA moves where stressed coverage binds from 3% to never (infeasible at 7 years). A risk team reports a band, not a point.
+- Shadow prices (duals) answer "what is one more unit of risk budget worth"; in a degenerate case they are not unique, so we report NaN.
+- Suggested readings: (1) Hull, Risk Management and Financial Institutions, ch. 14 (duration, convexity, partial durations) and ch. 26.2.5 (LCR). (2) BCBS SRP31 (IRRBB) paragraphs 31.82-31.93: how the six shocks are defined. (3) Tuckman and Serrat, Fixed Income Securities, on key-rate durations. (4) Fed SR 11-7 on model risk management: why independent review exists.

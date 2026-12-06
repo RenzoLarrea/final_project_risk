@@ -3,7 +3,7 @@
 Written by the Lead at each stage gate or mid-stage reset. A fresh Lead reads `memories/global_plan.md` plus this file, then spot-checks 2-3 claims against sources (rule: spot-check, do not trust) before acting.
 
 ## Stage
-S3 in progress (written 2026-12-06). S0, S1, S2 approved by the user. Gate log in global_plan.md.
+S3 built, reviewed, awaiting user gate (updated 2026-12-06 after fix round 1; commit 9aeae77). S0, S1, S2 approved by the user. Gate log in global_plan.md.
 
 ## What the project is
 Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buffer across reserves, T-bills, longer Treasuries to maximize 12-month accrual income under LCR (HQLA >= 0.85 x TNCO), stressed coverage, and a Basel-shock loss cap swept 0-15% of Tier 1. Design: docs/specs/2026-12-06-liquidity-buffer-paper-design.md. Plan: docs/plans/2026-12-06-liquidity-buffer-paper-plan.md. Model: memories/model_spec.md (approved). Decisions index: docs/decisions.md.
@@ -22,7 +22,7 @@ Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buf
 - Bank-subsidiary vs consolidated mismatch in the pool (A-06).
 
 ## Next steps
-1. Task 5 (S3): quant-backtester was dispatched with .superpowers/sdd/*/task-5-brief.md; report at task-5-report.md. If the report or commits are missing, check `git log` and `workspace/scripts/`, then re-dispatch from the brief.
+1. S3 gate: present results (workspace/outputs, report .superpowers/sdd/*/task-5-report.md): optimum is reserves + 10y bucket, parallel_up cap binds, income 2.188/2.333/2.623 USD bn at 0/5/15% cap, stressed coverage binds from ~2.8% implied cap (band 3y/5y/7y: 6.6%/2.8%/infeasible), x0 about 1.1-1.5% below frontier. Clean-clone rerun was byte-identical.
 2. Verifier re-runs the pipeline from scratch (`make all`), compares outputs, spot-checks inputs against bank_profile.md.
 3. Consolidation pass (add `consolidated:` to the S3 gate row, required by `make check-memory`), then user gate S3.
 4. Task 6 (S4 validation/replay), Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final whole-branch review.
