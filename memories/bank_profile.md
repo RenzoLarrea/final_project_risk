@@ -45,7 +45,7 @@ Fields: source (file, page, section or URL), verified_on (YYYY-MM-DD), status (U
 |---|---|---|---|---|---|
 | Movable pool | $67.976bn = reserves $39.206bn + AFS Treasury and agencies fair value $28.770bn (source rows above) | Inferred | workspace/scripts/movable_pool.py on workspace/outputs/usb_snapshot_2025-12-31.csv; EX-13 p. 48 and Table 8 p. 29 | 2026-12-06 | Verified |
 | Proxy buffer | $197.123bn, built by movable_pool.py from CSV rows (not HQLA; includes non-HQLA AFS/HTM lines at fair value, no haircuts) | Inferred | workspace/scripts/movable_pool.py; workspace/outputs/usb_snapshot_2025-12-31.csv | 2026-12-06 | Verified |
-| Movable share (provisional) | 34.5%. Numerator excludes maturing/new money and includes agencies; share is understated or overstated until the LCR HQLA total is available. The 10% stop trigger would only trip if the buffer exceeded about $680bn. | Inferred | workspace/scripts/movable_pool.py; workspace/outputs/usb_snapshot_2025-12-31.csv | 2026-12-06 | Verified |
+| Movable share (provisional) | About 53%: base pool $63.244bn (reserves 39.206 + AFS Treasury and agencies 28.770 - agencies 4.732) over HQLA $118.656bn (Q4 2025 average, F09); upper bound 67.976/118.656, about 57%. Replaces the earlier 34.5% proxy-buffer figure. Entity mismatch on the 4.732 (bank subsidiary vs consolidated) is noted in model_spec A-06. | Inferred | memories/model_spec.md F15, F33, A-06; workspace/outputs/usb_lcr_quarterly.csv | 2026-12-06 | Unverified |
 
 ## Post-shock benchmark (Q2 2026 10-Q; benchmark only, not used for allocation)
 
