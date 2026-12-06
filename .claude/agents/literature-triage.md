@@ -1,7 +1,7 @@
 ---
 name: literature-triage
 description: Reads papers in /inputs/papers and classifies each as Foundational, Current or Dated for the USB liquidity-buffer question, extracting its mathematical formulation. Use for S1 literature triage. Returns a path and 3 bullets.
-tools: Read, Grep, Glob, Write, Edit, WebFetch, WebSearch
+tools: Read, Grep, Glob, Write, Edit, WebFetch, WebSearch, Bash
 model: sonnet
 ---
 

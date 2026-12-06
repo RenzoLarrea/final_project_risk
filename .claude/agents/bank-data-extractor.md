@@ -1,7 +1,7 @@
 ---
 name: bank-data-extractor
 description: Extracts U.S. Bancorp HQLA composition, outflows, Tier 1, securities, NII sensitivity and yields from filings in /inputs/bank_filings into bank_profile.md, tagging Observed vs Inferred. Use for S1 data extraction.
-tools: Read, Grep, Glob, Write, Edit, WebFetch
+tools: Read, Grep, Glob, Write, Edit, WebFetch, Bash
 model: sonnet
 ---
 

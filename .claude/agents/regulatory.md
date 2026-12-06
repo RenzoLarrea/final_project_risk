@@ -1,7 +1,7 @@
 ---
 name: regulatory
 description: Extracts Basel IRRBB, LCR and U.S. LCR rule requirements and supervisory practice from /inputs/regulations with page citations into reg_checklist.md, and records contradictions between the design and practice. Use for the S1 compliance audit.
-tools: Read, Grep, Glob, Write, Edit, WebFetch, WebSearch
+tools: Read, Grep, Glob, Write, Edit, WebFetch, WebSearch, Bash
 model: sonnet
 ---
 

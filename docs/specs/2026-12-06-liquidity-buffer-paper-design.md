@@ -62,7 +62,7 @@ Source paper for the optimization idea: Halaj, G. (2013), "Optimal asset structu
 - **Snapshot:** 31 Dec 2025 (last public disclosure before the 28 Feb 2026 shock; the industry-standard point-in-time/no-lookahead logic at quarterly granularity). The Q2 2026 10-Q is a post-hoc benchmark only.
 - **Allocation frozen before any validation shock.**
 - **Unknown inputs** (modified durations, deposit betas, hedge effects, runoff details) are labeled assumptions with ranges; results are shown across ranges.
-- **Basel quantities believed but NOT yet verified** (listed from memory; must be checked, see section 8): USD shock sizes (parallel 400bp, short 500bp, long 300bp); EVE outlier test at 15% of Tier 1; LCR haircuts (Level 1 0%, Level 2A 15%, Level 2B 50%); NII scenarios are parallel only.
+- **Basel quantities (updated 2026-12-06 under section 10b; Verifier-confirmed in `memories/reg_checklist.md`):** USD shock sizes are parallel 200bp, short 300bp, long 225bp (SRP31.90 Table 2, effective 1 Jan 2026; the earlier 400/500/300 were the SRP98 derivation caps, not the shock sizes); EVE outlier test 15% of Tier 1 (confirmed); LCR haircuts Level 1 0%, Level 2A 15%, Level 2B 25% (RMBS) or 50% (corporate debt/equity), caps 40% Level 2 and 15% Level 2B (confirmed). Still open: the names of the two NII scenarios (whether NII is parallel only) and USB's LCR category/regime (Category III, possibly moving to II; full vs modified).
 
 ## 6. Validation (decisions as made)
 
@@ -124,6 +124,10 @@ Sources: "Components of agent memory" (Anthropic, Nov 2026) and "Harness design 
 6. **Validation metrics.** For each replay: (a) realized mark-to-market change of each allocation over the window vs. the predicted DeltaPV for the realized shock; (b) accrued income over the window (about 4 months, not 12) for the chosen vs. benchmark allocations. The horizon mismatch with the 12-month objective is stated in the paper.
 7. **Reproducibility.** A single command (for example, `make all`) regenerates every table and figure from `/workspace/scripts`. The 12-15 page target is soft.
 8. **Stages and approval gates.** S0 setup and Anthropic-patterns survey; S1 compliance audit plus data extraction and literature triage (including a search for newer work than the 2013 and 2019 starting papers); S2 model specification; S3 build and run; S4 validation; S5 paper writing and final check. The Lead pauses for the user's approval after each stage.
+
+## 10b. Standing authorization (user, 2026-12-06)
+
+The user pre-approved design and numeric changes that are supported by evidence (a source marked Verified by the Verifier), without a prompt. The Lead applies such a change, logs it in `memories/global_plan.md` and `docs/decisions.md` (what changed, old and new value, evidence, date) and reports it at the next stage gate. This does NOT cover changes the evidence does not support, or changes that drop a stated goal or anti-goal; those still go to the user. The user also pre-approved adding tools (download, write, read, shell) to agents as the project needs them; downloads are untrusted data and are never executed.
 
 ## 11. Cut order if time is short
 
