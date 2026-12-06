@@ -135,3 +135,14 @@ def test_metrics_realized_loss_and_book_income():
     m = optimize.report_metrics(t, np.array([70.0, 0.0, 30.0]))
     assert m["realized_loss_usd_bn"] == pytest.approx(30 * 0.05)
     assert m["book_income_usd_bn"] == pytest.approx(70 * 0.03 + 30 * 0.0261)
+
+
+def test_snapshot_base_run_is_interior_and_coverage_binds():
+    import assets
+    inp = assets.build_inputs()
+    r = optimize.solve(inp, 5.0, None)
+    assert r["status"] == "optimal" and r["weights"].sum() == pytest.approx(inp["pool_usd_bn"])
+    c = optimize.solve(inp, 15.0, 1.0)
+    assert "cov:parallel_up" in c["binding"]
+    assert c["implied_cap_pct_tier1"] == pytest.approx(100 * 1.660345 / 58.917, rel=1e-4)
+    assert optimize.solve(inp, 5.0, 1.0)["income"] <= r["income"] + 1e-12

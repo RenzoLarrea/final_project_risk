@@ -1,8 +1,10 @@
 PY := .venv/bin/python
 
-.PHONY: all test check-memory lcr
-all:
-	@echo "No analysis scripts yet (added from S3). Run 'make test' and 'make check-memory'."
+.PHONY: all test check-memory lcr model
+all: lcr model
+
+model:
+	$(PY) workspace/scripts/frontier.py
 
 test:
 	$(PY) -m pytest workspace/tests -v

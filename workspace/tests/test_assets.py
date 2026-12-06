@@ -111,3 +111,13 @@ def test_build_inputs_pool_variants():
 def test_build_inputs_single_bucket_has_three_assets():
     inp = assets.build_inputs(buckets=(4.0,))
     assert len(inp["assets"]) == 3
+
+
+def test_shock_check_table_shape_and_short_bills_agree():
+    curve = curves.load_curve("2025-12-31")
+    t = assets.shock_check_table(curve, [0.25, 5.0])
+    assert len(t) == 12 and set(t["scenario"]) == set(curves.SCENARIOS)
+    bills = t[t["maturity"] == 0.25]
+    assert bills["gap_second_vs_cashflow"].abs().max() < 1e-4
+    # duration-only differs from second order by exactly the convexity term
+    assert (t["second_order"] - t["duration_only"] - t["convexity_term"]).abs().max() < 1e-12

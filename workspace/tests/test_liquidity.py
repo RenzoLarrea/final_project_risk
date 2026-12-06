@@ -28,7 +28,7 @@ def test_tnco_multiplier_reproduces_disclosed_at_one():
 
 def test_loss_budget_matches_coverage_threshold():
     # SC >= theta  iff  loss <= H
-    h = liquidity.loss_budget(118.656, -1.0, 0.85, 131.123, 1.0, 1.0)
+    h = liquidity.loss_budget(118.656, -1.0, 0.85, 131.123, 1.0)
     assert h == pytest.approx(118.656 - 1.0 - 0.85 * 131.123)
     assert liquidity.stressed_coverage(np.array([1.0]), 118.656 - 1.0, np.array([1 - h]), 0.85 * 131.123) \
         == pytest.approx(1.0)
