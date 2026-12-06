@@ -31,6 +31,8 @@ Draft 2026-12-06 for the S2 gate. Design document only: equations, definitions, 
 
 Base curve: Treasury par curve y(t) on 2025-12-31 from `curves.load_curve("2025-12-31")` (F27). Zero/discount curve D(t) is bootstrapped from the par curve. For t <= 1y, take D(t) = 1/(1 + y(t)·t) (A-09). Beyond 1y, bootstrap standard semiannual coupons. Interpolation is linear in t on y(t) (A-09).
 
+Conventions (audit item, Hull App A/B): y(t) are par yields (Treasury CMT, bond-equivalent, semiannual); D(t) is a discount factor; g_i are simple annual returns per USD. Bills use the simple-rate D(t) = 1/(1+y·t); the forward factors below are the discount-factor form of Hull eq (B.1) for simple forwards. Reserve income is an additive annual-return approximation (IORB spread added to the bill return), not a compounded path.
+
 Income per USD of fair value over h = 1 year, g_i (decimal per year):
 
 - Bills (maturity m_B, rolled n = 1/m_B times at base forward rates):
@@ -65,7 +67,7 @@ Per-USD value change (decimal), second-order:
   - C_T = sum_k CF_k·t_k·(t_k + 1/2) / [P·(1 + y_T/2)^(2·t_k + 2)], over coupon dates t_k = 0.5, 1, ..., M_T, with P = 100
 - Convexity is justified because it costs nothing and the shocks are large (200-300bp). Task 5 reports the convexity term's share of dPV and the gap against full repricing of the bullet, P(y + Delta y) - P(y). The duration-only form is kept as a reported check, matching the `assets.delta_pv(weights, durations, shock_bp)` signature. Task 5 adds an optional `convexities=None` argument (interface note, not a design change).
 - This adapts the basis-point-value mechanism in Halaj (2013), eq 2 and eq 4, p.11-12 (F28), from a parallel shift only to all six Basel shapes. HTM is held fixed, consistent with Halaj's HTM uBPV = 0 (F28).
-- Departure, labeled: Basel shocks a risk-free zero curve at 19 bucket midpoints. curves.py shocks the par curve at its own tenors, and we read the shock at the bond's maturity rather than per cash flow. For bullets of 10y or less we expect this to be a small effect. Task 5 measures it against zero-curve repricing in one check.
+- Departure, labeled: Basel shocks a risk-free zero curve at 19 bucket midpoints. curves.py shocks the par curve at its own tenors, and we read the shock at the bond's maturity rather than per cash flow. The size of this effect is not assumed. Hull (s.14.8) says duration measures only parallel shifts, and partial durations or bucket deltas are the textbook treatment of nonparallel moves. Task 5 measures the gap against cash-flow zero-curve repricing for every maturity used and all six scenarios, and reports it before any result is relied on.
 
 Portfolio and incremental measures (USD bn):
 
@@ -103,7 +105,7 @@ Portfolio and incremental measures (USD bn):
 - Spec-literal variant (Level 1 only), reported: SC_L1 = [L1 + DeltaPV(x, s) + DeltaL1_fix(s)] / (alpha·TNCO(m)).
 - Linear form: SC >= theta if and only if L(x, s) <= H(s, m, alpha, theta), where H = HQLA_w + DeltaL1_fix(s) + 0.85·DeltaL2A(s) - theta·alpha·TNCO(m), in USD bn.
 - So stressed coverage is a second loss cap on the same pool loss L(x, s), with a dollar budget H instead of kappa·T1. It binds only when H(s) < kappa·T1/100 for the binding scenario. Task 5 reports the implied cap 100·H/T1.
-- Feasibility: all-reserves gives L = 0 in every scenario, so the constraint is feasible for some x if and only if H(s) >= 0 for every s.
+- Feasibility: all-reserves gives L = 0 in every scenario, so H(s) >= 0 for every s is sufficient for feasibility. It is not necessary: a mix with gains in a scenario can satisfy L <= H(s) < 0 there. So a negative H(s) is not rejected up front; the LP decides feasibility (audit item, Hull-audit triage 2026-12-06).
   - The disclosed figures already show m = 1.5 infeasible for every mix at theta = 1: 1.5 times the weighted outflows exceed total HQLA, so 1.5x is a reported metric, not a constraint (section 11, P2).
   - At m = 1, theta = 1, the headroom HQLA_w - alpha·TNCO is small (published LCR 106.5%), and fixed-asset losses in the up scenarios reduce it further.
 
@@ -127,12 +129,12 @@ Variables x in R^n (n = 3 base; n = 2 + number of Treasury buckets under P5). li
 - bounds = [(lb_i, ub_i)], default (0, P). Optional reserves floor lb_R > 0 (operational cash; A-14, base 0).
 - Regulatory LCR: no row, because its coefficients are identically zero (section 4a). It is checked as a precondition.
 - Status:
-  - infeasible: linprog status 2, or the LCR precondition fails, or some H(s) < 0.
+  - infeasible: linprog status 2, or the LCR precondition fails. A negative H(s) alone does not mean infeasible (section 4b).
   - not_binding: solved, and every cap and coverage row has slack > 1e-9·P, meaning the unconstrained income maximum is reached.
   - optimal: otherwise.
-  - Duals (`res.ineqlin.marginals`) give the shadow price of the cap, in income per USD bn of allowed loss.
+  - Duals (`res.ineqlin.marginals`) are for a minimizing objective (c = -g). Report the negated marginal as the income gained per extra USD bn of allowed loss. A row can be active (binding) without being economically restrictive when its dual is zero (degeneracy); report both.
 
-Expected corners (from LP theory: a vertex has at most 1 + #binding rows nonzero x_i):
+Expected corners are expectations, not guarantees: binding coverage rows, a reserves floor, degenerate vertices or extra Treasury buckets can change them. Task 5 reports which rows bind. (From LP theory: a vertex has at most 1 + #binding rows nonzero x_i):
 
 - With one equality and one binding cap row, at most two assets are held.
 - If g_R >= max(g_B, g_T), the answer is all reserves for every kappa (not_binding; flat frontier). This is plausible at the snapshot. The front end of the 31 Dec 2025 curve sits near or below IORB: 3M 3.67%, 1Y 3.48%, 3Y 3.55%, 5Y 3.73%, 10Y 4.18%, IORB 3.65% (F27). So the sign of g_T - g_R depends on M_T (A-01) and on the IORB path (A-03).

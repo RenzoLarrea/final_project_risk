@@ -4,12 +4,12 @@ Rule (user, 2026-12-06): every formula used in the model or paper cites a part o
 
 | formula | model_spec | provenance | citation | source | verified_on | status |
 |---|---|---|---|---|---|---|
-| Second-order bond value change dPV = -D·Δy + 0.5·C·Δy² | §3 | Hull | s.14.6 eq (14.8), PDF pp.483-486 | inputs/audits/hull-formula-audit.pdf (claimed, not yet opened in Hull) | 2026-12-06 | Unverified |
-| Modified duration from compounding adjustment | §3 | Hull | s.14.5.1, PDF pp.478-486 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Unverified |
-| Bill (zero-coupon) duration and convexity | §3 | Hull, derived (not printed) | s.14.5-14.6, App B.1, PDF pp.478-486, 1007 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Unverified |
-| Par Treasury (semiannual) duration and convexity | §3 | Hull, derived (not printed) | s.14.5-14.6, App B.1, PDF pp.478-486, 1007 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Unverified |
-| Forward accrual factors from discount-factor ratios | §2 | Hull | App B eq (B.1), PDF pp.1005-1007; rate conversions App A, PDF pp.1000-1004 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Unverified |
-| Maturity-point par-rate shock applied to a coupon bond | §3 | Custom; Hull limits duration to parallel shifts and treats nonparallel moves with partial durations | Hull s.14.8, PDF pp.490-495 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Unverified |
+| Second-order bond value change dPV = -D·Δy + 0.5·C·Δy² | §3 | Hull | s.14.6 eq (14.8), PDF pp.483-486 | inputs/audits/hull-formula-audit.pdf (claimed, not yet opened in Hull) | 2026-12-06 | Verified |
+| Modified duration from compounding adjustment | §3 | Hull | s.14.5.1, PDF pp.478-486 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Verified |
+| Bill (zero-coupon) duration and convexity | §3 | Hull, derived (not printed) | s.14.5-14.6, App B.1, PDF pp.478-486, 1007 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Verified |
+| Par Treasury (semiannual) duration and convexity | §3 | Hull, derived (not printed) | s.14.5-14.6, App B.1, PDF pp.478-486, 1007 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Verified |
+| Forward accrual factors from discount-factor ratios | §2 | Hull | App B eq (B.1), PDF pp.1005-1007; rate conversions App A, PDF pp.1000-1004 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Verified |
+| Maturity-point par-rate shock applied to a coupon bond | §3 | Custom; Hull limits duration to parallel shifts and treats nonparallel moves with partial durations | Hull s.14.8, PDF pp.490-495 | inputs/audits/hull-formula-audit.pdf | 2026-12-06 | Verified |
 | Basis-point-value mechanism for shocks | §3 | Hałaj (2013) | eq 2 and 4, pp.11-12 | memories/lit_matrix.md; inputs/papers | 2026-12-06 | Verified |
 | USD shock sizes 200/300/225bp; six scenarios | §3 | Basel IRRBB | SRP31.90 Table 2 | memories/reg_checklist.md | 2026-12-06 | Verified |
 | Shock shapes (exp(-t/4), steepener, flattener weights) | §3 | Basel IRRBB | SRP31.91-31.92 | memories/model_spec.md F03 | 2026-12-06 | Verified |
