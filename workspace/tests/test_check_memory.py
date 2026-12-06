@@ -70,3 +70,17 @@ def test_template_header_passes_and_appended_row_missing_date_flagged(tmp_path):
     problems = check_memory.check_file(p, 30, TODAY)
     assert len(problems) == 1
     assert "verified_on" in problems[0]
+
+
+def test_gate_log_approved_row_needs_consolidation(tmp_path):
+    log = (
+        "| stage | date | outcome |\n|---|---|---|\n"
+        "| S2 | 2026-12-06 | approved by user |\n"
+    )
+    p = write(tmp_path, log)
+    problems = check_memory.check_gate_log(p)
+    assert len(problems) == 1 and "S2" in problems[0]
+    Path(p).write_text(log.replace("approved by user", "approved by user; consolidated: 2026-12-07"))
+    assert check_memory.check_gate_log(p) == []
+    Path(p).write_text(log.replace("approved by user", "built, awaiting gate"))
+    assert check_memory.check_gate_log(p) == []

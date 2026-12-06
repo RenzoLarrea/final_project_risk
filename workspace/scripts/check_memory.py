@@ -76,6 +76,19 @@ def check_file(path, max_age_days, today):
     return problems
 
 
+def check_gate_log(path):
+    """Every gate-log row marked approved must also record 'consolidated: <date or note>'."""
+    problems = []
+    for n, line in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
+        cells = _cells(line) if line.strip().startswith("|") else []
+        if len(cells) >= 3 and re.fullmatch(r"S\d", cells[0]):
+            outcome = cells[2].lower()
+            done = re.search(r"consolidated:\s*(?!pending)\S", outcome)
+            if "approved" in outcome and not done:
+                problems.append(f"{path}:{n}: stage {cells[0]} approved without 'consolidated:' entry")
+    return problems
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
@@ -83,7 +96,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     problems = []
     for f in args.files:
-        problems += check_file(f, args.max_age_days, date.today())
+        if f.endswith("global_plan.md"):
+            problems += check_gate_log(f)  # a log, not source/status entries
+        else:
+            problems += check_file(f, args.max_age_days, date.today())
     for p in problems:
         print(p)
     if problems:

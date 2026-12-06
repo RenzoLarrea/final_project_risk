@@ -8,7 +8,7 @@ test:
 	$(PY) -m pytest workspace/tests -v
 
 check-memory:
-	$(PY) workspace/scripts/check_memory.py memories/lit_matrix.md memories/reg_checklist.md memories/bank_profile.md memories/anthropic_patterns.md
+	$(PY) workspace/scripts/check_memory.py memories/lit_matrix.md memories/reg_checklist.md memories/bank_profile.md memories/anthropic_patterns.md memories/global_plan.md
 
 lcr:
 	$(PY) workspace/scripts/extract_lcr.py

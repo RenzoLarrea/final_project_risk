@@ -24,5 +24,5 @@ Narrative file, not parsed by check_memory.py (facts live in the checked notes f
 ## Gate log
 | stage | date | outcome |
 |---|---|---|
-| S0 | 2026-12-06 | approved by user; Verifier checked patterns file 25/27 |
-| S1 | 2026-12-06 | built and Verifier-checked; awaiting user gate. Changes made under spec 10b: USD shocks 200/300/225bp; LCR floor 85% (Category III, reduced). Open: LCR HQLA/outflow series (user to download), NII scenario names, OCC handbook text |
+| S0 | 2026-12-06 | approved by user; consolidated: none (before this rule); Verifier checked patterns file 25/27 |
+| S1 | 2026-12-06 | approved by user; consolidated: with S2 pass (due); Verifier-checked. Changes made under spec 10b: USD shocks 200/300/225bp; LCR floor 85% (Category III, reduced). Open: LCR HQLA/outflow series (user to download), NII scenario names, OCC handbook text |
