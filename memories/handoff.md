@@ -16,6 +16,12 @@ Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buf
 - Hull audit (inputs/audits/) triaged; applied items listed in docs/decisions.md.
 - Compliance/practice audit is done by the workflow itself, not during design.
 
+## Added after S3 build (2026-12-06)
+- Reproducibility rule: every output has a row in workspace/outputs/MANIFEST.md; `make check-outputs` is part of `make all` (spec 10c). Agent definitions updated (reload needed; bank-data-extractor also gained WebSearch).
+- docs/methodology.md: per-source methodology guide with equations (written by an agent; Verifier has NOT checked it yet). It lists 5 internal disagreements to fix: Hull B.1 continuous vs our simple forwards; Hull App B.4 bootstrap (linear zero interpolation vs our log-linear discount factors); reg_checklist LCR-category rows stale vs spec F08-F11; F03 shapes need Verifier reading of SRP31.91-92; lit_matrix row 1 says no Halaj copy (one exists).
+- Asset expansion: 7 ranked rows in lit_matrix.md ("ASSET EXPANSION 1-7"); move to memories/asset_expansion.md at consolidation. Rank 1 = GSE agencies (Level 2A, 15%). Agency data check (bank_profile.md "GSE agency data check"): consolidated AFS agencies = 4,732 (EX-13 Note 21 p.121, Inferred), which likely resolves the A-06 entity mismatch; NOT public: GSE vs Ginnie split, bills vs notes, agency-only duration, Level 2A debt vs MBS split, pledged split. An agency extension therefore needs labeled assumptions with ranges. User said OK to do rank 1 before S4 if data suffices ("partly"): decide with the user.
+- S3 gate still awaiting user approval.
+
 ## Open questions
 - F30 (Feldberg claim) and F32 (Basel NII scenarios: SRP31.90 says two, DIS70 template shows six) Unverified; need raw text.
 - Consolidated agency Level 1/2A split unknown; OCC handbook text; Brent data not downloaded; Hull s.26.2.5 and Basel shape paragraphs not yet Verifier-checked.
