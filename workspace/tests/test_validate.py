@@ -62,15 +62,6 @@ def test_replay_parallel_rise_loss_close_to_duration_prediction(inputs):
     r = validate.replay(w, "2026-02-27", "2026-06-30", inputs, curve_fn=flat(0.04, 0.01), iorb_fn=const_iorb)
     assert r["mtm_change"] < 0
     assert r["mtm_rate_effect"] == pytest.approx(r["predicted_delta_pv"], rel=0.10)
-    assert r["mtm_change"] == pytest.approx(r["mtm_rate_effect"] + r["mtm_aging_effect"])
-
-
-def test_replay_reserves_earn_iorb_and_have_no_mtm(inputs):
-    r = validate.replay(w_of(inputs, reserves=63.244), "2026-02-27", "2026-06-30", inputs,
-                        curve_fn=flat(0.04, 0.02), iorb_fn=const_iorb)
-    days = (pd.Timestamp("2026-06-30") - pd.Timestamp("2026-02-27")).days
-    assert r["mtm_change"] == 0.0
-    assert r["accrued_income"] == pytest.approx(63.244 * 0.0365 * days / 365)
 
 
 def test_benchmarks_have_four_rows(inputs):
@@ -107,3 +98,160 @@ def test_run_all_writes_results_and_comparison(tmp_path):
     c = pd.read_csv(tmp_path / "usb_comparison.csv")
     assert {"lcr", "nii"} <= set(c["topic"])
     assert (tmp_path / "fig_replay.png").exists()
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Independent hand-calculation tests (non-flat curves that differ between 31 Dec, 27 Feb, 1 Apr and 30 Jun).
+# Expected values use only the helpers below (explicit loops / day counts), never validate.* functions.
+# Window 2026-02-27 -> 2026-06-30 = 123 days; snapshot 2025-12-31; act/365.
+# ---------------------------------------------------------------------------------------------------------
+LIN = {"dec": (0.0350, 0.0010), "feb": (0.0360, 0.0012), "apr": (0.0380, 0.0006), "jun": (0.0400, 0.0008)}
+
+
+def lin_y(name, t):
+    """Par yield of the linear stub curve `name` at maturity t (clamped below 1/12y like np.interp on the grid)."""
+    a, b = LIN[name]
+    return a + b * max(t, 1 / 12)
+
+
+def stub_fn(dec="dec", feb="feb", apr="apr", jun="jun"):
+    """curve_fn: 31 Dec..26 Feb -> dec; 27 Feb..31 Mar -> feb; 1 Apr..29 Jun -> apr; >= 30 Jun -> jun."""
+    def fn(date):
+        d = pd.Timestamp(date)
+        name = (dec if d < pd.Timestamp("2026-02-27") else feb if d < pd.Timestamp("2026-04-01")
+                else apr if d < pd.Timestamp("2026-06-30") else jun)
+        a, b = LIN[name]
+        return pd.Series([a + b * max(t, 1 / 12) for t in TENORS], index=TENORS)
+    return fn
+
+
+def hand_clean(cpn, rem, y):
+    """Clean price per 100: explicit cash-flow loop, coupon dates counted back from maturity every 0.5y,
+    semiannual discounting at y, accrued = half-coupon x (1 - time_to_next_coupon / 0.5)."""
+    dirty, k = 0.0, 0
+    while rem - 0.5 * k > 1e-12:
+        t = rem - 0.5 * k
+        cf = 100 * cpn / 2 + (100.0 if k == 0 else 0.0)
+        dirty += cf / (1 + y / 2) ** (2 * t)
+        last = t
+        k += 1
+    return dirty - 100 * cpn / 2 * (1 - last / 0.5)
+
+
+def hand_inputs(**over):
+    d = dict(snapshot_date="2025-12-31", asset_kinds=("reserves", "tbill", "treasury"),
+             maturity_years=[0.0, 0.25, 5.0], durations=[0.0, 0.25, 4.5], convexities=[0.0, 0.1, 25.0],
+             income_rate=[0.0, 0.0, 0.0])
+    d.update(over)
+    return d
+
+
+def bond_hand(x, cpn_curve, val_s, val_aged, val_e):
+    """5y bond bought 31 Dec at par: returns (aging, rate) in USD bn by the explicit definitions."""
+    rem_s, rem_e = 5 - 58 / 365, 5 - 181 / 365      # 31 Dec -> 27 Feb = 58 d; 31 Dec -> 30 Jun = 181 d
+    cpn = lin_y(cpn_curve, 5.0)
+    v_s = x * hand_clean(cpn, rem_s, lin_y(val_s, rem_s)) / 100
+    v_a = x * hand_clean(cpn, rem_e, lin_y(val_aged, rem_e)) / 100
+    v_e = x * hand_clean(cpn, rem_e, lin_y(val_e, rem_e)) / 100
+    return v_a - v_s, v_e - v_a
+
+
+def test_hand_calendar_facts():
+    # guards the day counts used in the hand calculations below
+    assert (pd.Timestamp("2026-06-30") - pd.Timestamp("2026-02-27")).days == 123
+    assert (pd.Timestamp("2026-02-27") - pd.Timestamp("2025-12-31")).days == 58
+    assert (pd.Timestamp("2026-06-30") - pd.Timestamp("2025-12-31")).days == 181
+    assert pd.Timestamp("2025-12-31") + pd.Timedelta(days=91) == pd.Timestamp("2026-04-01")
+
+
+def test_bond_value_matches_hand_cashflows_with_three_different_curves():
+    x = 10.0
+    r = validate.replay(np.array([0.0, 0.0, x]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
+    aging, rate = bond_hand(x, "dec", "feb", "feb", "jun")
+    assert r["mtm_aging_effect"] == pytest.approx(aging, rel=1e-9, abs=1e-12)
+    assert r["mtm_rate_effect"] == pytest.approx(rate, rel=1e-9, abs=1e-12)
+    assert r["mtm_change"] == pytest.approx(aging + rate, rel=1e-9)   # independent total, not the code's own identity
+    assert rate < 0                                                  # 5y yield rose 20bp: loss
+
+
+def test_bond_coupon_comes_from_snapshot_curve_not_start_curve():
+    # kills: coupon from the 27 Feb curve. dec 5y par yield 4.00%, feb 4.20%.
+    x = 10.0
+    r = validate.replay(np.array([0.0, 0.0, x]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
+    assert r["income_bonds"] == pytest.approx(x * 0.0400 * 123 / 365, rel=1e-12)
+    wrong = bond_hand(x, "feb", "feb", "feb", "jun")
+    right = bond_hand(x, "dec", "feb", "feb", "jun")
+    assert abs(right[0] - wrong[0]) > 1e-4                           # the two coupon choices are distinguishable
+    assert r["mtm_aging_effect"] == pytest.approx(right[0], rel=1e-9)
+
+
+def test_bond_aging_effect_on_static_upward_sloping_curve():
+    # kills: aging zeroed. Same sloped curve on all dates, so the rate effect is nil and all MTM is roll-down/pull-to-par.
+    x = 10.0
+    fn = stub_fn(dec="dec", feb="dec", apr="dec", jun="dec")
+    r = validate.replay(np.array([0.0, 0.0, x]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=fn, iorb_fn=const_iorb)
+    aging, rate = bond_hand(x, "dec", "dec", "dec", "dec")
+    assert abs(rate) < 1e-12
+    assert aging > 1e-3                                              # roll-down on an upward slope is a material gain
+    assert r["mtm_aging_effect"] == pytest.approx(aging, rel=1e-9)
+    assert r["mtm_rate_effect"] == pytest.approx(0.0, abs=1e-12)
+    assert r["mtm_change"] == pytest.approx(aging, rel=1e-9)
+
+
+def test_bill_ladder_income_and_mtm_hand_calculation():
+    # kills: bill MTM dropped. 91-day bills: bought 31 Dec at dec y(0.25), rolled 1 Apr at apr y(0.25), held to 1 Jul.
+    x = 10.0
+    r = validate.replay(np.array([0.0, x, 0.0]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
+    y1 = lin_y("dec", 0.25); y2 = lin_y("apr", 0.25)
+    face1 = x * (1 + y1 * 91 / 365)
+    face2 = face1 * (1 + y2 * 91 / 365)
+    acc_s = x * (1 + y1 * 58 / 365)                                   # 58 days into bill 1
+    acc_e = face2 / (1 + y2 * 91 / 365) * (1 + y2 * 90 / 365)         # 90 days into bill 2
+    mkt_s = face1 / (1 + lin_y("feb", 33 / 365) * 33 / 365)           # 27 Feb -> 1 Apr = 33 days left
+    mkt_e = face2 / (1 + lin_y("jun", 1 / 365) * 1 / 365)             # 30 Jun -> 1 Jul = 1 day left
+    income, mtm = acc_e - acc_s, (mkt_e - mkt_s) - (acc_e - acc_s)
+    assert abs(mtm) > 1e-4                                            # the stub makes bill MTM material
+    assert r["income_bills"] == pytest.approx(income, rel=1e-9)
+    assert r["mtm_rate_effect"] == pytest.approx(mtm, rel=1e-9)
+    assert r["mtm_aging_effect"] == 0.0
+    assert r["mtm_change"] == pytest.approx(mtm, rel=1e-9)
+    assert r["accrued_income"] == pytest.approx(income, rel=1e-9)
+
+
+def test_reserves_income_uses_each_days_iorb_act365_window_start_inclusive_end_exclusive():
+    def iorb(date):
+        d = pd.Timestamp(date)
+        if d < pd.Timestamp("2026-02-27") or d >= pd.Timestamp("2026-06-30"):
+            return 0.50                                               # outside the window: must not be used
+        return 0.0300 if d < pd.Timestamp("2026-04-01") else 0.0400
+    x = 63.244
+    r = validate.replay(np.array([x, 0.0, 0.0]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=iorb)
+    # 27 Feb..31 Mar = 33 days at 3.00%, 1 Apr..29 Jun = 90 days at 4.00%; total 123
+    assert r["income_reserves"] == pytest.approx(x * (33 * 0.0300 + 90 * 0.0400) / 365, rel=1e-12)
+    assert r["mtm_change"] == 0.0
+
+
+def test_predicted_delta_pv_second_order_with_dy_from_window_start_curve():
+    # kills: convexity dropped; dy measured from the snapshot curve. 5y: dy = jun(5) - feb(5) = 4.40% - 4.20% = 20bp
+    # (snapshot-based dy would be 40bp); 10y-like convexity makes the 2nd-order term 5e-4 bn.
+    w = np.array([0.0, 10.0, 10.0])
+    inp = hand_inputs()
+    r = validate.replay(w, "2026-02-27", "2026-06-30", inp, curve_fn=stub_fn(), iorb_fn=const_iorb)
+    dy5 = (0.0400 + 0.0008 * 5) - (0.0360 + 0.0012 * 5)
+    dy_b = lin_y("jun", 0.25) - lin_y("feb", 0.25)
+    expected = 10.0 * (-0.25 * dy_b + 0.5 * 0.1 * dy_b ** 2) + 10.0 * (-4.5 * dy5 + 0.5 * 25.0 * dy5 ** 2)
+    assert dy5 == pytest.approx(0.002, abs=1e-15)
+    assert r["predicted_delta_pv"] == pytest.approx(expected, rel=1e-12)
+    first_order_only = 10.0 * (-0.25 * dy_b) + 10.0 * (-4.5 * dy5)
+    assert abs(expected - first_order_only) > 4e-4                    # convexity term is distinguishable
+
+
+def test_portfolio_totals_are_sum_of_sleeves():
+    w = np.array([20.0, 10.0, 10.0])
+    r = validate.replay(w, "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
+    assert r["income_reserves"] == pytest.approx(20.0 * 0.0365 * 123 / 365, rel=1e-12)
+    assert r["income_bonds"] == pytest.approx(10.0 * 0.04 * 123 / 365, rel=1e-12)
+    assert r["accrued_income"] == pytest.approx(r["income_reserves"] + r["income_bills"] + r["income_bonds"], rel=1e-12)
+    bills = validate.replay(np.array([0.0, 10.0, 0.0]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
+    bond = validate.replay(np.array([0.0, 0.0, 10.0]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
+    assert r["mtm_change"] == pytest.approx(bills["mtm_change"] + bond["mtm_change"], rel=1e-12)
