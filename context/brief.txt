@@ -1,0 +1,26 @@
+D. Funding Liquidity and Interest Rate Risk Management in Modern Banks: A Quantitative
+Modeling Approach
+
+Main Objective:
+• This project trains students through hands-on experience to understand how modern banks
+manage funding liquidity and interest rate risk using quantitative modeling techniques in light
+of the liquidity risk requirements of the Basel Accord. The goal is to design and validate a
+framework that a selected bank can use to optimize its balance sheet while minimizing its
+exposure to liquidity and interest rate volatility.
+
+Students are encouraged to explore various data sources for their analysis.
+
+Areas and Data:
+• Students can select a bank of their choice as their study area.
+• Students are encouraged to explore various data sources for their analysis
+
+Key Deliverables
+• Liquidity and interest rate risk analysis
+• Quantitative Modeling
+• Liquidity and interest rate risk management proposal
+
+Results Validation
+• Out-of-sample and out-of-period backtesting
+• Simulate risk metrics (e.g., liquidity coverage ratio, duration gap) or monitor the actual results
+of recommended risk management strategies for the next quarter. Compare the results with
+industry benchmarks or regulatory metrics.
