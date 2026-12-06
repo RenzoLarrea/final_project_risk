@@ -32,3 +32,15 @@ def test_loss_budget_matches_coverage_threshold():
     assert h == pytest.approx(118.656 - 1.0 - 0.85 * 131.123)
     assert liquidity.stressed_coverage(np.array([1.0]), 118.656 - 1.0, np.array([1 - h]), 0.85 * 131.123) \
         == pytest.approx(1.0)
+
+
+def test_coverage_budgets_hand_numbers():
+    import assets
+    import optimize
+    inp = assets.build_inputs()
+    h = optimize.coverage_budgets(inp, 1.0)
+    # H(parallel_up) = 118.656 - 5.541105 - 0.85*131.123
+    assert h[0] == pytest.approx(118.656 - 5.541105 - 0.85 * 131.123)
+    assert optimize.coverage_budgets(inp, 1.05)[0] == pytest.approx(h[0] - 0.05 * 0.85 * 131.123)
+    # m = 1.5 report-only budget
+    assert optimize.coverage_budgets(inp, 1.0, m=1.5)[0] == pytest.approx(h[0] - 0.85 * 0.5 * 140.824)

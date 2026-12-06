@@ -75,14 +75,18 @@ def test_asset_shock_reserves_zero_and_parallel():
     assert assets.asset_shock(curve, "short_down", SIZES, 0.25, "tbill") < 0
 
 
-def test_cashflow_repricing_parallel_matches_maturity_point_full_repricing():
-    # parallel shock: maturity-point and cash-flow shocks coincide in size; the two
-    # repricing routes must agree to a small tolerance
+def test_hull_148_gap_regression():
+    # Hull s.14.8: maturity-point second-order estimate vs cash-flow zero-curve repricing.
+    # Regression gate on the values reported in task-5-report (10y parallel_up gap about +0.06% of price).
     curve = curves.load_curve("2025-12-31")
+    t = assets.shock_check_table(curve, [0.25, 1.0, 2.0, 5.0, 7.0, 10.0])
+    g10 = t[(t["maturity"] == 10.0) & (t["scenario"] == "parallel_up")]["gap_second_vs_cashflow"].iloc[0]
+    assert 0.0004 < g10 < 0.0008
+    g5 = t[(t["maturity"] == 5.0) & (t["scenario"] == "parallel_up")]["gap_second_vs_cashflow"].iloc[0]
+    assert abs(g5 - 0.00015) < 5e-5
+    assert t["gap_second_vs_cashflow"].abs().max() < 0.01          # documented worst case 0.995% (10y flattener)
     cf = assets.cashflow_repricing(curve, "parallel_up", SIZES, 5.0)
-    full = assets.par_bond_price(curve.loc[5.0], 5.0, curve.loc[5.0] + 0.02) / 100 - 1
-    assert cf == pytest.approx(full, abs=2e-3)
-    assert cf < 0
+    assert cf < 0 and abs(cf - (-0.08586)) < 5e-5
 
 
 def test_build_inputs_snapshot_contract():
@@ -121,3 +125,40 @@ def test_shock_check_table_shape_and_short_bills_agree():
     assert bills["gap_second_vs_cashflow"].abs().max() < 1e-4
     # duration-only differs from second order by exactly the convexity term
     assert (t["second_order"] - t["duration_only"] - t["convexity_term"]).abs().max() < 1e-12
+
+
+def test_fixed_hqla_dpv_hand_numbers():
+    inp = assets.build_inputs()
+    # L1_fix = 108.529 - 63.244 = 45.285; parallel_up 200bp at 5y: -45.285*5*0.02 - 0.85*11.913*5*0.02
+    assert inp["fixed_hqla_dpv_usd_bn"][0] == pytest.approx(-4.5285 - 1.012605)
+    assert inp["fixed_hqla_dpv_usd_bn"][1] == pytest.approx(+4.5285 + 1.012605)
+
+
+def test_fixed_shock_read_at_assumed_duration_tenor():
+    # A-10: the fixed-asset shock follows the varied duration (3y), not always 5y
+    curve = curves.load_curve("2025-12-31")
+    d3 = curves.apply_shock(curve, "steepener", SIZES) - curve
+    dy3 = float(np.interp(3.0, curve.index.to_numpy(float), d3.to_numpy(float)))
+    inp = assets.build_inputs(fixed_duration=3.0, l2a_duration=3.0)
+    i = list(curves.SCENARIOS).index("steepener")
+    expect = -(45.285 * 3.0 + 0.85 * 11.913 * 3.0) * dy3
+    assert inp["fixed_hqla_dpv_usd_bn"][i] == pytest.approx(expect)
+    assert inp["fixed_hqla_dpv_usd_bn"][i] != pytest.approx(assets.build_inputs()["fixed_hqla_dpv_usd_bn"][i])
+
+
+def test_build_inputs_options_a03b_a12_a14():
+    assert assets.build_inputs(reserve_path="b")["income_rate"][0] == pytest.approx(0.0365)
+    a12 = assets.build_inputs(agencies_l2a=True)
+    assert a12["fixed_hqla_dpv_usd_bn"][0] == pytest.approx(-40.553 * 5 * 0.02 - 0.85 * 16.645 * 5 * 0.02)
+    a14 = assets.build_inputs(reserves_floor=10.0)
+    assert a14["bounds_usd_bn"][0] == (10.0, pytest.approx(63.244)) and a14["bounds_usd_bn"][1][0] == 0.0
+    with pytest.raises(ValueError):
+        assets.build_inputs(reserve_path="z")
+
+
+def test_x0_split_across_buckets():
+    inp = assets.build_inputs(x0_split=(1 / 3, 2 / 3, 0.0))
+    ust = 28.770 - 4.732 - 3.390727
+    assert inp["reported_mix_usd_bn"][2] == pytest.approx(ust / 3)
+    assert inp["reported_mix_usd_bn"][3] == pytest.approx(2 * ust / 3)
+    assert inp["reported_mix_usd_bn"].sum() == pytest.approx(63.244)

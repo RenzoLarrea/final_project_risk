@@ -1,0 +1,4 @@
+fixed_duration,min_H_usd_bn,implied_cap_pct_tier1,binding_scenario,status_theta1,coverage_binds_from_cap,income_cap5_theta1,income_cap15_theta1
+3.0,3.8767870000000215,6.580082149464538,parallel_up,feasible,7.0,2.3330020034138945,2.3787484164774675
+5.0,1.6603450000000208,2.818108525552932,parallel_up,feasible,3.0,2.26983205450727,2.26983205450727
+7.0,-0.5560969999999799,-0.9438650983586738,parallel_up,infeasible,,,

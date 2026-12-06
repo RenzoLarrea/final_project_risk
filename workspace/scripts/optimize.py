@@ -56,7 +56,8 @@ def solve(inputs: dict, cap_pct_tier1: float, coverage_min) -> dict:
     Returns dict: status (optimal | infeasible | not_binding), weights, income (USD bn/yr), binding
     (row labels with slack <= tol), restrictive (binding rows with nonzero dual), shadow_price (label ->
     income per extra USD bn of allowed loss = negated HiGHS marginal), worst_scenario, losses, lcr_pub,
-    sc_min, implied_cap_pct_tier1 (100*H/T1 at the worst scenario when coverage rows are present).
+    sc_min, implied_cap_pct_tier1 (100*min_s H(s)/T1, the scenario with the smallest budget, when coverage rows
+    are present; it need not coincide with the worst-loss scenario).
     """
     if not 0.0 <= cap_pct_tier1 <= 15.0:
         raise ValueError(f"cap_pct_tier1 must be in [0, 15] percent, got {cap_pct_tier1}")
@@ -103,29 +104,34 @@ def solve(inputs: dict, cap_pct_tier1: float, coverage_min) -> dict:
     return dict(status=status, reason="", weights=x, income=float(g @ x), binding=binding, restrictive=restrictive,
                 shadow_price=shadow, worst_scenario=scen[w_idx], losses=L, lcr_pub=lcr_pub,
                 sc_min=float(sc.min()),
-                implied_cap_pct_tier1=None if H is None else float(100.0 * H[w_idx] / T1), at_bound=at_bound)
+                implied_cap_pct_tier1=None if H is None else float(100.0 * H.min() / T1), at_bound=at_bound)
 
 
 def report_metrics(inputs: dict, x: np.ndarray) -> dict:
     """Reported (not optimised) metrics for allocation x (model_spec 2, 3, 11 P4).
 
-    realized loss on AFS sold: sum over non-reserve assets of max(x0_i - x_i, 0) * book_loss_rate,
-    where book_loss_rate = (cost - FV)/FV on the AFS Treasury and agencies line (F13).
+    realized loss on AFS sold (UPPER BOUND): sum over Treasury assets only (bills and reserves excluded)
+    of max(x0_i - x_i, 0) * book_loss_rate, where book_loss_rate = (cost - FV)/FV on the AFS Treasury
+    and agencies line (F13); it applies the line-average rate to every Treasury sold.
     book-basis income: reserves at g_R; securities retained (min(x_i, x0_i)) at the 2.61% book yield,
     additions at the market yield g_i.
     """
     x, x0 = np.asarray(x, float), np.asarray(inputs["reported_mix_usd_bn"], float)
     g = np.asarray(inputs["income_rate"], float)
     res = np.array([a.startswith("reserves") for a in inputs["assets"]])
+    kinds = inputs.get("asset_kinds")
+    ust = np.array([k == "treasury" for k in kinds]) if kinds is not None \
+        else np.array([a.startswith("treasur") for a in inputs["assets"]])
     sold = np.where(res, 0.0, np.maximum(x0 - x, 0.0))
+    sold_ust = np.where(ust, sold, 0.0)
     retained = np.where(res, 0.0, np.minimum(x, x0))
     added = np.where(res, x, np.maximum(x - x0, 0.0))
     dpv = np.asarray(inputs["dpv_per_usd"], float)
     out = dict(
-        realized_loss_usd_bn=float(sold.sum() * inputs["book_loss_rate"]),
+        realized_loss_ub_usd_bn=float(sold_ust.sum() * inputs["book_loss_rate"]),
         book_income_usd_bn=float(retained.sum() * inputs["book_yield"] + (added * g).sum()),
         market_income_usd_bn=float(g @ x),
-        sold_usd_bn=float(sold.sum()),
+        sold_usd_bn=float(sold.sum()), sold_treasuries_usd_bn=float(sold_ust.sum()),
         incr_deve_worst_usd_bn=float(np.min(dpv @ (x - x0))),
         incr_deve_by_scenario=dpv @ (x - x0),
     )
@@ -141,7 +147,8 @@ def report_metrics(inputs: dict, x: np.ndarray) -> dict:
     kinds = inputs.get("asset_kinds")
     if kinds is not None:
         # DeltaNII, constant balance sheet (DIS70.5 convention; spec 2): reserves + rolled bills reprice,
-        # parallel scenarios only, full pass-through (A-03d)
+        # full pass-through (A-03d). Exact for PARALLEL shocks only (the shock is the same at every tenor);
+        # a non-parallel scenario would need the shock at the shortest tenor and at 1y separately.
         kx = lambda kind: sum(x[i] for i, k in enumerate(kinds) if k == kind)
         for name, size in (("p200", 0.02), ("m200", -0.02), ("p50", 0.005), ("m50", -0.005)):
             out[f"dnii_{name}_usd_bn"] = float((kx("reserves") + kx("tbill")) * size)

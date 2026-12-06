@@ -27,8 +27,11 @@ def sweep(inputs: dict, caps, coverage_min=None) -> pd.DataFrame:
                    binding=";".join(r["binding"]), restrictive=";".join(r["restrictive"]),
                    worst_scenario=r["worst_scenario"], worst_loss_usd_bn=(float(np.max(r["losses"]))
                                                                           if r["status"] != "infeasible" else np.nan),
-                   shadow_cap=sum(v for k, v in r["shadow_price"].items() if k.startswith("cap:")),
-                   shadow_cov=sum(v for k, v in r["shadow_price"].items() if k.startswith("cov:")),
+                   # duals are not unique at a degenerate vertex (several binding rows): report NaN then
+                   shadow_cap=(np.nan if len(r["binding"]) > 1 else
+                               sum(v for k, v in r["shadow_price"].items() if k.startswith("cap:"))),
+                   shadow_cov=(np.nan if len(r["binding"]) > 1 else
+                               sum(v for k, v in r["shadow_price"].items() if k.startswith("cov:"))),
                    implied_cap_pct=r["implied_cap_pct_tier1"], lcr_pub=r["lcr_pub"], reason=r["reason"])
         for a, w in zip(inputs["assets"], r["weights"]):
             row[f"w_{a}"] = w
@@ -60,7 +63,7 @@ def variants():
           ("A-03", "reserve spread +0.25%", dict(reserve_spread_shift=0.0025)),
           ("A-03", "reserve spread -0.25%", dict(reserve_spread_shift=-0.0025))]
     v += [("A-05", "bills 0 in x0", dict(bill_split=0.0))]
-    v += [("A-06", "pool upper bound 67.976", dict(pool="upper")),
+    v += [("A-06", "pool upper bound (agencies kept in pool)", dict(pool="upper")),
           ("A-06", "pool (i) bank-level UST, no agencies", dict(pool="no_agency_bank_level")),
           ("A-06", "pool (iii) RC-K avg reserves", dict(pool="rck_reserves"))]
     v += [("A-07", "Tier 1 USBNA 61.820", dict(tier1="usbna"))]
@@ -129,7 +132,8 @@ def run_all(out: Path = OUT):
         dict(item="HQLA_w / (alpha*TNCO(1.5)), any mix, no shock", value=base["hqla_weighted_usd_bn"] / (a_ * (t_ + 0.5 * o_))),
         dict(item="HQLA_w minus alpha*TNCO (USD bn headroom)", value=base["hqla_weighted_usd_bn"] - a_ * t_),
         dict(item="movable share P/HQLA_w", value=base["pool_usd_bn"] / base["hqla_weighted_usd_bn"]),
-        dict(item="upper-bound movable share 67.976/HQLA_w", value=67.976 / base["hqla_weighted_usd_bn"]),
+        dict(item="upper-bound movable share (pool 'upper')/HQLA_w",
+             value=assets.build_inputs(pool="upper")["pool_usd_bn"] / base["hqla_weighted_usd_bn"]),
     ]).to_csv(out / "lcr_check.csv", index=False)
 
     # 5. sc by scenario for selected caps (m = 1, 1.5, and Level-1-only variant)
@@ -144,15 +148,45 @@ def run_all(out: Path = OUT):
                         rows.append(dict(theta=th, cap_pct=c, m=m, level1_only=lvl1, scenario=s, sc=v))
     pd.DataFrame(rows).to_csv(out / "stressed_coverage_selected.csv", index=False)
 
-    # 6. reported mix x0 and benchmarks-by-formula (context; replay is Task 6)
-    x0 = base["reported_mix_usd_bn"]
-    m0 = optimize.report_metrics(base, x0)
-    L0 = optimize.losses(base, x0)
-    pd.DataFrame([dict(item="reported mix x0 (A-05 split)", income=float(base["income_rate"] @ x0),
-                       worst_loss_usd_bn=float(L0.max()), worst_loss_pct_tier1=float(100 * L0.max() / T1),
-                       worst_scenario=base["scenarios"][int(np.argmax(L0))],
-                       sc_min_m1=float(optimize.sc_by_scenario(base, x0, 1.0).min()),
-                       **{f"w_{a}": v for a, v in zip(base["assets"], x0)})]).to_csv(out / "reported_mix.csv", index=False)
+    # 6. reported mix x0, its placement sensitivity, and distance to the frontier (context; replay is Task 6)
+    rows = []
+    for lab, kw in (("x0 all Treasuries in 5y (base A-05/A-01)", {}),
+                    ("x0 Treasuries 1/3 in 2y + 2/3 in 5y", dict(x0_split=(1 / 3, 2 / 3, 0.0))),
+                    ("x0 Treasuries all in 10y (extreme)", dict(x0_split=(0.0, 0.0, 1.0)))):
+        inp = assets.build_inputs(**kw)
+        x0 = inp["reported_mix_usd_bn"]
+        m0 = optimize.report_metrics(inp, x0)
+        L0 = optimize.losses(inp, x0)
+        cap0 = float(100 * L0.max() / T1)
+        inc0 = float(inp["income_rate"] @ x0)
+        row = dict(item=lab, income=inc0, worst_loss_usd_bn=float(L0.max()), worst_loss_pct_tier1=cap0,
+                   worst_scenario=inp["scenarios"][int(np.argmax(L0))],
+                   sc_min_m1=float(optimize.sc_by_scenario(inp, x0, 1.0).min()))
+        for th in (None, 1.0):
+            r = optimize.solve(inp, min(max(cap0, 0.0), 15.0), th)
+            key = "nocov" if th is None else "cov1"
+            row[f"frontier_income_{key}"] = r["income"]
+            row[f"gap_to_frontier_{key}"] = r["income"] - inc0
+            row[f"gap_pct_{key}"] = 100 * (r["income"] - inc0) / r["income"] if r["status"] != "infeasible" else np.nan
+        row.update({f"w_{a}": v for a, v in zip(inp["assets"], x0)})
+        rows.append(row)
+    pd.DataFrame(rows).to_csv(out / "reported_mix.csv", index=False)
+
+    # 6b. A-10 band: fixed-asset duration 3/5/7y -> coverage budget, implied cap, income with theta = 1
+    rows = []
+    for d in (3.0, 5.0, 7.0):
+        inp = assets.build_inputs(fixed_duration=d, l2a_duration=d)
+        H = optimize.coverage_budgets(inp, 1.0)
+        dd = sweep(inp, CAPS, 1.0)
+        feas = dd[dd["status"] != "infeasible"]
+        first = dd[dd["binding"].str.contains("cov:")]
+        rows.append(dict(fixed_duration=d, min_H_usd_bn=float(H.min()), implied_cap_pct_tier1=float(100 * H.min() / T1),
+                         binding_scenario=inp["scenarios"][int(np.argmin(H))],
+                         status_theta1="infeasible" if len(feas) == 0 else "feasible",
+                         coverage_binds_from_cap=float(first["cap_pct_tier1"].iloc[0]) if len(first) else np.nan,
+                         income_cap5_theta1=float(dd.loc[dd["cap_pct_tier1"] == 5.0, "income"].iloc[0]),
+                         income_cap15_theta1=float(dd.loc[dd["cap_pct_tier1"] == 15.0, "income"].iloc[0])))
+    pd.DataFrame(rows).to_csv(out / "a10_band.csv", index=False)
 
     # 7. theta variants and alpha
     fts = []

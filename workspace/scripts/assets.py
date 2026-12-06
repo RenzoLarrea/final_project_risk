@@ -35,12 +35,18 @@ LCR_FILE = OUT_DIR / "usb_lcr_quarterly.csv"
 
 
 def carry_income(weights: np.ndarray, yields: np.ndarray, horizon: float = 1.0) -> float:
-    """Carry over `horizon` years: sum_i w_i * g_i * horizon (model_spec 2)."""
+    """Carry over `horizon` years: sum_i w_i * g_i * horizon (model_spec 2).
+
+    Spec-signature helper (plan Task 5 interface); the pipeline builds income_rate in build_inputs and
+    uses g @ x, so this is exercised by tests only."""
     return float(np.sum(np.asarray(weights, float) * np.asarray(yields, float)) * horizon)
 
 
 def delta_pv(weights: np.ndarray, durations: np.ndarray, shock_bp: np.ndarray, convexities=None) -> float:
-    """Pool value change, USD: sum_i w_i * (-D_i dy_i + 0.5 C_i dy_i^2), dy in decimal = bp/1e4 (Hull 14.8)."""
+    """Pool value change, USD: sum_i w_i * (-D_i dy_i + 0.5 C_i dy_i^2), dy in decimal = bp/1e4 (Hull 14.8).
+
+    Spec-signature helper (plan Task 5 interface); the pipeline uses the matrix dpv_per_usd, so this is
+    exercised by tests only."""
     w, d = np.asarray(weights, float), np.asarray(durations, float)
     dy = np.asarray(shock_bp, float) / 1e4
     dpv = -d * dy
@@ -192,7 +198,7 @@ def _lcr_4q25() -> dict:
 def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bill_maturity: float = 0.25,
                  pool: str = "base", reserve_path: str = "a", reserve_spread_shift: float = 0.0,
                  tier1: str = "consol", fixed_duration: float = 5.0, l2a_duration: float = 5.0,
-                 agencies_l2a: bool = False, reserves_floor: float = 0.0, alpha: float = None,
+                 agencies_l2a: bool = False, reserves_floor: float = 0.0, alpha: float = None, x0_split=None,
                  outflow_multiplier: float = 1.0, bill_split: float = MD_1Y, sizes: dict = None) -> dict:
     """Build the `inputs` dict of model_spec section 7 for the 31 Dec 2025 snapshot.
 
@@ -226,7 +232,12 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
     mats = np.array([0.0, bill_maturity] + [float(b) for b in buckets])
     n = len(names)
     x0 = np.zeros(n); x0[0], x0[1] = res0, bills0
-    x0[2 + int(np.argmin([abs(b - 4.0) for b in buckets]))] = ust0   # A-01: 4.0y wtd-avg maturity (F13)
+    if x0_split is None:   # A-01: all in the bucket nearest the 4.0y wtd-avg maturity (F13)
+        x0[2 + int(np.argmin([abs(b - 4.0) for b in buckets]))] = ust0
+    else:                  # placement sensitivity: weights over buckets
+        if len(x0_split) != len(buckets) or abs(sum(x0_split) - 1.0) > 1e-9:
+            raise ValueError("x0_split must give one weight per bucket, summing to 1")
+        x0[2:] = ust0 * np.asarray(x0_split, float)
 
     y_B = float(_y_at(curve, bill_maturity))
     g_B = 1.0 / interp_df(grid, df, 1.0) - 1.0
@@ -251,9 +262,11 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
     if agencies_l2a:   # A-12 sensitivity: agencies are Level 2A, not Level 1
         l1_fix -= agencies_fixed
         l2a += agencies_fixed
-    dy_f = np.array([asset_shock(curve, s, sizes, 5.0, "treasury") for s in curves.SCENARIOS])
-    d_l1 = -l1_fix * fixed_duration * dy_f
-    d_2a = -0.85 * l2a * l2a_duration * dy_f
+    # A-10: fixed assets are shocked at the tenor of their assumed duration (shock read at that tenor)
+    dy_f1 = np.array([asset_shock(curve, s, sizes, fixed_duration, "treasury") for s in curves.SCENARIOS])
+    dy_f2 = np.array([asset_shock(curve, s, sizes, l2a_duration, "treasury") for s in curves.SCENARIOS])
+    d_l1 = -l1_fix * fixed_duration * dy_f1
+    d_2a = -0.85 * l2a * l2a_duration * dy_f2
     t1 = {"consol": T1_CONSOL, "usbna": T1_USBNA}[tier1]
     bounds = [(reserves_floor if i == 0 else 0.0, P) for i in range(n)]
 

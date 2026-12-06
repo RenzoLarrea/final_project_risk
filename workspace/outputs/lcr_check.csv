@@ -3,4 +3,4 @@ published LCR 4Q25 = HQLA_w/(alpha*TNCO),1.0646133334170746
 "HQLA_w / (alpha*TNCO(1.5)), any mix, no shock",0.6926603027645177
 HQLA_w minus alpha*TNCO (USD bn headroom),7.2014500000000226
 movable share P/HQLA_w,0.5330029665587918
-upper-bound movable share 67.976/HQLA_w,0.5728829557713052
+upper-bound movable share (pool 'upper')/HQLA_w,0.5728829557713052

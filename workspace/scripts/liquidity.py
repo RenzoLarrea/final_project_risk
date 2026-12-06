@@ -21,6 +21,8 @@ def stressed_coverage(weights, budget: float, prices_shocked, outflows: float) -
     base value. `weights` are the pool holdings (USD bn, base prices) and
     `prices_shocked` the shocked price per USD of each holding (1 + dPV_i(s)).
     SC = (budget + sum_i w_i * (p_i - 1)) / outflows, with `outflows` = alpha * TNCO(m).
+    Spec-signature helper (plan interface); the pipeline uses the equivalent matrix form in
+    optimize.sc_by_scenario, so this is exercised by tests only.
     """
     w = np.asarray(weights, dtype=float)
     p = np.asarray(prices_shocked, dtype=float)
