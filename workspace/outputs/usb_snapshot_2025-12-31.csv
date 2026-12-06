@@ -1,0 +1,11 @@
+item,amount_usd_bn,category,source,page
+Cash at Federal Reserve and other central banks (31 Dec 2025),39.206,reserves,usb-20251231_d2.htm total available liquidity table,48
+AFS U.S. Treasury and agencies fair value (bills not separable; agencies included),28.770,treasury,usb-20251231_d2.htm Table 8,29
+AFS mortgage-backed securities fair value,45.759,mbs,usb-20251231_d2.htm Table 8,29
+HTM mortgage-backed securities fair value,66.146,mbs,usb-20251231_d2.htm Table 8,29
+HTM U.S. Treasury and agencies fair value,0.644,htm,usb-20251231_d2.htm Table 8,29
+HTM other fair value,0.289,htm,usb-20251231_d2.htm Table 8,29
+AFS ABS fair value,6.527,afs,usb-20251231_d2.htm Table 8,29
+AFS state and political subdivisions fair value,9.514,afs,usb-20251231_d2.htm Table 8,29
+AFS other fair value,0.268,afs,usb-20251231_d2.htm Table 8,29
+"Available investment securities (liquidity table; definition and HQLA status not retrieved; proxy only, overlaps AFS/HTM lines)",56.366,other_hqla,usb-20251231_d2.htm total available liquidity table,48
