@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 
-.PHONY: all test check-memory check-outputs lcr model
-all: lcr model check-outputs
+.PHONY: all test check-memory check-outputs lcr model validate
+all: lcr model validate check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -17,3 +17,6 @@ check-outputs:
 
 lcr:
 	$(PY) workspace/scripts/extract_lcr.py
+
+validate:
+	$(PY) workspace/scripts/validate.py

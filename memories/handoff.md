@@ -3,6 +3,9 @@
 Written by the Lead at each stage gate or mid-stage reset. A fresh Lead reads `memories/global_plan.md` plus this file, then spot-checks 2-3 claims against sources (rule: spot-check, do not trust) before acting.
 
 ## Stage
+UPDATE 2026-12-06 (later): S3 approved by user. S4 Task 6 built: allocation freeze hashes in global_plan.md, workspace/scripts/validate.py (replay, benchmarks, check_freeze), 100 tests, outputs replay_results.csv, usb_comparison.csv, fig_replay.png (MANIFEST rows added, `make all` includes `make validate`). Pending: Verifier check of replay inputs and FY2025 NII $16.765bn (bank_profile, Unverified, from a search excerpt), 2023 replay (optional, curve-only), user gate S4. Finding: oil window ranked allocations in reverse of the frontier (yields rose; all-reserves 0.778 bn total return vs 0.085 bn for the 5%-cap optimum; income-only ranking matches the model). Bills' predicted dPV (-0.031) is not realized because bills mature and roll.
+
+(older stage text follows)
 S3 built, reviewed, awaiting user gate (updated 2026-12-06 after fix round 1; commit 9aeae77). S0, S1, S2 approved by the user. Gate log in global_plan.md.
 
 ## What the project is

@@ -1,0 +1,9 @@
+topic,item,usb_value,model_value,unit,note
+lcr,"USB reported average LCR, 2025-12-31",106.5,,percent,reported (F11)
+lcr,"USB reported average LCR, 2026-03-31",107.9,,percent,reported (F11)
+lcr,"USB reported average LCR, 2026-06-30",107.6,,percent,reported (F11)
+lcr,"change 4Q25 to 2Q26, pool MTM only, reported mix",1.0999999999999943,-0.33913416579788463,percentage points,"model: pool clean MTM / adjusted TNCO 4Q25; ignores fixed HQLA, flows, daily averaging"
+nii,"NII sensitivity p200, 31 Dec 2025",0.13412000000000002,0.85193454,USD bn,"usb: reported % x FY2025 NII; model: reported-mix pool only, full pass-through, constant balance sheet"
+nii,"NII sensitivity m200, 31 Dec 2025",-0.3067995,-0.85193454,USD bn,"usb: reported % x FY2025 NII; model: reported-mix pool only, full pass-through, constant balance sheet"
+nii,"NII sensitivity p50, 31 Dec 2025",-0.011735500000000001,0.212983635,USD bn,"usb: reported % x FY2025 NII; model: reported-mix pool only, full pass-through, constant balance sheet"
+nii,"NII sensitivity m50, 31 Dec 2025",-0.0033530000000000005,-0.212983635,USD bn,"usb: reported % x FY2025 NII; model: reported-mix pool only, full pass-through, constant balance sheet"
