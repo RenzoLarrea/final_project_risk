@@ -142,3 +142,6 @@ Exact input sources and file formats (EDGAR parsing, LCR disclosure PDFs/Excel, 
 ## 13. Open items needing the user
 
 - None; approved.
+
+## 10c. Reproducibility rule (user, 2026-12-06)
+Every generated table, figure or spreadsheet has a row in `workspace/outputs/MANIFEST.md` giving the command, inputs and what it shows, and every formula carries a source or a 'custom' label (`memories/formula_provenance.md`). `make check-outputs` enforces the manifest and is part of `make all`. Agents report two lines on how to reproduce each output. A reader should be able to rerun from a clean clone and compare.

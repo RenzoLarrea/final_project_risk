@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 
-.PHONY: all test check-memory lcr model
-all: lcr model
+.PHONY: all test check-memory check-outputs lcr model
+all: lcr model check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -11,6 +11,9 @@ test:
 
 check-memory:
 	$(PY) workspace/scripts/check_memory.py memories/lit_matrix.md memories/reg_checklist.md memories/bank_profile.md memories/anthropic_patterns.md memories/global_plan.md memories/formula_provenance.md
+
+check-outputs:
+	$(PY) workspace/scripts/check_outputs.py workspace/outputs
 
 lcr:
 	$(PY) workspace/scripts/extract_lcr.py
