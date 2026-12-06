@@ -182,7 +182,7 @@ All A rows are our assumptions (kind = Assumption). `status` is Unverified by co
 | id | assumption | base | range / variants | source | verified_on | status |
 |---|---|---|---|---|---|---|
 | A-01 | Longer-Treasury maturity M_T (bullet, par) | 4.0y | 2-7y grid 1y; P5 buckets 2/5/10y | AFS Treasury and agencies wtd-avg maturity 4.0y (F13); prepayment-adjusted maturity, not duration (F16); RC-B M.2.a buckets mix Treasury with munis, ABS, agencies (F20), so they only bound it | 2026-12-06 | Unverified |
-| A-02 | Bill maturity m_B | 0.25y | 1/12, 0.5, 1.0y (g_B is invariant under A-03a; only dPV_B changes) | RC-B M.2.d: all debt securities with remaining maturity <= 1y = 3,390,727 ($k) (F20), so actual bill holdings are small | 2026-12-06 | Unverified |
+| A-02 | Bill maturity m_B | 0.25y | 1/12, 0.5, 1.0y (g_B is invariant to m_B under the forward-curve assumption, but g_R = g_B + IORB_0 - y(m_B) and dPV_B both move with m_B, so total income is not invariant) | RC-B M.2.d: all debt securities with remaining maturity <= 1y = 3,390,727 ($k) (F20), so actual bill holdings are small | 2026-12-06 | Unverified |
 | A-03 | Reserve yield path | a: forward-consistent IORB spread | b: flat IORB_0 = 3.65%; c: spread +/-0.25%; d: Delta IORB_s = short-tenor shock | IORB from fred_IORB.csv (F27) | 2026-12-06 | Unverified |
 | A-04 | Duration/convexity from par-bond formulas at y(M) | section 3 | duration-only; full repricing check | design choice; Halaj bpv (F28) | 2026-12-06 | Unverified |
 | A-05 | Bill vs Treasury split of reported AFS Treasury line (for x0) | bills = 3.391bn (upper bound) | 0 to 3.391bn | F20 (M.2.d covers all debt securities, so it is an upper bound; bank-level, not consolidated) | 2026-12-06 | Unverified |
