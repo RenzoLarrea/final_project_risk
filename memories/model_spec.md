@@ -1,0 +1,281 @@
+# Model specification (S2, Task 4 Step 3)
+
+Draft 2026-12-06 for the S2 gate. Design document only: equations, definitions, assumption ranges. No numbers in this file are model outputs; every result comes from `/workspace/scripts` (Task 5). Facts carry `source | verified_on | status` (table F below). Assumptions are labeled A-xx and carry status Unverified by construction. The design it implements is `docs/specs/2026-12-06-liquidity-buffer-paper-design.md` (approved); places where the evidence argues for a change are in section 11 and are NOT applied here, except the LCR-form correction the coordinator directed (section 4).
+
+## 0. Plain-language walkthrough (for the user)
+
+1. USB holds about $119bn of liquid assets that regulators count for the LCR. About $68bn of that (reserves plus AFS Treasuries) can realistically be moved around. That $68bn is our decision.
+2. We choose how much of it sits in three places: reserves at the Fed, T-bills, and longer Treasuries.
+3. Each choice earns interest over the next 12 months. Reserves earn the Fed's IORB rate, bills are rolled over at the rates the curve implies today, and longer Treasuries earn their yield.
+4. Longer Treasuries usually pay more but lose value when rates rise. Reserves never lose value. Bills lose very little.
+5. We hit the portfolio with the six Basel rate shocks and measure the value lost in each, using duration plus a small convexity correction.
+6. Rule one: the worst of those six losses may not exceed a set share of Tier 1 capital. We sweep that share from 0% to 15%.
+7. Rule two: the regulatory LCR must stay at or above 100%. USB's version shrinks outflows to 85%. Swapping reserves for Treasuries does not change the regulatory LCR, because both count at full value. So this rule checks the buffer's size, not its mix.
+8. Rule three, our own: after a shock, the LCR recomputed at the shocked bond prices must stay above a threshold. Here the mix matters, because Treasuries lose value and reserves do not.
+9. The computer then picks the mix with the highest income that obeys the rules. This is a linear program, and its answer is usually "as much of the best-paying asset as the loss limit allows."
+10. Repeating this for every loss limit traces a frontier of income against risk. The frontier, not a single point, is the main result.
+11. We freeze the chosen mixes at 31 Dec 2025 and replay them through the real 2026 rate move (27 Feb to 30 Jun). We compare predicted against actual value change, and income against simple benchmarks.
+12. Limits: this covers only the movable portfolio. Deposits do not react, the balance sheet stays constant, and it does not claim USB actually runs this model.
+
+## 1. Decision variables, sets, units
+
+- Assets in the movable pool, i in I = {R (reserves), B (T-bills), T (longer Treasuries)}. Optional extension: split T into tenor buckets (section 11, P5).
+- x_i: fair value held in asset i at t0 = 31 Dec 2025, in USD bn. x = (x_R, x_B, x_T) >= 0.
+- Budget: sum_i x_i = P, with P the movable pool in USD bn. Base P = 67.976 (F15). Alternative pool definitions are in A-06.
+- Fixed (not decision variables): HTM securities (no HTM sales; F17), all MBS (AFS and HTM, including Level 1 GNMA and Level 2A agency MBS), other HQLA, and every liability. Fixed items enter only as constants: fixed Level 1 and Level 2A in the coverage constraint, and the rest-of-bank term in incremental DeltaEVE.
+- Scenarios S6 = curves.SCENARIOS = (parallel_up, parallel_down, steepener, flattener, short_up, short_down) (F02, F01, F03).
+- Units: money in USD bn; rates, yields and shocks as decimals (0.02 = 200bp); time in years; durations in years; convexity in years^2. Call Report figures are reported in USD thousands, and scripts convert them (divide by 1e6).
+- Buffer: total eligible HQLA, weighted, Q4 2025 average = USD 118.656bn (F09). This replaces the proxy buffer of 197.123 (bank_profile "Proxy buffer" row). Movable share is about 57% (controller's figure; Task 5 recomputes it). The spec 10a.1 stop rule (<10%) is not triggered. Caveat: HQLA is a quarterly average of daily holding-company values, while the pool is a point-in-time 31 Dec figure from the 10-K (F09, F14, F13).
+
+## 2. Carry income over 12 months (objective), excluding MTM
+
+Base curve: Treasury par curve y(t) on 2025-12-31 from `curves.load_curve("2025-12-31")` (F27). Zero/discount curve D(t) is bootstrapped from the par curve. For t <= 1y, take D(t) = 1/(1 + y(t)·t) (A-09). Beyond 1y, bootstrap standard semiannual coupons. Interpolation is linear in t on y(t) (A-09).
+
+Income per USD of fair value over h = 1 year, g_i (decimal per year):
+
+- Bills (maturity m_B, rolled n = 1/m_B times at base forward rates):
+  - 1 + f_k·m_B = D(k·m_B) / D((k+1)·m_B), for k = 0..n-1
+  - g_B = prod_k (1 + f_k·m_B) - 1 = 1/D(1) - 1
+  - Under the forward-curve assumption, the product telescopes. Rolled bill income therefore equals the 12-month zero rate, whatever m_B is (m_B must divide 1y).
+- Reserves (yield proxy IORB; F27 gives IORB 3.65% on 2025-12-31):
+  - Base, forward-consistent path (A-03a): the IORB spread over the bill rate is held at its t0 value, so g_R = g_B + (IORB_0 - y(m_B)). This treats the policy-rate path exactly as the bill forwards do, which avoids a built-in bias between reserves and bills.
+  - Sensitivity, flat IORB (A-03b): g_R = IORB_0. Further sensitivity: spread +/- 0.25% (A-03c).
+- Longer Treasuries (bullet, maturity M_T > 1, bought or held at the market par yield):
+  - g_T = y(M_T). This is 12-month coupon accrual only. Pull-to-par, roll-down and all MTM are excluded (spec 10a.3).
+  - Market-yield basis, not book yield. Existing AFS Treasury and agencies carry a 2.61% book yield (F13). Book-yield accrual would reward selling low-coupon bonds simply to raise reported accrual. The book-basis income and the realized loss from reallocating are reported as side metrics (section 11, P4).
+- Objective: maximize Inc(x) = sum_i g_i·x_i (USD bn per year). Pre-tax, with no transaction costs in the base case (A-11).
+- Reported alongside, not in the objective: DeltaNII under constant balance sheet (DIS70.5 convention, F31):
+  - DeltaNII_s(x) = x_R·Delta IORB_s + x_B·(g_B^s - g_B) + x_T·0
+  - g_B^s is recomputed on the shocked curve.
+  - Delta IORB_s = the shock at the shortest curve tenor (A-03d: full pass-through).
+  - T does not reprice within 12 months when M_T > 1.
+  - Scenarios: parallel +/-200bp (F01) and +/-50bp, to line up with USB's 10-K Table 20 (F18). Which two scenarios Basel uses for NII is Unverified (F32), so the choice is labeled ours.
+
+## 3. Value change under the Basel shocks, and incremental DeltaEVE
+
+Shocked curve: y^s(t) = curves.apply_shock(y, s, sizes), with sizes = {parallel: 0.0200, short: 0.0300, long: 0.0225} (F01) and shapes from curves.py (F03). Asset shock: Delta y_i(s) = y^s(M_i) - y(M_i), linearly interpolated at the asset's tenor M_i (M_R: not applicable; M_B = m_B; M_T).
+
+Per-USD value change (decimal), second-order:
+
+- dPV_i(s) = -D_i·Delta y_i(s) + 0.5·C_i·Delta y_i(s)^2
+- Reserves: D_R = C_R = 0, so dPV_R(s) = 0.
+- Bill (zero coupon, simple yield y_B = y(m_B)): D_B = m_B/(1 + y_B·m_B); C_B = 2·m_B^2/(1 + y_B·m_B)^2.
+- Longer Treasury (par bullet, semiannual coupon y_T = y(M_T)):
+  - D_T = [1 - (1 + y_T/2)^(-2·M_T)] / y_T (modified duration, years)
+  - C_T = sum_k CF_k·t_k·(t_k + 1/2) / [P·(1 + y_T/2)^(2·t_k + 2)], over coupon dates t_k = 0.5, 1, ..., M_T, with P = 100
+- Convexity is justified because it costs nothing and the shocks are large (200-300bp). Task 5 reports the convexity term's share of dPV and the gap against full repricing of the bullet, P(y + Delta y) - P(y). The duration-only form is kept as a reported check, matching the `assets.delta_pv(weights, durations, shock_bp)` signature. Task 5 adds an optional `convexities=None` argument (interface note, not a design change).
+- This adapts the basis-point-value mechanism in Halaj (2013), eq 2 and eq 4, p.11-12 (F28), from a parallel shift only to all six Basel shapes. HTM is held fixed, consistent with Halaj's HTM uBPV = 0 (F28).
+- Departure, labeled: Basel shocks a risk-free zero curve at 19 bucket midpoints. curves.py shocks the par curve at its own tenors, and we read the shock at the bond's maturity rather than per cash flow. For bullets of 10y or less we expect this to be a small effect. Task 5 measures it against zero-curve repricing in one check.
+
+Portfolio and incremental measures (USD bn):
+
+- Pool DeltaPV: DeltaPV(x, s) = sum_i x_i·dPV_i(s)
+- Pool loss: L(x, s) = -DeltaPV(x, s). A gain is a negative loss.
+- Incremental DeltaEVE against the reported mix x0 (rest of bank fixed): DeltaEVE_incr(x, s) = sum_i (x_i - x0_i)·dPV_i(s)
+- Whole-bank DeltaEVE(x, s) = DeltaEVE_rest(s) + DeltaPV(x, s). DeltaEVE_rest is a GAP: no whole-bank cash flows, and no USB-disclosed EVE has been retrieved. Hence only the incremental term is reported (anti-goal: no whole-bank EVE claim). The Basel EVE convention is run-off, excluding own equity (DIS70.4, F31). For a fixed pool of bullet bonds, our repricing is run-off by construction.
+
+## 4. Liquidity: regulatory LCR and stressed coverage
+
+### 4a. Regulatory LCR (corrected form, coordinator direction 2026-12-06, evidence F09/F10)
+
+- USB's reduced requirement is applied to the denominator. Published LCR_pub = HQLA_w / (alpha·TNCO), with minimum 100%. Equivalently, HQLA_w >= alpha·TNCO.
+- alpha = 0.85, the Outflow Adjustment Percentage (F09; consistent with the Category III 85% calibration, F08). Category II sensitivity: alpha = 1.00.
+- Reported against 100%. The design text's "LCR >= 85%" wording is superseded by this form (section 11, P3).
+- HQLA_w = L1 + (1 - 0.15)·L2A_unweighted + L2B terms, subject to caps (Level 2A haircut 15%, F05; caps per reg_checklist). At 4Q25 these are L1 = 108.529, L2A weighted = 10.126, L2B = 0, giving HQLA_w = 118.656, all USD bn (F09).
+- TNCO at 4Q25 = 131.123 USD bn, including the maturity-mismatch add-on of 2.685 (F09). Published LCR = 106.5% (F09).
+- Why the Level 1 mix does not move it: R, B and T are all Level 1 with a 0% haircut (F05), so dHQLA_w/dx_i = 1 for every i in I. With sum_i x_i = P fixed, HQLA_w and LCR_pub do not depend on x. At t0, selling an AFS Treasury at fair value yields the same dollars of reserves. The constraint therefore fixes the minimum buffer size, not the mix (spec 10a.2; Halaj's 2013 liquidity constraint was also slack, F28; same point for SVB in Feldberg, F30). In the LP it is a precondition: if HQLA_w < alpha·TNCO, then status = infeasible.
+- Caveats:
+  - Agencies inside the 28.770 line may be Level 2A (A-12), which breaks exact invariance (section 11, P7).
+  - HQLA is valued at fair value, so the regulatory LCR does move after a rate shock. Section 4b uses this.
+  - Footnote 3 of the disclosure says excess HQLA at the bank subsidiary is disregarded at the consolidated level (F10). A dollar moved inside USBNA may therefore not move the consolidated ratio one-for-one.
+
+### 4b. Stressed liquidity coverage (our construct; F30 motivates it; it is not a regulatory test)
+
+- TNCO(m) = TNCO + (m - 1)·O_w, for m in {1, 1.5}.
+  - O_w = total weighted cash outflow = 140.824 USD bn at 4Q25 (F09).
+  - Inflows (12.809, F09) and the add-on are held at their disclosed values (A-08).
+  - The inflow cap (75% of outflows, F07) is not binding at m >= 1 (A-08).
+  - At m = 1 this reproduces the disclosed TNCO exactly. Netting lines 19 and 28 directly does not reproduce line 30, presumably because the disclosed figures are averages of daily values, so the incremental form is used.
+- Shocked HQLA (base definition, section 11 P1): HQLA_w^s(x) = HQLA_w + DeltaPV(x, s) + DeltaL1_fix(s) + 0.85·DeltaL2A(s).
+  - DeltaL1_fix(s) = L1_fix·dPV_fix(s). L1_fix = L1 - (Level 1 part of x0) is the fixed Level 1, mainly GNMA MBS (F19 context). Its duration is assumed (A-10).
+  - DeltaL2A(s) = L2A_unweighted·dPV_2A(s), duration assumed (A-10).
+- SC(x, s, m, alpha) = HQLA_w^s(x) / (alpha·TNCO(m)). Constraint: SC >= theta, with theta swept and 1.00 as the reference.
+- Spec-literal variant (Level 1 only), reported: SC_L1 = [L1 + DeltaPV(x, s) + DeltaL1_fix(s)] / (alpha·TNCO(m)).
+- Linear form: SC >= theta if and only if L(x, s) <= H(s, m, alpha, theta), where H = HQLA_w + DeltaL1_fix(s) + 0.85·DeltaL2A(s) - theta·alpha·TNCO(m), in USD bn.
+- So stressed coverage is a second loss cap on the same pool loss L(x, s), with a dollar budget H instead of kappa·T1. It binds only when H(s) < kappa·T1/100 for the binding scenario. Task 5 reports the implied cap 100·H/T1.
+- Feasibility: all-reserves gives L = 0 in every scenario, so the constraint is feasible for some x if and only if H(s) >= 0 for every s.
+  - The disclosed figures already show m = 1.5 infeasible for every mix at theta = 1: 1.5 times the weighted outflows exceed total HQLA, so 1.5x is a reported metric, not a constraint (section 11, P2).
+  - At m = 1, theta = 1, the headroom HQLA_w - alpha·TNCO is small (published LCR 106.5%), and fixed-asset losses in the up scenarios reduce it further.
+
+## 5. Loss cap (EVE-style, portfolio-only)
+
+- For every s in S6: L(x, s) <= (kappa/100)·T1, for kappa in [0, 15], grid step 0.5 (A-13).
+  - T1 = 58.917 USD bn, consolidated Tier 1 at 31 Dec 2025 (F12). Sensitivity: USBNA bank-level 61.820 (F23).
+  - "Worst of six" means all six rows are imposed (the max of linear functions <= c is equivalent to each one <= c).
+  - The 15% scale borrows Basel's whole-bank outlier threshold (F04). It is labeled portfolio-only and not a regulatory test (spec 10a.4; reg_checklist departures).
+- Scope: the cap applies to the movable pool's L(x, s). Fixed buffer components (HTM, MBS) add a constant that does not depend on x and has an unknown duration (F16), so they are reported separately and not inside the cap (section 11, P6).
+
+## 6. LP formulation (scipy.optimize.linprog) and expected corner behavior
+
+Variables x in R^n (n = 3 base; n = 2 + number of Treasury buckets under P5). linprog minimizes c^T x.
+
+- c = -g, where g = (g_R, g_B, g_T), decimal per year. Optimal income = -fun, in USD bn per year.
+- A_ub, b_ub (rows stacked):
+  - Loss cap, 6 rows: A[s, i] = -dPV_i(s); b[s] = kappa·T1/100.
+  - Stressed coverage, 6 rows for the chosen (m, alpha, theta), included only when coverage_min is given and m = 1: A[s, i] = -dPV_i(s); b[s] = H(s, m, alpha, theta).
+- A_eq = [1, ..., 1] (1 x n); b_eq = [P].
+- bounds = [(lb_i, ub_i)], default (0, P). Optional reserves floor lb_R > 0 (operational cash; A-14, base 0).
+- Regulatory LCR: no row, because its coefficients are identically zero (section 4a). It is checked as a precondition.
+- Status:
+  - infeasible: linprog status 2, or the LCR precondition fails, or some H(s) < 0.
+  - not_binding: solved, and every cap and coverage row has slack > 1e-9·P, meaning the unconstrained income maximum is reached.
+  - optimal: otherwise.
+  - Duals (`res.ineqlin.marginals`) give the shadow price of the cap, in income per USD bn of allowed loss.
+
+Expected corners (from LP theory: a vertex has at most 1 + #binding rows nonzero x_i):
+
+- With one equality and one binding cap row, at most two assets are held.
+- If g_R >= max(g_B, g_T), the answer is all reserves for every kappa (not_binding; flat frontier). This is plausible at the snapshot. The front end of the 31 Dec 2025 curve sits near or below IORB: 3M 3.67%, 1Y 3.48%, 3Y 3.55%, 5Y 3.73%, 10Y 4.18%, IORB 3.65% (F27). So the sign of g_T - g_R depends on M_T (A-01) and on the IORB path (A-03).
+- If g_T > g_R >= g_B:
+  - kappa = 0 gives all reserves. Bills carry a small loss in the up scenarios, so they are excluded at a zero cap.
+  - Then x_T = kappa·T1/(100·(-dPV_T(s*))), where s* = argmax_s(-dPV_T(s)) (parallel_up is expected for medium tenors), and x_R = P - x_T.
+  - This continues until x_T = P at kappa* = 100·P·(-dPV_T(s*))/T1. Beyond kappa* the result is not_binding.
+  - The frontier Inc(kappa) is a straight line up to kappa*, then flat. With several Treasury buckets (P5) it becomes piecewise-linear concave, with kinks where the best income-per-unit-of-worst-loss bucket changes.
+  - Stressed coverage replaces kappa·T1/100 by H(s) whenever H is smaller.
+
+## 7. `inputs` dict consumed by `optimize.solve(inputs, cap_pct_tier1, coverage_min)` (interface for Task 5)
+
+`cap_pct_tier1`: float, percent of Tier 1 (5.0 means 5%), in [0, 15]. `coverage_min`: float ratio theta (1.0 = 100%) or None (no coverage rows). Array order follows `inputs["assets"]` (assets) and `inputs["scenarios"]` (rows).
+
+| key | type | unit | source / builder |
+|---|---|---|---|
+| `assets` | tuple[str] | - | ("reserves","tbills","treasuries"); extended under P5, e.g. "treasuries_2y" |
+| `scenarios` | tuple[str] | - | `curves.SCENARIOS` |
+| `snapshot_date` | str | YYYY-MM-DD | "2025-12-31" |
+| `pool_usd_bn` | float | USD bn | P; F15 (A-06 variants) |
+| `reported_mix_usd_bn` | np.ndarray (n,) | USD bn | x0; F14, F13, F20; split per A-05 |
+| `income_rate` | np.ndarray (n,) | decimal/yr | g_i, section 2; built from `curves.load_curve` and fred_IORB.csv (F27) |
+| `maturity_years` | np.ndarray (n,) | years | (0, m_B, M_T); A-01, A-02 |
+| `durations` | np.ndarray (n,) | years | D_i, section 3 |
+| `convexities` | np.ndarray (n,) | years^2 | C_i, section 3 |
+| `dpv_per_usd` | np.ndarray (6, n) | decimal | dPV_i(s), section 3; rows = scenarios |
+| `tier1_usd_bn` | float | USD bn | T1; F12 (F23 sensitivity) |
+| `hqla_weighted_usd_bn` | float | USD bn | HQLA_w; F09 |
+| `level1_usd_bn` | float | USD bn | L1; F09 |
+| `level2a_unweighted_usd_bn` | float | USD bn | F09 |
+| `tnco_usd_bn` | float | USD bn | TNCO; F09 |
+| `outflows_weighted_usd_bn` | float | USD bn | O_w; F09 |
+| `outflow_adjustment` | float | ratio | alpha = 0.85 (F09); 1.00 sensitivity |
+| `outflow_multiplier` | float | ratio | m, 1.0 base (1.5 report-only, P2) |
+| `fixed_hqla_dpv_usd_bn` | np.ndarray (6,) | USD bn | DeltaL1_fix(s) + 0.85·DeltaL2A(s); A-10 |
+| `bounds_usd_bn` | list[tuple[float, float or None]] | USD bn | default (0, P); A-14 |
+| `provenance` | dict[str, str] | - | per key: source and status (from this file's F/A IDs) |
+
+Return (plan interface): dict with `weights` (np.ndarray, USD bn), `income` (USD bn/yr), and `status` in {optimal, infeasible, not_binding}. Task 5 also adds `binding` (list of row labels), `shadow_price`, `worst_scenario`, `lcr_pub`, `sc_min`.
+
+## 8. Assumptions, ranges, sensitivity design
+
+All A rows are our assumptions (kind = Assumption). `status` is Unverified by construction. `source` gives the basis.
+
+| id | assumption | base | range / variants | source | verified_on | status |
+|---|---|---|---|---|---|---|
+| A-01 | Longer-Treasury maturity M_T (bullet, par) | 4.0y | 2-7y grid 1y; P5 buckets 2/5/10y | AFS Treasury and agencies wtd-avg maturity 4.0y (F13); prepayment-adjusted maturity, not duration (F16); RC-B M.2.a buckets mix Treasury with munis, ABS, agencies (F20), so they only bound it | 2026-12-06 | Unverified |
+| A-02 | Bill maturity m_B | 0.25y | 1/12, 0.5, 1.0y (g_B is invariant under A-03a; only dPV_B changes) | RC-B M.2.d: all debt securities with remaining maturity <= 1y = 3,390,727 ($k) (F20), so actual bill holdings are small | 2026-12-06 | Unverified |
+| A-03 | Reserve yield path | a: forward-consistent IORB spread | b: flat IORB_0 = 3.65%; c: spread +/-0.25%; d: Delta IORB_s = short-tenor shock | IORB from fred_IORB.csv (F27) | 2026-12-06 | Unverified |
+| A-04 | Duration/convexity from par-bond formulas at y(M) | section 3 | duration-only; full repricing check | design choice; Halaj bpv (F28) | 2026-12-06 | Unverified |
+| A-05 | Bill vs Treasury split of reported AFS Treasury line (for x0) | bills = 3.391bn (upper bound) | 0 to 3.391bn | F20 (M.2.d covers all debt securities, so it is an upper bound; bank-level, not consolidated) | 2026-12-06 | Unverified |
+| A-06 | Movable pool definition | 67.976 = reserves 39.206 + AFS Treasury and agencies 28.770 (consolidated) | (i) exclude agencies: reserves + bank-level AFS UST 23,375,035 $k; (ii) add maturing money <= M.2.d; (iii) RC-K Q4 averages for reserves | F15, F14, F13, F19, F20, F24 | 2026-12-06 | Unverified |
+| A-07 | Tier 1 for the cap | 58.917 consolidated | 61.820 USBNA | F12, F23 | 2026-12-06 | Unverified |
+| A-08 | Outflow stress | m = 1; inflows and add-on fixed | m = 1.5 report-only; alpha 0.85 / 1.00 | F09; 1.5x is ours (spec 5) | 2026-12-06 | Unverified |
+| A-09 | Curve treatment | linear interpolation on par yields; D(t) = 1/(1 + y·t) for t <= 1 | bootstrapped zero curve shocked at cash-flow times (one check) | F27; curves.py | 2026-12-06 | Unverified |
+| A-10 | Duration of fixed Level 1 (GNMA MBS etc.) and Level 2A | D_fix = 5y, D_2A = 5y, no convexity | 3-7y; negative-convexity variant | GAP: no disclosed duration (F16); HTM MBS 8.0y and AFS MBS 5.8y wtd-avg maturity (bank_profile Table 8 rows) bound it loosely | 2026-12-06 | Unverified |
+| A-11 | Taxes and transaction costs | pre-tax, zero cost | bid-ask 0-2bp on AFS sold | not sourced | 2026-12-06 | Unverified |
+| A-12 | Agencies in the 28.770 line count as Level 1 | yes | treat as Level 2A or fixed (A-06 i) | U.S. LCR classification of GSE debt not in reg_checklist | 2026-12-06 | Unverified |
+| A-13 | Cap grid | kappa 0-15%, step 0.5 | finer near kinks | spec 10a.4; F04 | 2026-12-06 | Unverified |
+| A-14 | Reserves floor (operational cash) | 0 | 10, 20 USD bn | not sourced | 2026-12-06 | Unverified |
+| A-15 | Coverage threshold theta | 1.00 | 0.95-1.10 grid 0.05 | ours (spec 10a.2) | 2026-12-06 | Unverified |
+
+Sensitivity design:
+
+- One-at-a-time variation of A-01, A-02, A-03, A-05, A-06, A-07, A-10 and A-15 around the base, plus a joint grid (M_T x IORB path x kappa).
+- Report each frontier band (min/max income at each kappa) and the switching points: the kappa at which the cap stops binding (kappa*), and the M_T at which g_T = g_R.
+- How the model degrades without data:
+  - LCR inputs are no longer a GAP (F09). If the Verifier rejects them, the regulatory LCR becomes "not evaluated" and the optimal x is unchanged (section 4a: the row is zero). Stressed coverage would then be reported only through the implied-cap form, with H swept as a free parameter.
+  - Fixed-asset durations (A-10) affect only H. With A-10 unknown, coverage is shown as a band.
+
+## 9. Validation design
+
+- Frozen allocations: for each kappa on the grid (and theta = 1 where feasible), x*(kappa) is computed on the 31 Dec 2025 snapshot and frozen. Nothing from after 31 Dec 2025 enters the choice (anti-goal).
+- (i) 2026 oil replay, window 27 Feb-30 Jun 2026. Curves are `load_curve("2026-02-27")` and `load_curve("2026-06-30")` (F27). The positions start at the 27 Feb curve. The 31 Dec to 27 Feb drift is reported separately.
+  - (a) Realized MTM per allocation: reprice each bullet at 30 Jun with remaining maturity M - tau (tau = window length in years) on the 30 Jun curve, minus its 27 Feb price. Bills mature and roll at realized bill yields. Reserves have zero MTM.
+  - Predicted: DeltaPV for the realized shock Delta y_i = y_30Jun(M_i) - y_27Feb(M_i), using section 3.
+  - Report realized minus predicted, split into rate effect and roll/aging.
+  - (b) Accrued income over the window: reserves at the daily IORB series, bills rolled at realized 3M yields, Treasuries at y(M_T) on 27 Feb.
+- Benchmarks: reported mix x0 (A-05 split), all-reserves (x_R = P), all-bills (x_B = P), equal weight (P/3 each).
+  - Context only, not comparable to a portfolio model: USB published LCR 4Q25 106.5%, 1Q26 107.9%, 2Q26 107.6% (F11); USB NII sensitivity Table 20 (F18).
+- Horizon mismatch: the window is about 4 months, against a 12-month objective. Window income is compared with the model's pro-rated prediction over the same window (base forwards at 27 Feb), and the claims are limited to (1) DeltaPV prediction accuracy and (2) the ranking of allocations by window income and by income net of MTM. No 12-month income claim is validated.
+- (ii) March 2023 replay (optional; first cut after the MV check): snapshot curve 2022-12-30, IORB 4.40% (F27), window 28 Feb-31 Mar 2023 (treasury_par_yield_2023.csv).
+  - GAP: no 2022 bank data in inputs. Call Reports and LCR disclosures start at 1Q24.
+  - The replay would therefore be curve-only, applying 2022 curves to the 2025 pool structure. It is labeled as such, or the 4Q22 filings are obtained first.
+- In-sample (choice, Basel shocks at the snapshot) and held-out (replays) results are reported in separate tables.
+
+## 10. What the model cannot claim
+
+- Portfolio-only. The DeltaPV and loss cap cover the movable pool. No whole-bank EVE, and no regulatory outlier test (F04, F31).
+- No deposit behavior. Outflows are the regulatory weighted figures (F09), scaled 1.5x as our own sensitivity. There are no betas, runoff dynamics or funding responses.
+- Constant balance sheet for NII and a one-period decision. There is no rebalancing during the year and no dynamic liquidation (spec non-goals).
+- It does not say that USB runs this optimization or that x* is USB's policy (anti-goal). The revealed mix x0 is one point compared against the frontier.
+- No hedges. USB's swaps and hedge accounting are not modeled. The basis adjustments in the AFS totals (F13) are ignored.
+- Accounting and capital effects of selling AFS below book are outside the objective. AOCI opt-out = Yes (F22), so realized losses would reach regulatory capital. They are reported, not optimized (P4).
+- Holding-company HQLA and trapped bank-level excess (F10). Average-of-daily LCR figures are mixed with point-in-time securities balances.
+- The validation is a single replay window of about 4 months. It is not a statistical test.
+
+## 11. Proposed design changes (evidence only; NOT applied to the design doc; Lead decides, and changes to the objective, constraints or decision variables go to the user per spec 10a.5)
+
+- P1 (constraint definition): the stressed-coverage numerator should be all eligible HQLA at shocked prices, not Level 1 only. Evidence: 4Q25 Level 1 108.529 < adjusted TNCO 111.455 (F09), so a Level-1-only coverage of 100% fails before any shock, for every mix. The spec-literal SC_L1 is kept as a reported variant.
+- P2 (constraint to metric): the 1.5x outflow case should be a reported coverage figure, not an LP row. Evidence: 1.5 x weighted outflows 140.824 exceeds HQLA 118.656 (F09), so every mix is infeasible.
+- P3 (wording correction, coordinator-directed): spec section 5 and the 10b note state the floor as "LCR >= 85% of the full requirement". The disclosure applies 85% to TNCO, with a minimum published LCR of 100% (F09 line 33-35; F10 "minimum of 100 percent"). The design doc and docs/decisions.md entry should be reworded. The result is numerically the same (HQLA >= 0.85·TNCO).
+- P4 (new reported metric, optional constraint): income on market yields, plus reporting of realized loss on AFS sold (book minus fair value) and book-basis income. Evidence: AFS Treasury and agencies cost 30,098 vs fair value 28,770 at a 2.61% book yield (F13); USBNA AFS UST cost 23,942,934 vs FV 23,375,035 $k (F19); AOCI opt-out elected (F22), so realization hits CET1/Tier 1. A cap on realized loss would be a new constraint and needs the user.
+- P5 (decision variables): split "longer Treasuries" into 2-3 tenor buckets (e.g. 2y/5y/10y), or at least sweep M_T. Evidence: the snapshot curve is flat or inverted out to about 3y relative to IORB (F27). With one 4y bucket, g_T - g_R is small and of uncertain sign, so the frontier is either degenerate (all reserves) or a straight line. Buckets give a real, concave frontier.
+- P6 (clarification of 10a.4): the cap applies to the movable pool only. Fixed MBS/HTM DeltaPV is a constant with an unknown duration (F16), and would only shift the cap axis.
+- P7 (pool definition): exclude agencies from the movable pool (or hold them fixed), and use USBNA AFS UST (F19) as the Treasury amount. Evidence: agencies 4,732,211 $k FV (F19) may be Level 2A (A-12), which breaks the Level 1 invariance argument.
+- P8 (buffer): replace the proxy buffer (197.123) with HQLA_w 118.656 (F09), applied in this file. Coordinator-directed. The bank_profile "Proxy buffer" and "Movable share" rows need a Lead update after the Verifier passes usb_lcr_quarterly.csv.
+- P9 (snapshot sensitivity): USBNA Fed balances swing by quarter: 52,160,406 (3Q25), 34,348,670 (4Q25), 35,842,380 (1Q26), 51,646,492 (2Q26) $k (F21, F26). x0 at 31 Dec is near a low point. Add the RC-K quarterly-average x0 as a variant (A-06 iii).
+- P10 (which constraint binds): USB's published LCR stayed between 106.5% and 109.4% over 1Q24-3Q26 (F11). At theta = 1, stressed coverage (budget H) may bind before mid-range Tier 1 caps. The coverage threshold could deserve equal billing with kappa as a frontier axis. Not a change to the constraint set; a reporting choice for the Lead.
+
+## F. Facts used (source, verified_on, status)
+
+| id | item | value | source | verified_on | status |
+|---|---|---|---|---|---|
+| F01 | USD IRRBB shock sizes | parallel 200bp, short 300bp, long 225bp | reg_checklist.md row "USD shock sizes in force"; SRP31.90 Table 2 | 2026-12-06 | Verified |
+| F02 | Basel EVE scenarios | six: parallel up/down, steepener, flattener, short up/down | reg_checklist.md; SRP31.90 | 2026-12-06 | Verified |
+| F03 | Shock shapes | s(t) = exp(-t/4); steepener -0.65·short + 0.90·long; flattener +0.80·short - 0.60·long; no post-shock floor | workspace/scripts/curves.py docstring (SRP31.91-31.92); tests reproduce SRP31.92 examples (task-4-report.md); reg_checklist shape row not yet updated | 2026-12-06 | Unverified |
+| F04 | Outlier test | max DeltaEVE over six scenarios vs 15% of Tier 1; whole-bank | reg_checklist.md; SRP31.82-31.84 | 2026-12-06 | Verified |
+| F05 | LCR haircuts | Level 1 0%, Level 2A 15% | reg_checklist.md; LCR30.40-30.43 | 2026-12-06 | Verified |
+| F06 | LCR definition | HQLA / net outflows over 30 days, >= 100% absent stress | reg_checklist.md; LCR20.1, LCR20.4-20.8 | 2026-12-06 | Verified |
+| F07 | Inflow cap | 75% of outflows | reg_checklist.md; LCR40.1; also LCR disclosure 4Q25 PDF p.5 (printed p.3) | 2026-12-06 | Verified |
+| F08 | USB regime | Category III, reduced LCR at 85% of full | bank_profile.md; usb-20251231.htm p.7 | 2026-12-06 | Verified |
+| F09 | USB LCR, Q4 2025 averages ($m) | HQLA unweighted 120,443 / weighted 118,656; Level 1 108,529; Level 2A 11,913 / 10,126; Level 2B 0; total cash outflow weighted 140,824; inflow 12,809; TNCO excl. add-on 128,438; add-on 2,685; TNCO 131,123; outflow adjustment 85%; adjusted TNCO 111,455; LCR 106.5% | inputs/bank_filings/US-Bank-Public-LCR-Disclosure-4Q25.pdf, PDF p.4 (printed p.2), lines 1-35; pending Verifier on workspace/outputs/usb_lcr_quarterly.csv | 2026-12-06 | Unverified |
+| F10 | LCR disclosure text | "required to maintain a minimum of 100 percent of the fully phased-in U.S. LCR" (PDF p.3); HQLA excludes excess eligible HQLA at the U.S. Bank Subsidiary (fn 3, PDF p.5); LCR moves with fair value of the investment portfolio (PDF p.3) | US-Bank-Public-LCR-Disclosure-4Q25.pdf | 2026-12-06 | Unverified |
+| F11 | Published LCR series | 1Q24 109.4%, 2Q24 107.5%, 3Q24 106.9%, 4Q24 106.6%, 1Q25 108.3%, 2Q25 108.3%, 3Q25 107.3%, 4Q25 106.5%, 1Q26 107.9%, 2Q26 107.6%, 3Q26 109.1%; outflow adjustment 85% in every quarter | US-Bank-Public-LCR-Disclosure-<Q>.pdf, line 35 and line 33 of the quantitative table, each quarter | 2026-12-06 | Unverified |
+| F12 | Tier 1, consolidated, 31 Dec 2025 | $58,917m | bank_profile.md; 4Q25 earnings release Capital Position table | 2026-12-06 | Verified |
+| F13 | AFS Treasury and agencies, 31 Dec 2025 | cost 30,098 / FV 28,770 ($m); wtd-avg maturity 4.0y; yield 2.61%; AFS total excl. $185m basis adjustments | bank_profile.md; EX-13 Table 8 p.29 | 2026-12-06 | Verified |
+| F14 | Cash at Fed and other central banks, 31 Dec 2025 | $39,206m | bank_profile.md; EX-13 p.48 | 2026-12-06 | Verified |
+| F15 | Movable pool (provisional) | $67.976bn | bank_profile.md Movable pool section; movable_pool.py | 2026-12-06 | Verified |
+| F16 | Durations | GAP; filing gives prepayment-adjusted wtd-avg maturity, not duration | bank_profile.md; EX-13 Table 8 fn (a) | 2026-12-06 | Verified |
+| F17 | HTM, 31 Dec 2025 | cost 76,170 / FV 67,079 ($m); 7.9y; almost all MBS | bank_profile.md; EX-13 Table 8 p.29 | 2026-12-06 | Verified |
+| F18 | USB NII sensitivity 31 Dec 2025 | -50 (0.02)%, +50 (0.07)%, -200 (1.83)%, +200 +0.80% | bank_profile.md; EX-13 Table 20 p.45 | 2026-12-06 | Verified |
+| F19 | USBNA RC-B, 31 Dec 2025 ($k) | item 1 U.S. Treasury: HTM cost 647,911 / FV 643,729; AFS cost 23,942,934 / FV 23,375,035. Item 2 agencies (ex-MBS): AFS cost 5,443,889 / FV 4,732,211. Item 4.a.(1) GNMA pass-through: HTM 19,537,017 / 18,509,634; AFS 24,387,772 / 24,596,333 | USBNA-Call-Report-4Q25.pdf (FFIEC 031), p.19-20 of 88, Schedule RC-B (RC-4, RC-5); extracted with pypdf | 2026-12-06 | Unverified |
+| F20 | USBNA RC-B Memoranda, 31 Dec 2025 ($k) | M.2.a (Treasury, agency, munis, other non-mortgage debt; fixed by maturity, floating by repricing): <=3m 5,155,467; 3-12m 3,515,046; 1-3y 11,039,114; 3-5y 13,855,619; 5-15y 17,082,725; >15y 3,153,757. M.2.d remaining maturity <= 1y (all debt securities) 3,390,727 | USBNA-Call-Report-4Q25.pdf p.22 of 88, Schedule RC-B Memoranda (RC-7), items M.2.a.(1)-(6), M.2.d | 2026-12-06 | Unverified |
+| F21 | USBNA balances due from Federal Reserve Banks, 31 Dec 2025 | 34,348,670 $k | USBNA-Call-Report-4Q25.pdf p.19 of 88, Schedule RC-A item 4 | 2026-12-06 | Unverified |
+| F22 | USBNA AOCI opt-out | RC-R Part I item 3.a P838 = 1 (Yes) in 3Q25, 4Q25, 1Q26, 2Q26; item 3 AOCI (6,789,264) $k at 4Q25 | USBNA-Call-Report-4Q25.pdf p.61 of 88, Schedule RC-R Part I items 3, 3.a (same item in 3Q25, 1Q26, 2Q26 reports) | 2026-12-06 | Unverified |
+| F23 | USBNA Tier 1, 31 Dec 2025 | 61,819,590 $k (bank-level; not the consolidated F12) | USBNA-Call-Report-4Q25.pdf p.63 of 88, Schedule RC-R Part I item 26 | 2026-12-06 | Unverified |
+| F24 | USBNA quarterly averages Q4 2025 ($k) | interest-bearing balances due from depository institutions 42,407,131; U.S. Treasury and agency (ex-MBS) 30,109,030 | USBNA-Call-Report-4Q25.pdf p.39 of 88, Schedule RC-K items 1-2 (RC-24) | 2026-12-06 | Unverified |
+| F25 | USBNA interest income FY2025 YTD ($k) | balances due from depository institutions 1,862,375; U.S. Treasury and agency (ex-MBS) securities 962,599 | USBNA-Call-Report-4Q25.pdf p.5 of 88, Schedule RI items 1.c, 1.d.(1) | 2026-12-06 | Unverified |
+| F26 | USBNA Fed balances, other quarters ($k) | 30 Sep 2025 52,160,406; 31 Mar 2026 35,842,380; 30 Jun 2026 51,646,492 | USBNA-Call-Report-3Q25/1Q26/2Q26.pdf, Schedule RC-A item 4 | 2026-12-06 | Unverified |
+| F27 | Market data | Par yields 2025-12-31 (%): 1M 3.74, 3M 3.67, 6M 3.59, 1Y 3.48, 2Y 3.47, 3Y 3.55, 5Y 3.73, 7Y 3.94, 10Y 4.18, 30Y 4.84. 2026-02-27: 3M 3.67, 2Y 3.38, 10Y 3.97. 2026-06-30: 3M 3.87, 2Y 4.14, 10Y 4.44. IORB 3.65% on 2025-12-31, 2026-02-27, 2026-06-30; 4.40% on 2022-12-30 | inputs/market_data/treasury_par_yield_2025.csv, treasury_par_yield_2026.csv, fred_IORB.csv (downloaded in Task 4 Step 2, not Verifier-checked) | 2026-12-06 | Unverified |
+| F28 | Halaj (2013) | bpv revaluation S1 = pi0 + pi0·(YTM1 - YTM0)·uBPV (eq 2, p.11); uBPV (eq 4, p.12); HTM uBPV = 0 (p.11); liquidity constraints not binding (p.25); one-period ALM (p.2, p.8) | lit_matrix.md row 1; inputs/papers/halaj2013_ecbwp1533.pdf | 2026-12-06 | Verified |
+| F29 | Ihrig et al. (2019) | HQLA composition (reserves, Treasuries, MBS) as a risk-return choice under the LCR; equations not extracted | lit_matrix.md row 2 | 2026-12-06 | Verified |
+| F30 | Feldberg (2023) | Level 1 mix does not change the LCR; buffer duration is the unpriced risk (SVB) | lit_matrix.md row 4 | 2026-12-06 | Unverified |
+| F31 | Basel conventions | DeltaEVE run-off, own equity excluded (DIS70.4, Verified); DeltaNII constant balance sheet, 12 months (DIS70.5, Unverified) | reg_checklist.md DIS70 rows | 2026-12-06 | Unverified |
+| F32 | Basel NII scenarios | two scenarios, names not confirmed | reg_checklist.md "NII scenarios are parallel only" row | 2026-12-06 | Unverified |
