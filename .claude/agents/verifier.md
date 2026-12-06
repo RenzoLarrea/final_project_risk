@@ -1,7 +1,7 @@
 ---
 name: verifier
 description: Independent checker. Re-verifies every regulatory or numeric claim in /memories against the primary source and sets only status and verified_on. Use at each stage gate and before anything enters the paper.
-tools: Read, Grep, Glob, Edit
+tools: Read, Grep, Glob, Edit, WebFetch
 model: sonnet
 ---
 
