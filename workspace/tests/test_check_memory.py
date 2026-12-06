@@ -1,0 +1,59 @@
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import check_memory  # noqa: E402
+
+TODAY = date(2026, 12, 6)
+
+
+def write(tmp_path, text):
+    p = tmp_path / "note.md"
+    p.write_text(text)
+    return str(p)
+
+
+def test_flags_missing_source(tmp_path):
+    p = write(tmp_path, "- LCR floor is 100% | verified_on: 2026-12-01 | status: Verified\n")
+    problems = check_memory.check_file(p, 30, TODAY)
+    assert len(problems) == 1
+    assert "source" in problems[0]
+
+
+def test_flags_invalid_status(tmp_path):
+    p = write(tmp_path, "- X | source: f.pdf p1 | verified_on: 2026-12-01 | status: Maybe\n")
+    problems = check_memory.check_file(p, 30, TODAY)
+    assert len(problems) == 1
+    assert "status" in problems[0]
+
+
+def test_flags_stale_entry(tmp_path):
+    p = write(tmp_path, "- X | source: f.pdf p1 | verified_on: 2026-01-01 | status: Verified\n")
+    problems = check_memory.check_file(p, 30, TODAY)
+    assert len(problems) == 1
+    assert "stale" in problems[0]
+
+
+def test_passes_complete_entry(tmp_path):
+    p = write(
+        tmp_path,
+        "Header line, not an entry.\n"
+        "- X | source: f.pdf p1 | verified_on: 2026-12-01 | status: Verified\n"
+        "| rule | value | source | verified_on | status |\n"
+        "|---|---|---|---|---|\n"
+        "| LCR | 100% | f.pdf p2 | 2026-12-05 | Unverified |\n",
+    )
+    assert check_memory.check_file(p, 30, TODAY) == []
+
+
+def test_flags_bad_date_and_table_gap(tmp_path):
+    p = write(
+        tmp_path,
+        "- X | source: s | verified_on: soon | status: Verified\n"
+        "| rule | source | verified_on | status |\n"
+        "|---|---|---|---|\n"
+        "| LCR |  | 2026-12-05 | Verified |\n",
+    )
+    assert len(check_memory.check_file(p, 30, TODAY)) == 2
