@@ -20,7 +20,7 @@ Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buf
 - Reproducibility rule: every output has a row in workspace/outputs/MANIFEST.md; `make check-outputs` is part of `make all` (spec 10c). Agent definitions updated (reload needed; bank-data-extractor also gained WebSearch).
 - docs/methodology.md: per-source methodology guide with equations (written by an agent; Verifier has NOT checked it yet). It lists 5 internal disagreements to fix: Hull B.1 continuous vs our simple forwards; Hull App B.4 bootstrap (linear zero interpolation vs our log-linear discount factors); reg_checklist LCR-category rows stale vs spec F08-F11; F03 shapes need Verifier reading of SRP31.91-92; lit_matrix row 1 says no Halaj copy (one exists).
 - Asset expansion: 7 ranked rows in lit_matrix.md ("ASSET EXPANSION 1-7"); move to memories/asset_expansion.md at consolidation. Rank 1 = GSE agencies (Level 2A, 15%). Agency data check (bank_profile.md "GSE agency data check"): consolidated AFS agencies = 4,732 (EX-13 Note 21 p.121, Inferred), which likely resolves the A-06 entity mismatch; NOT public: GSE vs Ginnie split, bills vs notes, agency-only duration, Level 2A debt vs MBS split, pledged split. An agency extension therefore needs labeled assumptions with ranges. User said OK to do rank 1 before S4 if data suffices ("partly"): decide with the user.
-- S3 gate still awaiting user approval.
+- User decision (2026-12-06): asset-expansion sensitivity (agencies) is deferred; go to validation (S4, Task 6) first. The user did not explicitly say 'approve S3'; the new session should confirm S3 approval in its first message, then start Task 6.
 
 ## Open questions
 - F30 (Feldberg claim) and F32 (Basel NII scenarios: SRP31.90 says two, DIS70 template shows six) Unverified; need raw text.
@@ -28,6 +28,7 @@ Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buf
 - Bank-subsidiary vs consolidated mismatch in the pool (A-06).
 
 ## Next steps
+0. Confirm S3 approval with the user; then Task 6 (S4): validate.py (replay, benchmarks), 2026 oil replay 27 Feb-30 Jun 2026 with the allocation FROZEN first (record hash in global_plan.md), optional 2023 replay (curve-only), benchmarks (reported mix, all-reserves, all-bills, equal weight), compare with USB's reported LCR and NII sensitivity. Replay must keep December contractual bonds with coupons and quantities (audit item). Every output gets a MANIFEST row.
 1. S3 gate: present results (workspace/outputs, report .superpowers/sdd/*/task-5-report.md): optimum is reserves + 10y bucket, parallel_up cap binds, income 2.188/2.333/2.623 USD bn at 0/5/15% cap, stressed coverage binds from ~2.8% implied cap (band 3y/5y/7y: 6.6%/2.8%/infeasible), x0 about 1.1-1.5% below frontier. Clean-clone rerun was byte-identical.
 2. Verifier re-runs the pipeline from scratch (`make all`), compares outputs, spot-checks inputs against bank_profile.md.
 3. Consolidation pass (add `consolidated:` to the S3 gate row, required by `make check-memory`), then user gate S3.
