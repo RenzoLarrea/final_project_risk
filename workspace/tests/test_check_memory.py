@@ -57,3 +57,16 @@ def test_flags_bad_date_and_table_gap(tmp_path):
         "| LCR |  | 2026-12-05 | Verified |\n",
     )
     assert len(check_memory.check_file(p, 30, TODAY)) == 2
+
+
+def test_template_header_passes_and_appended_row_missing_date_flagged(tmp_path):
+    header = (
+        "| rule | value | source | verified_on | status |\n"
+        "|---|---|---|---|---|\n"
+    )
+    p = write(tmp_path, header)
+    assert check_memory.check_file(p, 30, TODAY) == []
+    Path(p).write_text(header + "| LCR | 100% | f.pdf p2 |  | Unverified |\n")
+    problems = check_memory.check_file(p, 30, TODAY)
+    assert len(problems) == 1
+    assert "verified_on" in problems[0]
