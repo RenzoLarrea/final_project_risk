@@ -308,3 +308,53 @@ def test_run_2023_windows_labels_and_identities(tmp_path):
     # all-reserves, stress window: IORB 4.65% on 28 Feb rising to 4.90% from 23 Mar; 31 days
     s = r[(r["label"].str.startswith("all_reserves")) & (r["window"] == "stress_feb28_mar31")].iloc[0]
     assert s["mtm_change_usd_bn"] == 0.0 and s["accrued_income_usd_bn"] == pytest.approx(63.244 * 0.0465 * 31 / 365, rel=0.03)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Gap-closing tests: bond maturing in window, usb_comparison numbers, benchmark vs reported_mix.csv
+# ---------------------------------------------------------------------------------------------------------
+def test_replay_bond_maturing_inside_window_raises(inputs):
+    short = dict(inputs)
+    mats = np.asarray(inputs["maturity_years"], float).copy()
+    k = list(inputs["asset_kinds"]).index("bond") if "bond" in list(inputs["asset_kinds"]) else 2
+    mats[k] = 0.3   # matures before the 30 Jun 2026 end (0.5y after the 31 Dec snapshot)
+    short["maturity_years"] = mats
+    w = np.zeros(len(inputs["assets"])); w[k] = 10.0
+    with pytest.raises(ValueError, match="matures inside the window"):
+        validate.replay(w, "2026-02-27", "2026-06-30", short, curve_fn=flat(0.04), iorb_fn=const_iorb)
+
+
+@pytest.fixture(scope="module")
+def run_out(tmp_path_factory):
+    d = tmp_path_factory.mktemp("val")
+    res = validate.run_all(d)
+    return d, res
+
+
+def test_usb_comparison_nii_rows_numeric(run_out):
+    d, _ = run_out
+    c = pd.read_csv(d / "usb_comparison.csv")
+    nii = c[c["topic"] == "nii"]
+    assert len(nii) == 8
+    expect = {"31 Dec 2025": {"p200": 0.80, "m200": -1.83, "p50": -0.07, "m50": -0.02},
+              "30 Jun 2026": {"p200": 0.29, "m200": 0.79, "p50": 0.0, "m50": 0.49}}
+    for date, d_ in expect.items():
+        for k, pct in d_.items():
+            row = nii[nii["item"] == f"NII sensitivity {k}, {date}"]
+            assert len(row) == 1, (k, date)
+            assert row["usb_value"].iloc[0] == pytest.approx(pct * 16.765 / 100)
+    for k in ("p200", "m200", "p50", "m50"):   # model value is the 4Q25-snapshot figure in both rows
+        v = nii[nii["item"].str.startswith(f"NII sensitivity {k},")]["model_value"]
+        assert v.nunique() == 1 and np.isfinite(v.iloc[0])
+    assert nii[nii["item"].str.contains("30 Jun 2026")]["note"].str.contains("FY2025 NII").all()
+
+
+def test_benchmark_reported_mix_equals_reported_mix_csv(run_out):
+    _, res = run_out
+    inp = assets.build_inputs()
+    wcols = [f"w_{a}" for a in inp["assets"]]
+    ref = pd.read_csv(validate.OUT / "reported_mix.csv").iloc[0]   # base A-05 row
+    b = res[(res["set"] == "benchmark") & (res["label"] == "reported_mix")]
+    assert len(b) == 3
+    for _, r in b.iterrows():
+        assert np.allclose(r[wcols].to_numpy(float), ref[wcols].to_numpy(float), atol=1e-9)

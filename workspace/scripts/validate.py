@@ -197,6 +197,7 @@ WINDOWS = {"drift_dec31_feb27": ("2025-12-31", "2026-02-27"), "oil_feb27_jun30":
            "full_dec31_jun30": ("2025-12-31", "2026-06-30")}
 USB_NII_FY2025 = 16.765   # USD bn, taxable-equivalent; bank_profile.md (Unverified)
 USB_NII_SENS_4Q25 = {"p200": 0.80, "m200": -1.83, "p50": -0.07, "m50": -0.02}   # % of NII, bank_profile.md (Verified)
+USB_NII_SENS_2Q26 = {"p200": 0.29, "m200": 0.79, "p50": 0.0, "m50": 0.49}   # % of NII, 10-Q 2Q26 Table 9 p.20 (Verifier-confirmed)
 
 
 def _frozen_allocations(inputs: dict) -> pd.DataFrame:
@@ -264,6 +265,11 @@ def run_all(out: Path = OUT):
         cmp_rows.append(dict(topic="nii", item=f"NII sensitivity {k}, 31 Dec 2025", usb_value=pct * USB_NII_FY2025 / 100,
                              model_value=m0[f"dnii_{k}_usd_bn"], unit="USD bn",
                              note="usb: reported % x FY2025 NII; model: reported-mix pool only, full pass-through, constant balance sheet"))
+    for k, pct in USB_NII_SENS_2Q26.items():
+        cmp_rows.append(dict(topic="nii", item=f"NII sensitivity {k}, 30 Jun 2026", usb_value=pct * USB_NII_FY2025 / 100,
+                             model_value=m0[f"dnii_{k}_usd_bn"], unit="USD bn",
+                             note="usb: 2Q26 reported % applied to FY2025 NII (not 2Q26 NII); model: same 4Q25-snapshot "
+                                  "reported-mix pool figure as 31 Dec 2025 (pool and mix are the 4Q25 snapshot), full pass-through, constant balance sheet"))
     pd.DataFrame(cmp_rows).to_csv(out / "usb_comparison.csv", index=False)
     _figure(out, res)
     return res
