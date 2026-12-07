@@ -16,3 +16,11 @@ All files fetched with curl into /tmp/fetch (generic client name), then copied h
 | inputs/bank_filings/USB-10-K-2025-Exhibit13.htm (Exhibit 13, 2025 Annual Report; the filing's usb-20251231_d2.htm) | https://www.sec.gov/Archives/edgar/data/36104/000003610426000011/usb-20251231_d2.htm | 2026-12-07 | f344f2e733bca46d6cf2cdc2ea223a312145e4abdaf9a29c936aa21dfeb7e0df |
 
 Notes: the 10-K and Exhibit 13 are saved as HTML, not PDF (no PDF converter step run); HTML has no fixed page breaks, so cites use the printed page numbers read from the page-footer text (even-numbered footers only survive in the extracted text, so Exhibit 13 odd pages are inferred, plus or minus one). The discount window "pledging_securities" page returned "no longer exists" and was not kept. The discount window margin pages are web pages that change; the table is as retrieved on 2026-12-07 (header says effective July 1, 2026).
+
+## Added 2026-12-07 (LCR and discount window policy statements)
+
+| file | url | retrieved_on | sha256 |
+|---|---|---|---|
+| inputs/regulations/fed_barr_speech_balance_sheet_2026-05-14.pdf (15 pp.) | https://www.federalreserve.gov/newsevents/speech/files/barr20260514a.pdf | 2026-12-07 | 98f24921595fa4c41eb807c28995a74e3ee35af8f0d22565f5da3300b5053fc7 |
+| inputs/regulations/fed_bowman_speech_liquidity_2026-03-03.pdf (6 pp.) | https://www.federalreserve.gov/newsevents/speech/files/bowman20260303a.pdf | 2026-12-07 | eafd4a49c31be8cc5f56ed21e362cd55b667e7d73240a77639291d8bd36a94d8 |
+| inputs/regulations/fed_bowman_testimony_2026-06-04.pdf (9 pp.) | https://www.federalreserve.gov/newsevents/testimony/files/bowman20260604a.pdf | 2026-12-07 | 8e588b12ffde42287cd59a58f9090ca6507c24c32eb9446d59a92aa1240ebcfd |
