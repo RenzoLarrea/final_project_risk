@@ -1,0 +1,18 @@
+# Sources you can fetch from your side (for when you have time)
+
+Written 2026-12-06. These are items the agents could not reach (login walls, 404s, rate limits, or files not in `inputs/`). Drop files into the folder shown, and tell the Lead; an agent then reads and verifies them. Items are ordered by how much they would change the paper.
+
+| # | What | Why it matters | Where to put it | Where to get it |
+|---|---|---|---|---|
+| 1 | USB 4Q22 and 1Q23 LCR disclosures, and USBNA Call Reports for 4Q22 and 1Q23 | Turns the 2023 replay from curve-only (4Q25 pool applied to 2022 curves) into one with USB's actual 2022 balance sheet | `inputs/bank_filings/` | USB investor relations (LCR disclosures); FFIEC CDR (Call Reports) |
+| 2 | USB 10-Q for 2Q26 (filed 2026-08-06), Interest Rate Risk section, about p. 18 | NII sensitivity at 30 Jun 2026; currently a GAP, so the post-shock NII comparison has only the 4Q25 figures | `inputs/bank_filings/` | https://www.sec.gov/Archives/edgar/data/36104/000003610426000044/usb-20260630.htm (save as PDF) |
+| 3 | Federal Reserve Bank Operating Circular 1 (interest on balances), or any Fed text stating the IORB day-count basis | Closes the act/360 vs act/365 question for reserve income (about 1.4%; ranking does not change) | `inputs/regulations/` | frbservices.org (Operating Circulars); the Verifier got a 404 |
+| 4 | Basel text for the NII scenarios: SRP31.90 and the DIS70 disclosure template | F32: SRP31.90 says two NII scenarios, DIS70 shows six; we labeled our choice | `inputs/regulations/` | bis.org/basel_framework |
+| 5 | Feldberg et al. paper behind claim F30 (SVB and the liquidity-buffer argument) | F30 is still Unverified | `inputs/papers/` | Federal Reserve Bank of New York Staff Reports / SSRN |
+| 6 | OCC Comptroller's Handbook text on liquidity and interest-rate risk | Open question in the handoff; supports the "supervisory practice" sections | `inputs/regulations/` | occ.treas.gov |
+| 7 | Brent crude daily prices, Jan-Jun 2026 (FRED series DCOILBRENTEU) | Dates the oil shock in the paper; not downloaded yet | `inputs/market_data/` | https://fred.stlouisfed.org/series/DCOILBRENTEU (Download CSV) |
+| 8 | Fed H.4.1 or USB Call Report data on the GSE agency vs Ginnie split (if you find it) | Only needed if you later want the agency sensitivity; not public in the filings we hold | `inputs/` | optional |
+
+Notes
+- For anything from SEC EDGAR, please save the full page as PDF so page numbers can be cited.
+- Items 1 and 3 are the most useful; the rest are small gaps.

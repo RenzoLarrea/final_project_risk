@@ -19,4 +19,5 @@ lcr:
 	$(PY) workspace/scripts/extract_lcr.py
 
 validate:
+	$(PY) workspace/scripts/validate.py --build-2023
 	$(PY) workspace/scripts/validate.py

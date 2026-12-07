@@ -255,3 +255,56 @@ def test_portfolio_totals_are_sum_of_sleeves():
     bills = validate.replay(np.array([0.0, 10.0, 0.0]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
     bond = validate.replay(np.array([0.0, 0.0, 10.0]), "2026-02-27", "2026-06-30", hand_inputs(), curve_fn=stub_fn(), iorb_fn=const_iorb)
     assert r["mtm_change"] == pytest.approx(bills["mtm_change"] + bond["mtm_change"], rel=1e-12)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# March 2023 replay: CURVE-ONLY (2022-12-30 curve and IORB applied to the 4Q25 pool structure, LCR inputs, Tier 1).
+# ---------------------------------------------------------------------------------------------------------
+import curves  # noqa: E402
+
+
+def test_build_inputs_2022_snapshot_uses_2022_curve_and_iorb():
+    inp = assets.build_inputs(snapshot_date="2022-12-30")
+    c = curves.load_curve("2022-12-30")
+    assert inp["snapshot_date"] == "2022-12-30"
+    assert inp["iorb0"] == pytest.approx(0.044)
+    names = list(inp["assets"])
+    assert inp["income_rate"][names.index("treasuries_10y")] == pytest.approx(float(c.loc[10.0]))   # 3.88%
+    assert inp["income_rate"][names.index("treasuries_10y")] == pytest.approx(0.0388)
+    assert inp["pool_usd_bn"] == pytest.approx(63.244)                                              # 4Q25 structure kept
+
+
+def test_frontier_2023_file_is_frozen_before_replay(tmp_path):
+    assert validate.FROZEN_2023, "FROZEN_2023 must hold the SHA-256 recorded in global_plan.md"
+    validate.check_freeze(validate.FROZEN_2023)
+    df = pd.read_csv(validate.OUT / "frontier_2023.csv")
+    assert list(df["cap_pct_tier1"]) == [0.5 * i for i in range(31)]
+    assert (df["status"].isin(["optimal", "not_binding"])).all()
+
+
+def test_build_frontier_2023_is_deterministic_and_matches_freeze(tmp_path):
+    p = validate.build_frontier_2023(tmp_path)
+    import hashlib
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == list(validate.FROZEN_2023.values())[0]
+
+
+def test_run_2023_refuses_if_frozen_file_changed(tmp_path, monkeypatch):
+    f = tmp_path / "frontier_2023.csv"; f.write_text("x\n")
+    monkeypatch.setattr(validate, "FROZEN_2023", {f: "0" * 64})
+    with pytest.raises(RuntimeError, match="freeze"):
+        validate.run_2023(tmp_path)
+
+
+def test_run_2023_windows_labels_and_identities(tmp_path):
+    r = validate.run_2023(tmp_path)
+    assert set(r["window"]) == {"drift_dec30_feb28", "stress_feb28_mar31", "full_dec30_mar31"}
+    assert {"frozen_loss_cap_curve_only", "benchmark"} == set(r["set"])
+    assert r["label"].str.contains("curve-only").all()
+    assert (r["total_return_usd_bn"] - (r["accrued_income_usd_bn"] + r["mtm_change_usd_bn"])).abs().max() < 1e-12
+    old = pd.read_csv(validate.OUT / "replay_results.csv")
+    assert list(r.columns) == list(old.columns)
+    assert np.isfinite(r["total_return_usd_bn"]).all()
+    assert (tmp_path / "replay_2023_results.csv").exists() and (tmp_path / "fig_replay_2023.png").exists()
+    # all-reserves, stress window: IORB 4.65% on 28 Feb rising to 4.90% from 23 Mar; 31 days
+    s = r[(r["label"].str.startswith("all_reserves")) & (r["window"] == "stress_feb28_mar31")].iloc[0]
+    assert s["mtm_change_usd_bn"] == 0.0 and s["accrued_income_usd_bn"] == pytest.approx(63.244 * 0.0465 * 31 / 365, rel=0.03)

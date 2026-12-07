@@ -26,6 +26,21 @@ FROZEN = {   # SHA-256 recorded in memories/global_plan.md before this module ex
 }
 
 
+FROZEN_2023 = {OUT / "frontier_2023.csv": "fa54ae511eb5fcf2b3198ab02ca8129fd3ebc98a2aac19651c1099431918ea28"}   # CURVE-ONLY March 2023 frontier: SHA-256 recorded in memories/global_plan.md before run_2023 existed
+
+
+def build_frontier_2023(out: Path = OUT) -> Path:
+    """CURVE-ONLY March 2023 frontier: optimal x*(cap), caps 0-15 step 0.5, no coverage row, on
+    assets.build_inputs(snapshot_date="2022-12-30"). That applies the 2022-12-30 par curve and IORB (4.40%)
+    to the 4Q25 pool structure, LCR inputs and Tier 1 (no 2022 bank data). Says nothing about USB in 2023."""
+    import frontier
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    df = frontier.sweep(assets.build_inputs(snapshot_date="2022-12-30"), frontier.CAPS, None)
+    p = out / "frontier_2023.csv"
+    df.to_csv(p, index=False)
+    return p
+
+
 def check_freeze(frozen: dict = None) -> None:
     for path, h in (FROZEN if frozen is None else frozen).items():
         if hashlib.sha256(Path(path).read_bytes()).hexdigest() != h:
@@ -177,6 +192,19 @@ def _frozen_allocations(inputs: dict) -> pd.DataFrame:
     return df[["set", "cap_pct_tier1", "theta"] + w].reset_index(drop=True)
 
 
+def _result_row(a, wname: str, wcols: list, r: dict) -> dict:
+    return dict(set=a["set"], label=a["label"], cap_pct_tier1=a.get("cap_pct_tier1"), theta=a.get("theta"),
+                window=wname, **{c: a[c] for c in wcols},
+                accrued_income_usd_bn=r["accrued_income"], mtm_change_usd_bn=r["mtm_change"],
+                total_return_usd_bn=r["accrued_income"] + r["mtm_change"],
+                mtm_rate_effect_usd_bn=r["mtm_rate_effect"], mtm_aging_effect_usd_bn=r["mtm_aging_effect"],
+                predicted_delta_pv_usd_bn=r["predicted_delta_pv"],
+                prediction_error_usd_bn=r["mtm_rate_effect"] - r["predicted_delta_pv"],
+                model_prorated_income_usd_bn=r["model_prorated_income"],
+                income_reserves_usd_bn=r["income_reserves"], income_bills_usd_bn=r["income_bills"],
+                income_bonds_usd_bn=r["income_bonds"])
+
+
 def run_all(out: Path = OUT):
     import optimize
     check_freeze()
@@ -195,16 +223,7 @@ def run_all(out: Path = OUT):
         w = a[wcols].to_numpy(float)
         for wname, (s, e) in WINDOWS.items():
             r = replay(w, s, e, inp)
-            rows.append(dict(set=a["set"], label=a["label"], cap_pct_tier1=a.get("cap_pct_tier1"), theta=a.get("theta"),
-                             window=wname, **{c: a[c] for c in wcols},
-                             accrued_income_usd_bn=r["accrued_income"], mtm_change_usd_bn=r["mtm_change"],
-                             total_return_usd_bn=r["accrued_income"] + r["mtm_change"],
-                             mtm_rate_effect_usd_bn=r["mtm_rate_effect"], mtm_aging_effect_usd_bn=r["mtm_aging_effect"],
-                             predicted_delta_pv_usd_bn=r["predicted_delta_pv"],
-                             prediction_error_usd_bn=r["mtm_rate_effect"] - r["predicted_delta_pv"],
-                             model_prorated_income_usd_bn=r["model_prorated_income"],
-                             income_reserves_usd_bn=r["income_reserves"], income_bills_usd_bn=r["income_bills"],
-                             income_bonds_usd_bn=r["income_bonds"]))
+            rows.append(_result_row(a, wname, wcols, r))
     res = pd.DataFrame(rows)
     res.to_csv(out / "replay_results.csv", index=False)
 
@@ -232,23 +251,65 @@ def run_all(out: Path = OUT):
     return res
 
 
-def _figure(out: Path, res: pd.DataFrame):
+def _figure(out: Path, res: pd.DataFrame, window="oil_feb27_jun30", set_name="frozen_loss_cap", fname="fig_replay.png",
+            xlabel="loss cap, % of Tier 1 (allocation chosen on 31 Dec 2025)",
+            ylabel="return over 27 Feb-30 Jun 2026, USD bn"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    o = res[res["window"] == "oil_feb27_jun30"]
-    f = o[o["set"] == "frozen_loss_cap"].sort_values("cap_pct_tier1")
+    o = res[res["window"] == window]
+    f = o[o["set"] == set_name].sort_values("cap_pct_tier1")
     fig, ax = plt.subplots(figsize=(7.5, 4.6))
     ax.plot(f["cap_pct_tier1"], f["total_return_usd_bn"], color="#0072B2", lw=2, label="frozen optimum (income + MTM)")
     ax.plot(f["cap_pct_tier1"], f["accrued_income_usd_bn"], color="#0072B2", lw=1, ls="--", label="frozen optimum, income only")
     for (_, b), c in zip(o[o["set"] == "benchmark"].iterrows(), ("#D55E00", "#009E73", "#CC79A7", "#E69F00")):
         ax.axhline(b["total_return_usd_bn"], color=c, lw=1.2, label=f"{b['label']} (income + MTM)")
-    ax.set_xlabel("loss cap, % of Tier 1 (allocation chosen on 31 Dec 2025)")
-    ax.set_ylabel("return over 27 Feb-30 Jun 2026, USD bn")
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
     ax.legend(fontsize=7)
-    fig.tight_layout(); fig.savefig(out / "fig_replay.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out / fname, dpi=150); plt.close(fig)
+
+
+WINDOWS_2023 = {"drift_dec30_feb28": ("2022-12-30", "2023-02-28"), "stress_feb28_mar31": ("2023-02-28", "2023-03-31"),
+                "full_dec30_mar31": ("2022-12-30", "2023-03-31")}
+CURVE_ONLY = "curve-only"
+
+
+def run_2023(out: Path = OUT) -> pd.DataFrame:
+    """CURVE-ONLY March 2023 replay (model_spec s9 item (ii)). Frozen allocations = frontier_2023.csv (hash checked),
+    built on the 2022-12-30 curve and IORB with the 4Q25 pool structure, LCR inputs and Tier 1 (no 2022 bank data).
+    Same contractual replay as run_all; no USB LCR/NII comparison and no claim about USB in 2023."""
+    check_freeze(FROZEN_2023)
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    inp = assets.build_inputs(snapshot_date="2022-12-30")
+    wcols = [f"w_{a}" for a in inp["assets"]]
+    fr = pd.read_csv(OUT / "frontier_2023.csv")
+    fr = fr[fr["status"].isin(["optimal", "not_binding"])]   # not_binding rows carry the unconstrained optimum
+    fr = fr.assign(set="frozen_loss_cap_curve_only")[["set", "cap_pct_tier1", "theta"] + wcols]
+    fr["label"] = [f"{CURVE_ONLY} cap={c:g}" for c in fr["cap_pct_tier1"]]
+    bm = benchmarks(inp)
+    bm.insert(0, "set", "benchmark")
+    bm = bm.rename(columns={"benchmark": "label"})
+    bm["label"] = [f"{b} ({CURVE_ONLY})" for b in bm["label"]]
+    rows = []
+    for _, a in pd.concat([fr, bm], ignore_index=True).iterrows():
+        w = a[wcols].to_numpy(float)
+        for wname, (s, e) in WINDOWS_2023.items():
+            r = replay(w, s, e, inp)
+            rows.append(_result_row(a, wname, wcols, r))
+    res = pd.DataFrame(rows)
+    res.to_csv(out / "replay_2023_results.csv", index=False)
+    _figure(out, res, "stress_feb28_mar31", "frozen_loss_cap_curve_only", "fig_replay_2023.png",
+            "loss cap, % of Tier 1 (curve-only: 2022-12-30 curve on 4Q25 pool structure)",
+            "return over 28 Feb-31 Mar 2023, USD bn (curve-only replay)")
+    return res
 
 
 if __name__ == "__main__":
-    run_all()
-    print("outputs written to", OUT)
+    import sys
+    if "--build-2023" in sys.argv:
+        print("frontier written to", build_frontier_2023())
+    else:
+        run_all()
+        run_2023()
+        print("outputs written to", OUT)
