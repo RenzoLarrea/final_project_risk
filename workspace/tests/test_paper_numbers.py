@@ -190,3 +190,64 @@ def test_review_keys_equal_csv_cells(reg):
 def test_review_derived_ratio_not_typed(reg):
     assert reg["review.cet1_usd_bn"].value == 51.665
     assert reg["review.cet1_usd_bn"].source_file == "workspace/scripts/review_metrics.py"
+
+
+# ---- draft-3 keys (bucket earn-back, pro forma CET1, uninsured share, hedged band, m*, drift, reset, tr_static, X13 link)
+def _cell(name, **kw):
+    d = pd.read_csv(OUT / name)
+    for k, v in kw.items():
+        d = d[d[k] == v]
+    assert len(d) == 1
+    return d.iloc[0]
+
+
+def test_draft3_bucket_and_tranche_keys(reg):
+    r = _cell("bucket_earnback.csv", section="bucket", bucket="1-5y")
+    assert reg["review.bucket.1_5y.earnback"].value == r.earnback_years
+    assert reg["review.bucket.1_5y.earnback_cost_basis"].value == r.earnback_cost_basis_years
+    assert reg["review.bucket.1_5y.loss_pct_cost"].formatted == "2.30"
+    assert reg["review.bucket.total.loss"].formatted == "1.328"
+    t = _cell("bucket_earnback.csv", section="tranche_lowest_earnback_first", bucket="1-5y")
+    assert reg["review.tranche.lowest_earnback_first.step2_1_5y.cum_earnback"].value == t.cum_earnback_years
+    assert reg["review.tranche.lowest_earnback_first.step2_1_5y.cet1_t0"].formatted == "10.65"
+    assert reg["review.tranche.lowest_book_yield_first.step2_5_10y.cum_loss"].formatted == "0.854"
+
+
+def test_draft3_pro_forma_keys(reg):
+    assert reg["review.cet1.unadjusted.t0"].formatted == "10.75"
+    assert reg["review.cet1.full_sale_model_pool.chg_bp_t0"].value == _cell(
+        "pro_forma_cet1.csv", scenario="full_sale_model_pool").change_bp_t0
+    assert reg["review.cet1.full_sale_x13_line.chg_bp_t21"].formatted == "-21.8"
+    assert reg["review.cet1.bucket_1_5y.chg_bp_t0"].formatted == "-9.9"
+    assert reg["review.cet1.cum_lowest_earnback_first.step2.t21"].formatted == "10.67"
+
+
+def test_draft3_uninsured_keys(reg):
+    assert reg["review.uninsured.share_2q26"].value == _cell("uninsured_share.csv", date="2026-06-30").uninsured_share * 1
+    assert reg["review.uninsured.change_pp"].formatted == "0.89"
+    assert reg["review.uninsured.usd_bn_4q25"].formatted == "275.369"
+
+
+def test_draft3_hedged_band_keys(reg):
+    r = _cell("hedged_share_band.csv", placement="base_5y", floating_proxy="bills", hedged_share=1.0)
+    assert reg["review.hedge.base_5y.bills.h100.worst_loss_pct_tier1"].value == r.worst_loss_pct_tier1
+    assert reg["review.hedge.base_5y.bills.h100.capped"].value == 1.0
+    assert reg["review.hedge.base_5y.bills.h100.attributed_usd_bn"].formatted == "20.647"
+    assert reg["review.hedge.base_5y.bills.h0.tr_fwd"].formatted == "2.193"
+    assert reg["review.hedge.base_5y.bills.h50.worst_loss_pct_tier1"].formatted == "1.31"
+
+
+def test_draft3_mstar_drift_reset_static_link_keys(reg):
+    assert reg["review.mstar.base_5y.m_star"].formatted == "0.9989"
+    assert reg["review.mstar.m_star_0"].formatted == "1.0602"
+    assert reg["review.mstar.all_10y.below_1"].value == 1.0
+    assert reg["review.drift.base_5y.2026-06-30.repriced.worst_loss_pct_tier1"].formatted == "2.74"
+    assert reg["review.drift.base_5y.2026-06-30.repriced.chg_duration"].formatted == "-0.15"
+    assert reg["review.drift.base_5y.2025-12-31.duration"].formatted == "1.49"
+    assert reg["review.reset.base_5y.full.tr_fwd_reset"].value == pytest.approx(0.718525, abs=1e-6)
+    assert reg["review.reset.base_5y.full.book_pnl_year1"].formatted == "-0.747"
+    assert reg["review.reset.all_10y.loss_over_pv_shortfall"].formatted == "0.39"
+    assert reg["review.static.V0.cap5.tr_static"].value == _cell(
+        "tr_static_vs_fwd.csv", variant="V0", cap_pct_tier1=5.0).tr_static
+    assert reg["review.static.x0.accrual"].formatted == "2.245"
+    assert reg["review.link.fv_memo_ratio"].formatted == "0.718"

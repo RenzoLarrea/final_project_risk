@@ -132,6 +132,7 @@ def build_registry(out_dir=OUT):
     _replays(b)
     _usb_and_filings(b)
     _review(b)
+    _draft3(b)
     return list(b.entries.values())
 
 
@@ -407,6 +408,100 @@ def _review(b):
                                ("shortfall_alpha100_usd_bn", "shortfall_alpha100_usd_bn", "d1"),
                                ("lcr_alpha100_pct", "lcr_alpha100_pct", "d1"), ("lcr_alpha085_pct", "lcr_alpha085_pct", "d1")]:
             b.csv(f"review.cat2.{lab}.{alias}", "category2_shortfall.csv", s, col, fm)
+
+
+# ---------------------------------------------------------------- draft-3 outputs (2026-12-07)
+def _tag(x):
+    """Key-safe tag: '<=1y' -> 'le1y', '1-5y' -> '1_5y'."""
+    return str(x).replace("<=", "le").replace("-", "_")
+
+
+def _draft3(b):
+    """Keys for bucket_earnback, pro_forma_cet1, uninsured_share, hedged_share_band, x0_m_star, drift_x0_metrics,
+    reset_forward_return, tr_static_vs_fwd and pool_to_x13_link (readouts of the CSV cells; no new results)."""
+    f = "bucket_earnback.csv"
+    for bk in ("<=1y", "1-5y", "5-10y", "total"):
+        for alias, col, fm in [("cost", "cost_usd_bn", "d3"), ("fv", "fv_usd_bn", "d3"), ("loss", "realized_loss_usd_bn", "d3"),
+                               ("loss_pct_cost", "loss_pct_cost", "d2"), ("pickup", "pickup_usd_bn", "d3"),
+                               ("earnback", "earnback_years", "d2"), ("earnback_cost_basis", "earnback_cost_basis_years", "d2")]:
+            b.csv(f"review.bucket.{_tag(bk)}.{alias}", f, f"section=bucket;bucket={bk}", col, fm)
+    tr = {"lowest_book_yield_first": ("<=1y", "5-10y", "1-5y"), "lowest_earnback_first": ("<=1y", "1-5y", "5-10y")}
+    for order, steps in tr.items():
+        for i, bk in enumerate(steps, 1):
+            s = f"section=tranche_{order};bucket={bk}"
+            for alias, col, fm in [("cum_loss", "cum_loss_usd_bn", "d3"), ("cum_pickup", "cum_pickup_usd_bn", "d3"),
+                                   ("cum_earnback", "cum_earnback_years", "d2"),
+                                   ("cum_earnback_cost_basis", "cum_earnback_cost_basis_years", "d2"),
+                                   ("cet1_t0", "cum_cet1_ratio_pct_t0", "d2")]:
+                b.csv(f"review.tranche.{order}.step{i}_{_tag(bk)}.{alias}", f, s, col, fm)
+    f = "pro_forma_cet1.csv"
+    b.csv("review.cet1.unadjusted.t0", f, "scenario=unadjusted", "ratio_pct_t0_2dp", "d2")
+    scen = ["full_sale_model_pool", "tranche_20pct_model_pool", "full_sale_x13_line"]
+    scen += [f"bucket_{bk}" for bk in ("<=1y", "1-5y", "5-10y")]
+    for sc in scen:
+        k = _tag(sc)
+        s = f"scenario={sc}"
+        for alias, col, fm in [("t0", "ratio_pct_t0_2dp", "d2"), ("t21", "ratio_pct_t21_2dp", "d2"),
+                               ("chg_bp_t0", "change_bp_t0", "d1"), ("chg_bp_t21", "change_bp_t21", "d1")]:
+            b.csv(f"review.cet1.{k}.{alias}", f, s, col, fm)
+    d = b.df(f)
+    for order in ("lowest_book_yield_first", "lowest_earnback_first"):
+        for n in (1, 2, 3):
+            sc = d.scenario[d.scenario.str.startswith(f"cum_{order}_{n}_")].iloc[0]
+            for alias, col, fm in [("t0", "ratio_pct_t0_2dp", "d2"), ("t21", "ratio_pct_t21_2dp", "d2"),
+                                   ("chg_bp_t0", "change_bp_t0", "d1"), ("chg_bp_t21", "change_bp_t21", "d1")]:
+                b.csv(f"review.cet1.cum_{order}.step{n}.{alias}", f, f"scenario={sc}", col, fm)
+    f = "uninsured_share.csv"
+    for tag, dt in (("4q25", "2025-12-31"), ("2q26", "2026-06-30")):
+        b.csv(f"review.uninsured.share_{tag}", f, f"date={dt}", "uninsured_share", "pct2")
+        b.csv(f"review.uninsured.usd_bn_{tag}", f, f"date={dt}", "uninsured_usd_bn", "d3")
+    b.csv("review.uninsured.change_pp", f, "date=2026-06-30", "change_pp_vs_2025", "d2")
+    f = "hedged_share_band.csv"
+    for h in (0, 25, 50, 75, 100):
+        s = f"placement=base_5y;floating_proxy=bills;hedged_share={h / 100}"
+        for alias, col, fm in [("worst_loss_pct_tier1", "worst_loss_pct_tier1", "d2"), ("accrual", "income_usd_bn", "d3"),
+                               ("tr_fwd", "tr_fwd_usd_bn", "d3")]:
+            b.csv(f"review.hedge.base_5y.bills.h{h}.{alias}", f, s, col, fm)
+    s100 = "placement=base_5y;floating_proxy=bills;hedged_share=1.0"
+    b.csv("review.hedge.base_5y.bills.h100.capped", f, s100, "capped", "d0")
+    b.csv("review.hedge.base_5y.bills.h100.attributed_usd_bn", f, s100, "hedged_attributed_usd_bn", "d3")
+    f = "x0_m_star.csv"
+    for pl in ("base_5y", "split_2y_5y", "all_10y"):
+        b.csv(f"review.mstar.{pl}.m_star", f, f"placement={pl}", "m_star", "d4")
+        b.csv(f"review.mstar.{pl}.below_1", f, f"placement={pl}", "m_star_below_1", "d0")
+    b.csv("review.mstar.m_star_0", f, "placement=base_5y", "m_star_0", "d4")
+    f = "drift_x0_metrics.csv"
+    for dt in ("2025-12-31", "2026-03-31", "2026-06-30"):
+        s = f"placement=base_5y;roll_date={dt};curve_date={dt}"
+        for alias, col, fm in [("worst_loss_pct_tier1", "worst_loss_pct_tier1", "d2"), ("duration", "pool_duration_years", "d2"),
+                               ("chg_worst_loss_pp", "change_worst_loss_pp", "d2"), ("chg_duration", "change_duration_years", "d2")]:
+            b.csv(f"review.drift.base_5y.{dt}.repriced.{alias}" if dt != "2025-12-31" else f"review.drift.base_5y.{dt}.{alias}",
+                  f, s, col, fm)
+        if dt != "2025-12-31":      # aged only: curve held at 31 Dec 2025
+            s = f"placement=base_5y;roll_date={dt};curve_date=2025-12-31"
+            for alias, col, fm in [("worst_loss_pct_tier1", "worst_loss_pct_tier1", "d2"), ("duration", "pool_duration_years", "d2"),
+                                   ("chg_worst_loss_pp", "change_worst_loss_pp", "d2"),
+                                   ("chg_duration", "change_duration_years", "d2")]:
+                b.csv(f"review.drift.base_5y.{dt}.aged.{alias}", f, s, col, fm)
+    f = "reset_forward_return.csv"
+    for fr, tag in ((1.0, "full"), (0.2, "t20")):
+        s = f"section=A_model;placement=base_5y;fraction={fr}"
+        b.csv(f"review.reset.base_5y.{tag}.tr_fwd_keep", f, s, "tr_fwd_keep_usd_bn", "d3")
+        b.csv(f"review.reset.base_5y.{tag}.tr_fwd_reset", f, s, "tr_fwd_reset_usd_bn", "d3")
+        b.csv(f"review.reset.base_5y.{tag}.book_pnl_year1", f, s, "book_pnl_diff_year1_usd_bn", "d3")
+    for pl in ("base_5y", "split_2y_5y", "all_10y"):
+        b.csv(f"review.reset.{pl}.loss_over_pv_shortfall", f, f"section=A_model;placement={pl};fraction=1.0",
+              "loss_over_pv_shortfall", "d2")
+    f = "tr_static_vs_fwd.csv"
+    b.csv("review.static.x0.tr_static", f, "variant=x0", "tr_static", "d3")
+    b.csv("review.static.x0.tr_fwd", f, "variant=x0", "tr_fwd", "d3")
+    b.csv("review.static.x0.accrual", f, "variant=x0", "income", "d3")
+    for cap in (3, 5, 10, 15):
+        s = f"variant=V0;cap_pct_tier1={cap}"
+        for alias, col in (("tr_static", "tr_static"), ("tr_fwd", "tr_fwd"), ("accrual", "income")):
+            b.csv(f"review.static.V0.cap{cap}.{alias}", f, s, col, "d3")
+    b.csv("review.link.fv_memo_ratio", "pool_to_x13_link.csv",
+          "item^=memo: ratio model Treasury pool / X13 line fair value", "usd_bn", "d3")
 
 
 def write_csv(entries, path):
