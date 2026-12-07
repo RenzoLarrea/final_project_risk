@@ -202,11 +202,13 @@ def run_replay(out: Path = OUT) -> pd.DataFrame:
     return res
 
 
-def oil_summary(res: pd.DataFrame, caps=CAPS_SHOW) -> pd.DataFrame:
+def oil_summary(res: pd.DataFrame, caps=CAPS_SHOW, window: str = OIL) -> pd.DataFrame:
     """Oil window per variant, theta and cap: income, MTM, income net of MTM (= total return), difference to the
     x0 benchmark and rank among the variants plus x0 (1 = highest net). Copies replay numbers; ranks only."""
-    o = res[res["window"] == OIL]
-    x0 = float(o[(o["variant"] == "benchmark") & (o["label"] == "reported_mix")]["total_return_usd_bn"].iloc[0])
+    o = res[res["window"] == window]
+    bmk = o[o["variant"] == "benchmark"]
+    x0 = float(bmk[bmk["label"].str.startswith("reported_mix")]["total_return_usd_bn"].iloc[0])
+    bnet = bmk["total_return_usd_bn"].to_numpy(float)
     rows = []
     for th in sorted(o.loc[o["variant"] != "benchmark", "theta"].fillna(-1).unique()):
         for c in caps:
@@ -217,19 +219,26 @@ def oil_summary(res: pd.DataFrame, caps=CAPS_SHOW) -> pd.DataFrame:
                                  income=r["accrued_income_usd_bn"], mtm=r["mtm_change_usd_bn"], net=net,
                                  x0_net=x0, net_minus_x0=net - x0,
                                  rank_vs_x0=1 + int((d["total_return_usd_bn"] > net).sum()) + int(x0 > net),
-                                 n_ranked=len(d) + 1))
+                                 n_ranked=len(d) + 1,
+                                 rank_vs_benchmarks=1 + int((d["total_return_usd_bn"] > net).sum()) + int((bnet > net).sum()),
+                                 n_ranked_benchmarks=len(d) + len(bnet)))
     return pd.DataFrame(rows)
 
 
-def write_oil_doc(oil: pd.DataFrame, path: Path = DOC):
-    h = ["Variant", "theta", "Cap (% T1)", "Income", "MTM", "Income net of MTM", "Net minus x0", "Rank vs x0 (of n)"]
-    lines = ["", "## 2026 oil window (27 Feb-30 Jun 2026), frozen allocations from 31 Dec 2025", "",
+def write_oil_doc(oil: pd.DataFrame, path: Path = DOC,
+                  title="## 2026 oil window (27 Feb-30 Jun 2026), frozen allocations from 31 Dec 2025",
+                  source="switch_oil_summary.csv (replay_switches.csv)"):
+    h = ["Variant", "theta", "Cap (% T1)", "Income", "MTM", "Income net of MTM", "Net minus x0", "Rank vs x0 (of n)",
+         "Rank vs x0 and 4 benchmarks (of n)"]
+    lines = ["", title, "",
              "USD bn; net = accrued income + MTM; x0 = reported mix; rank 1 = highest net among the variants "
-             "feasible at that cap and x0. Numbers copied from switch_oil_summary.csv (replay_switches.csv).", "",
+             "feasible at that cap plus x0 (first rank) or plus all four benchmarks (second rank). "
+             f"Numbers copied from {source}.", "",
              "| " + " | ".join(h) + " |", "|" + "---|" * len(h)]
     for _, r in oil.iterrows():
         lines.append("| " + " | ".join([r["variant"], r["theta"], f"{r['cap_pct_tier1']:g}", _f(r["income"]), _f(r["mtm"]),
-                                         _f(r["net"]), _f(r["net_minus_x0"]), f"{r['rank_vs_x0']} of {r['n_ranked']}"]) + " |")
+                                         _f(r["net"]), _f(r["net_minus_x0"]), f"{r['rank_vs_x0']} of {r['n_ranked']}",
+                                         f"{r['rank_vs_benchmarks']} of {r['n_ranked_benchmarks']}"]) + " |")
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
@@ -257,6 +266,14 @@ def main(out: Path = OUT, replay: bool = False):
         oil = oil_summary(run_replay(out))
         oil.to_csv(out / "switch_oil_summary.csv", index=False)
         write_oil_doc(oil)
+        validate.check_freeze(validate.FROZEN_SWITCHES_2023)
+        r23 = validate.run_2023(out, "frontier_switches_2023.csv", validate.FROZEN_SWITCHES_2023,
+                                "replay_switches_2023.csv", group_col="variant", figure=False)
+        o23 = oil_summary(r23, window="stress_feb28_mar31")
+        o23.to_csv(out / "switch_2023_summary.csv", index=False)
+        write_oil_doc(o23, title="## March 2023 curve-only stress window (28 Feb-31 Mar 2023), frozen allocations from 2022-12-30 "
+                      "(curve-only: 2022 curve on the 2025 pool structure; no claim about USB in 2023)",
+                      source="switch_2023_summary.csv (replay_switches_2023.csv)")
 
 
 if __name__ == "__main__":

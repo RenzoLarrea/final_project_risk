@@ -22,3 +22,59 @@ Income = 12-month accrual income of the pool, USD bn; tr_static = static-curve h
 | V5 R2 + R3 + R4 objective | none | 3.5000 | n/a | n/a | n/a | 2.3003 | 2.5052 | 0.0000 | 2.4459 | 2.7328 | 0.0000 |
 | V5 R2 + R3 + R4 objective | 0.95 | 3.5000 | n/a | n/a | n/a | 2.3003 | 2.5052 | 0.0000 | 2.4459 | 2.7328 | 0.0000 |
 | V5 R2 + R3 + R4 objective | 1 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+
+## 2026 oil window (27 Feb-30 Jun 2026), frozen allocations from 31 Dec 2025
+
+USD bn; net = accrued income + MTM; x0 = reported mix; rank 1 = highest net among the variants feasible at that cap plus x0 (first rank) or plus all four benchmarks (second rank). Numbers copied from switch_oil_summary.csv (replay_switches.csv).
+
+| Variant | theta | Cap (% T1) | Income | MTM | Income net of MTM | Net minus x0 | Rank vs x0 (of n) | Rank vs x0 and 4 benchmarks (of n) |
+|---|---|---|---|---|---|---|---|---|
+| V0 | none | 3 | 0.7994 | -0.4371 | 0.3624 | 0.1645 | 2 of 4 | 4 of 7 |
+| V2 | none | 3 | 0.7872 | -0.4436 | 0.3436 | 0.1457 | 3 of 4 | 5 of 7 |
+| V3 | none | 3 | 0.8082 | -0.3683 | 0.4399 | 0.2420 | 1 of 4 | 3 of 7 |
+| V0 | none | 5 | 0.8138 | -0.7284 | 0.0854 | -0.1125 | 3 of 7 | 6 of 10 |
+| V1 | none | 5 | 0.7978 | -0.8774 | -0.0796 | -0.2775 | 6 of 7 | 9 of 10 |
+| V2 | none | 5 | 0.8130 | -0.7289 | 0.0842 | -0.1137 | 4 of 7 | 7 of 10 |
+| V3 | none | 5 | 0.8212 | -0.6704 | 0.1507 | -0.0472 | 2 of 7 | 5 of 10 |
+| V4 | none | 5 | 0.7978 | -0.8774 | -0.0796 | -0.2775 | 6 of 7 | 9 of 10 |
+| V5 | none | 5 | 0.8037 | -0.8310 | -0.0273 | -0.2251 | 5 of 7 | 8 of 10 |
+| V0 | none | 10 | 0.8497 | -1.4569 | -0.6072 | -0.8051 | 3 of 7 | 6 of 10 |
+| V1 | none | 10 | 0.8337 | -1.6059 | -0.7722 | -0.9701 | 6 of 7 | 9 of 10 |
+| V2 | none | 10 | 0.8497 | -1.4569 | -0.6072 | -0.8051 | 3 of 7 | 6 of 10 |
+| V3 | none | 10 | 0.8536 | -1.4259 | -0.5723 | -0.7702 | 2 of 7 | 5 of 10 |
+| V4 | none | 10 | 0.8337 | -1.6059 | -0.7722 | -0.9701 | 6 of 7 | 9 of 10 |
+| V5 | none | 10 | 0.8362 | -1.5864 | -0.7503 | -0.9481 | 5 of 7 | 8 of 10 |
+| V0 | 1 | 3 | 0.7981 | -0.4106 | 0.3876 | 0.1897 | 2 of 4 | 4 of 7 |
+| V2 | 1 | 3 | 0.7849 | -0.4177 | 0.3671 | 0.1693 | 3 of 4 | 5 of 7 |
+| V3 | 1 | 3 | 0.8070 | -0.3408 | 0.4662 | 0.2683 | 1 of 4 | 3 of 7 |
+| V0 | 1 | 5 | 0.7981 | -0.4106 | 0.3876 | 0.1897 | 2 of 4 | 4 of 7 |
+| V2 | 1 | 5 | 0.7849 | -0.4177 | 0.3671 | 0.1693 | 3 of 4 | 5 of 7 |
+| V3 | 1 | 5 | 0.8070 | -0.3408 | 0.4662 | 0.2683 | 1 of 4 | 3 of 7 |
+| V0 | 1 | 10 | 0.7981 | -0.4106 | 0.3876 | 0.1897 | 2 of 4 | 4 of 7 |
+| V2 | 1 | 10 | 0.7849 | -0.4177 | 0.3671 | 0.1693 | 3 of 4 | 5 of 7 |
+| V3 | 1 | 10 | 0.8070 | -0.3408 | 0.4662 | 0.2683 | 1 of 4 | 3 of 7 |
+
+## March 2023 curve-only stress window (28 Feb-31 Mar 2023), frozen allocations from 2022-12-30 (curve-only: 2022 curve on the 2025 pool structure; no claim about USB in 2023)
+
+USD bn; net = accrued income + MTM; x0 = reported mix; rank 1 = highest net among the variants feasible at that cap plus x0 (first rank) or plus all four benchmarks (second rank). Numbers copied from switch_2023_summary.csv (replay_switches_2023.csv).
+
+| Variant | theta | Cap (% T1) | Income | MTM | Income net of MTM | Net minus x0 | Rank vs x0 (of n) | Rank vs x0 and 4 benchmarks (of n) |
+|---|---|---|---|---|---|---|---|---|
+| V0 | none | 3 | 0.2374 | 0.0144 | 0.2518 | -0.5081 | 6 of 7 | 8 of 10 |
+| V1 | none | 3 | 0.2401 | 0.5199 | 0.7600 | 0.0000 | 1 of 7 | 2 of 10 |
+| V2 | none | 3 | 0.2372 | 0.2363 | 0.4736 | -0.2863 | 5 of 7 | 6 of 10 |
+| V3 | none | 3 | 0.2374 | 0.0144 | 0.2518 | -0.5081 | 6 of 7 | 8 of 10 |
+| V4 | none | 3 | 0.2401 | 0.5199 | 0.7600 | 0.0000 | 1 of 7 | 2 of 10 |
+| V5 | none | 3 | 0.2401 | 0.5199 | 0.7600 | 0.0000 | 1 of 7 | 2 of 10 |
+| V0 | none | 5 | 0.2374 | 0.0144 | 0.2518 | -0.5081 | 6 of 7 | 8 of 10 |
+| V1 | none | 5 | 0.2299 | 0.5291 | 0.7590 | -0.0009 | 2 of 7 | 3 of 10 |
+| V2 | none | 5 | 0.2372 | 0.2363 | 0.4736 | -0.2863 | 5 of 7 | 6 of 10 |
+| V3 | none | 5 | 0.2374 | 0.0144 | 0.2518 | -0.5081 | 6 of 7 | 8 of 10 |
+| V4 | none | 5 | 0.2299 | 0.5291 | 0.7590 | -0.0009 | 2 of 7 | 3 of 10 |
+| V5 | none | 5 | 0.2299 | 0.5291 | 0.7590 | -0.0009 | 2 of 7 | 3 of 10 |
+| V0 | none | 10 | 0.2374 | 0.0144 | 0.2518 | -0.5081 | 6 of 7 | 8 of 10 |
+| V1 | none | 10 | 0.2299 | 0.5291 | 0.7590 | -0.0009 | 2 of 7 | 3 of 10 |
+| V2 | none | 10 | 0.2372 | 0.2363 | 0.4736 | -0.2863 | 5 of 7 | 6 of 10 |
+| V3 | none | 10 | 0.2374 | 0.0144 | 0.2518 | -0.5081 | 6 of 7 | 8 of 10 |
+| V4 | none | 10 | 0.2299 | 0.5291 | 0.7590 | -0.0009 | 2 of 7 | 3 of 10 |
+| V5 | none | 10 | 0.2299 | 0.5291 | 0.7590 | -0.0009 | 2 of 7 | 3 of 10 |

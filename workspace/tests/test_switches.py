@@ -217,3 +217,35 @@ def test_switches_095_build():
     pd.testing.assert_frame_equal(v0[cols], th[cols], check_exact=False, rtol=1e-12, atol=1e-12)
     summ = pd.read_csv(OUT / "switch_summary.csv")
     assert set(summ.theta.astype(str)) == {"none", "0.95", "1"}
+
+
+def test_switches_2023_frozen_and_replayed():
+    validate.check_freeze(validate.FROZEN_SWITCHES_2023)
+    assert list(validate.FROZEN_SWITCHES_2023.values()) == ["5664726c15495041c317d389289dd9364c9ab0a4f132d1db270f061294e18680"]
+    res = pd.read_csv(OUT / "replay_switches_2023.csv")
+    assert set(res.window) == set(validate.WINDOWS_2023)
+    assert (res.variant == "benchmark").any()
+    base = pd.read_csv(OUT / "replay_2023_results.csv")
+    b = base[(base.set == "frozen_loss_cap_curve_only") & (base.window == "stress_feb28_mar31")].set_index("cap_pct_tier1")
+    v0 = res[(res.variant == "V0") & (res.window == "stress_feb28_mar31")].set_index("cap_pct_tier1")
+    common = b.index.intersection(v0.index)
+    assert len(common) > 20
+    np.testing.assert_allclose(v0.loc[common, "total_return_usd_bn"], b.loc[common, "total_return_usd_bn"], atol=1e-12)
+    fr = pd.read_csv(OUT / "frontier_switches_2023.csv")
+    assert len(res[(res.variant != "benchmark") & (res.window == "stress_feb28_mar31")]) == (fr.status != "infeasible").sum()
+
+
+def test_run_2023_default_unchanged_signature():
+    import inspect
+    assert inspect.signature(validate.run_2023).parameters["out"].default == validate.OUT
+
+
+def test_oil_summary_rank_vs_benchmarks():
+    rows = []
+    for lab, tot, v in (("V0", 1.0, "V0"), ("V1", 3.0, "V1"), ("reported_mix (curve-only)", 2.0, "benchmark"),
+                        ("all_bills (curve-only)", 5.0, "benchmark")):
+        rows.append(dict(variant=v, label=lab, theta=np.nan, cap_pct_tier1=3.0, window="w", accrued_income_usd_bn=0.5,
+                         mtm_change_usd_bn=tot - 0.5, total_return_usd_bn=tot))
+    s = switches.oil_summary(pd.DataFrame(rows), caps=(3.0,), window="w").set_index("variant")
+    assert s.loc["V1", "rank_vs_x0"] == 1 and s.loc["V1", "rank_vs_benchmarks"] == 2
+    assert s.loc["V0", "n_ranked_benchmarks"] == 4

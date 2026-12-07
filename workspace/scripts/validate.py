@@ -32,6 +32,9 @@ FROZEN_2023 = {OUT / "frontier_2023.csv": "fa54ae511eb5fcf2b3198ab02ca8129fd3ebc
 FROZEN_SWITCHES = {OUT / "frontier_switches.csv": "b4b799ed794c3f66603b5117d840d8540e9eb116b00fc50e6d44f37bf0738aed"}   # model_spec 12 variants V0-V5: SHA-256 recorded in memories/global_plan.md before any replay on it
 
 
+FROZEN_SWITCHES_2023 = {OUT / "frontier_switches_2023.csv": "5664726c15495041c317d389289dd9364c9ab0a4f132d1db270f061294e18680"}   # V0-V5 on the 2022-12-30 curve (curve-only): SHA-256 recorded in memories/global_plan.md before its replay
+
+
 def build_frontier_2023(out: Path = OUT) -> Path:
     """CURVE-ONLY March 2023 frontier: optimal x*(cap), caps 0-15 step 0.5, no coverage row, on
     assets.build_inputs(snapshot_date="2022-12-30"). That applies the 2022-12-30 par curve and IORB (4.40%)
@@ -302,33 +305,42 @@ WINDOWS_2023 = {"drift_dec30_feb28": ("2022-12-30", "2023-02-28"), "stress_feb28
 CURVE_ONLY = "curve-only"
 
 
-def run_2023(out: Path = OUT) -> pd.DataFrame:
+def run_2023(out: Path = OUT, frontier_file: str = "frontier_2023.csv", frozen: dict = None,
+             results_file: str = "replay_2023_results.csv", group_col: str = None, figure: bool = True) -> pd.DataFrame:
     """CURVE-ONLY March 2023 replay (model_spec s9 item (ii)). Frozen allocations = frontier_2023.csv (hash checked),
     built on the 2022-12-30 curve and IORB with the 4Q25 pool structure, LCR inputs and Tier 1 (no 2022 bank data).
-    Same contractual replay as run_all; no USB LCR/NII comparison and no claim about USB in 2023."""
-    check_freeze(FROZEN_2023)
+    Same contractual replay as run_all; no USB LCR/NII comparison and no claim about USB in 2023.
+    Options (defaults = the base replay): another frozen frontier file with its hash dict, its results file name,
+    `group_col` (e.g. 'variant', carried into the results; benchmarks get 'benchmark') and `figure`."""
+    check_freeze(FROZEN_2023 if frozen is None else frozen)
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     inp = assets.build_inputs(snapshot_date="2022-12-30")
     wcols = [f"w_{a}" for a in inp["assets"]]
-    fr = pd.read_csv(OUT / "frontier_2023.csv")
+    fr = pd.read_csv(OUT / frontier_file)
     fr = fr[fr["status"].isin(["optimal", "not_binding"])]   # not_binding rows carry the unconstrained optimum
-    fr = fr.assign(set="frozen_loss_cap_curve_only")[["set", "cap_pct_tier1", "theta"] + wcols]
-    fr["label"] = [f"{CURVE_ONLY} cap={c:g}" for c in fr["cap_pct_tier1"]]
+    keep = ["set", "cap_pct_tier1", "theta"] + wcols + ([group_col] if group_col else [])
+    fr = fr.assign(set="frozen_loss_cap_curve_only")[keep]
+    fr["label"] = [f"{CURVE_ONLY} " + (f"{g} " if group_col else "") + f"cap={c:g}" for c, g in
+                   zip(fr["cap_pct_tier1"], fr[group_col] if group_col else fr["cap_pct_tier1"])]
     bm = benchmarks(inp)
     bm.insert(0, "set", "benchmark")
     bm = bm.rename(columns={"benchmark": "label"})
     bm["label"] = [f"{b} ({CURVE_ONLY})" for b in bm["label"]]
+    if group_col:
+        bm[group_col] = "benchmark"
     rows = []
     for _, a in pd.concat([fr, bm], ignore_index=True).iterrows():
         w = a[wcols].to_numpy(float)
         for wname, (s, e) in WINDOWS_2023.items():
             r = replay(w, s, e, inp)
-            rows.append(_result_row(a, wname, wcols, r))
+            row = _result_row(a, wname, wcols, r)
+            rows.append(dict({group_col: a[group_col]}, **row) if group_col else row)
     res = pd.DataFrame(rows)
-    res.to_csv(out / "replay_2023_results.csv", index=False)
-    _figure(out, res, "stress_feb28_mar31", "frozen_loss_cap_curve_only", "fig_replay_2023.png",
-            "loss cap, % of Tier 1 (curve-only: 2022-12-30 curve on 4Q25 pool structure)",
-            "return over 28 Feb-31 Mar 2023, USD bn (curve-only replay)")
+    res.to_csv(out / results_file, index=False)
+    if figure:
+        _figure(out, res, "stress_feb28_mar31", "frozen_loss_cap_curve_only", "fig_replay_2023.png",
+                "loss cap, % of Tier 1 (curve-only: 2022-12-30 curve on 4Q25 pool structure)",
+                "return over 28 Feb-31 Mar 2023, USD bn (curve-only replay)")
     return res
 
 

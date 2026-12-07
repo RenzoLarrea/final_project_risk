@@ -8,7 +8,9 @@ These choices are ours, the authors', and not USB's or a regulator's. The model 
 
 **Options (our decision, either is defensible):**
 - **(a) Present the reinvest-only variants without the coverage constraint.** Report coverage as a metric instead, via the break-even outflow multiplier m* (R5). State in the paper that the bank's own mix falls just short of our 100% line, which shows the line is strict, not that the mix is unsafe. Lead's recommendation.
-- **(b) Present them at a 95% coverage threshold.** This level is already on the sensitivity grid (model_spec A-15, 0.95-1.10). Say in the paper that 95% is our choice, made because 100% admits no allocation that keeps the existing bonds. Numbers for this option: computing (the switch run covered only no-coverage and 100%; a 95% run is being added as its own frozen file, `frontier_switches_095.csv`). Feasibility at 95% is not yet known.
+- **(b) Present them at a 95% coverage threshold.** This level is already on the sensitivity grid (model_spec A-15, 0.95-1.10). Say in the paper that 95% is our choice, made because 100% admits no allocation that keeps the existing bonds. Numbers (`frontier_switches_095.csv`, summary rows theta 0.95 in `docs/switch_tables.md`): at 95% the reinvest-only variants are feasible from a 3.5% cap, the same as without the constraint. Below a 12.5% cap the 95% constraint does not bind, so allocations and results equal option (a); it binds only at caps 12.5-15% (Lead check 2026-12-07, comparison of the two frozen files).
+
+**What this means for the choice:** in the cap range we are likely to present (3-10% of Tier 1) the two options give the same numbers. The choice is about framing: (a) treats coverage as something to report, (b) keeps it as a constraint at a level we picked.
 
 **Either way, the paper says:** the threshold is a modelling choice by the authors; it is not a USB limit or a regulatory requirement; and the result is sensitive to the A-10 duration assumption.
 
