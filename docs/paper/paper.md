@@ -252,7 +252,7 @@ Today the gate is not met under our base placement: the earn-back is {{review.sp
 # 9. Limitations
 
 - **Portfolio-only.** The loss cap covers the movable pool (\${{inputs.pool_usd_bn}} billion, a provisional figure), not the whole balance sheet. The deposit-franchise hedge (Drechsler et al. 2018, 2023) is outside the model; the NII-down limit is a partial proxy. A whole-bank duration gap needs deposit durations we do not have.
-- **Hedges.** About \$25 billion of AFS securities are in fair-value hedges of undisclosed asset class. Our reported-mix risk and repositioning losses treat the Treasuries as unhedged.
+- **Hedges.** About \$25 billion of AFS securities are in fair-value hedges of undisclosed asset class. Our headline reported-mix risk and repositioning losses treat the Treasuries as unhedged; Section 6.2 gives the range across hedged shares, with no swap spread or basis risk.
 - **Funding behavior.** Outflows are the regulatory weighted figures, scaled as our own sensitivity. There are no deposit betas, no run dynamics (Jiang et al. 2023; Feinstein et al. 2024) and no behavioral link between rate shocks and outflows.
 - **Static, one period, narrow menu.** No rebalancing within the year. MBS, agency debt and hedges are held fixed; the 10-year bucket is the longest offered, which matches USB's AFS Treasury and agency book, with nothing beyond ten years (EX-13 Note 4, p. 80). Reserves may have payment value the model ignores (Drehmann and Fu 2026; Ihrig et al. 2018).
 - **Assumed inputs.** Durations of the fixed holdings (A-10), the placement of USB's Treasuries (A-01, A-05) and the reserve-rate path (A-03) are ours, and each changes reported results. The realized loss is an upper bound and pre-tax.
