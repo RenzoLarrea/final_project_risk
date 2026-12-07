@@ -15,3 +15,17 @@ These choices are ours, the authors', and not USB's or a regulator's. The model 
 **Either way, the paper says:** the threshold is a modelling choice by the authors; it is not a USB limit or a regulatory requirement; and the result is sensitive to the A-10 duration assumption.
 
 **Decision:** _pending (team); deferred by the user to near the end, when the work is presented to the team. The paper draft keeps both options until then._
+
+## D2. Levels in the repositioning and duration rule (raised 2026-12-07)
+
+**Context.** The user accepted the rule in `docs/decision_rule_repositioning.md` with the Lead's proposed levels: CET1 floor 10%, earn-back of 3 years or less, tranches of about one fifth, and a buffer loss limit anchored at the reported mix's use plus a margin. These are the authors' proposals for the board and ALCO (12 CFR 252.34 sets the structure, not the numbers). The team may choose other levels. The table below lists what the evidence supports and what each choice changes. All sources are Verified rows in memories/lit_matrix.md (REPOSITIONING 1-8) and memories/reg_checklist.md (capital rows), or outputs in workspace/outputs.
+
+| Lever | Proposed | Other levels the evidence supports | What changes |
+|---|---|---|---|
+| Pro forma CET1 floor after a repositioning loss | 10% | 7.1% (USB requirement: 4.5% minimum + 2.6% SCB; no buffer, not advisable); 10.0-10.5% (Synovus target range); 10% (Comerica); USB's own 10.8% at 2Q26 (do not fall below current) | A full sale of the AFS Treasuries realizes up to 1.84% of CET1 capital, a 20% tranche 0.37% (repositioning_split.csv). The effect in ratio points needs RWA, which is not computed. |
+| Book-basis earn-back threshold | 3 years | about 1-2.8 years (Mercer 2023 sample); 1, 2.1, 3.27, about 3 years (small banks); about 5 years (Synovus); "longer" accepted (Bank Director 2025) | Base placement earns back in 4.1 years (3.7 with bills; 4.5 under the 2y/5y placement; 2.9 if all were 10y). Threshold 3: no repositioning today. Threshold 4.5-5: the base placement qualifies now. |
+| Tranche size | about one fifth of the AFS Treasury book | 5-57% of AFS (Mercer sample); about one fifth on average (Bank Director) | Earn-back does not depend on tranche size; only the capital hit scales (0.37% of CET1 per 20%). |
+| Buffer loss limit (duration) | Reported mix's use (about 3% of Tier 1) plus a stated margin | about 2.8% (where stressed coverage at 100% starts to bind, coverage_budgets.csv); 3.5% (lowest cap where reinvest-only is feasible); 5% (draft 1); 15% (OCC/Basel whole-bank outlier scale; buffer is only part of the bank) | Duration add-on at 5%: +0.088bn income, +1.159bn worst Basel loss; at 10%: +0.233bn and +4.105bn (repositioning_split.csv). |
+| Liquidity triggers | Changes from the 31 Dec 2025 values | Absolute levels (m* < 1, SC < 100%): breached on day one under base assumptions | Absolute levels would put the bank in the warning zone at the start. |
+
+**Decision:** the Lead's levels are in the paper draft; the team may replace any of them before submission. The paper labels all levels as the authors' proposals.
