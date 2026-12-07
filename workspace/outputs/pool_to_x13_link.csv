@@ -1,0 +1,11 @@
+item,usd_bn,note
+X13 line amortized cost,30.098000000000003,USB EX-13 Note 4 (bank_profile X13); F13 cost
+X13 line fair value,28.770000000000003,same line; the model sizes the pool on fair value (F13)
+less agencies held fixed (F33),4.732,"USBNA Call Report agency AFS fair value, outside the movable pool (assets.AGENCIES_F33)"
+= model pool Treasuries incl. bills (fair value),24.038000000000004,assets.build_inputs: AFS_UST_AGENCY_FV - AGENCIES_F33
+"less bills upper bound (RC-B M.2.d, A-05)",3.390727,"Call Report debt securities with remaining maturity <= 1y (all debt, so an upper bound on bills; assets.MD_1Y)"
+"model AFS Treasury pool (non-bill buckets, x0)",20.647273,sum of the x0 Treasury buckets in assets.build_inputs; the base of repositioning_split.csv
+model bills in x0,3.390727,"min(MD_1Y, pool Treasuries)"
+difference to chain (should be 0),7.105427357601002e-15,check
+memo: X13 <=1y bucket fair value,1.701,disclosed Treasury-and-agency <=1y bucket; the model's bills bound is larger (all debt securities <=1y)
+memo: ratio model Treasury pool / X13 line cost,0.6860014951159544,share of the cost line the 20.647 pool represents

@@ -1,6 +1,6 @@
 """Reporting additions after the 2026-12-07 paper gap review (docs/review/review_2026-12-07_paper.md).
 
-Eight NEW output files; no model, objective, constraint or snapshot change, and no existing output is rewritten
+Eight NEW output files (plus nine draft-3 files from main_draft3, see the block comment below); no model, objective, constraint or snapshot change, and no existing output is rewritten
 (validate.check_freeze is run first). Everything is a readout or arithmetic on existing outputs:
   repositioning.csv, replay_windows.csv, frontier_returns.csv, limit_utilization.csv, pool_duration.csv,
   funding_profile.csv, category2_shortfall.csv, repositioning_split.csv.
@@ -15,6 +15,7 @@ Labelled assumptions (also written to the assumption_note column of repositionin
 - Book-basis income: retained securities at the 2.61% book yield (F13), additions at the market yield (P4).
 - Category II alpha = 1.00 is a COUNTERFACTUAL for USB, whose published outflow adjustment is 85% (row 33).
 """
+import re
 import sys
 from pathlib import Path
 
@@ -23,7 +24,9 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import assets  # noqa: E402
+import curves  # noqa: E402
 import optimize  # noqa: E402
+import switches  # noqa: E402
 import validate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -311,6 +314,410 @@ def main(out: Path = OUT, src: Path = OUT):
     return res
 
 
+# =====================================================================================================================
+# Draft-3 additions (2026-12-07 request Q2-Q9; gap re-check docs/review/gap_recheck_2026-12-07_draft2.md N2, N3, N5,
+# N6, N8, N12 and A-rows 6, 8a, 10). Nine NEW outputs; no model change, nothing frozen is touched.
+#   reset_forward_return.csv bucket_earnback.csv pool_to_x13_link.csv pro_forma_cet1.csv uninsured_share.csv
+#   hedged_share_band.csv x0_m_star.csv drift_x0_metrics.csv tr_static_vs_fwd.csv
+# Inputs come from files: usb_gap_items_2026-12-07.csv (bank_profile rows X1 RWA, X2 CET1, X5-corrected, X6-corrected,
+# X13, X14), frontier_returns.csv, assets.py constants, the market-data curves. Two constants not in a CSV, taken from
+# memories/bank_profile.md and checked against it by a test: HEDGED_AFS_CARRYING_USD_BN (row X10) and the disclosed
+# CET1 ratio 10.8% (row X2).
+# Formula sources: bootstrap and tr_fwd identity 1/D(1)-1 = Hull App B (B.1) via assets.py and switches.py; annuity
+# factor, PV of coupon shortfall, earn-back = loss/pickup, pro forma CET1 ratio, shares: custom; m*: model_spec s.12
+# R5 (switches.m_star); Basel loss: model_spec s.3 (optimize.losses).
+# Labelled assumptions: PRE-TAX unless stated; t = 21% is the U.S. federal statutory rate only (no state tax, no DTA
+# limit; an assumption, not a USB figure); RWA held constant (AFS Treasuries are 0% risk-weighted under the standardized
+# approach, so a sale-and-rebuy does not move RWA; assumption); pickup = cost x (market yield at WAM - book yield) as
+# defined in the request; drift keeps the model's par-bullet-at-current-yield convention and Tier 1 at 31 Dec 2025.
+# =====================================================================================================================
+GAP_KEYS = {
+    "rwa_2025": "Risk-weighted assets, standardized, consolidated, 31 Dec 2025",
+    "cet1_2025": "CET1 capital, consolidated, 31 Dec 2025",
+    "uninsured_2025": "Estimated uninsured deposits, USBNA domestic offices, 31 Dec 2025",
+    "uninsured_2026": "Estimated uninsured deposits, USBNA domestic offices, 30 Jun 2026",
+    "deposits_2025": "Total deposits in domestic offices, USBNA, 31 Dec 2025",
+    "deposits_2026": "Total deposits in domestic offices, USBNA, 30 Jun 2026",
+}
+BUCKETS = ("<=1y", "1-5y", "5-10y", ">10y")
+HEDGED_AFS_CARRYING_USD_BN = 25.062     # bank_profile.md row X10 (Verified): carrying amount of hedged AFS, 31 Dec 2025
+DISCLOSED_CET1_RATIO_PCT = 10.8         # bank_profile.md row X2 (Verified): CET1 ratio 31 Dec 2025
+TAX_FED = 0.21                          # ASSUMPTION: federal statutory rate only
+HEDGE_SHARES = (0.0, 0.25, 0.5, 0.75, 1.0)
+DRIFT_DATES = (("2025-12-31", "2025-12-31"), ("2026-03-31", "2025-12-31"), ("2026-03-31", "2026-03-31"),
+               ("2026-06-30", "2025-12-31"), ("2026-06-30", "2026-06-30"))   # (roll date, curve date)
+FREEZE = "2025-12-31"
+Q9_CAPS = {"V0": (3.0, 5.0, 10.0, 15.0), "V1": (3.5, 5.0, 10.0)}
+
+
+def gap_items(src: Path = OUT) -> dict:
+    """Named values (USD bn) from usb_gap_items_2026-12-07.csv; raises if an item is missing or ambiguous."""
+    df = pd.read_csv(Path(src) / "usb_gap_items_2026-12-07.csv")
+    out = {}
+    for key, prefix in GAP_KEYS.items():
+        m = df[df["item"].str.startswith(prefix)]
+        if len(m) != 1:
+            raise ValueError(f"gap item {key!r}: expected 1 row starting {prefix!r}, found {len(m)}")
+        out[key] = float(m.iloc[0]["amount_usd_bn"])
+    for b in BUCKETS:
+        m = df[df["item"].str.startswith(f"AFS U.S. Treasury and agencies {b} amortized cost, 31 Dec 2025")]
+        if len(m) != 1:
+            raise ValueError(f"gap item bucket {b}: found {len(m)} rows")
+        r = m.iloc[0]
+        fv = re.search(r"FV ([\d.]+); ([\d.]+) yrs; ([\d.]+)%", str(r["source"]))
+        out[f"bucket_{b}"] = (float(r["amount_usd_bn"]),) + ((float(fv[1]), float(fv[2]), float(fv[3]) / 100.0) if fv else (0.0, np.nan, np.nan))
+    return out
+
+
+def x13_buckets(items: dict) -> pd.DataFrame:
+    """X13 buckets at 31 Dec 2025 with nonzero amortized cost: cost, fair value (USD bn), WAM (years), book yield."""
+    rows = [dict(bucket=b, cost_usd_bn=items[f"bucket_{b}"][0], fv_usd_bn=items[f"bucket_{b}"][1],
+                 wam_years=items[f"bucket_{b}"][2], book_yield=items[f"bucket_{b}"][3])
+            for b in BUCKETS if items[f"bucket_{b}"][0] > 0]
+    return pd.DataFrame(rows)
+
+
+def _cf_weights(M: float):
+    """Payment times counted back from maturity in half-years; weights 0.5 except the earliest (stub = its time), so
+    the weights sum to M (same date convention as validate.clean_price)."""
+    t = M - 0.5 * np.arange(int(np.ceil(M / 0.5 - 1e-12)))
+    t = t[t > 1e-12][::-1]
+    w = np.full(len(t), 0.5)
+    w[0] = min(0.5, t[0])
+    return t, w
+
+
+def annuity_years(curve: pd.Series, M: float) -> float:
+    """PV of 1 per year paid over the remaining life M, discounted on the model's bootstrapped curve (A-09)."""
+    grid, df = assets.bootstrap_discount(curve)
+    t, w = _cf_weights(M)
+    return float(sum(wi * assets.interp_df(grid, df, ti) for ti, wi in zip(t, w)))
+
+
+def bond_forward_return(curve: pd.Series, coupon: float, M: float) -> float:
+    """12-month holding return of a bullet with annual `coupon` if the snapshot forward curve is realized: cash flows
+    valued at t = 1 by D(t)/D(1) (coupons before t = 1 reinvested at the forwards), over today's price. Equals
+    1/D(1) - 1 for ANY coupon (Hull App B, B.1), which is the model's tr_fwd; computed from cash flows here as a check."""
+    grid, df = assets.bootstrap_discount(curve)
+    t, w = _cf_weights(M)
+    cf = coupon * w
+    cf[-1] += 1.0
+    d = np.array([assets.interp_df(grid, df, ti) for ti in t])
+    d1 = assets.interp_df(grid, df, 1.0)
+    return float(np.sum(cf * d / d1) / np.sum(cf * d) - 1.0)
+
+
+# ---------------------------------------------------------------- Q2 coupon reset: keep versus reset
+RESET_NOTE = ("PRE-TAX; economic 12-month total return on market value if the 31 Dec 2025 forward curve is realized "
+              "(tr_fwd convention, computed from cash flows): keep and reset are equal because the realized loss is already in "
+              "the market value sold; book view: reset year-1 P&L = pickup - realized loss; pv_coupon_shortfall = sum "
+              "sold x (market yield - book yield) x annuity factor at the bucket's maturity (model section A: 2.61% book yield, "
+              "F13 loss rate, scope treasuries; section B: X13 cost, FV, WAM, book yield, loss = cost - FV, pickup = cost x "
+              "(market yield at WAM - book yield), tr_fwd on fair value); bills excluded (no coupon reset); ASSUMPTION: "
+              "book yield = coupon, no costs, no tax")
+
+
+def reset_forward_returns(src: Path = OUT) -> pd.DataFrame:
+    curve = curves.load_curve(FREEZE)
+    rows = []
+    for pname, kw in PLACEMENTS:
+        inp = assets.build_inputs(**kw)
+        x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+        g = np.asarray(inp["income_rate"], float)
+        ust = np.array([k == "treasury" for k in inp["asset_kinds"]])
+        by, blr = inp["book_yield"], inp["book_loss_rate"]
+        M = np.asarray(inp["maturity_years"], float)
+        A = np.array([annuity_years(curve, m) if u else 0.0 for m, u in zip(M, ust)])
+        k_keep = np.array([bond_forward_return(curve, by, m) if u else 0.0 for m, u in zip(M, ust)])
+        k_reset = np.array([bond_forward_return(curve, g[i], m) if u else 0.0 for i, (m, u) in enumerate(zip(M, ust))])
+        for f in FRACTIONS:
+            sold = np.where(ust, f * x0, 0.0)
+            loss = float(sold.sum() * blr)
+            pick = float((sold * (g - by)).sum())
+            pv = float((sold * (g - by) * A).sum())
+            rows.append(dict(
+                section="A_model", placement=pname, fraction=f, sold_usd_bn=float(sold.sum()),
+                tr_fwd_keep_usd_bn=float(sold @ k_keep), tr_fwd_reset_usd_bn=float(sold @ k_reset),
+                tr_fwd_diff_usd_bn=float(sold @ (k_reset - k_keep)),
+                book_income_keep_usd_bn=float(sold.sum() * by), book_income_reset_usd_bn=float(sold @ g),
+                book_pickup_usd_bn=pick, realized_loss_ub_usd_bn=loss, book_pnl_diff_year1_usd_bn=pick - loss,
+                pv_coupon_shortfall_usd_bn=pv, loss_over_pv_shortfall=loss / pv,
+                earnback_model_years=earnback(loss, pick), earnback_annuity_years=pv / pick,
+                earnback_over_annuity=earnback(loss, pick) / (pv / pick), note=RESET_NOTE))
+    eb = bucket_earnback(x13_buckets(gap_items(src)), curve)
+    for _, r in eb[eb.section == "bucket"].iterrows():
+        if r.bucket == "total":
+            continue
+        k_keep = bond_forward_return(curve, r.book_yield, r.wam_years)
+        k_reset = bond_forward_return(curve, r.market_yield_at_wam, r.wam_years)
+        pv = r.pickup_usd_bn * r.annuity_years
+        rows.append(dict(
+            section="B_x13_bucket", placement=r.bucket, fraction=1.0, sold_usd_bn=r.fv_usd_bn,
+            tr_fwd_keep_usd_bn=r.fv_usd_bn * k_keep, tr_fwd_reset_usd_bn=r.fv_usd_bn * k_reset,
+            tr_fwd_diff_usd_bn=r.fv_usd_bn * (k_reset - k_keep),
+            book_income_keep_usd_bn=r.cost_usd_bn * r.book_yield,
+            book_income_reset_usd_bn=r.cost_usd_bn * r.market_yield_at_wam, book_pickup_usd_bn=r.pickup_usd_bn,
+            realized_loss_ub_usd_bn=r.realized_loss_usd_bn, book_pnl_diff_year1_usd_bn=r.pickup_usd_bn - r.realized_loss_usd_bn,
+            pv_coupon_shortfall_usd_bn=pv, loss_over_pv_shortfall=r.realized_loss_usd_bn / pv,
+            earnback_model_years=r.earnback_years, earnback_annuity_years=r.annuity_years,
+            earnback_over_annuity=r.earnback_years / r.annuity_years, note=RESET_NOTE))
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- Q3 bucket earn-back
+BUCKET_NOTE = ("PRE-TAX; loss = amortized cost - fair value (disclosed, X13); pickup = cost x (market par yield at the bucket "
+               "WAM on the 31 Dec 2025 curve - bucket book yield) as defined in the request; earn-back = loss / pickup; "
+               "annuity_years = PV of 1/yr over the WAM on the model curve, pv_shortfall = pickup x annuity; "
+               "pickup_fv_basis = fair value x market yield - cost x book yield (reinvesting only the proceeds); "
+               "tranche sections sell whole buckets in the stated order, cumulative; ASSUMPTION: bucket WAM stands for the "
+               "bucket's maturity, book yield stands for the coupon, no costs")
+
+
+def bucket_earnback(b: pd.DataFrame, curve: pd.Series) -> pd.DataFrame:
+    e = b.copy()
+    e["market_yield_at_wam"] = [float(assets._y_at(curve, w)) for w in e.wam_years]
+    e["realized_loss_usd_bn"] = e.cost_usd_bn - e.fv_usd_bn
+    e["loss_pct_cost"] = 100 * e.realized_loss_usd_bn / e.cost_usd_bn
+    e["pickup_usd_bn"] = e.cost_usd_bn * (e.market_yield_at_wam - e.book_yield)
+    e["earnback_years"] = [earnback(l, p) for l, p in zip(e.realized_loss_usd_bn, e.pickup_usd_bn)]
+    e["annuity_years"] = [annuity_years(curve, w) for w in e.wam_years]
+    e["pv_shortfall_usd_bn"] = e.pickup_usd_bn * e.annuity_years
+    e["loss_over_pv_shortfall"] = e.realized_loss_usd_bn / e.pv_shortfall_usd_bn
+    e["pickup_fv_basis_usd_bn"] = e.fv_usd_bn * e.market_yield_at_wam - e.cost_usd_bn * e.book_yield
+    e["earnback_fv_basis_years"] = [earnback(l, p) for l, p in zip(e.realized_loss_usd_bn, e.pickup_fv_basis_usd_bn)]
+    line_cost = float(e.cost_usd_bn.sum())
+    parts = []
+    bk = e.copy(); bk.insert(0, "section", "bucket"); parts.append(bk)
+    tot = pd.DataFrame([dict(
+        section="bucket", bucket="total", cost_usd_bn=line_cost, fv_usd_bn=float(e.fv_usd_bn.sum()),
+        realized_loss_usd_bn=float(e.realized_loss_usd_bn.sum()), pickup_usd_bn=float(e.pickup_usd_bn.sum()),
+        pickup_fv_basis_usd_bn=float(e.pickup_fv_basis_usd_bn.sum()))])
+    tot["loss_pct_cost"] = 100 * tot.realized_loss_usd_bn / tot.cost_usd_bn
+    tot["earnback_years"] = earnback(float(tot.realized_loss_usd_bn.iloc[0]), float(tot.pickup_usd_bn.iloc[0]))
+    tot["earnback_fv_basis_years"] = earnback(float(tot.realized_loss_usd_bn.iloc[0]), float(tot.pickup_fv_basis_usd_bn.iloc[0]))
+    parts.append(tot)
+    for name, key in (("tranche_lowest_book_yield_first", e.book_yield),
+                      ("tranche_lowest_loss_rate_first", e.loss_pct_cost)):
+        t = e.loc[key.sort_values(kind="stable").index].copy()
+        t.insert(0, "section", name)
+        t["cum_cost_usd_bn"] = t.cost_usd_bn.cumsum()
+        t["cum_loss_usd_bn"] = t.realized_loss_usd_bn.cumsum()
+        t["cum_pickup_usd_bn"] = t.pickup_usd_bn.cumsum()
+        t["cum_earnback_years"] = [earnback(l, p) for l, p in zip(t.cum_loss_usd_bn, t.cum_pickup_usd_bn)]
+        t["cum_share_of_line_cost"] = t.cum_cost_usd_bn / line_cost
+        parts.append(t)
+    out = pd.concat(parts, ignore_index=True)
+    out["note"] = BUCKET_NOTE
+    return out
+
+
+def pool_link(base: dict, b: pd.DataFrame) -> pd.DataFrame:
+    """How the X13 line (cost 30.098 / FV 28.770) relates to the model's AFS Treasury pool, computed from the same
+    constants assets.build_inputs uses (no hand reconciliation)."""
+    x0 = np.asarray(base["reported_mix_usd_bn"], float)
+    kinds = base["asset_kinds"]
+    ust0 = float(sum(x0[i] for i, k in enumerate(kinds) if k == "treasury"))
+    bills0 = float(sum(x0[i] for i, k in enumerate(kinds) if k == "tbill"))
+    fv, cost = float(b.fv_usd_bn.sum()), float(b.cost_usd_bn.sum())
+    rows = [("X13 line amortized cost", cost, "USB EX-13 Note 4 (bank_profile X13); F13 cost"),
+            ("X13 line fair value", fv, "same line; the model sizes the pool on fair value (F13)"),
+            ("less agencies held fixed (F33)", assets.AGENCIES_F33, "USBNA Call Report agency AFS fair value, outside the movable pool (assets.AGENCIES_F33)"),
+            ("= model pool Treasuries incl. bills (fair value)", fv - assets.AGENCIES_F33, "assets.build_inputs: AFS_UST_AGENCY_FV - AGENCIES_F33"),
+            ("less bills upper bound (RC-B M.2.d, A-05)", assets.MD_1Y, "Call Report debt securities with remaining maturity <= 1y (all debt, so an upper bound on bills; assets.MD_1Y)"),
+            ("model AFS Treasury pool (non-bill buckets, x0)", ust0, "sum of the x0 Treasury buckets in assets.build_inputs; the base of repositioning_split.csv"),
+            ("model bills in x0", bills0, "min(MD_1Y, pool Treasuries)"),
+            ("difference to chain (should be 0)", fv - assets.AGENCIES_F33 - assets.MD_1Y - ust0, "check"),
+            ("memo: X13 <=1y bucket fair value", float(b[b.bucket == "<=1y"].fv_usd_bn.iloc[0]), "disclosed Treasury-and-agency <=1y bucket; the model's bills bound is larger (all debt securities <=1y)"),
+            ("memo: ratio model Treasury pool / X13 line cost", ust0 / cost, "share of the cost line the 20.647 pool represents")]
+    return pd.DataFrame(rows, columns=["item", "usd_bn", "note"])
+
+
+# ---------------------------------------------------------------- Q4 pro forma CET1
+CET1_NOTE = ("pro forma CET1 ratio = (CET1 - loss x (1 - t)) / RWA at 31 Dec 2025 (bank_profile X1, X2); t0 = pre-tax, t21 = "
+             "federal statutory 21% (ASSUMPTION: no state tax, no DTA limit); RWA held constant (ASSUMPTION; Treasuries 0% risk "
+             "weight so a sale-and-rebuy leaves RWA unchanged); opt-out (AOCI excluded) regime only; loss bases: model pool = "
+             "F13 line-average rate on 20.647 (upper bound); x13 line / buckets = disclosed cost - FV")
+
+
+def pro_forma_cet1(items: dict, base: dict, eb: pd.DataFrame) -> pd.DataFrame:
+    cet1, rwa = items["cet1_2025"], items["rwa_2025"]
+    ust0 = float(sum(x for x, k in zip(base["reported_mix_usd_bn"], base["asset_kinds"]) if k == "treasury"))
+    full = ust0 * base["book_loss_rate"]
+    cases = [("unadjusted", 0.0, "none"), ("full_sale_model_pool", full, "model pool, line-average rate"),
+             ("tranche_20pct_model_pool", 0.2 * full, "model pool, 20% of Treasuries, line-average rate")]
+    bk = eb[(eb.section == "bucket") & (eb.bucket != "total")]
+    cases.append(("full_sale_x13_line", float(bk.realized_loss_usd_bn.sum()), "X13 line, disclosed cost - FV"))
+    for _, r in bk.iterrows():
+        cases.append((f"bucket_{r.bucket}", float(r.realized_loss_usd_bn), f"X13 bucket {r.bucket}, disclosed cost - FV"))
+    t = eb[eb.section == "tranche_lowest_book_yield_first"].reset_index(drop=True)
+    for i, r in t.iterrows():
+        cases.append((f"cum_lowest_book_yield_first_{i + 1}_{r.bucket}", float(r.cum_loss_usd_bn),
+                      f"X13 buckets {' + '.join(t.bucket[:i + 1])}, cumulative, disclosed cost - FV"))
+    u = 100 * cet1 / rwa
+    rows = []
+    for name, loss, basis in cases:
+        r = dict(scenario=name, loss_basis=basis, realized_loss_usd_bn=loss, cet1_usd_bn=cet1, rwa_usd_bn=rwa)
+        for tag, tx in (("t0", 0.0), ("t21", TAX_FED)):
+            ratio = 100 * (cet1 - loss * (1 - tx)) / rwa
+            r[f"cet1_after_{tag}_usd_bn"] = cet1 - loss * (1 - tx)
+            r[f"ratio_pct_{tag}"] = ratio
+            r[f"change_bp_{tag}"] = 100 * (ratio - u)
+        r["disclosed_ratio_pct"] = DISCLOSED_CET1_RATIO_PCT if name == "unadjusted" else np.nan
+        r["note"] = CET1_NOTE
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- Q5 uninsured share
+def uninsured_share(items: dict) -> pd.DataFrame:
+    scope = ("USBNA (bank-only, domestic offices); NOT consolidated: no consolidated uninsured figure is disclosed "
+             "(bank_profile X4); numerator RCON 5597 includes accrued interest")
+    rows = []
+    for d, k in (("2025-12-31", "2025"), ("2026-06-30", "2026")):
+        rows.append(dict(date=d, uninsured_usd_bn=items[f"uninsured_{k}"], domestic_deposits_usd_bn=items[f"deposits_{k}"],
+                         uninsured_share=items[f"uninsured_{k}"] / items[f"deposits_{k}"], scope=scope,
+                         source="bank_profile X5-corrected (RC-O M.2, RCON 5597) / X6-corrected (RC item 13.a)"))
+    out = pd.DataFrame(rows)
+    out["change_pp_vs_2025"] = 100 * (out.uninsured_share - out.uninsured_share.iloc[0])
+    return out
+
+
+# ---------------------------------------------------------------- Q6 hedged-share band
+HEDGE_NOTE = ("hedged AFS carrying amount 25.062 (bank_profile X10) x share is attributed to the pool's AFS Treasuries, "
+              "capped at the pool's Treasury amount (non-bill buckets), taken pro rata from the Treasury buckets; CONVENTION: the "
+              "hedged notional is converted to floating by a pay-fixed swap, so it reprices like the floating proxy: 'bills' = "
+              "the model's 3-month bill asset (income at the bill yield, bill duration), 'reserves' = reserve asset (income g_R, "
+              "zero duration); swap spread, basis risk and hedge-adjustment (75m) ignored; the hedged asset class is not "
+              "disclosed (X9), so the share is a band, not an estimate; PRE-TAX accrual at market yields; tr_fwd/tr_static "
+              "are the model's 12-month returns (switches.py)")
+
+
+def hedged_band() -> pd.DataFrame:
+    rows = []
+    for pname, kw in PLACEMENTS:
+        inp = assets.build_inputs(**kw)
+        x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+        kinds = inp["asset_kinds"]
+        ust = np.array([k == "treasury" for k in kinds])
+        pool_ust = float(x0[ust].sum())
+        g, D = np.asarray(inp["income_rate"], float), np.asarray(inp["durations"], float)
+        trf, trs = switches.tr_fwd(inp), switches.tr_static(inp)
+        res_i, bill_i = kinds.index("reserves"), kinds.index("tbill")
+        for proxy, j in (("bills", bill_i), ("reserves", res_i)):
+            ref = None
+            for f in HEDGE_SHARES:
+                want = f * HEDGED_AFS_CARRYING_USD_BN
+                h = min(want, pool_ust)
+                x = x0.copy()
+                x[ust] = x0[ust] * (1 - h / pool_ust)
+                x[j] += h
+                L = optimize.losses(inp, x)
+                m = dict(placement=pname, floating_proxy=proxy, hedged_share=f, hedged_attributed_usd_bn=h,
+                         capped=bool(want > pool_ust + 1e-12), worst_loss_usd_bn=float(L.max()),
+                         worst_scenario=inp["scenarios"][int(L.argmax())],
+                         worst_loss_pct_tier1=100 * float(L.max()) / inp["tier1_usd_bn"],
+                         income_usd_bn=float(g @ x), tr_fwd_usd_bn=float(trf @ x), tr_static_usd_bn=float(trs @ x),
+                         pool_duration_years=float(x @ D / x.sum()), m_star=switches.m_star(inp, x))
+                ref = ref or m
+                m["change_worst_loss_pp_tier1"] = m["worst_loss_pct_tier1"] - ref["worst_loss_pct_tier1"]
+                m["change_income_usd_bn"] = m["income_usd_bn"] - ref["income_usd_bn"]
+                m["change_tr_fwd_usd_bn"] = m["tr_fwd_usd_bn"] - ref["tr_fwd_usd_bn"]
+                m["note"] = HEDGE_NOTE
+                rows.append(m)
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- Q7 m* of x0
+M_NOTE = ("m* = min over the six Basel scenarios of the outflow multiplier m at which stressed coverage SC(x0, s, m) = 1 "
+          "(switches.m_star, model_spec s.12 R5); combined stress, rate shock and outflows not linked behaviourally; "
+          "x0 placement is an assumption (A-05/A-01; reported_mix.csv rows 1-3); 4Q25 LCR inputs; m*_0 = unshocked")
+
+
+def x0_mstar() -> pd.DataFrame:
+    rows = []
+    for pname, kw in PLACEMENTS:
+        inp = assets.build_inputs(**kw)
+        x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+        h = inp["hqla_weighted_usd_bn"] + np.asarray(inp["fixed_hqla_dpv_usd_bn"], float) - optimize.losses(inp, x0)
+        per = 1.0 + (h / inp["outflow_adjustment"] - inp["tnco_usd_bn"]) / inp["outflows_weighted_usd_bn"]
+        ms = switches.m_star(inp, x0)
+        assert abs(float(per.min()) - ms) < 1e-12
+        rows.append(dict(placement=pname, m_star=ms, m_star_0=switches.m_star_0(inp), m_star_below_1=bool(ms < 1.0),
+                         binding_scenario=inp["scenarios"][int(per.argmin())], worst_loss_usd_bn=float(optimize.losses(inp, x0).max()),
+                         note=M_NOTE))
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- Q8 drift
+DRIFT_NOTE = ("x0 (31 Dec 2025 holdings, same USD amounts) held and rolled down: Treasury buckets age by (roll date - 31 Dec "
+              "2025)/365 years; bills and reserves roll; metrics recomputed with the model's convention (each bucket a par bullet "
+              "at the then-current par yield at its remaining maturity, A-04) on the curve of curve_date; curve_date = 31 Dec "
+              "2025 rows isolate roll-down, curve_date = roll date rows add the curve move; Tier 1 held at 31 Dec 2025 "
+              "(58.917); no re-optimization; LCR inputs not recomputed")
+
+
+def drift_x0() -> pd.DataFrame:
+    rows = []
+    for pname, kw in PLACEMENTS:
+        base = assets.build_inputs(**kw)
+        x0 = np.asarray(base["reported_mix_usd_bn"], float)
+        ref = None
+        for roll, cdate in DRIFT_DATES:
+            tau = (pd.Timestamp(roll) - pd.Timestamp(FREEZE)).days / 365.0
+            inp = assets.build_inputs(snapshot_date=cdate, buckets=tuple(b - tau for b in (2.0, 5.0, 10.0)))
+            L = optimize.losses(inp, x0)
+            m = dict(placement=pname, roll_date=roll, curve_date=cdate, years_aged=tau,
+                     worst_loss_usd_bn=float(L.max()), worst_scenario=inp["scenarios"][int(L.argmax())],
+                     worst_loss_pct_tier1=100 * float(L.max()) / base["tier1_usd_bn"],
+                     pool_duration_years=float(x0 @ np.asarray(inp["durations"], float) / x0.sum()),
+                     dollar_duration_usd_bn_years=float(x0 @ np.asarray(inp["durations"], float)))
+            ref = ref or m
+            m["change_worst_loss_pp"] = m["worst_loss_pct_tier1"] - ref["worst_loss_pct_tier1"]
+            m["change_duration_years"] = m["pool_duration_years"] - ref["pool_duration_years"]
+            m["note"] = DRIFT_NOTE
+            rows.append(m)
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- Q9 tr_static beside tr_fwd
+def tr_static_vs_fwd(fr: pd.DataFrame, base: dict) -> pd.DataFrame:
+    x0 = np.asarray(base["reported_mix_usd_bn"], float)
+    inc0 = float(np.asarray(base["income_rate"], float) @ x0)
+    rows = [dict(subject="x0 reported mix", variant="x0", cap_pct_tier1=np.nan, income=inc0,
+                 tr_fwd=float(switches.tr_fwd(base) @ x0), tr_static=float(switches.tr_static(base) @ x0))]
+    for v, caps in Q9_CAPS.items():
+        for c in caps:
+            r = fr[(fr.variant == v) & fr.theta.isna() & (fr.cap_pct_tier1 == c)].iloc[0]
+            rows.append(dict(subject=f"{v} cap={c:g}", variant=v, cap_pct_tier1=c, income=r.income, tr_fwd=r.tr_fwd,
+                             tr_static=r.tr_static))
+    d = pd.DataFrame(rows)
+    d["static_minus_fwd"] = d.tr_static - d.tr_fwd
+    d["income_minus_tr_fwd"] = d.income - d.tr_fwd
+    d["note"] = ("USD bn on the pool, 12 months, pre-tax; tr_fwd = forward curve realized (Hull App B), tr_static = par "
+                 "curve unchanged (switches.tr_static); income = model accrual at market yields; frontier points as in "
+                 "paper Table 3 (V0 caps 3/5/10/15, V1 caps 3.5/5/10, theta none); copied from frontier_returns.csv")
+    return d
+
+
+def main_draft3(out: Path = OUT, src: Path = OUT):
+    validate.check_freeze()
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    src = Path(src)
+    base = assets.build_inputs()
+    items = gap_items(src)
+    b = x13_buckets(items)
+    eb = bucket_earnback(b, curves.load_curve(FREEZE))
+    res = {"reset_forward_return": reset_forward_returns(src), "bucket_earnback": eb,
+           "pool_to_x13_link": pool_link(base, b), "pro_forma_cet1": pro_forma_cet1(items, base, eb),
+           "uninsured_share": uninsured_share(items), "hedged_share_band": hedged_band(), "x0_m_star": x0_mstar(),
+           "drift_x0_metrics": drift_x0(),
+           "tr_static_vs_fwd": tr_static_vs_fwd(pd.read_csv(src / "frontier_returns.csv"), base)}
+    for name, df in res.items():
+        df.to_csv(out / f"{name}.csv", index=False)
+    return res
+
+
 if __name__ == "__main__":
     main()
+    main_draft3()
     print("review outputs written to", OUT)

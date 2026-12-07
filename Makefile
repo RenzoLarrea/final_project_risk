@@ -1,6 +1,7 @@
 PY := .venv/bin/python
 
-.PHONY: all test check-memory check-outputs lcr model switches switchreplay validate s4tables paper paper-numbers
+## acm prints the ACM / Kim-Wright term premia (stdout only, no output file)
+.PHONY: acm all test check-memory check-outputs lcr model switches switchreplay validate s4tables paper paper-numbers
 all: lcr model switches validate switchreplay review s4tables check-outputs
 
 model:
@@ -11,6 +12,9 @@ switches:
 
 switchreplay:
 	$(PY) workspace/scripts/switches.py --replay
+
+acm:
+	$(PY) -I workspace/scripts/read_acm.py
 
 review:
 	$(PY) workspace/scripts/review_metrics.py
