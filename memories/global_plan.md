@@ -21,7 +21,7 @@ Narrative file, not parsed by check_memory.py (facts live in the checked notes f
 - S0 Scaffold, memory rules, patterns survey, agent definitions: approved.
 - S1 Compliance audit (reg_checklist.md), bank data and USB profile (bank_profile.md), literature triage (lit_matrix.md): built and verified, awaiting gate.
 - S2 Model spec (model_spec.md; Verifier-checked): approved.
-- S3 Build and run (Task 5 built, 91 tests, Verifier input check and code review done, fix round 1 applied): approved. S4 Validation: approved 2026-12-07. S4b Switches R2-R5 (model_spec §12; user-approved 2026-12-07): in build. S5 Paper and final check.
+- S3 Build and run (Task 5 built, 91 tests, Verifier input check and code review done, fix round 1 applied): approved. S4 Validation: approved 2026-12-07. S4b Switches R2-R5 (model_spec §12; user-approved 2026-12-07): built, replayed, Verifier-checked (docs/switch_tables.md). S5 Paper and final check: in progress (toolchain, skeleton, lit_synthesis done; prose not started; team decisions deferred to the end, docs/team_decisions.md).
 
 ## Gate log
 | stage | date | outcome |
