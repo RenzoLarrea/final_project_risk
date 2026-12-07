@@ -24,9 +24,9 @@ def built(tmp_path_factory):
     return {p.stem: pd.read_csv(p) for p in d.glob("*.csv")}
 
 
-def test_seven_files(built):
+def test_eight_files(built):
     assert set(built) == {"repositioning", "replay_windows", "frontier_returns", "limit_utilization",
-                          "pool_duration", "funding_profile", "category2_shortfall"}
+                          "pool_duration", "funding_profile", "category2_shortfall", "repositioning_split"}
 
 
 def test_main_does_not_touch_existing_outputs(tmp_path):
@@ -194,3 +194,55 @@ def test_category2_shortfall(built):
     assert r.lcr_alpha085_pct == pytest.approx(106.5, abs=0.06)   # published LCR, rounded
     q = pd.read_csv(OUT / "usb_lcr_quarterly.csv")
     assert np.allclose(c.lcr_alpha085_pct.round(1), q.avg_lcr_pct, atol=0.11)
+
+
+# ---- 8 repositioning split (2026-12-07 request): pure repositioning, tranches, duration add-on
+def _split(built):
+    return built["repositioning_split"]
+
+
+def test_split_full_row_hand_check(built):
+    d = _split(built)
+    r = d[(d.section == "A_reposition") & (d.placement == "base_5y") & (d.scope == "treasuries")].iloc[0]
+    base = assets.build_inputs()
+    loss = 20.647273 * base["book_loss_rate"]
+    pick = 20.647273 * (0.0373 - 0.0261)
+    assert r.realized_loss_ub_usd_bn == pytest.approx(loss)
+    assert r.book_pickup_usd_bn == pytest.approx(pick)
+    assert r.earnback_years == pytest.approx(loss / pick)
+    assert r.loss_pct_cet1 == pytest.approx(100 * loss / rm.CET1_USD_BN)
+    assert r.loss_pct_tier1 == pytest.approx(100 * loss / rm.TIER1_USD_BN)
+    assert r.worst_loss_new_usd_bn == pytest.approx(r.worst_loss_x0_usd_bn)
+
+
+def test_split_earnback_invariant_to_tranche_and_losses_linear(built):
+    d = _split(built)
+    t = d[d.section.isin(["A_reposition", "B_tranche"]) & (d.placement == "base_5y") & (d.scope == "treasuries")].sort_values("fraction")
+    assert list(t.fraction) == [0.2, 0.4, 0.6, 0.8, 1.0]
+    assert t.earnback_years.max() - t.earnback_years.min() < 1e-9
+    assert t.realized_loss_ub_usd_bn.to_numpy() == pytest.approx(t.fraction.to_numpy() * t.realized_loss_ub_usd_bn.iloc[-1])
+
+
+def test_split_placements_and_scopes(built):
+    d = _split(built)
+    a = d[d.section == "A_reposition"]
+    assert set(a.placement) == {"base_5y", "split_2y_5y", "all_10y"}
+    assert set(a.scope) == {"treasuries", "treasuries_and_bills"}
+    # bills add pickup but no loss
+    for p in set(a.placement):
+        u = a[(a.placement == p) & (a.scope == "treasuries")].iloc[0]
+        w = a[(a.placement == p) & (a.scope == "treasuries_and_bills")].iloc[0]
+        assert w.realized_loss_ub_usd_bn == pytest.approx(u.realized_loss_ub_usd_bn)
+        assert w.book_pickup_usd_bn > u.book_pickup_usd_bn
+
+
+def test_split_addon_is_difference(built):
+    d = _split(built)
+    c = d[d.section == "C_addon"]
+    assert set(c.cap_pct_tier1) == {3.0, 5.0, 10.0}
+    fs = pd.read_csv(OUT / "frontier_switches.csv")
+    for _, r in c[c.scope == "treasuries"].iterrows():
+        v = fs[(fs.variant == "V0") & fs.theta.isna() & (fs.cap_pct_tier1 == r.cap_pct_tier1)].iloc[0]
+        assert r.addon_income_market_usd_bn == pytest.approx(v.income - 2.2446681824999977)
+        assert r.addon_worst_loss_usd_bn == pytest.approx(v.worst_loss_usd_bn - 1.7864877895909705)
+        assert r.addon_realized_loss_ub_usd_bn == pytest.approx(0.0)

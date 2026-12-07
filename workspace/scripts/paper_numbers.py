@@ -346,6 +346,21 @@ def _review(b):
                 b.csv(f"review.repos.{v}.{alias}.cap{cap}", f, s, col, fm)
     b.csv("review.repos.x0.income_book", f, "variant=x0", "income_book_usd_bn", "d3")
     b.csv("review.repos.x0.income_market", f, "variant=x0", "income_market_usd_bn", "d3")
+    # repositioning_split.csv (2026-12-07): pure repositioning, tranches, duration add-on
+    fsplit = "repositioning_split.csv"
+    for pl in ("base_5y", "split_2y_5y", "all_10y"):
+        for frac, tag in ((1.0, "full"), (0.2, "t20")):
+            sec = "A_reposition" if frac == 1.0 else "B_tranche"
+            s = f"section={sec};placement={pl};scope=treasuries;fraction={frac}"
+            for alias, col, fm in (("earnback", "earnback_years", "d1"), ("loss_pct_cet1", "loss_pct_cet1", "d2"),
+                                   ("loss", "realized_loss_ub_usd_bn", "d3"), ("pickup", "book_pickup_usd_bn", "d3"),
+                                   ("worst_new", "worst_loss_new_usd_bn", "d3"), ("worst_x0", "worst_loss_x0_usd_bn", "d3")):
+                b.csv(f"review.split.{pl}.{tag}.{alias}", fsplit, s, col, fm)
+    for cap in (3, 5, 10):
+        s = f"section=C_addon;placement=base_5y;scope=treasuries;cap_pct_tier1={cap}"
+        for alias, col in (("income_market", "addon_income_market_usd_bn"), ("income_book", "addon_income_book_usd_bn"),
+                           ("worst_loss", "addon_worst_loss_usd_bn")):
+            b.csv(f"review.split.addon.{alias}.cap{cap}", fsplit, s, col, "d3")
     short = {"drift_dec31_feb27": "drift", "oil_feb27_jun30": "oil", "full_dec31_jun30": "full"}
     subj = [(f"V0.cap{c}", f"variant=V0;cap_pct_tier1={c}") for c in (3, 5, 10, 15)]
     subj += [(f"{v}.cap{c}", f"variant={v};cap_pct_tier1={c}") for v, cs in (("V1", (3.5, 5, 10)), ("V4", (3.5, 5, 10)),

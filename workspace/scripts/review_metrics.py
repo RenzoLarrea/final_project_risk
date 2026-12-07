@@ -1,9 +1,9 @@
 """Reporting additions after the 2026-12-07 paper gap review (docs/review/review_2026-12-07_paper.md).
 
-Seven NEW output files; no model, objective, constraint or snapshot change, and no existing output is rewritten
+Eight NEW output files; no model, objective, constraint or snapshot change, and no existing output is rewritten
 (validate.check_freeze is run first). Everything is a readout or arithmetic on existing outputs:
   repositioning.csv, replay_windows.csv, frontier_returns.csv, limit_utilization.csv, pool_duration.csv,
-  funding_profile.csv, category2_shortfall.csv.
+  funding_profile.csv, category2_shortfall.csv, repositioning_split.csv.
 Sources: all formulas custom (simple ratios and differences) except report_metrics (optimize.py, model_spec s.11 P4
 book-basis convention), payback_years (switches.py, model_spec s.12) and the LCR relations (12 CFR 249.30; LCR
 template rows 1-35 of the USB public LCR disclosure, p.2 of US-Bank-Public-LCR-Disclosure-4Q25.pdf).
@@ -221,6 +221,78 @@ def category2_shortfall(q: pd.DataFrame) -> pd.DataFrame:
     return c
 
 
+# ---------------------------------------------------------------- 8 repositioning split
+PLACEMENTS = (("base_5y", {}), ("split_2y_5y", dict(x0_split=(1 / 3, 2 / 3, 0.0))), ("all_10y", dict(x0_split=(0.0, 0.0, 1.0))))
+SCOPES = ("treasuries", "treasuries_and_bills")
+FRACTIONS = (0.2, 0.4, 0.6, 0.8, 1.0)
+CAPS_ADDON = (3.0, 5.0, 10.0)
+SPLIT_NOTE = ("PRE-TAX, no tax rate applied; realized loss = F13 line-average upper bound on Treasuries sold (bills carry "
+              "no loss in report_metrics); pickup = sum sold_i*(market yield_i - 2.61% book yield), the amount sold being "
+              "re-bought in the same bucket at the 31 Dec 2025 market yield (P4 convention); earn-back = loss/pickup, "
+              "independent of the tax rate if loss and pickup are taxed at one rate, and independent of the tranche "
+              "fraction (both linear in it); Basel worst loss identical by construction (same buckets, same amounts); "
+              "add-on: repositioned lots are bought at market so selling them realizes ~0 loss, add-on income on book basis "
+              "keeps repositioned lots at their market yield; V0 theta none, base placement only")
+
+
+def _scope_mask(base: dict, scope: str) -> np.ndarray:
+    kinds = base["asset_kinds"]
+    return np.array([k == "treasury" or (scope == "treasuries_and_bills" and k == "tbill") for k in kinds])
+
+
+def repositioning_split(base: dict, fs: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for pname, kw in PLACEMENTS:
+        inp = assets.build_inputs(**kw)
+        x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+        g = np.asarray(inp["income_rate"], float)
+        kinds = inp["asset_kinds"]
+        ust = np.array([k == "treasury" for k in kinds])
+        worst0 = float(optimize.losses(inp, x0).max())
+        for scope in SCOPES:
+            mask = _scope_mask(inp, scope)
+            for f in FRACTIONS:
+                sold = np.where(mask, f * x0, 0.0)
+                x_new = x0 - sold + sold          # same buckets, same amounts
+                loss = float(sold[ust].sum() * inp["book_loss_rate"])
+                pick = float((sold * (g - inp["book_yield"])).sum())
+                rows.append(dict(
+                    section="A_reposition" if f == 1.0 else "B_tranche", placement=pname, scope=scope, fraction=f,
+                    cap_pct_tier1=np.nan, sold_usd_bn=float(sold.sum()), realized_loss_ub_usd_bn=loss,
+                    loss_pct_cet1=100 * loss / CET1_USD_BN, loss_pct_tier1=100 * loss / TIER1_USD_BN,
+                    book_pickup_usd_bn=pick, earnback_years=earnback(loss, pick),
+                    worst_loss_x0_usd_bn=worst0, worst_loss_new_usd_bn=float(optimize.losses(inp, x_new).max()),
+                    addon_income_market_usd_bn=np.nan, addon_income_book_usd_bn=np.nan, addon_worst_loss_usd_bn=np.nan,
+                    addon_realized_loss_ub_usd_bn=np.nan, note=SPLIT_NOTE))
+    # (C) duration add-on from the fully repositioned mix (base placement) to the V0 frontier point
+    x0 = np.asarray(base["reported_mix_usd_bn"], float)
+    g = np.asarray(base["income_rate"], float)
+    res = np.array([a.startswith("reserves") for a in base["assets"]])
+    ust = np.array([k == "treasury" for k in base["asset_kinds"]])
+    inc0 = float(g @ x0)
+    worst0 = float(optimize.losses(base, x0).max())
+    for scope in SCOPES:
+        mask = _scope_mask(base, scope)
+        y = np.where(mask, g, base["book_yield"])            # lot book yield after repositioning
+
+        def book(x):
+            return float((np.minimum(x, x0) * y)[~res].sum() + (np.maximum(x - x0, 0.0) * g)[~res].sum() + (x * g)[res].sum())
+        for cap in CAPS_ADDON:
+            v = fs[(fs.variant == "V0") & fs.theta.isna() & (fs.cap_pct_tier1 == cap)].iloc[0]
+            x = np.array([v[f"w_{a}"] for a in base["assets"]], float)
+            sold_old = np.where(ust & ~mask, np.maximum(x0 - x, 0.0), 0.0)   # lots NOT repositioned (none: all UST in scope)
+            rows.append(dict(
+                section="C_addon", placement="base_5y", scope=scope, fraction=1.0, cap_pct_tier1=cap,
+                sold_usd_bn=np.nan, realized_loss_ub_usd_bn=np.nan, loss_pct_cet1=np.nan, loss_pct_tier1=np.nan,
+                book_pickup_usd_bn=np.nan, earnback_years=np.nan, worst_loss_x0_usd_bn=worst0,
+                worst_loss_new_usd_bn=float(v.worst_loss_usd_bn),
+                addon_income_market_usd_bn=float(v.income) - inc0,
+                addon_income_book_usd_bn=book(x) - book(x0),
+                addon_worst_loss_usd_bn=float(v.worst_loss_usd_bn) - worst0,
+                addon_realized_loss_ub_usd_bn=float(sold_old.sum() * base["book_loss_rate"]), note=SPLIT_NOTE))
+    return pd.DataFrame(rows)
+
+
 def main(out: Path = OUT, src: Path = OUT):
     validate.check_freeze()
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
@@ -232,7 +304,8 @@ def main(out: Path = OUT, src: Path = OUT):
     res = {"repositioning": repositioning(base, fs), "replay_windows": replay_windows(rs),
            "frontier_returns": frontier_returns(fs), "limit_utilization": limit_utilization(rs, base["tier1_usd_bn"]),
            "pool_duration": pool_duration(base, fs, rs, risk), "funding_profile": funding_profile(q),
-           "category2_shortfall": category2_shortfall(q)}
+           "category2_shortfall": category2_shortfall(q),
+           "repositioning_split": repositioning_split(base, fs)}
     for name, df in res.items():
         df.to_csv(Path(out) / f"{name}.csv", index=False)
     return res
