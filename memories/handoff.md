@@ -2,43 +2,51 @@
 
 Written by the Lead at each stage gate or mid-stage reset. A fresh Lead reads `memories/global_plan.md` plus this file, then spot-checks 2-3 claims against sources (rule: spot-check, do not trust) before acting.
 
-## Stage
-UPDATE 2026-12-06 (later): S3 approved by user. S4 Task 6 built: allocation freeze hashes in global_plan.md, workspace/scripts/validate.py (replay, benchmarks, check_freeze), 100 tests, outputs replay_results.csv, usb_comparison.csv, fig_replay.png (MANIFEST rows added, `make all` includes `make validate`). Pending: Verifier check of replay inputs and FY2025 NII $16.765bn (bank_profile, Unverified, from a search excerpt), 2023 replay (optional, curve-only), user gate S4. Finding: oil window ranked allocations in reverse of the frontier (yields rose; all-reserves 0.778 bn total return vs 0.085 bn for the 5%-cap optimum; income-only ranking matches the model). Bills' predicted dPV (-0.031) is not realized because bills mature and roll.
-
-(older stage text follows)
-S3 built, reviewed, awaiting user gate (updated 2026-12-06 after fix round 1; commit 9aeae77). S0, S1, S2 approved by the user. Gate log in global_plan.md.
+## Stage (updated 2026-12-06, end of session "resume-here")
+S0-S3 approved. S4 (validation) built, committed, Verifier- and review-checked; the S4 user gate is NOT yet taken. Latest commit at time of writing: a1c1e4d (plus whatever is committed after; run `git log`). 118 tests; `make all` green.
 
 ## What the project is
-Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buffer across reserves, T-bills, longer Treasuries to maximize 12-month accrual income under LCR (HQLA >= 0.85 x TNCO), stressed coverage, and a Basel-shock loss cap swept 0-15% of Tier 1. Design: docs/specs/2026-12-06-liquidity-buffer-paper-design.md. Plan: docs/plans/2026-12-06-liquidity-buffer-paper-plan.md. Model: memories/model_spec.md (approved). Decisions index: docs/decisions.md.
+Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buffer across reserves, T-bills, longer Treasuries to maximize 12-month accrual income under LCR, stressed coverage and a Basel-shock loss cap swept 0-15% of Tier 1. Design: docs/specs/2026-12-06-liquidity-buffer-paper-design.md. Plan: docs/plans/2026-12-06-liquidity-buffer-paper-plan.md. Model: memories/model_spec.md (approved; s9 updated to the contractual replay). Decisions index: docs/decisions.md.
 
-## Decisions made (with reasons)
-- Standing authorization (spec 10b): apply evidence-backed design/number changes without asking, log them, report at the gate. Ask when evidence is missing or a goal/anti-goal would drop.
-- Provenance rule: every formula cites Hull (context/, 6th ed.), another named source, or is labeled custom; register at memories/formula_provenance.md. Humans must be able to follow the sources.
-- Asset set: the 3-asset pool came from ChatGPT's narrowing, not a firm requirement. The user wants it expanded (tenor buckets, agencies, HTM Treasuries, MBS later). Code must be asset-list-agnostic.
-- Pool: base 63.244 (agencies removed, provisional), upper bound 67.976. HQLA 118.656 (4Q25 avg).
-- Hull audit (inputs/audits/) triaged; applied items listed in docs/decisions.md.
-- Compliance/practice audit is done by the workflow itself, not during design.
+## User preferences (standing)
+- Use the project's subagents (bank-data-extractor, literature-triage, regulatory, quant-backtester, verifier, new: source-fetcher) for the work they cover; the Lead plans, reviews, consolidates. See memory feedback_use_project_subagents.
+- "Any checks should be checked": verify agent results yourself (rerun tests, hashes, spot-check sources) before accepting; no need to ask.
+- Evidence-backed design/number changes are pre-approved (spec 10b); log them, report at gates. Ask when evidence is missing or a goal/anti-goal would drop.
+- Commit when work is verified (user said yes to commits this session). Reproducibility rule: every output has a MANIFEST row; `make check-outputs`.
 
-## Added after S3 build (2026-12-06)
-- Reproducibility rule: every output has a row in workspace/outputs/MANIFEST.md; `make check-outputs` is part of `make all` (spec 10c). Agent definitions updated (reload needed; bank-data-extractor also gained WebSearch).
-- docs/methodology.md: per-source methodology guide with equations (written by an agent; Verifier has NOT checked it yet). It lists 5 internal disagreements to fix: Hull B.1 continuous vs our simple forwards; Hull App B.4 bootstrap (linear zero interpolation vs our log-linear discount factors); reg_checklist LCR-category rows stale vs spec F08-F11; F03 shapes need Verifier reading of SRP31.91-92; lit_matrix row 1 says no Halaj copy (one exists).
-- Asset expansion: 7 ranked rows in lit_matrix.md ("ASSET EXPANSION 1-7"); move to memories/asset_expansion.md at consolidation. Rank 1 = GSE agencies (Level 2A, 15%). Agency data check (bank_profile.md "GSE agency data check"): consolidated AFS agencies = 4,732 (EX-13 Note 21 p.121, Inferred), which likely resolves the A-06 entity mismatch; NOT public: GSE vs Ginnie split, bills vs notes, agency-only duration, Level 2A debt vs MBS split, pledged split. An agency extension therefore needs labeled assumptions with ranges. User said OK to do rank 1 before S4 if data suffices ("partly"): decide with the user.
-- User decision (2026-12-06): asset-expansion sensitivity (agencies) is deferred; go to validation (S4, Task 6) first. The user did not explicitly say 'approve S3'; the new session should confirm S3 approval in its first message, then start Task 6.
+## S4 results (all in workspace/outputs; no write-up yet)
+- Allocation freeze hashes are in global_plan.md ('Allocation freeze'); `validate.check_freeze` enforces them; frozen files unchanged since commit 9aeae77.
+- 2026 oil window (27 Feb-30 Jun; yields rose): all-reserves total return 0.778 bn, all-bills 0.797, reported mix 0.198, 5%-cap optimum 0.085, 15%-cap -1.300. Optima earn the most income but lose it to MTM. Predicted vs realized rate effect within about 2-5%. Bills' predicted dPV (-0.031 on all-bills) is not realized because bills roll. Files: replay_results.csv, usb_comparison.csv, fig_replay.png.
+- Curve-only March 2023 replay (frozen 2022-12-30 frontier, 4Q25 pool structure on 2022 curves; illustrative): stress window (28 Feb-31 Mar 2023; yields fell) reported mix 0.760 vs all-reserves 0.253, all-bills 0.252: ranking is the reverse of the oil window. Files: frontier_2023.csv, replay_2023_results.csv, fig_replay_2023.png.
+- USB reported NII sensitivity (Table 9, 2Q26 10-Q p. 20): 30 Jun 2026 down50 +0.49%, up50 0, down200 +0.79%, up200 +0.29% vs 31 Dec 2025 -0.02, -0.07, -1.83, +0.80. Not yet in usb_comparison.csv.
+- Conventions open (model_spec s9): IORB day count unverified (act/365 used; act/360 = +1.4% reserve income, ranking unchanged); Operating Circular 1 has no interest text; bill MTM counted in rate effect.
+- Verifier confirmed: FY2025 NII $16,765m, clean-price convention (31 CFR 356 App. B), yields/IORB/LCR inputs. Hull has no bond-pricing chapter.
+
+## User decision (2026-12-06): 2023 replay on USB's actual 2022 balance sheet
+Do BASE + VARIANT: base = USB N.A. alone as of 4Q22 (Call Report USBNA-Call-Report-4Q22, LCR 4Q22); variant = USB N.A. plus MUFG Union Bank N.A. as of 4Q22 (Union Bank's 4Q22 Call Report; U.S. Bancorp is its "new parent", push-down date 1 Dec 2022; the merger date itself is a GAP in the files). Up to the Lead whether the variant is too much; if dropped, say so at the gate. New 2022 frontier must be frozen (hash in global_plan.md) before any replay; 2025 frozen hashes must not change.
+
+## Added 2026-12-06 (inputs)
+inputs/bank_filings: LCR 3Q22-2Q23 (extracted to usb_lcr_quarterly_2022_23.csv, 4Q22 LCR 122.1%, weighted HQLA 126,134 $m); USBNA Call Reports 3Q22-2Q23; MUFG Union Bank Call Reports 4Q22, 1Q23; USB 10-Q 2Q26. inputs/regulations: Fed Operating Circular 1 (eff. 2023-09-01). bank_profile.md has a new section 'Pre-shock 2022-23 and 2Q26 additions' (all Unverified; maturity buckets came from pdftotext layout, need a page-image check; USBNA not like-for-like 1Q23 to 2Q23 because of the merger: total assets 590 to 670 bn).
+Agent definition added: .claude/agents/source-fetcher.md (needs a session reload to appear).
 
 ## Open questions
-- F30 (Feldberg claim) and F32 (Basel NII scenarios: SRP31.90 says two, DIS70 template shows six) Unverified; need raw text.
-- Consolidated agency Level 1/2A split unknown; OCC handbook text; Brent data not downloaded; Hull s.26.2.5 and Basel shape paragraphs not yet Verifier-checked.
-- Bank-subsidiary vs consolidated mismatch in the pool (A-06).
+- IORB day count (Fed Board/Reserve Banks interest-on-balances docs; user fetch list item 3).
+- F30 (Feldberg) and F32 (Basel NII scenarios: two vs six) Unverified; OCC handbook text; Brent data; Hull s.26.2.5 and Basel shape paragraphs.
+- Literature: only Halaj is full text in inputs/papers; others read from abstracts/snippets. Fetching Feinstein et al. (arXiv 2407.03285), FEDS 2017-092r1, Drehmann-Fu (BIS WP 1372) for a full-text triage was started; check lit_matrix.md.
+- reg_checklist LCR-category rows are stale (S1 settled Category III, reduced 85%); fix in consolidation. The regulatory agent has not been re-run since S1: run a final compliance check before the paper.
+- Bank-subsidiary vs consolidated pool mismatch (A-06). Asset expansion (agencies etc.) deferred by the user until after validation.
+- docs/methodology.md (agent-written) not checked by the Verifier; lists 5 internal disagreements to fix.
 
 ## Next steps
-0. Confirm S3 approval with the user; then Task 6 (S4): validate.py (replay, benchmarks), 2026 oil replay 27 Feb-30 Jun 2026 with the allocation FROZEN first (record hash in global_plan.md), optional 2023 replay (curve-only), benchmarks (reported mix, all-reserves, all-bills, equal weight), compare with USB's reported LCR and NII sensitivity. Replay must keep December contractual bonds with coupons and quantities (audit item). Every output gets a MANIFEST row.
-1. S3 gate: present results (workspace/outputs, report .superpowers/sdd/*/task-5-report.md): optimum is reserves + 10y bucket, parallel_up cap binds, income 2.188/2.333/2.623 USD bn at 0/5/15% cap, stressed coverage binds from ~2.8% implied cap (band 3y/5y/7y: 6.6%/2.8%/infeasible), x0 about 1.1-1.5% below frontier. Clean-clone rerun was byte-identical.
-2. Verifier re-runs the pipeline from scratch (`make all`), compares outputs, spot-checks inputs against bank_profile.md.
-3. Consolidation pass (add `consolidated:` to the S3 gate row, required by `make check-memory`), then user gate S3.
-4. Task 6 (S4 validation/replay), Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final whole-branch review.
+1. 2023 replay with actual 2022 balance sheet (base + variant), TDD via quant-backtester; Verifier checks the 2022 inputs (page-image check of maturity buckets).
+2. Add the 30 Jun 2026 NII sensitivity column to usb_comparison.csv.
+3. Write the S4 analysis note in docs/ (script-generated table; both windows; honest framing: realized ranking depends on rate direction, prediction accuracy is good, no statistical test).
+4. Close remaining test gaps (bond-maturing ValueError, usb_comparison numeric checks, benchmark mix vs reported_mix.csv).
+5. Verifier pass on all S4 outputs; consolidation pass (add `consolidated:` to the S4 gate row, required by `make check-memory`); user gate S4.
+6. Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final regulatory re-check, final whole-branch review.
 
 ## File pointers
-memories/{global_plan,model_spec,formula_provenance,reg_checklist,bank_profile,lit_matrix,learning_log,anthropic_patterns,archive}.md; workspace/scripts; workspace/tests; SDD ledger .superpowers/sdd/*/progress.md (gitignored, local only); Makefile (`make test`, `make check-memory`, `make lcr`).
+memories/{global_plan,model_spec,formula_provenance,reg_checklist,bank_profile,lit_matrix,learning_log,anthropic_patterns,archive}.md; docs/user_fetch_list.md (what the user may download); workspace/scripts (validate.py, frontier.py, assets.py, optimize.py, extract_lcr.py); workspace/tests; workspace/outputs/MANIFEST.md; Makefile (`make test`, `make all`, `make validate`, `make check-memory`, `make check-outputs`, `make lcr`).
 
 ## Do NOT redo
-Shock sizes (200/300/225bp, SRP31.90), LCR denominator form (85% adjusts outflows), agency treatment, LCR extraction (Verifier-confirmed), Hull citation check. Do not use the old 34.5% proxy buffer.
+Shock sizes (200/300/225bp, SRP31.90), LCR denominator form (85% adjusts outflows), agency treatment, LCR extraction (Verifier-confirmed), Hull citation check, freeze/hash check, clean-price convention, NII FY2025 level. Do not use the old 34.5% proxy buffer.
