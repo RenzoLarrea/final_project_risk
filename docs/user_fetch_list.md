@@ -12,6 +12,7 @@ Written 2026-12-06. These are items the agents could not reach (login walls, 404
 | 6 | OCC Comptroller's Handbook text on liquidity and interest-rate risk | Open question in the handoff; supports the "supervisory practice" sections | `inputs/regulations/` | occ.treas.gov |
 | 7 | Brent crude daily prices, Jan-Jun 2026 (FRED series DCOILBRENTEU) | Dates the oil shock in the paper; not downloaded yet | `inputs/market_data/` | https://fred.stlouisfed.org/series/DCOILBRENTEU (Download CSV) |
 | 8 | Fed H.4.1 or USB Call Report data on the GSE agency vs Ginnie split (if you find it) | Only needed if you later want the agency sensitivity; not public in the filings we hold | `inputs/` | optional |
+| 9 | Drehmann and Fu, BIS Working Paper 1372 (PDF; the agent was blocked by a bot challenge) | Last of the three current papers for the full-text literature triage | `inputs/papers/drehmann2026_bis1372.pdf` | https://www.bis.org/publ/work1372.pdf (open in a browser, save as PDF) |
 
 Notes
 - For anything from SEC EDGAR, please save the full page as PDF so page numbers can be cited.

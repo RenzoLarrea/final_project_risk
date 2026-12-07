@@ -9,7 +9,7 @@ S0-S3 approved. S4 (validation) built, committed, Verifier- and review-checked; 
 Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buffer across reserves, T-bills, longer Treasuries to maximize 12-month accrual income under LCR, stressed coverage and a Basel-shock loss cap swept 0-15% of Tier 1. Design: docs/specs/2026-12-06-liquidity-buffer-paper-design.md. Plan: docs/plans/2026-12-06-liquidity-buffer-paper-plan.md. Model: memories/model_spec.md (approved; s9 updated to the contractual replay). Decisions index: docs/decisions.md.
 
 ## User preferences (standing)
-- Use the project's subagents (bank-data-extractor, literature-triage, regulatory, quant-backtester, verifier, new: source-fetcher) for the work they cover; the Lead plans, reviews, consolidates. See memory feedback_use_project_subagents.
+- Use the project's subagents (bank-data-extractor, literature-triage, regulatory, quant-backtester, verifier; literature-triage also downloads public papers, no separate fetcher needed) for the work they cover; the Lead plans, reviews, consolidates. See memory feedback_use_project_subagents.
 - "Any checks should be checked": verify agent results yourself (rerun tests, hashes, spot-check sources) before accepting; no need to ask.
 - Evidence-backed design/number changes are pre-approved (spec 10b); log them, report at gates. Ask when evidence is missing or a goal/anti-goal would drop.
 - Commit when work is verified (user said yes to commits this session). Reproducibility rule: every output has a MANIFEST row; `make check-outputs`.
@@ -27,12 +27,12 @@ Do BASE + VARIANT: base = USB N.A. alone as of 4Q22 (Call Report USBNA-Call-Repo
 
 ## Added 2026-12-06 (inputs)
 inputs/bank_filings: LCR 3Q22-2Q23 (extracted to usb_lcr_quarterly_2022_23.csv, 4Q22 LCR 122.1%, weighted HQLA 126,134 $m); USBNA Call Reports 3Q22-2Q23; MUFG Union Bank Call Reports 4Q22, 1Q23; USB 10-Q 2Q26. inputs/regulations: Fed Operating Circular 1 (eff. 2023-09-01). bank_profile.md has a new section 'Pre-shock 2022-23 and 2Q26 additions' (all Unverified; maturity buckets came from pdftotext layout, need a page-image check; USBNA not like-for-like 1Q23 to 2Q23 because of the merger: total assets 590 to 670 bn).
-Agent definition added: .claude/agents/source-fetcher.md (needs a session reload to appear).
+Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstein et al. (arXiv 2407.03285) to inputs/papers with FULL TEXT rows in lit_matrix.md (Unverified; Ihrig eqs 3-5 are images, Verifier must check in the PDF). Drehmann-Fu (BIS WP 1372) download was blocked by a bot challenge: user to save it as inputs/papers/drehmann2026_bis1372.pdf (fetch list item 9). Downloads log: inputs/SOURCES.md.
 
 ## Open questions
 - IORB day count (Fed Board/Reserve Banks interest-on-balances docs; user fetch list item 3).
 - F30 (Feldberg) and F32 (Basel NII scenarios: two vs six) Unverified; OCC handbook text; Brent data; Hull s.26.2.5 and Basel shape paragraphs.
-- Literature: only Halaj is full text in inputs/papers; others read from abstracts/snippets. Fetching Feinstein et al. (arXiv 2407.03285), FEDS 2017-092r1, Drehmann-Fu (BIS WP 1372) for a full-text triage was started; check lit_matrix.md.
+- Literature: only Halaj is full text in inputs/papers; others read from abstracts/snippets. Feinstein and Ihrig now full text (see above); Drehmann-Fu still needs the user's download.
 - reg_checklist LCR-category rows are stale (S1 settled Category III, reduced 85%); fix in consolidation. The regulatory agent has not been re-run since S1: run a final compliance check before the paper.
 - Bank-subsidiary vs consolidated pool mismatch (A-06). Asset expansion (agencies etc.) deferred by the user until after validation.
 - docs/methodology.md (agent-written) not checked by the Verifier; lists 5 internal disagreements to fix.

@@ -1,0 +1,1729 @@
+                                                The not-so-hidden risks of ‘hidden-to-maturity’ accounting:
+                                                                    on depositor runs and bank resilience
+                                                             Zachary Feinstein∗               Grzegorz Hałaj†              Andreas Søjmark‡
+
+                                                                                             August 5, 2026
+
+
+                                                                                                  Abstract
+                                                      We introduce a simple model of depositor runs to capture run risks at financial institutions based
+                                                  on their balance sheet composition. Specifically, we consider a reduced potential to raise capital from
+                                                  liquidity buffers under stress, during a stylized run driven by depositor scrutiny and further fueled
+arXiv:2407.03285v3 [q-fin.RM] 3 Aug 2026
+
+
+
+
+                                                  by fire sales in response to withdrawals. The setup is inspired by the Silicon Valley Bank meltdown
+                                                  in March 2023 and concerns about the role of held-to-maturity portfolios. In particular, we apply
+                                                  our model to show the build-up of balance sheet vulnerabilities at Silicon Valley Bank before its
+                                                  default. More generally, the model may serve as a tool for analyzing which characteristics of the
+                                                  balance sheet are critical for banking system regulators to adequately assess run risk and resilience.
+                                                  Furthermore, we extend the model to include a tractable optimization problem which addresses the
+                                                  designation of held-to-maturity assets and provides a simple approach to quantifying banks’ ability
+                                                  to hold those assets without resorting to remarking. To illustrate this framework, we calibrate the
+                                                  parameters to Silicon Valley Bank’s balance sheet data and examine the bank’s funding risk and
+                                                  implied risk tolerance in the years 2020–22 leading up to its collapse.
+                                                      JEL: C62, G21, G11
+                                                      Keywords: bank runs, fire sales, accounting standards, funding risk
+
+
+
+                                           1      Introduction
+                                           Despite a better understanding of bank runs and policies to mitigate them, run risks remain a significant
+                                           concern. This was forcefully demonstrated by the March 2023 collapse of Silicon Valley Bank (SVB) and
+                                           its serious repercussions across the broader financial markets. As discussed in the review of the Federal
+                                           Reserve’s supervision and regulation of SVB FRB (2023), two of the most significant internal factors
+                                           were a high reliance on uninsured deposits and a stark increase in the proportion of assets designated as
+                                           held-to-maturity (HtM). Based on this, the Vice Chair for Supervision at the Federal Reserve, Michael
+                                           S. Barr, concluded that ‘we should re-evaluate the stability of uninsured deposits and the treatment of held
+                                           to maturity securities in our standardized liquidity rules and in a firm’s internal liquidity stress tests’.1
+                                           The goal of this paper is to take a step in that direction, by developing a simple theoretical framework
+                                           that can help to shed light on and quantify how the level of uninsured deposits and the reliance on HtM
+                                           securities portfolios impact run risks. Specifically, using the framework, we can assess the safe levels of
+                                           the HtM portfolios that mitigate the run risk.
+                                              Portfolios held to maturity are long-term investments that are not meant to be a source of readily
+                                           available liquidity. Since they are intended to be held to their maturity, accounting rules provide a
+                                               ∗ Stevens Institute of Technology, School of Business, Hoboken, NJ 07030, USA. zfeinste@stevens.edu.
+                                               † European Central Bank, Frankfurt, DE. grzegorz.halaj@ecb.europa.eu.
+                                               ‡ London School of Economics, Department of Statistics, London, WC2A 2AE, UK. a.sojmark@lse.ac.uk.
+                                               1 See page 3 of https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf
+cushion to banks’ capital by not recognizing changes in the fair value of these portfolios whenever
+market conditions move. Instead, changes in risk factors create the so-called unrealized gains and losses
+in the HtM portfolios. When rates began to rise in Q1 of 2022, unrealized losses in SVB’s HtM holdings
+grew rapidly, and the bank found itself limited in its ability to adjust its portfolio to the changing rate
+environment as selling part of the HtM securities would require its entire HtM holdings to be reclassified
+and marked-to-market FRB (2023). In other words, it appears SVB was relying too heavily on the HtM
+designation which is not meant for assets that may need to be sold early, even if only in unlikely events
+triggering sudden bank runs, i.e., material funding withdrawals. Indeed, for securities to be classified as
+HtM, the U.S. GAAP rules require a bank to have the positive intent and ability to hold those securities
+to maturity.2 Both the very wording of these rules and the chain of events at SVB raises the question of
+how to sensibly assess such ability in relation to a bank’s current funding structure and asset composition,
+when taking into account how these may interact with run risks. It should be noted that the IFRS9
+accounting regime, adopted for instance by the European Union, has no explicit mention of a bank’s
+ability to hold securities to maturity, but a specific recognition of assets must be commensurate with the
+bank’s business model,3 so similar considerations apply. Our model captures the accounting rules for
+HtM portfolios and thereby provides a link between these rules and bank run risks.
+    In a recent work, Granja (2023) drew attention to the significant relative increase in banks’ reliance on
+the HtM category during 2021–22, likely as a way of, at least partially, ‘hiding’ potential future unrealized
+losses in interest rate sensitive assets. For exactly this type of reason, there has been a widespread public
+debate about the HtM framework and it has become known as a form of ‘hidden-to-maturity’ accounting.
+Worryingly, the empirical findings of Granja (2023) also suggest that the HtM accounting rules have been
+more frequently applied by less capitalized banks with significant uninsured deposits, thus prone to runs,
+presumably to immunize their capital from revaluation of securities held on-balance. Furthermore, Jiang
+et al. (2023a) argue that reclassification of assets to HtM hides actual interest rate risk that is left
+unhedged and not adequately recognized by capital figures reported in financial statements. In times
+of distress, or simply when market expectations change, these issues can be detrimental to those banks’
+health and, as the March 2023 banking turmoil showed, to financial stability as a whole.
+
+
+1.1     Overview and main contributions
+In Section 2, we develop a stylized model to help explain bank runs by banks’ financial conditions and
+how they are perceived by depositors. As part of this, we specify some basic assumptions that a bank’s
+balance sheet should satisfy to allow us to derive bank run equilibrium conditions. These conditions are
+related to a critical level of leverage ratio that depositors consider as financially sound. Moreover, they
+describe some impact of asset liquidation on their value.
+    Subsequently, in Section 3, we define the clearing equilibrium for a run jointly in terms of deposit
+withdrawals and necessary asset liquidations. Proposition 3.1 shows that there are minimal and maximal
+clearing solutions. Moreover, and important for computational tractability of the models, in Proposition
+3.2 we derive an algorithmic way to calculate the equilibrium values for a given bank and confirm that
+the algorithm converges. In this way, we provide a parsimonious theoretical framework that can serve
+to pinpoint the key drivers behind run-related instabilities, in particular identifying threshold ratios
+of banks’ balance sheets that delineate stable financial conditions from those conducive to bank runs.
+Importantly, these thresholds show whether a bank holds enough liquid assets or whether it needs to tap
+   2 See FASB ASC 320-10-25-1(c) which can be found at https://asc.fasb.org/1943274/2147481736
+   3 See https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/. We also note that banks de-
+
+ciding to hold assets to collect payments, e.g., interest payments, would follow amortized cost accounting similar to the
+HtM option in GAAP. Moreover, EU banks’ balance sheet sensitivity to interest rate shocks, including HtM portfolios, will
+be subject to additional supervisory scrutiny as part of the interest rate risk in banking book (IRRBB) limits, covered by
+the Supervisory Outlier Test (SOT) of the European Banking Authority (see a technical standard EBA/RTS/2022/10).
+liquidity from HtM portfolios, whose primary purpose is to keep the securities until maturity or at least
+for the long term.
+   In Section 4, we illustrate the mechanics of the model based on two case studies. One is stylized,
+allowing us to demonstrate, in a controlled environment, how the equilibrium changes with the key
+parameters of the model: the leverage threshold and the price-impact sensitivity. The second example
+demonstrates that the model can be calibrated to the balance sheet data of a real bank, namely SVB,
+whose failure we discussed above.
+   In Section 5, we finally formulate a tractable optimization problem as a way to explain how a prudent
+bank may choose its HtM designation, for a given level of marketable securities, when confronted with
+funding risk from a market price shock. Proposition 5.2 provides a closed-form solution to the opti-
+mization problem and, consequently, with a procedure of how to compute the optimal HtM allocation.
+Thereby, we can address a bank’s ability to hold different amounts of HtM securities without having to
+resort to remarking for reasonable price shocks.
+    This methodology could be of relevance both for risk management practices, in particular internal
+stress tests, and for supervisory analysis through the monitoring of banks’ commensurate use of the
+HtM classification. Although the model is highly stylized, it addresses a pertinent aspect of the HtM
+accounting rules that even forms part of the regulations as discussed above: namely, that banks should
+have not only the positive intent but also the ability to hold HtM securities until maturity. In Section
+5.2, we illustrate how the optimization can be used to detect financial vulnerabilities of banks related to
+their balance sheet structures based on the two case studies, i.e., with a stylized balance sheet structure
+and using calibrations to a time series of SVB’s balance sheet data. The former shows how to check
+whether the level of HtM securities ensures sufficient liquidity to cover assumed shocks to depositors’
+preferences about the sound leverage ratio and shocks to the value of liquidity portfolios. The latter
+example enables us to analyze the build-up of vulnerabilities at the bank in the years ahead of its failure.
+
+
+1.2    Related literature
+Bank runs associated with risky projects and short-term, flighty funding have been studied extensively.
+Nevertheless, even with more stringent liquidity regulations and policy intervention frameworks in place,
+liquidity risk forcefully materializes time and again. Notably, in March 2023, SVB became a textbook
+example of a bank run, revitalising the discussion on bank-run risk (Vo and Le, 2023).
+   In the classical literature, Diamond and Dybvig (1983) first demonstrated that banks with illiquid
+assets can be susceptible to self-fulfilling runs, due to coordination failures, even when fundamentals
+are sound. A significant part of the later literature has been concerned with whether runs, and bank
+failures more generally, emerge from such sunspot phenomena or if they are driven by poor fundamentals
+Goldstein (2013). A key prediction of the global games approach (Morris and Shin, 2003) is that runs
+occur only at low fundamentals, but they can be self-fulfilling nonetheless (when the fundamentals are
+not too low). If depositors have noisy observations of some true fundamental state, then there is a
+threshold value so that the (unique) equilibrium of the coordination game is a run precisely when the
+fundamentals are below this value Goldstein and Pauzner (2005).
+   In this work, we are not looking to model why a run occurs. Instead, one of our model parameters
+is a maximum acceptable threshold for the bank’s leverage ratio, and a run is then initiated if this is
+violated. Our interest lies in devising a tractable framework for computing and analyzing how the bank’s
+balance sheet composition and exposure to fire sales affect the equilibrium outcome of a run.
+   To resolve a run, we formulate a clearing problem that matches withdrawal requests with cash raised
+from asset liquidations until the acceptable threshold is restored, if possible. This clearing point of view,
+based on the bank’s balance sheet, is related to works on clearing and contagion in the systemic risk
+literature Amini et al. (2016); Veraart (2020). However, we stress that we do not consider financial
+networks. In a systemic context, Diamond and Rajan (2005) have established the social inefficiency of
+runs and the consequent potential for contagion, as runs reduce the overall liquidity. To explore this
+further, one could formulate a network version of our model, but we do not pursue this herein.
+    We also stress that our framework incorporates the possibility of fire-sale externalities when a bank is
+forced to liquidate marketable but illiquid assets. Thus, our work is connected to the growing literature
+on fire sales as one of the key shock amplification channels when financial institutions need to raise cash
+by asset sales (Bichuch and Feinstein, 2019; Amini et al., 2025; Detering et al., 2022).
+    A significant part of the paper is concerned with the role of the HtM accounting framework. The
+empirical findings of Granja (2023) and Kim et al. (2023) indicate that neither the intent nor ability to
+hold HtM portfolios to maturity appear to be primary concerns of banks in general. This is based on
+datasets for when banks classify or re-classify their HtM holdings. As far as we are aware, there has
+been no attempt to analyze the reasonableness of HtM holdings within an optimization framework that
+incorporates run risk. While intentions are not verifiable, our framework presents a simple tool to analyze
+and assess what constitutes sound levels of HtM holdings, thereby addressing a given bank’s ability—and
+in turn the credibility of its intent—to hold assets to maturity. This furthermore links to work on the
+interface between accounting (or reporting) rules and financial stability. For example, (Bischof et al.,
+2021) examine how prudential filters and accounting frameworks (like the amortized cost versus fair value
+accounting) feed into banks’ incentives and thus financial stability. In this regard, we also mention the
+discussion of deposit freezes and redemption penalties in relation to bank runs in Altermatt et al. (2022).
+    Finally, we highlight the recent work of Granja et al. (2024) which appeared while we were completing
+this paper. Arguably, their work is the closest to our analysis and general approach. The authors build
+on the bank run model of Jiang et al. (2023b) and propose a maximization problem to study banks’
+designation of HtM assets. We discuss these two works in detail in Section 3.2. Here, we only note
+that they consider all-or-nothing runs related to insolvency, while we focus on characterizing various run
+outcomes, with funding and liquidity risk at the center of our model. In particular, our setup allows us
+to study the impact of fire sales and price-impact sensitivity of liquidated securities. To this end, we
+assume banks would sell outright securities from their portfolios instead of pledging those as collateral at
+the central bank or covering deposit outflows with emergency borrowing, likely at much higher cost, as
+documented by Cipriani et al. (2024) in their empirical work using payments data around SVB collapse.
+In this way, we can measure how banks can withstand funding shocks on a standalone basis.
+
+
+2     Balance sheet construction and model setup
+We begin by specifying the stylized balance sheet of a given bank. The aim is to keep this as simple as
+possible, while allowing for enough granularity to capture key features of the distinctive roles played by
+the AfS and HtM designations as well as insured versus uninsured deposits in relation to bank stability.
+First of all, this will entail two classes of liabilities, i.e., deposits: they can be either insured LI ≥ 0 or
+uninsured LU ≥ 0 with the total liabilities given by L = LI + LU . Uninsured deposits are assumed to be
+flighty and subject to run risk, while insured depositors have no reason to run. However, the model could
+also be parameterized to reflect a different classification of liabilities, for instance, stable and unstable
+funding considered in FINREP reporting, since some of the insured depositors may ‘not want to continue
+to bank with a failing institution’, see Cipriani et al. (2024). In this broader perspective, only the split
+between stable funding (LI ) and runnable funding (LU ) matters for the model dynamics; for simplicity
+of calibration herein, we take the insured and uninsured deposits to represent these terms.
+    Next, we shall assume that the assets of the bank can be one of three types: liquid, illiquid but
+marketable, or illiquid and nonmarketable. In the case of illiquid but marketable assets, these may be
+classified as either available-for-sale or held-to-maturity. Beyond this classification, these illiquid but
+marketable securities are subject to the same market price. In summary, the asset side of the balance
+sheet will consist of the following four distinct classes:
+
+  (i) liquid (cash) assets at mark-to-market value x ≥ 0;
+
+ (ii) available-for-sale (AfS) illiquid assets s ≥ 0 with an initial mark-to-market value of sp for some
+      unit price p > 0;
+
+(iii) held-to-maturity (HtM) illiquid assets h ≥ 0 valued in full (despite being subject to the same
+      market price as the AfS assets); and
+
+ (iv) nonmarketable illiquid assets at book value ℓ ≥ 0.4
+
+With the above notation, the total assets are given by A = x + sp + h + ℓ. The bank’s equity E is then
+the difference between this value and the total liabilities, i.e., E = A − L. These quantities determine
+the a priori composition of the balance sheet before any considerations of a run by depositors.
+
+Remark 2.1. For now, we take the classification of AfS versus HtM as fixed and given. In Section 5,
+we shall address this allocation through an optimization problem.
+
+   Following Banerjee and Feinstein (2021), we assume that the illiquid, but marketable, holdings are
+subject to price impacts if they are sold. The mark-to-market value of these assets is given by the inverse
+demand function f : [0, s + h] → [0, p] for the initial price p > 0. As these liquidations are performed,
+                                                               Rγ
+the bank faces the volume-weighted average price f¯(γ) := 1       f (t)dt, for γ ∈ (0, s + h], with f¯(0) := p.
+                                                                     γ    0
+Note that f¯ is continuous at γ = 0 if f is continuous there. In this way, any unsold AfS assets are valued
+at the price determined by f , any sold AfS assets are valued at the price determined by f¯, and any HtM
+assets are (initially) valued at a fixed price of 1. On the other hand, we will assume that the market
+value of the liquid assets (x) and the book value of the nonmarketable assets (ℓ) remain fixed throughout
+this study.
+
+          A Priori Balance Sheet                                               Realized Balance Sheet
+          Assets         Liabilities                                           Assets         Liabilities
+          Liquid x                                                              Liquid
+                                                                              x + γ f¯(γ)
+                              Insured Deposits                                                   Insured Deposits
+     Available for Sale              LI                                                                 LI
+                                                                         Available for Sale
+            sp                                                             (s − γ)f (γ)
+
+                                                                                               Uninsured Deposits
+                             Uninsured Deposits
+                                                                         Held to Maturity           Withdrawals
+     Held to Maturity               LU
+                                                                                 h                      w
+             h
+
+      Nonmarketable                                                       Nonmarketable                 Equity
+                                    Equity
+           ℓ                                                                   ℓ
+
+
+Figure 1: Stylized balance sheet before and after a run given by an amount w of deposit withdrawals.
+In this case, a quantity γ of AfS assets had to be sold, while the HtM assets were left untouched.
+
+   The initial composition of the balance sheet and an example of the outcome after a run are illustrated
+in Figure 1. A depositor run is resolved as follows. Based on the observed balance sheet, the uninsured
+  4 Nonmarketable illiquid assets include also the franchise value of the bank. See also Section 3.1.
+depositors will withdraw funds depending on whether or not the leverage ratio, given by assets over
+equity, is in line with some maximum acceptable threshold. If violated, withdrawals take place until the
+realized leverage ratio is back in line with the threshold. We denote by w ∈ [0, LU ] the total withdrawals
+that result from this and we let γ denote the corresponding quantity sold of the marketable assets.
+   To be precise, the uninsured investors have a maximum leverage ratio λmax > 1 that they are willing
+to accept. If the actual leverage ratio is above this value, a run is initiated. The resulting equilibrium
+outcome (w∗ , γ ∗ ) is one such that the withdrawal requests w∗ bring the actual (or realized) leverage ratio
+λ = λ(w∗ , γ ∗ ) back in line with λmax given the new mark-to-market values implied by the quantity γ ∗
+sold to cover withdrawals. Here the actual leverage ratio λ = λ(w, γ) is defined as the ratio of assets
+over equity when accounting for withdrawals and selling as well as the corresponding losses that must
+be recognized on the balance sheet. This means that, for their decision to withdraw or not, depositors
+look at the realized mark-to-market values of all marketable assets (in determining the leverage ratio),
+while factoring in that HtM assets need only be counted at market values if withdrawals are large enough
+that part or all of them will need to be sold. In the case that HtM assets are remarked to be sold, we
+impose a dead-weight loss, proportional to the size of the assets, on the bank. Naturally, our model is
+highly stylized in that the resulting equilibrium is solved for in a single step, but one should have in mind
+continuously occurring withdrawals up until the equilibrium is reached. Finally, we recall that insured
+depositors are assumed to leave their funds at the bank even in a stress scenario—in particular, a bank
+run—due to the guarantee of recovery in case of a failure.
+   Even though we focus on how a bank run is resolved and we do not endogenize the signals for a
+bank run to start, we provide a motivation for how it can get in motion. Once the bank’s fundamentals,
+simplistically measured by leverage ratio, are perceived to indicate material deterioration of this bank’s
+financial soundness, impatient uninsured depositors would start withdrawing. They would observe the
+bank’s ability to raise cash and how the financial indicators would evolve, esp., to assess the bank’s loss
+absorption capacity on a going concern. They could stop the run if the depositors do not overreact and
+bank’s solvency conditions meet their risk tolerance, in which case it could be a partial run.
+   We use the leverage ratio as the decision variable for depositors, since it allows for a tractable
+analysis and since it is one of the key financial indicators to determine bank stability, allowing investors
+and depositors to track changes in solvency risk, esp. useful in case of uncertainty of asset valuation
+(Dermine, 2015).5 In particular, it has been used as an important variable in seminal bank run models
+(Gertler and Kiyotaki, 2015). Furthermore, the leverage ratio is one of two key solvency indicators that
+is regulated by capital standards, most importantly by Basel III regulation introduced after the Global
+Financial Crisis. Banks should keep it above the regulatory minimum and typically retain a voluntary
+buffer, so as to minimize the risk that the leverage ratio falls below requirements.6 Naturally, investors
+could also look at other indicators, related to the funding and liquidity position of the banks, however,
+those are more difficult to track, as they are reported with a considerable lag, and the investors may
+want to react to more representative signals coming from the solvency angle. In this regard, see also
+Remark 2.2 below. Moreover, we want to keep the withdrawal decisions anchored in our stylized balance
+sheet description of the bank. For these reasons, we focus on the leverage ratio as the sole signal tracked
+by depositors.
+
+Remark 2.2. While bank runs are typically associated with liquidity issues, we take the view of Michael
+S. Barr, Federal Reserve Board Vice Chair for Supervision, that ‘while the proximate cause of SVB’s
+failure was a liquidity run, the underlying issue was concern about its solvency.’7 In this way, solvency
+concerns of uninsured depositors can manifest as liquidity problems for the bank. In our model, the
+  5 It is one of several key financial stress indicators (Duca and Peltonen, 2013).
+  6 See https://www.bis.org/basel_framework/standard/LEV.htm
+  7 See page 2 of https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf
+maximum acceptable leverage ratio may be viewed as the threshold for when worries about solvency kick
+in. As documented by Fascione et al. (2024), though there are many drivers of depositors’ decisions to
+move their deposits, depositor outlook on solvency is one of the key concerns.
+   Whilst our model is static, it can eventually be applied for bank balance sheets at multiple points in
+time. Thus, it is worth mentioning that the acceptable maximum leverage ratio λmax could in principle
+be changing in time: it may be a function of changing macro-financial environments or changing risk
+tolerances of the depositors. For example, risk aversion might have changed in 2020 due to wealth effects
+(or expected wealth effects) implied by COVID-19 crisis (see drivers of risk aversion studied by Guiso
+et al. (2018)), while in 2021-2022 it might have been more stable given no new shocks with magnitudes
+comparable to the pandemic. One could then think of sudden drops in λmax as the reason for a run,
+spurred by changing depositor sentiments, but we shall not pursue such an angle here. Rather, we
+will view λmax as a given, albeit unobservable, characteristic of depositors that remains fixed as the
+balance sheet evolves over some period of time of interest. Thereby, changes in run risk are explained by
+observable changes to the bank’s balance sheet composition for given characteristics of the depositors.
+In particular, when we perform quarterly simulations based on a time series of SVB’s balance sheet data
+in Section 4, we assume that λmax stays constant throughout. That way, we can study vulnerabilities of
+SVB exclusively stemming from its evolving balance sheet structure. Naturally, this will involve inferring
+plausible levels for λmax , and we will consider a range of such values for some of the simulations. In
+Section 5.2, we also illustrate how to apply the model outcomes in relative terms comparing vulnerabilities
+across banks which require considering different potential levels of acceptable leverage ratios.
+Assumption 2.3. The inverse demand function f : [0, s + h] → (0, p] is non-increasing with initial price
+f (0) = p, where p ∈ (0, 1].
+Assumption 2.4. We assume LU > 0 as no withdrawals would occur otherwise.
+   For modeling purposes, we stress that the quantities LI , LU , and L remain fixed, as they capture the
+given liabilities of the initial balance sheet, before a run. The uninsured liabilities after withdrawals are
+then given by LU − w. Since nothing is withdrawn from the insured liabilities LI , the total liabilities
+thus become L − w. Writing A = A(w, γ) for the total assets (with recognized losses) as a function of
+the withdrawals w and the quantity of marketable securities sold γ, we can express the actual (realized)
+leverage ratio λ = λ(w, γ) as
+                                               A        A(w, γ)
+                                          λ=     =                   ,                                   (1)
+                                               E   A(w, γ) − (L − w)
+where
+            A(w, γ) = x + γ f¯(γ) + ([s − γ]f (γ) + h)I{γ≤s} + [s + αh − γ]f (γ)I{γ>s} + ℓ − w,
+
+for the given values of x, s, h, and ℓ and where α ∈ (0, 1] provides a cost to remarking, i.e., (1 − α)h are
+dead-weight losses from the act of converting from HtM to AfS.
+   If the withdrawal requests are larger than the bank’s liquid holdings, then it will need to raise cash
+by selling its illiquid, but marketable, asset holdings. Specifically, the bank must sell γ ∈ [0, s + αh] so
+that x + γ f¯(γ) ≥ w, if possible.8 Based on the given balance sheet, if γ ≤ s then we assume that all
+liquidated assets were AfS assets. On the other hand, if γ > s then the bank liquidates all AfS assets
+and must be liquidating HtM assets as well. Formally, if any HtM assets are to be liquidated, then
+that entire block of assets is immediately recognized as AfS and marked accordingly with the associated
+dead-weight losses applied. Summarizing these two cases:
+  (i) if γ ≤ s then the bank holds x + γ f¯(γ) in liquid assets, (s − γ)f (γ) in AfS assets, and h in HtM
+      assets;
+  8 We impose a no short selling constraint so that γ ≤ s + αh throughout.
+ (ii) if γ > s then the bank holds x + γ f¯(γ) in liquid assets, (s + αh − γ)f (γ) in AfS assets, and 0 HtM
+      assets.
+
+   However, in satisfying the withdrawals, the bank may fail due to having insufficient liquidity or
+insufficient equity. We call these cases illiquidity and insolvency respectively.
+
+  (i) Illiquidity: The bank cannot meet withdrawals: w ≥ x + [s + αh]f¯(s + αh) or, equivalently,
+      γ = s + αh.
+
+ (ii) Insolvency: The bank has negative equity:
+
+                       x + γ f¯(γ) + ([s − γ]f (γ) + h)I{γ≤s} + [s + αh − γ]f (γ)I{γ>s} + ℓ ≤ L.
+
+
+Remark 2.5. If there are no price impacts on the illiquid asset, i.e., f ≡ p, then insolvency can only
+occur at the moment that the HtM assets are re-marked as AfS assets.
+
+   For our analysis, we shall need a final assumption on the behavior of the realized balance sheet.
+Recall that λmax > 1. As a function of the quantity sold, we require that the rate of increase in the
+                                                                            λmax = 1 − λmax > 0, than the
+realized value of the (total) assets sold is always larger, by a factor of λmax −1      1
+
+corresponding rate of decrease in the market value of the remaining unsold assets. More precisely, we
+impose the following technical assumption on the inverse demand function f .
+
+Assumption 2.6. For the remainder of this work, we will assume that the mapping γ ∈ [0, s + αh] 7→
+γ f¯(γ) + (1 − 1 )(s + αh − γ)f (γ) is strictly increasing.
+                λmax
+
+Lemma 2.7. Suppose the inverse demand function f is differentiable on (0, s + αh). Then Assump-
+tion 2.6 holds provided the differential inequality
+
+                                         f (γ) > (1 − λmax )(s + αh − γ)f ′ (γ)
+
+is satisfied, for all γ ∈ [0, s + αh].
+
+Proof. It suffices to check that γ 7→ γ f¯(γ) + (1 − λmax
+                                                      1
+                                                          )(s + αh − γ)f (γ) has a strictly positive derivative
+                                           ¯
+on (0, s + αh). Using the definition of f , differentiating, and reorganizing the terms, we see that this is
+equivalent to the stated differential equality.
+
+Remark 2.8. Under Assumption 2.6, we get that γ 7→ γ f¯(γ)+(1− λmax
+                                                                1
+                                                                    )(s̄−γ)f (γ) is strictly increasing
+on [0, s̄], for any s̄ ∈ (0, s + αh]. In particular, this holds for s̄ ∈ {s, s + αh} which we shall make use of in
+Section 3. At the same time, we stress that the map γ 7→ γ f¯(γ) + (s̄ − γ)f (γ) is instead non-increasing
+on [0, s̄], for any s̄ ∈ (0, s + αh], as one can readily verify by, e.g., arguing as in Lemma 2.7.
+
+   We conclude this section by highlighting two common examples of inverse demand functions and
+outlining the parameter choices for which our assumptions are satisfied.
+
+Example 2.9. Take f (γ) := p(1 − bγ) as in, e.g., Greenwood et al. (2015). Then f¯(γ) = p(1 − 2b γ).
+Naturally, b ≤ 1/(s + αh) and hence Assumptions 2.3 is satisfied. By Lemma 2.7, Assumption 2.6 holds
+if and only if either b < 1/(s + αh) for λmax ∈ (1, 2) or b < 1/[(λmax − 1)(s + αh)] for λmax ≥ 2.
+
+Example 2.10. Take f (γ) = p exp(−bγ) as in, e.g., Cifuentes et al. (2005). Then f¯(γ) = p(1−exp(−bγ))
+                                                                                              bγ
+for γ > 0 and f¯(0) = p. Naturally, b ≥ 0, so Assumption 2.3 holds. By Lemma 2.7, Assumption 2.6
+holds if and only if b < 1/[(λmax − 1)(s + αh)].
+3     The clearing problem for a depositor run
+In the previous section, we laid out the granularity of the balance sheet and introduced the mechanisms
+behind our bank run model. The goal of the present section is to first (i) formalize this as a precise
+clearing problem, then (ii) establish the existence of equilibrium solutions to this clearing problem, and
+finally (iii) provide a tractable algorithm for computing the equilibrium values. Throughout, we are
+working with the notation and under assumptions presented in Section 2.
+    Our model for a (potential) bank run may be expressed as the solution to a clearing problem that
+is jointly in the equilibrium amount of withdrawals w∗ and the equilibrium quantity sold γ ∗ out of
+the marketable securities. This may be formalized as the search for fixed points of the mapping Φ :
+[0, LU ] × [0, s + αh] → [0, LU ] × [0, s + αh] defined by Φ = (Φw , Φγ ), where
+                                  h
+                 Φw (γ ∗ ) = LU ∧ λmax L − (λmax − 1)(x + γ ∗ f¯(γ ∗ ) + ([s − γ]f (γ) + h)I{γ≤s}               (2)
+                                                             i+
+                              + [s + αh − γ]f (γ)I{γ>s} + ℓ)
+                                           (w∗ − x)+
+             Φγ (w∗ , γ ∗ ) = [s + αh] ∧              .                                                         (3)
+                                             f¯(γ ∗ )
+
+For a given quantity sold, (2) returns the withdrawals required for the depositors to enforce their max-
+imum acceptable leverage ratio. Given also the withdrawals, (3) then ensures that the proceeds from
+the quantity sold match the withdrawal requests. A pair (w∗ , γ ∗ ) ∈ [0, LU ] × [0, s + αh] is therefore a
+clearing solution if and only if it is a fixed point of Φ, meaning that we have
+
+                                (w∗ , γ ∗ ) = Φ(w∗ , γ ∗ ) = (Φw (γ ∗ ) , Φγ (w∗ , γ ∗ )),                      (4)
+
+provided also that the bank is solvent in this case, i.e., provided
+
+                 x + γ ∗ f¯(γ ∗ ) + ([s − γ]f (γ) + h)I{γ≤s} + [s + αh − γ]f (γ)I{γ>s} + ℓ > L.                 (5)
+
+    If (w∗ , γ ∗ ) satisfies (4), but violates (5), then the bank is insolvent. In that case, the values (w∗ , γ ∗ )
+correspond to the run having occurred and the bank only subsequently being declared insolvent. This
+is arguably more in line with the timeline of events in an actual run, but one can of course also look for
+the amount of liquidations γ that first induces technical insolvency by violating (5) during the run.
+   For clearing solutions corresponding to a run (i.e., w∗ > x) without causing illiquidity (i.e., γ ∗ <
+s + αh), we have w∗ = x + γ ∗ f¯(γ ∗ ) with all withdrawals being met, solvency issues aside. On the other
+hand, illiquidity corresponds to clearing solutions with a quantity sold γ ∗ = s + αh and withdrawals
+w∗ ≥ x + (s + αh)f¯(s + αh). When a bank is left illiquid, the value of w∗ reflects the withdrawal requests
+and not the actualized withdrawals, as the bank would generally not be able to cover all requests.
+
+Proposition 3.1 (Minimal and maximal clearing solutions). Consider the partial order of component-
+wise inequality. Then, there exist minimal and maximal clearing solutions (w↓ , γ ↓ ) ≤ (w↑ , γ ↑ ).
+
+    Throughout, we work with the minimal solution, as this is the best case for the bank and represents
+the solution that a run would most naturally arrive at, without unnecessarily pessimistic views on what
+an outcome might look like. The next result provides an easy-to-use algorithm (Algorithm 1) for finding
+the minimal clearing solution. When the algorithm terminates, one must additionally confirm whether
+or nor the candidate clearing solution leaves the bank solvent.
+
+Proposition 3.2 (Step-by-step algorithm). The minimal clearing solution (w↓ , γ ↓ ) may be obtained
+by proceeding stepwise through Algorithm 1 until a conditional statement is true. If the resulting pair
+(w↓ , γ ↓ ) satisfies (5), then the bank is solvent. If instead (5) is violated, and the algorithm terminated
+before Step 4, then the bank is liquid but insolvent. If (5) is violated and the algorithm terminated in
+Step 4, then the bank is both illiquid and insolvent.
+
+   The reasoning behind this result is as follows. We can consider fictitious runs in which we assume
+there is either (1) no selling of AfS assets, (2) some selling of AfS assets, but no HtM assets are sold, (3)
+HtM assets are sold, but enough to satisfy withdrawals, or (4) all HtM assets are sold and the bank is left
+illiquid. These are precisely the four steps of Algorithm 1 with the proof of Proposition 3.2 providing the
+given characterizations. Now, we know from Proposition 3.1 that there is a minimal clearing solution.
+Therefore, as the steps we have outlined are in increasing severity, the first one to yield a clearing solution
+must be the minimal such solution.
+
+Algorithm 1 Clearing Algorithm
+ 1: No sales
+       If LU ≤ x or λmax L − (λmax − 1)(x + sp + h + ℓ) ≤ x, then γ = 0 and w = LU ∧ [λmax L − (λmax −
+    1)(x + sp + h + ℓ)]+ .
+ 2: Run without HtM re-marking
+       (i) Partial withdrawals: if
+                                1
+                  L − x − (1 − λmax                   1
+                                    )(h + ℓ) ∈ [(1 − λmax )sp, sf¯(s)], and
+                                                   ∗¯ ∗
+                  LU ≥ λmax L − (λmax − 1)(x + γ f (γ ) + (s − γ ∗ )f (γ ∗ ) + h + ℓ),       for
+                   ∗¯   ∗                      ∗     ∗
+                                    1                                       1
+                  γ f (γ ) + (1 − λmax )(s − γ )f (γ ) = L − x − (1 − λmax )(h + ℓ),        γ ∗ ∈ [0, s],
+
+        then γ = γ ∗ and w = x + γ ∗ f¯(γ ∗ ) ∈ (x, LU ).
+       (ii) Full withdrawals: if LU ∈ (x, x+sf¯(s)] and LI ≥ (1− λmax
+                                                                  1
+                                                                      )[(s−γ ∗ )f (γ ∗ )+h+ℓ] for γ ∗ ∈ [0, s]
+              ∗¯ ∗
+    solving γ f (γ ) = LU − x, then γ = γ and w = LU .
+                                              ∗
+
+ 3: Run with HtM re-marking
+       (i) Partial withdrawals: if
+                           1
+             L − x − (1 − λmax )ℓ ∈ [sf¯(s) + (1 − λmax
+                                                     1
+                                                        )αhf (s), (s + αh)f¯(s + αh)], and
+             LU ≥ λmax L − (λmax − 1)(x + γ ∗ f¯(γ ∗ ) + (s + αh − γ ∗ )f (γ ∗ ) + ℓ), for
+             γ ∗ f¯(γ ∗ ) + (1 − λmax
+                                  1
+                                      )(s + αh − γ ∗ )f (γ ∗ ) = L − x − (1 − λmax
+                                                                               1
+                                                                                   )ℓ,   γ ∗ ∈ [s, s + αh],
+
+        then γ = γ ∗ and w = x + γ ∗ f¯(γ ∗ ) ∈ (x, LU ).
+       (ii) Full withdrawals: if LU ∈ (x, x+(s+αh)f¯(s+αh)] and LI ≥ (1− λmax
+                                                                           1
+                                                                              )[(s+αh−γ ∗ )f (γ ∗ )+ℓ]
+                                  ∗¯ ∗
+    for γ ∈ [s, s + αh] solving γ f (γ ) = LU − x, then γ = γ and w = LU .
+          ∗                                                  ∗
+
+ 4: Illiquidity
+       (i) Partial withdrawals: if
+    λmax L − (λmax − 1)(x + (s + αh)f¯(s + αh) + ℓ) < LU and L ≥ x + (s + αh)f¯(s + αh) + (1 − λmax
+                                                                                                1
+                                                                                                    )ℓ,
+    then γ = s + αh and w = λmax L − (λmax − 1)(x + (s + αh)f¯(s + αh) + ℓ) ∈ (x, LU ).
+      (ii) Full withdrawals: if
+          λmax L − (λmax − 1)(x + (s + αh)f¯(s + αh) + ℓ) ≥ LU and LU − x ≥ (s + αh)f¯(s + αh)
+    then γ = s + αh and w = LU .
+
+
+   Intuitively, Algorithm 1 describes the different ‘shades of liquidity’ of a bank facing funding shocks
+while locked in with a given balance sheet of HtM securities, and it provides a simple step-by-step way to
+compute the equilibrium of deposit withdrawals and liquidation of securities. The shades refer to the four
+steps: from the most sound balance sheet to the weakest one that threatens with a default on illiquidity
+grounds. The first step is a ‘no sale’ liquidity zone. It means that any deposit withdrawal shock can
+be covered with cash holdings. In the formulas of the proposition, we rewrite the constraints to have a
+leverage ratio more straightforwardly comparable with the maximum acceptable level. In this way, we
+can see that the more cash x is held, the larger the distance to the maximum acceptable leverage. In the
+second step, withdrawals are at the maximum level of LU , provided that LU exceeds cash x and that the
+insured deposits surpass the AfS portfolio that can be cashed in together with the HtM portfolio and the
+other assets ℓ. Subcases (i) and (ii) differ only in whether the withdrawals hit their maximum possible
+level LU . In step 3, the bank must enter HtM, which triggers a remarking of the entire HtM portfolio.
+Finally, the last step 4 means that the bank has entered an illiquid situation, with insufficient resources
+to cover funding withdrawals. In all steps, the key driving forces are the maximum acceptable leverage,
+the hit from HtM remarking, and the price impact function that would determine how much cash would
+eventually be raised from the liquidated assets.
+
+Remark 3.3. Though Algorithm 1 presents a sequential procedure to compute the minimal clearing
+solution (w↓ , γ ↓ ), the logic therein can be used to find all feasible clearing solutions (w∗ , γ ∗ ). Specifically,
+rather than sequentially searching for a fixed point, every case within Algorithm 1 is independently
+checked, i.e., the relevant condition is satisfied and that case admits the relevant clearing solution or the
+condition fails and no solution exists in that case. In particular, by running Algorithm 1 backwards, the
+maximal clearing solution (w↑ , γ ↑ ) can be found via an analogous proof to that of Proposition 3.2.
+
+   The above results are concerned with positive initial equity E(0, 0) > 0. If, instead, a bank starts
+with non-positive equity E(0, 0) ≤ 0, then it is understood that a run is initiated (any positive maximum
+acceptable leverage ratio is violated), and one readily sees that the outcome is a full run, i.e., the
+withdrawal requests are w∗ = LU . Indeed, E(0, 0) ≤ 0 implies λmax L − (λmax − 1)A(0, γ ∗ ) ≥ L, so we
+have withdrawal requests Φw (γ ∗ ) = LU for any quantity sold γ ∗ ≥ 0 in equation(2).
+
+
+3.1     Franchise value
+In addition to our model above, it can be relevant to consider a positive franchise value on the bank’s
+balance sheet, due to market power in the deposit market Neumark and Sharpe (1992); Drechsler et al.
+(2017). Franchise value is generally understood as the expected present value of future profits from the
+ongoing deposit business, or some similar quantity. For our main analysis, we focus on the conservative
+case where this is zero, but here we show how a positive value can be incorporated.
+   Since franchise value cannot be liquidated (or used to raise cash) in a run, we can include it in the
+nonmarketable category of our balance sheet. Net of costs, we let it be given by a value δ > 0 per unit
+deposit. Consequently, the assets with franchise value become Aδ (w, γ) := A(w, γ) + δ(L − w), where
+A(w, γ) is the δ = 0 baseline considered above. The equity is E δ (w, γ) = Aδ (w, γ)−(L−w). Importantly,
+the total franchise value decreases with withdrawals and cannot be used as liquidity.
+   We assume E δ (0, 0) > 0 (otherwise, there is always a full run). As in (1), the realized leverage
+ratio is then defined by λδ (w, γ) = Aδ (w, γ)/E δ (w, γ), and a run is initiated if λδ (0, 0) > λmax . We set
+κ := (λmax − 1)δ, where we recall that λmax > 1.
+   When the franchise value is large relative to λmax , we observe the following.
+
+Proposition 3.4 (Large franchise value). Let κ ≥ 1. If the bank is solvent even in the absence of its
+franchise value (i.e., E(0, 0) ≥ 0), then we must have λδ (0, 0) ≤ λmax , so there is never a run. If the
+bank is insolvent without its franchise value (i.e., E(0, 0) < 0), then it is possible to have λδ (0, 0) > λmax
+and, in that case, the run is necessarily a full run (i.e., w∗ = LU ).
+
+   If the franchise value is smaller, we can have partial runs, which are characterized as in Algorithm 1.
+Proposition 3.5 (Small franchise value). Let κ < 1. If E(0, 0) > 0, a run initiated by λδ (0, 0) > λmax
+is resolved as follows. Set λ̂max := λmax
+                                      1−κ
+                                          −κ
+                                             and suppose Assumption 2.6 holds with the more lenient
+threshold λ̂max ≥ λmax in place of λmax . Then, the clearing solutions are given by Proposition 3.1 with
+λ̂max in place of λmax , and Algorithm 1 applies with this substitution and the adjusted solvency condition
+A(0, γ ∗ ) + δ(L − w∗ ) > L. If E(0, 0) ≤ 0, there is a full run on the bank (i.e., w∗ = LU ).
+
+    In the final Sections 4 and 5, we shall work with the conservative case of zero franchise value, relying
+on Algorithm 1. A positive δ can be incorporated by using the two above propositions.
+
+
+3.2     Related recent work on bank runs
+Several recent works have revisited the theory of bank runs in the wake of SVB’s collapse (Jiang et al.
+(2023b); Drechsler et al. (2023); Granja et al. (2024)). However, these works are concerned with self-
+fulfilling solvency runs connected purely to a positive franchise value. Our analysis is not tied to franchise
+value and we focus on how a given run is resolved, i.e., what step of Algorithm 1 it terminates at, which
+involves the study of partial runs and liquidity concerns. To highlight the overall similarities and clarify
+where our approach differs, we briefly discuss the model of Jiang et al. (2023b) (closely related to Drechsler
+et al. (2023)) and then the model based on it in Granja et al. (2024).
+    In Jiang et al. (2023b), a monopoly bank has assets with book value 1, of which c is cash, and 1 − c
+are held in perpetuities with a unit value p := rrf0 . In our terminology, the value of liquid assets is x = c
+and the value of AfS assets is sp = (1 − c)p. The bank has liabilities L ≤ 1, split into insured and
+                                                                                                               rf −µ(rf )
+uninsured deposits, LI and LU . Each unit deposit comes with a franchise value of δ :=                             rf     > 0,
+where µ(rf ) < rf is a lower rate paid to depositors, due to the bank’s market power. A fraction π of
+the uninsured depositors are ‘awake’, and the premise of model is the following: if the bank’s equity
+would be negative after a full withdrawal of πLU , i.e., if c + (1 − c)p + (L − πLU )δ < L, then all awake
+depositors run, and the bank is left insolvent (there are no withdrawals otherwise).
+    The above is equivalent to there being a run precisely if the leverage ratio λδ (0, 0) exceeds a given
+                        δ
+threshold λ̄max := AπL(0,0)
+                       Uδ
+                            , and, by definition, all awake depositors withdraw in that case. There is never
+a run if δ = 0, corresponding to λ̄max = ∞. In our framework, there can still be runs with δ = 0, since
+we treat the threshold λmax as a free variable to model depositors’ tolerance (note that the above model
+also has a free variable, π, but with a different meaning). Moreover, we model how withdrawals erode
+the asset side through fire sale costs if AfS assets are sold as well as the additional costs and impact of
+remarking if the bank must tap into its HtM assets. The distinction between AfS and HtM assets in
+relation to run risk is also considered by Granja et al. (2024). However, rather than incorporating this
+within a model for the resolution of a run, as we do here, they study how an optimizing bank may use
+the HtM designation and a hedging instrument to deal with a capital requirement and the threat of a
+full insolvency run which is due to occur with a given probability.
+    In Granja et al. (2024), the run itself is modelled as in Jiang et al. (2023b) with all depositors
+awake (LU = L, π = 1) and the entire unit asset invested in the perpetuity (c = 0). Let p denote the
+price in a bad state where the bank’s equity without franchise, E = p − L, is assumed negative, while
+E δ = p − L + δL is positive (in the good state E > 0, so nothing happens). The bad state occurs
+with probability p, and, given this, the corresponding self-fulfilling run by all depositors occurs with
+probability ε. Now, the bank can designate a fraction h of its assets as HtM to help pass a regulatory
+constraint Ereg := h + (1 − h)p − L ≥ ē, where ē is given. Moreover, at a given mark-up τ > 1, it can
+hedge away the run by paying τ (L − p)p to receive L − p in the bad state (and nothing in the good state):
+equity without franchise would then be non-negative, so the self-fulfilling run on franchise is ruled out.9
+   9 Here it is implicitly assumed that the bank can pay for the hedge, e.g., by raising outside funds (despite the run threat),
+
+in a way that does not change the model mechanics.
+With ē := 1 − L and θ small enough10 , the highest expected payoff for the above inputs is obtained by (i)
+doing nothing if E δ < e1 , (ii) designating h = 1 if e1 ≤ E δ ≤ e2 , or (iii) doing the hedge and designating
+                                                                                                           ∗
+                                                                                       (1−h )θ
+      1−p if E > e2 , where the thresholds e1 ≤ e2 are e1 = (1−ε)p and e2 = ε (L − p −
+                                                               θ            τ
+h∗ := 1−L     δ
+                                                                                         τp    ).
+    These three cases are the central conclusion of the model in Granja et al. (2024). Note that everything
+is determined by how large the (bad-state) equity E δ is relative to the model parameters. In the first
+case, the bank accepts to fail with probability p due to the regulatory requirement. In the second case, it
+passes the requirement, but fails in the event of the run, occuring with probability pε. In the third case,
+it sidesteps the run. In practice, the bank may not be able to rule out an impending run as in case (iii),
+and it should not designate HtM in the way of case (ii) if the probability of the run is non-negligible. In
+Section 5, we formulate a different optimization problem to study, for a given λmax , how much a bank
+can designate as HtM if it is to avoid remarking this after a shock to p, noting that the shock increases
+the leverage ratio and hence can spark a run in our framework. Since the HtM amount is part of our
+run mechanics, the bank’s choice affects the nature of the run it is optimizing against.
+
+
+4     Illustration of the model mechanics
+We start with a stylized example of how the model works. The outcomes of some representative simu-
+lations are depicted in Figure 2. For simplicity, herein we ignore any dead-weight losses from remarking
+HtM assets (α = 1).
+    There are four groups of stacked bars, each representing the assets and liabilities of the bank under a
+specific scenario. We assume that x = 5, s = h = l = 10, LU = 22 and LI = 5, implying leverage of 4.375.
+The price impact function is linear with b = 0.01. The first group of stacked bars refers to the optimal
+structure of the bank with high enough λmax = 4.5, that implies no run-off of the uninsured funding.
+For λmax = 3.5, i.e., with depositors considering a lower leverage as an acceptable level for the bank
+to be financially sound, depositors withdraw a fraction of funding that can be covered by cash (x) and
+about 1/4 of the available for sale assets. This will have a very limited impact on capital. However, in
+case depositors consider 2.5 as an acceptable leverage, a withdrawal of deposits would need to be covered
+also by a 30% of the HtM portfolio. This would imply a remarking of the whole HtM with an additional
+impact on capital. As the last group of bars shows, the equilibrium withdrawal and, consequently, the
+devaluation of the HtM with capital impact, depends on the price impact function, which is steeper in
+this case (f (γ) = 1 − 0.015γ).
+                          (1−ε)pτ (L−p)
+  10 Specifically, θ ≤ θ ∗ :=
+                              1−(1−ε)h∗
+                                        . We note that θ∗ is smaller than the bound in Granja et al. (2024), where there
+appears to be a minor discrepancy in the derivation.
+                                                                                 l
+                      35                                                         h
+                                                                                 sp
+                      30                                                         x
+                                                                                 Equity
+                      25                                                         LU
+                                                                                 LI
+                      20
+
+
+                      15
+
+
+                      10
+
+
+                       5
+
+
+                       0
+                             λmax = 4.5     λmax = 3.5    λmax = 2.5     λmax = 2.5
+                              b = 0.01       b = 0.01      b = 0.01       b = 0.015
+
+Figure 2: The figure shows the mechanics of the model based on a stylized bank balance sheet and
+different scenarios of λmax and price impact sensitivity b.
+
+
+   Notably, the model can be calibrated using publicly available data to get realistic insights on banks’
+balance sheet vulnerabilities. To demonstrate how calibration can be implemented and how to draw
+conclusions about the banking system, we look at the case of Silicon Valley Bank (SVB) that experienced
+detrimental bank-run in March 2023.
+   The key trigger of the run was related to the unrealized losses in the securities portfolio of SVB. The
+losses — related to changes in marked-to-market value of debt securities — were excluded from SVB’s
+capital but economically weighed on SVB’s viability. Piles of unrealized losses may cross a tipping point
+whereby market participants change perception and expect HtM asset selling might be looming and
+amplify financial distress. To reflect on that, we assume that unrealized losses are deducted from capital
+and increase the leverage ratio.
+   The evolution of some key categories of SVB’s balance sheet are shown in Table 1, based on the
+financial reports of the bank and the FRB report dissecting SVB case FRB (2023). Between Q1 2020
+and Q1 2022, i.e., one year before the collapse, total deposits grew more than threefold, from $56 billion
+to $181 billion. Only a small fraction of the funding base was insured deposits ($9 billion out of the $181
+billion in Q1 2022). The absorbed funding was mostly invested into HtM securities (increase from $10
+billion to $101 billion). When expectations about interest rate increases built, and eventually interest
+rates started to rapidly raise, the market value of the securities was gradually declining. However, thanks
+to the accounting treatment regarding how their value would be reflected in the financial results, this
+was only reflected in a build-up of the unrealized losses (increase from a gain of $0.8 billion to a loss of
+$15 billion in Q2 2022)
+   We ran our framework for the 12 snapshots of SVB prior to its meltdown in 2023. Notably, for
+the price impact function, we assume f (γ) = 1 − 0.0005γ as a baseline case which means that $10
+billion of sold securities would have 50 bp impact on their market prices. However, since it is an ad-hoc
+calibration, we present the outcomes of simulations for a range of admissible values between 0.0001 and
+0.002. Moreover, λmax is set to 7.5. Figure 3 shows that already at the the beginning of 2022 financial
+conditions of SVB became conducive to bankruptcy. In Q1, SVB would stay solvent but may already be
+considered illiquid and as of the subsequent periods, assuming a higher sensitivity of asset values in fire
+sales, the bank could be considered both illiquid and insolvent. The outcomes of the simulations indicate
+that, given the mounting unrealized losses, the financial conditions of SVB would deteriorate sharply.
+            In USD billion                                                                                                                                                                                 Ratio
+            Total deposits   Other funding             Insured deposits                 Capital          Total assets           Cash       AfS        HtM        Unrealised            Unrealised     Tier 1 lev. ratio   Lev.    ratio
+                                                                                                                                                                 Gains/Losses          Gains/Losses                       implied by
+                                                                                                                                                                 (HtM)                 (AfS)                              Unrealised
+                                                                                                                                                                                                                          Gains/Losses
+2020   q1        56               8.9                               5                       10.1                 75               8        20         10         0.8                   1.6                  7.4           6.0
+       q2        70               7.9                               5                       12.1                 90              10        25         10         0.8                   1.6                  7.4           6.2
+       q3        80               6.5                               5                       13.5                100              12        28         12         0.8                   1.6                  7.4           6.3
+       q4        95               8.8                               5                       16.2                120              13        35         15         0.8                   1.6                  7.4           6.5
+2021   q1        110             11.7                               5                       18.3                140              16        30          40        0.0                   0.0                  7.6           7.6
+       q2        130             18.3                               6                       21.7                170              18        25          60        0.0                   0.0                  7.8           7.8
+       q3        152             10.0                               7                       23.0                185              21        25          80        -0.5                  0.0                  8.0           8.2
+       q4        172             16.9                               8                       26.1                215              23        27         103        -1.0                  0.0                  8.2           8.6
+2022   q1        181             17.3                               9                       26.7                225              22        27         101        -7.5                  -1.5                 8.4           12.7
+       q2        170             20.0                              10                       25.0                215              20        27         98         -11.5                 -2.0                 8.6           18.7
+       q3        162             28.5                              10                       24.5                215              19        27         95         -16                   -3.0                 8.8           39.2
+       q4        160             31.0                              10                       24.0                215              17        27         93         -15                   -3.0                 9.0           35.9
+
+
+Table 1: Balance sheet evolution of the SVB
+Note: Numbers shown starting from the beginning of 2020 when the dynamics of assets and liabilities
+started to materially change. Unrealised Gains/Losses on neither HtM nor AfS portfolios are included
+into CET1, with the treatment of the AfS part following SVB’s choice allowed by FED’s enhanced
+prudential regulatory (EPR) framework; “Lev. ratio implied by Unrealized Gains/Losses” = [Total
+assets]/([Capital]-[Unrealised Gains/Losses (HtM)]-[Unrealised Gains/Losses (AfS)]); “Other funding” =
+calibrated such that balance sheet identity is preserved and leverage ratio reported by SVB ([Tier 1 ratio])
+equals to the calculated leverage ratio (i.e., [Total assets]/[Capital]), “AfS” = securities in available for
+sale accounting portfolios; “HtM” = securities in held-to-maturity accounting portfolios. “Other funding”
+covers other types of liabilities, like own debt issued or negative market value of derivatives that are not
+subject to run risk and can be treated in the model as “Insured deposits”.
+Source: SVB financial reports and FRB (2023)
+
+
+                                                 175
+                                                                   1. No sales
+                                                                   2. Run without HtM
+                                                 150               3. Run with HtM
+                                                                   4. Illiquidity
+                                                 125
+                                   Billion USD
+
+
+
+
+                                                 100
+
+
+                                                  75
+
+
+                                                  50
+
+
+                                                  25
+
+
+                                                   0
+                                                         y2020q1
+
+                                                                        y2020q2
+
+                                                                                  y2020q3
+
+                                                                                               y2020q4
+
+                                                                                                           y2021q1
+
+                                                                                                                      y2021q2
+
+                                                                                                                                 y2021q3
+
+                                                                                                                                            y2021q4
+
+                                                                                                                                                       y2022q1
+
+                                                                                                                                                                   y2022q2
+
+                                                                                                                                                                             y2022q3
+
+                                                                                                                                                                                        y2022q4
+
+
+
+
+Figure 3: The figure shows equilibrium funding withdrawals from SVB (in USD billion) in a hypothetical
+scenario of unrealized losses in AfS and HtM portfolios being realized in the value of the securities port-
+folios and for balance sheets observed between Q1 2020, and Q4 2022 and for various parameterizations
+of price impact functions. For each period there is a group of bars, each of them corresponding to one
+parameter of the linear impact function (b) from the set {0.0001, 0.0002, 0.001, 0.002}. For instance,
+0.0001 corresponds to 10 bp impact on asset prices when $10 billion of securities are liquidated, like in
+Greenwood et al. (2015). Max acceptable leverage ratio = 7.5. Colored bars correspond to steps 1–4 of
+the Algorithm 1. Grey and black bars indicate insolvency differentiating liquidity and illiquidity state.
+
+
+   Notably, the qualitative conclusions from these simulations broadly hold in case some key parameters
+of the model are altered. Specifically, we ran a sensitivity analysis of the results to changes in the
+deadweight loss (α) and maximum acceptable leverage (λmax ), whose exact values is less obvious, and
+is more challenging to derive from observables. The outcomes are shown in Figure 4. In a nutshell, the
+model consistently indicated Q1 2022 as a transition quarter between a viable balance sheet structure
+to a run-prone structure with imminent insolvency risk of the SVB. Some small differences are in the
+magnitude of the run in terms of the funding withdrawal and, in case of larger deadweight costs, the
+model signals an insolvency shifted by one quarter earlier.
+
+
+                                    α                                              λmax
+                            1. No sales                                     1. No sales
+                     160                                             160
+                            2. Run without HtM                              2. Run without HtM
+                     140    3. Run with HtM                          140    3. Run with HtM
+                            4. Illiquidity                                  4. Illiquidity
+                     120                                             120
+       Billion USD
+
+
+
+
+                                                       Billion USD
+                     100                                             100
+
+                      80                                              80
+
+                      60                                              60
+
+                      40                                              40
+
+                      20                                              20
+
+                       0                                               0
+                           y2020q1
+                           y2020q2
+                           y2020q3
+                           y2020q4
+                           y2021q1
+                           y2021q2
+                           y2021q3
+                           y2021q4
+                           y2022q1
+                           y2022q2
+                           y2022q3
+                           y2022q4
+
+
+
+
+                                                                           y2020q1
+                                                                           y2020q2
+                                                                           y2020q3
+                                                                           y2020q4
+                                                                           y2021q1
+                                                                           y2021q2
+                                                                           y2021q3
+                                                                           y2021q4
+                                                                           y2022q1
+                                                                           y2022q2
+                                                                           y2022q3
+                                                                           y2022q4
+Figure 4: The figure shows sensitivity of equilibrium funding withdrawals from SVB (in USD billion) to
+deadweight loss (α) and maximum acceptable leverage (λmax ) in a hypothetical scenario of unrealized
+losses in AfS and HtM portfolios being realized in the value of the securities portfolios and for balance
+sheets observed between Q1 2020, and Q4 2022 and for various parameterizations of price impact func-
+tions. For each period there is a group of bars, each of them corresponding to one parameter of α from the
+set {1.00, 0.98, 0.96, 0.94} and maximum acceptable leverage λmax from the set {7.1, 7.3, 7.5, 7.7, 7.9}.
+The price impact function sensitivity is set to 0.0002. Colored bars correspond to steps 1–4 of the Algo-
+rithm 1. Grey and black bars indicate insolvency differentiating liquidity and illiquidity state.
+
+
+   The above simulations report only the minimal clearing solution (w↓ , γ ↓ ), which results in a minimum
+necessary volume of funding withdrawals that bring the bank back into region of acceptable leverage.
+However, as noted in Proposition 3.1 and Remark 3.3, the clearing problem may admit a lattice of
+solutions, bounded below by (w↓ , γ ↓ ) and above by the maximal clearing solution (w↑ , γ ↑ ). Whenever
+these two differ, it is possible that depositors push the system into the worst-case equilibrium (w↑ , γ ↑ );
+this is in the spirit of the self-fulfilling runs of Diamond and Dybvig (1983); Goldstein and Pauzner
+(2005). To demonstrate the multiplicity of equilibria, Figure 5 contrasts the minimal and maximal
+solutions across the SVB dataset with λmax = 7.5, b = 0.0005, and α = 0.9. Three regimes emerge in
+this data: through 2021Q1, the solution is unique and benign (no run arises); from 2021Q2 to 2021Q4,
+the two solutions diverge with little to no liquidations in the minimal clearing solution but with HtM
+remarking in the maximal clearing solution; from 2022Q1 onward, uniqueness of the illiquidity solution
+is recovered.
+                                                             SVB: max = 7.5, b = 0.0005, = 0.90, losses realised
+
+                                                   Minimal vs maximal clearing solution (left = minimal, right = maximal)
+                      160   1. No sales           Insolvent (liquid)
+                            2. Run without HtM    Maximal solution (hatched)
+                      140   3. Run with HtM       Minimal solution (solid)
+                            4. Illiquidity
+                      120
+      Withdrawals w
+
+
+
+                      100
+                       80
+                       60
+                       40
+                       20
+                        0
+
+                      100
+
+                      80
+     Liquidations
+
+
+
+
+                      60
+
+                      40
+
+                      20
+
+                       0
+                              20Q1         20Q2     20Q3         20Q4          21Q1   21Q2     21Q3   21Q4     22Q1   22Q2   22Q3   22Q4
+                                                                                         Quarter
+
+Figure 5: Minimal (solid, left bar) versus maximal (hatched, right bar) clearing solution for SVB across
+the quarters of Table 1, with λmax = 7.5, price-impact sensitivity b = 0.0005, dead-weight factor α = 0.9,
+and unrealized losses realized. The top panel shows equilibrium withdrawals w, the bottom panel the
+liquidations γ. Bars are coloured by the step of Algorithm 1 (green: no sales; amber: run without HtM
+remarking; red: run with HtM remarking; black: illiquidity), grey when insolvent but liquid. The gap
+between the two bars in 2021Q2–Q4 measures the run risk hidden by the minimal solution; it collapses
+into a unique illiquid solution from 2022Q1.
+
+
+   Figure 6 traces the minimal and maximal clearing solutions for 2021Q4 as functions of λmax with the
+region of multiplicity of solutions shaded. When λmax is low, the unique solution is a full run leading
+to illiquidity. As λmax rises, the minimal solution improves through the steps of Algorithm 1 while the
+maximal solution remains a HtM-remarking run. The shaded region (λmax ∈ [6.6, 11.3]) is precisely the
+range in which a run is possible but not forced.
+                                              SVB 21Q4: b = 0.0005, = 0.90, losses realised
+
+                                                Minimal w and maximal w clearing solutions
+                                                                                         1. No sales          4. Illiquidity
+                                150                                          max = 7.5   2. Run without HtM   Insolvent
+                                                                                         3. Run with HtM      Multiple equilibria
+                                125
+
+                Withdrawals w
+                                100
+                                75
+                                50
+                                25
+                                 0
+                                                Minimal     and maximal      clearing solutions
+                                120
+                                100
+                                80
+                Liquidations
+
+
+
+
+                                60
+                                40
+                                20
+                                 0
+                                      2   4                   6                 8                    10                   12
+                                                                       max
+
+
+Figure 6: Minimal (w↓ , γ ↓ ) and maximal (w↑ , γ ↑ ) clearing solutions for SVB in 2021Q4 as functions of
+the maximum acceptable leverage λmax (b = 0.0005, α = 0.9, unrealized losses realized). Curves are
+coloured by the step of Algorithm 1 and dashed where the bank is insolvent. The shaded band marks
+the values of λmax for which the minimal and maximal solutions differ (multiple equilibria); the dotted
+line marks the calibrated λmax = 7.5.
+
+
+
+5     On the balance between HtM and AfS
+Until now, we have taken for granted the bank’s balance sheet composition. In this section, we endogenize
+the bank’s decision to designate part of the marketable securities as HtM. Importantly, we keep all other
+aspects of the balance sheet fixed, so that it is only the allocation of the marketable securities between
+the AfS and HtM categories that the bank can vary.
+    There are simple and sound reasons for banks to rely on the HtM rules. Their business models (at
+least in the case of the more traditional universal banks) rely on maturity transformation, i.e., they
+invest in long-term projects financed by short-term funding. However, investment in long-term projects
+may be achieved via non-marketable loans or via bonds and equities, which are more liquid, frequently
+exchange-traded. At the same time, liquidity needs lead banks to also hold bonds to be able to quickly
+raise cash, and the holding period of those bonds may be short. Since these instruments are marked-
+to-market, they create volatility in the banks’ profit and loss accounts. To decrease the variability of
+income from bonds and other securities, which are intentionally held for long-term investment purposes
+(i.e., held-to-maturity) regulators introduced accounting rules that allow banks to recognize these bonds
+at amortized costs. In the opposite direction, there are also natural pressures to not rely too heavily
+on HtM. First of all, it represents a real legal commitment to hold the assets to maturity and in turn
+involves some loss of flexibility. Moreover, whenever a bank looks to sell even a fraction of those assets,
+they would need to derecognize the whole HtM portfolio, thus forcing them to acknowledge unrealized
+losses while also signaling their inability to stay true to their commitment.
+    Kim et al. (2023) provide empirical evidence that banks’ use of the HtM category often appears aimed
+at optimizing around capital requirements and accounting measures such as net income and economic
+value of equity, especially when there are concerns about negative valuation impact on solvency (e.g. the
+rising rates in 2022–23). This section presents a stylized version of such a setting, where a bank looks
+to maximize its HtM allocation in anticipation of a shock. Without accounting for the fact that this
+could ignite a run, the bank’s incentive is to hold as much as possible in the HtM category, in order to
+insulate the bank from price fluctuations up until maturity and makes the balance sheet look as strong
+as possible. When incorporating our bank run model, however, it becomes necessary for the bank to
+consider its ability to honor the commitment of holding HtM securities to maturity. Specifically, the bank
+should have enough liquid assets to cover potential funding withdrawals without the need to remark and
+liquidate HtM portfolios in most plausible stress scenarios. Otherwise, the possible benefits from the
+HtM accounting rules, making income less sensitive to revaluation shocks, are questionable.
+
+
+5.1    Maximising the HtM designation subject to price shocks
+Consider a bank with a balance sheet as in Figure 1. The bank has total assets A of which Ā := A − x − ℓ
+are held in marketable securities that may be designated as some combination of AfS and HtM. To
+account for the impact of a possible future devaluation of the marketable securities, we introduce a
+simple one-period model, wherein the HtM and AfS allocations are decided at time 0, before a price
+shock which arrives at time 1. Given the new price, a potential run is resolved within the equilibrium
+formulation from Section 3. As is implicit in the word shock, we stress that we shall only consider
+downside risk.
+
+
+
+
+Figure 7: Graphical depiction of the one-period model. Given the price shock, the bank suffers realized
+losses on the AfS assets, while the value of the HtM assets is unchanged. The unrealized losses can only
+be an issue if the state of the bank is such that a run forces it to remark the HtM assets.
+
+
+   As soon as a potential run could necessitate the sale of marketable securities, care must be taken if
+the bank aims to act responsibly when deciding on its HtM designation. First of all, regulations call for
+the bank’s intent and ability to hold the HtM assets to maturity. This implies that the bank should seek
+to avoid having to remark the HtM assets for a reasonable range of price shocks. Secondly, since the
+entire holdings must be remarked at once, remarking the HtM assets can cause a significant shock to the
+balance sheet from both unrealized losses and dead-weight losses (as well as fire sale losses). Thirdly,
+such remarking may be a bad signal to the outside world and may remove the flexibility to recognize
+those same assets as HtM in the future. Thus, the bank management has incentives to avoid remarking
+of HtM assets for what it considers to be likely values of the price shock.
+   The above considerations lead us to formulate the following optimization problem based on the one-
+period model depicted in Figure 7: the bank maximizes the amount of HtM assets that it holds, at time
+0, subject to having enough AfS to cover liquidity needs in a potential run at time 1, for any price shock
+within some given range. That is, the bank solves for the maximum h∗ ∈ [0, Ā] at time 0 such that there
+is no need to remark HtM assets at time 1 if the new price p1 is above or equal to a given threshold
+price. From here on, we let p1 stand for this threshold price, as it is the only value of the price at time 1
+that we need to consider (larger prices amount to less equilibrium sales). The optimization problem can
+then be written as
+                               h∗ = max{h ∈ [0, Ā] | γ ↓ (p1 , λmax ) ≤ Ā − h}                         (6)
+or, equivalently, h∗ = Ā − s∗ where
+
+                                      s∗ = min{s ∈ [0, Ā] | γ ↓ (p1 , λmax ) ≤ s}.                                (7)
+
+Here we have made explicit the dependence of the (minimal) equilibrium liquidations γ ↓ on the threshold
+price p1 and the maximum accepted leverage ratio λmax . If the bank cannot satisfy the constraint, then
+everything is held as available-for-sale, so we set h∗ = 0 and s∗ = Ā in that case.
+Remark 5.1. Considered as an internal risk management problem, the threshold price may be seen as
+a reflection of the banks’ risk tolerance, expressed in terms of accepted negative valuation limits. This
+could, for instance, be related to Value-at-Risk or Expected Shortfall limits.
+   For tractability, we will model the price impact by a linear inverse demand function. Given the values
+p1 and λmax , the next result fully characterizes the optimal behavior of the bank.
+Proposition 5.2 (Maximal HtM designation). Assume λmax > 2 and let ¯l := (λmax − 1)/λmax . For a
+given threshold price p1 ∈ (0, 1), at time 1, we assume a linear inverse demand function, which takes the
+form f (γ) = p1 (1 − bγ) with b < 1/[(λmax − 1)Ā]. We then have the following two cases.
+Case 1 If LU ≤ x or L ≤ x + ¯l(Ā + ℓ), then, by designating everything as HtM, the bank can insulate
+       itself from the price shock and have no risk of a run on the marketable securities, so the bank will
+       hold h∗ := Ā and s∗ := 0.
+
+Case 2 If LU > x and L > x + ¯l(Ā + ℓ), then the bank chooses to hold h∗ := Ā − s∗ as HtM, where
+       s∗ = s∗ (p1 , λmax ) is specified by (8) below.
+   In Case 2 of Proposition 5.2, the optimal value s∗ (p1 , λmax ) is such that the bank needs to consider
+the worst case of two potential fictitious runs when faced with a price shock p1 : (i) a partial withdrawal
+run so that not all liabilities are withdrawn resulting in sPW (p1 , λmax ) and (ii) a full withdrawal run
+resulting in sFW (p1 , λmax ). If neither case can be satisfied by the available assets (Ā) then the bank
+must hold all assets as AfS. This amounts to
+
+                              s∗ (p1 , λmax ) = min{sPW (p1 , λmax ), sFW (p1 , λmax ), Ā}.                       (8)
+
+This logic follows similarly to the proof of Proposition 3.2. The amount of AfS assets sPW or sFW , with
+partial or full equilibrium withdrawals, is defined explicitly as follows. Firstly, assuming w∗ = LU so
+that all assets are withdrawn in the run, we get:
+                                    
+                                    max{s , s } ,
+                                          1 2             if max{s1 , s2 } ≤ Ā and p1 > 2b(LU − x)
+                sFW (p1 , λmax ) :=
+                                    +∞                   else
+
+where
+                                                                    Ā + ℓ − p1 s1 (1 − bs1 ) − LI /¯l
+                                  p
+                             1−    1 − 2b(LU − x)/p1
+                     s1 :=                           ,      s2 :=                                     .
+                                         b                                 1 − p1 (1 − bs1 )
+Secondly, assuming w∗ < LU for a partial withdrawal, we arrive at:
+
+                                   ¯               p1 − ¯l − M
+                            
+                             p1 − l − M
+                            
+                                                if             ≤ s̄ and p1 ≥ ¯l + b[L − x − ¯l(Ā + ℓ)] + C
+        sPW (p1 , λmax ) :=       bp1                  bp1
+                            +∞                 else
+                            
+
+
+with
+            q                                                    q
+                (p1 − ¯l)2 − 2p1 b[L − x − ¯l(Ā + ℓ)],           b L − x − ¯l[Ā + ℓ] 2¯l + b(L − x − ¯l[Ā + ℓ]) ,
+                                                                                                                 
+       M=                                                 C=
+where s̄ := 0 if LU ≤ G(0) and s̄ := Ā if LU ≥ G(Ā) while s̄ is the (unique) solution to G(s) = LU on
+(0, Ā) if G(0) < LU < G(Ā), for
+
+            G(s) := λmax L − (λmax − 1)[x + γ̄(s)f¯(γ̄(s)) + (s − γ̄(s))f (γ̄(s)) + Ā + ℓ − s] and
+                                  q
+           p1 [(λmax − 1)bs − 1] + p21 [(λmax − 1)bs − 1]2 + 4λ2max p1 b(¯l − 21 )(L − x − ¯l[Ā + ℓ − s(1 − p1 )])
+γ̄(s) :=                                                                                                              .
+                                                       p1 b(λmax − 2)
+
+   We wish to note that the dead-weight loss α does not enter into these expressions. This is because
+the AfS holdings s∗ are exactly such that the HtM portfolio is not remarked given the price shock p1 .
+
+
+5.2    Case studies of the optimal HtM
+To illustrate how we can analyze the HtM holdings of a given bank within the setting of Proposition 5.2,
+we consider two case studies. First, we refer to the stylized example of a bank balance sheet composition
+introduced at the beginning of Section 4. Second, we use the case of SVB to show what level of HtM
+our model would imply to ensure SVB’s resilience to funding shocks related to the run-off risk. As in
+Section 4, herein we ignore any dead-weight losses from remarking HtM assets (i.e., α = 1).
+   In the first experiment, we determined the optimal level of HtM for the four scenarios considered in
+section 4. The first 3 scenarios are differentiated by the maximum acceptable leverage set at 4.5 (above
+the observed leverage in the example), 3.5 (below the observed level and with p=1.0 implying only
+tapping liquidity from AfS) and 2.5 (necessitating to mobilize the HtM to cover the funding withdrawal).
+In those 3 scenarios, the sensitivity of prices to transacted volumes of securities is set to b = 0.01. The
+fourth scenario, also with acceptable leverage at 2.5 is characterized by an additionally stressed market
+condition captured by a more sensitive price impact function, i.e., with b = 0.015. The results are shown
+in Figure 8.
+   Clearly, for the two cases of the baseline λmax = 4.5 and λmax = 3.5, the optimal HtM is above
+the status quo level of 10. In the 3.5 case, only some very severe shocks to the initial asset prices, i.e.,
+for p < 0.8, would mean that to cover the funding outflows the stylized bank would need to keep all
+securities as available for sale. The two more stressful cases, in which the depositors accept leverage at
+2.5 and not higher, the bank is bound to fully designate securities as available for sale.
+
+
+                        20
+                                                                                          0.95
+
+                        15
+
+
+                        10                                                                0.80
+
+
+
+                         5
+
+                                                                                          0.65
+                        0
+                        λmax = 4.5       λmax = 3.5      λmax = 2.5      λmax = 2.5
+                         b = 0.01         b = 0.01        b = 0.01        b = 0.015
+
+
+Figure 8: The figure shows theoretically optimal HtM portfolios of the bank in the stylized example.
+Each colored dot represents an optimal HtM (y-axis) for a scenario of λmax and price impact sensitivity
+b (x-axis). Dashed black line represents the level of the HtM portfolios reported by the bank.
+
+
+   We ran the second experiment based on the case study of SVB with an objective to see how sensitive
+the optimal level of HtM is to the target leverage ratio around the actual leverage ratios of SVB prior to
+the March 2023 events. In this way, we can see how much the depositors’ tolerance to banks’ leverage
+would need to change, so that the reported holdings of the banks would no longer be commensurate with
+the overall balance sheet structure or consistent only with some very large price shocks (p) assumed in
+the Proposition 5.2.
+    Specifically, we calculated the optimal HtM for a range of leverage ratios around those reported by
+the banks and for two snapshots of the data (end of 2021 and end of 2022). The outcomes are shown
+in Figure 9. There are two qualitatively different regions in this figure. One corresponds to the leverage
+ratios implying that the optimal level of HtM is not below the reported volumes of HtM. It corresponds to
+red dots lying above the black dotted line and indicates that the HtM holding does not violate the ability
+of the bank to lock securities in portfolios where it is less straightforward to tap liquidity from. The
+remaining leverage ratios constitute a region where the optimal HtM is not consistent with the reported
+HtM for some initial shocks to the value of securities portfolios. This means that the bank may not have
+the ability to hold such a large volume of securities in the HtM portfolio, depending on the economic
+outlook assumed by the bank in its asset and liability management. Moreover, as SVB was approaching
+the default in March 2023, the observed leverage ratio was deeper in the region where admissible asset
+price shocks would mean that the bank allocated an excessive amount of securities into the HtM portfolios.
+Graphically, some dots in Fig. 9, bottom pane, corresponding to λmax = 7.9 and λmax = 8.0, lie below
+the dashed black line indicating the volume of the HtM as of Q4 2022. To summarize, the optimization
+introduced in Proposition 5.2 is a practical tool to detect some inconsistencies in banks’ balance sheet
+structures that may expose them to bank-run risk.
+
+                                 140
+                                 120     y2021q4                                                                                                               0.95
+                                 100
+                   Billion USD
+
+
+
+
+                                  80
+                                  60                                                                                                                           0.80
+                                  40
+                                  20
+                                   0                                                                                                                           0.65
+                                       7.0
+                                             7.1
+                                                   7.2
+                                                         7.2
+                                                               7.3
+                                                                     7.4
+                                                                           7.5
+                                                                                 7.6
+                                                                                       7.7
+                                                                                             7.8
+                                                                                                   7.9
+                                                                                                         8.0
+                                                                                                               8.1
+                                                                                                                     8.2
+                                                                                                                           8.3
+                                                                                                                                 8.4
+                                                                                                                                       8.5
+                                                                                                                                             8.6
+                                                                                                                                                   8.7
+                                                                                                                                                         8.8
+
+
+
+
+                                 120     y2022q4                                                                                                               0.95
+                                 100
+                                  80
+                   Billion USD
+
+
+
+
+                                  60                                                                                                                           0.80
+                                  40
+                                  20
+                                   0                                                                                                                           0.65
+                                       7.0
+                                             7.1
+                                                   7.2
+                                                         7.2
+                                                               7.3
+                                                                     7.4
+                                                                           7.5
+                                                                                 7.6
+                                                                                       7.7
+                                                                                             7.8
+                                                                                                   7.9
+                                                                                                         8.0
+                                                                                                               8.1
+                                                                                                                     8.2
+                                                                                                                           8.3
+                                                                                                                                 8.4
+                                                                                                                                       8.5
+                                                                                                                                             8.6
+                                                                                                                                                   8.7
+                                                                                                                                                         8.8
+
+
+
+
+                                                                                         Leverage ratio
+
+
+Figure 9: The figure shows theoretically optimal HtM portfolios of SVB for maximum accepted leverage
+ratios from a range in x-axis. Solid blue line represents the reported Tier 1 leverage ratio. Dashed black
+line represents the level of the HtM portfolios reported by the bank.
+
+
+
+6     Discussion
+In this work, we have built a model that can help explain the mechanics of bank runs in relation to
+structural vulnerabilities of the bank balance sheet, i.e., a large share of uninsured liabilities, accounting
+rules that may initially ‘hide’ revaluation risk of bank assets, and insufficient liquidity buffers to cover
+funding withdrawals, especially in the presence of fire-sale risk. The parsimonious setup of the model
+makes it straightforward to devise simple indicators of banks’ exposure to run risks, as quantified by
+equilibrium withdrawals of funding that are easily computed via our explicit algorithm.
+    By inputting publicly available balance sheet data, the model allows us to analyze the build-up of
+run risk at SVB in the years before its collapse. First, we demonstrate that, during 2022, its balance
+sheet composition and growth were creating conditions for an imminent bank run. Whether this applies
+already at the beginning of 2022 or later in the year, and whether it comes with illiquidity or insolvency
+implications, depends on investors’ perception about unrealized losses materializing or not and on the
+volume of cash that could be raised by liquidating securities portfolios, i.e., on the sensitivity of market
+prices to the volume of off-loaded securities. Second, we show that SVB’s choice to park majority
+of deposits in HtM asset portfolios violated prudent risk management principles, as the bank lost its
+ability to mobilize liquidity necessary to prevent a rational run by depositors. Finally, we are able to
+monitor when and how liquidity problems transform from manageable, meaning that they are avoidable
+by investing new deposit volumes into AfS assets, to a state where default is imminent.
+   In closely related recent works, the empirical findings of Granja (2023) and Kim et al. (2023) have cast
+doubt on whether—or at least to what extent—banks take seriously the intent and ability to hold HtM
+assets until they mature. Our conclusions reveal that, under reasonable assumptions, such negligence
+was indeed foreboding of SVB’s failure when one factors in a simple model of depositor runs—with the
+implied outcomes being detrimental already throughout 2022. Additional case studies for banks in other
+jurisdictions could provide further insights.
+   The severity of SVB’s collapse and the ensuing crisis have spurred a serious public debate about the
+future of the HtM framework and possible regulatory responses. Not least, there have even been calls
+to abandon it, but Kim et al. (2023) note that this may not be feasible in view of enduring support for
+the original motivations behind the rules, particularly in relation to banks’ economic hedge of interest
+rate risk through its deposit franchise in scenarios that do not lead to a run. Similarly, Granja (2023)
+stresses the need to carefully consider trade-offs, noting in particular the aforementioned hedge and the
+concern that mark-to-market valuations may have been a key propagator of contagion during the Global
+Financial Crisis. In view of this, Kim et al. (2023) mention increased enforcement of the existing GAAP
+restrictions on the intent and ability to hold HtM designations and, in parallel, Granja (2023) suggests
+the need for more thorough scrutiny and evaluation of the reasonableness of banks’ claims about their
+ability to hold assets to maturity. This traces out an important role for regulators.
+   There exist supervisory tools to assess banks’ total balance sheet sensitivity to shocks, for instance
+the EBA technical standards to ‘evaluate if there is a large decline in the net interest income or in the
+economic value of equity that could trigger supervisory measures’.11 However, the above considerations
+raise the issue of how to analyze and assess the reasonableness of banks’ HtM portfolios. We have taken
+a tractable first step in that direction, by endogenizing a given banks’ HtM designation subject to our
+model of depositor runs. This allowed us to derive a simple conceptual framework for the reasonableness
+of their choice, or desire, to hold certain levels, in a way that is easy to assess quantitatively. Specifically,
+for a given balance sheet, we characterize the bank’s maximal HtM designation such that it is able to
+safely hold on to these assets in a potential depositor run driven by a negative price shock of some specific
+size. For a bank’s HtM designation to be reasonable, it should be in line with a plausible range of price
+shocks. By calibrating to the balance sheets of SVB over time, we obtain clear warning signs about the
+reasonableness of its HtM designations already from Q3 2021 or Q1 2022, depending on what we assume
+about the depositors’ propensity to run. Notably, these indications appear before the size of unrealized
+losses at SVB ballooned. Thus, our model highlights potential concerns about SVB’s reasonable usage
+of the HtM framework before this could be assessed simply from the size of their HtM holdings and
+corresponding unrealized losses.
+  11 See   https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-
+process-srep-1
+A         Proofs of main results
+A.1       Proof of Proposition 3.1
+One readily confirms that the two mappings (2) and (3) are non-decreasing in (w, γ) ∈ [0, LU ]×[0, s+αh].
+As the domain of Φ defined by (2)–(3) is a complete lattice, the claim therefore follows from Tarski’s
+fixed point theorem.
+
+
+A.2       Proof of Proposition 3.2
+By Proposition 3.1 there exists a minimal clearing solution (w∗ , γ ∗ ) ∈ [0, LU ] × [0, s + αh], provided the
+bank is solvent. The left-hand side of the solvency condition (5) reads as
+
+                          x + γ f¯(γ) + (s − γ)f (γ) + h + ℓ,          for   γ ∈ [0, s],     and
+
+                         x + γ f¯(γ) + (s + αh − γ)f (γ) + ℓ,           for γ ∈ (s, s + αh].
+
+Following Remark 2.8, these are both non-increasing functions of γ on the respective domains. Moreover,
+at γ = s, there is a jump of size (αf (s) − 1)h ≤ 0, since f (s) ≤ 1 by Assumption 2.3 and α ∈ [0, 1].
+Consequently, if the bank was already insolvent at some level of liquidations γ, it is also insolvent for all
+larger values. It therefore suffices to check for solvency at the termination of the algorithm, since the
+algorithm is increasing in the value of γ ∗ .
+    By construction, we must have that either γ ∗ = 0 (no sales), γ ∗ ∈ (0, s] (run without re-marking
+of HtM), γ ∗ ∈ (s, s + αh) (run with re-marking of HtM), or γ ∗ = s + αh (illiquidity). Studying these
+case-by-case, proceeding through seven steps in increasing order with respect to the values of (γ ∗ , w∗ ),
+we will be able to conclude that the minimal clearing solution is indeed realized by Algorithm 1.
+    Step 1: No sales. Assume γ ∗ = 0. Then w∗ = Φw (0) = LU ∧ [λmax L − (λmax − 1)(x + sp + h + ℓ)]+ .
+This is a clearing solution if and only if w∗ ≤ x. This, in turn, holds if and only if LU ≤ x or
+λmax L − (λmax − 1)(x + sp + h + ℓ) ≤ x. The latter holds if only if
+
+                          x     λmax − 1                        λmax − 1
+                    L≤        +          (x + sp + h + ℓ) = x +          [sp + h + ℓ].
+                         λmax    λmax                            λmax
+
+    Step 2: Run without re-marking HtM, case (i). Suppose γ ∗ ∈ (0, s]. Then w∗ ∈ (x, LU ] with
+LU > x. For this step, assume w∗ ∈ (x, LU ). Since γ ∗ ∈ (0, s], we can see that w∗ = Φw (γ ∗ ) holds if and
+only if
+                     LU ≥ λmax L − (λmax − 1)(x + γ ∗ f¯(γ ∗ ) + (s − γ ∗ )f (γ ∗ ) + h + ℓ).             (9)
+
+Note that w∗ equals the right-hand side of (9). Moreover, γ ∗ must satisfy γ ∗ f¯(γ ∗ ) = w∗ − x and it is
+the unique such solution, since the left-hand side is strictly increasing in γ ∗ on [0, s + h] (by Assumption
+2.3). Inserting w∗ = x + γ ∗ f¯(γ ∗ ) in (9) and recalling that the right-hand side equals w∗ , we obtain
+
+                                                       1
+                                w∗ = L − (1 −              )((s − γ ∗ )f (γ ∗ ) + h + ℓ).
+                                                      λmax
+
+Thus, the liquidation γ ∗ ∈ (0, s] satisfies
+
+                                           1                                           1
+                    γ ∗ f¯(γ ∗ ) + (1 −          )(s − γ ∗ )f (γ ∗ ) = L − x − (1 −          )(h + ℓ),   (10)
+                                          λmax                                        λmax
+
+and it must be the unique solution to this equation on (0, s], since the left-hand side is strictly increasing
+in γ ∗ on [0, s] by Assumption 2.6 and Remark 2.8. This is possible if and only if
+
+                                                 1                           1
+                                                                                  )sp, sf¯(s) .               (11)
+                                                                                            
+                             L − x − (1 −             )(h + ℓ) ∈ (1 −
+                                               λmax                        λmax
+
+Consequently, we have a clearing solution if and only if both (11) and (9) hold with γ ∗ in (9) being the
+unique solution to (10).
+    Step 3: Run without re-marking HtM, case (ii). Now assume γ ∗ ∈ (0, s] and w∗ = LU . Then
+γ ∗ satisfies γ ∗ f¯(γ ∗ ) = w∗ − x = LU − x. As the left-hand side is strictly increasing in γ ∗ on [0, s + h],
+we have a unique solution which is in (0, s] if and only if LU ∈ (x, x + sf¯(s)]. With γ ∗ ≤ s, we have
+w∗ = Φw (γ ∗ ) = LU if and only if LU ≤ λmax L − (λmax − 1)(x + γ ∗ f¯(γ ∗ ) + (s − γ ∗ )f (γ ∗ ) + h + ℓ). Writing
+L = LI + LU , this re-arranges to
+
+                                                     1
+                                    LI ≥ (1 −             )[(s − γ ∗ )f (γ ∗ ) + h + ℓ].                      (12)
+                                                   λmax
+
+Consequently, (γ ∗ , w∗ ) is a clearing solution if and only if LU ∈ (x, x + sf¯(s)] and (12) holds for the
+unique solution γ ∗ ∈ (0, s] of γ ∗ f¯(γ ∗ ) = LU − x.
+   Step 4: Re-marking HtM, case (i). Suppose γ ∗ ∈ (s, s + αh). Then w∗ ∈ (x, LU ]. For this step
+we assume w∗ ∈ (x, LU ). We have w∗ = Φ∗w (γ ∗ ) if and only if
+
+                    LU ≥ λmax L − (λmax − 1)(x + γ ∗ f¯(γ ∗ ) + (s + αh − γ ∗ )f (γ ∗ ) + ℓ),                 (13)
+
+and w∗ is then given by the right-hand side of (13). Noting that γ ∗ must be the unique solution of
+γ ∗ f¯(γ ∗ ) = w∗ − x (where the left-hand side is strictly increasing in γ ∗ on [0, s + h]), we can insert this
+in (13) and solve for
+                                                      1
+                                w∗ = L − (1 −             )((s + αh − γ ∗ )f (γ ∗ ) + ℓ).
+                                                     λmax
+In turn, γ ∗ ∈ (s, s + αh) must solve
+
+                                            1                                            1
+                     γ ∗ f¯(γ ∗ ) + (1 −        )(s + αh − γ ∗ )f (γ ∗ ) = L − x − (1 −      )ℓ,              (14)
+                                           λmax                                         λmax
+
+and it must the unique such solution since the left-hand side is strictly increasing on [0, s + αh] by
+Assumption 2.6. This is feasible if and only if
+
+                                   1                       1
+                                       )ℓ ∈ sf¯(s) + (1 −      )αhf (s), (s + αh)f¯(s + αh) .                 (15)
+                                                                                          
+                 L − x − (1 −
+                                  λmax                    λmax
+
+In conclusion, we have a clearing solution if and only if (15) and (13) hold, when γ ∗ in (13) is given by
+the unique solution to (14).
+   Step 5: Re-marking HtM, case (ii). Now assume γ ∗ ∈ (s, s + αh) and w∗ = LU . Then
+γ f (γ ∗ ) = LU − x, which is possible if and only if LU ∈ (x, x + (s + αh)f¯(s + αh)). Moreover, we see
+ ∗¯
+
+that Φw (γ ∗ ) = LU holds if and only if
+
+                                                   1
+                                   LI ≥ (1 −           )[(s + αh − γ ∗ )f (γ ∗ ) + ℓ].                        (16)
+                                                  λmax
+
+We thus have a clearing solution if and only if LU ∈ (x, x + (s + αh)f¯(s + αh)) and the unique solution
+γ ∗ to γ ∗ f¯(γ ∗ ) = LU − x satisfies (16).
+   Step 6: Illiquidity. Finally, assume γ ∗ = s + αh. Then
+
+               w∗ = Φw (s + αh) = LU ∧ [λmax L − (λmax − 1)(x + (s + αh)f¯(s + αh) + ℓ)].
+This is a clearing solution if and only if w∗ − x ≥ (s + αh)f¯(s + αh). Given the expression for w∗ , this
+holds if and only if either
+
+λmax L − (λmax − 1)(x + (s + αh)f¯(s + αh) + ℓ) ≥ LU        and    LU ≥ x + (s + αh)f¯(s + αh),   or
+                                                                                                        1
+λmax L − (λmax − 1)(x + (s + αh)f¯(s + αh) + ℓ) < LU        and    L ≥ x + (s + αh)f¯(s + αh) + (1 −          )ℓ,
+                                                                                                       λmax
+
+since the last inequality is equivalent to
+
+               λmax L − (λmax − 1) x + (s + αh)f¯(s + αh) + ℓ) ≥ x + (s + αh)f¯(s + αh).
+                                                              
+
+
+This completes the proof.
+
+
+A.3     Proof of Propositions 3.4 and 3.5
+Proof of Proposition 3.4. Note that we have
+
+                     Aδ (w, γ) − λmax E δ (w, γ) = (1 − κ)(L − w) − (λmax − 1)E(0, γ),                   (17)
+
+and hence
+                              λδ (0, 0) > λmax ⇐⇒ (1 − κ)L > (λmax − 1)E(0, 0).                          (18)
+
+Thus, with κ ≥ 1 and E(0, 0) ≥ 0 in (18), we must have λδ (0, 0) ≤ λmax , confirming that a run is never
+initiated. Next, if E(0, 0) < 0 and λδ (0, 0) > λmax , then a run is initiated, and, since κ ≥ 1, we have
+that the right-hand side of (17) is increasing in w. Together with E(0, γ) ≤ E(0, 0), this implies that a
+leverage ratio of λmax cannot be restored, so we get full withdrawal requests w∗ = LU .
+
+Proof of Proposition 3.5. The franchise value δL is non-marketable, so it cannot be liquidated to cover
+withdrawals. Hence the mapping Φγ for the quantity sold in (2) is unchanged. Regarding the map (3)
+that gives the volume of withdrawals to restore λmax , for any given quantity sold γ ∗ , notice first that
+λδ (w, γ ∗ ) = λmax is equivalent to
+
+                         L − w = (λmax − 1) A(0, γ ∗ ) − L + (λmax − 1)δ (L − w)
+                                                          
+
+                               = (λmax − 1) A(0, γ ∗ ) − L + κ (L − w).
+                                                          
+
+
+This re-arranges to L − w = (λ̂max − 1)(A(0, γ ∗ ) − L) and, in turn,
+
+                    w = L − (λ̂max − 1)(A(0, γ ∗ ) − L) = λ̂max L − (λ̂max − 1)A(0, γ ∗ ),
+
+so the map (3) with franchise value δL becomes
+                                                                                +
+                               Φδw (γ ∗ ) = LU ∧ λ̂max L − (λ̂max − 1)A(0, γ ∗ ) .
+                                                
+
+
+   In the case E(0, 0) ≤ 0, since κ < 1, it follows from (18) that we must have γ δ (0, 0) > λmax , so a run
+is automatic. Moreover, we have λ̂max L − (λ̂max − 1)A(0, γ ∗ ) ≥ L, as λ̂max > 1, so Φδw (γ ∗ ) = LU for all
+γ ∗ ≥ 0, which confirms the first claim that there is a full run with w∗ = LU .
+   In the case E(0, 0) > 0, both λδ (0, 0) and λ(0, 0) are well-defined, and one readily sees from the
+definitions that, with κ < 1, we have λδ (0, 0) > λmax if and only if λ(0, 0) > λ̂max . Hence, a run being
+initiated is equivalent to a run being initiated for the same bank with zero franchise value and leverage
+threshold λ̂max . By the above, the clearing maps Φδw and Φδγ correspond exactly to the latter situation,
+so the second claim follows. Finally, note that the baseline solvency condition (5) can be written in
+shorthand as A(0, γ ∗ ) > L, where w∗ is the equilibrium withdrawal requests. With the franchise value,
+this condition changes to A(0, γ ∗ ) + δ(L − w∗ ) > L.
+
+
+A.4     Proof of Proposition 5.2
+Suppose first that LU ≤ x or L ≤ x + ¯l(Ā + ℓ). In the first situation, there is no risk of a run on the
+marketable securities. If, instead, we are in the other situation, then a run is possible depending on the
+HtM versus AfS designation. However, by taking s∗ = 0, we have λmax L − (λmax − 1)(x + s∗ p1 + h + ℓ) =
+λmax L − (λmax − 1)(x + Ā + ℓ) ≤ x at time 1, no matter what p1 is. With this choice, Proposition 3.2
+therefore gives that the clearing solution is of the ‘No sales’ type, for any p1 ∈ (0, 1), and hence s∗ = 0
+is the minimizer of (7), as claimed.
+   From here on, suppose instead that LU > x and L > x + ¯l(Ā + ℓ). Since sp1 + h ≤ Ā, for any choice
+of s ∈ [0, Ā], it follows that, at time 1, we have λmax L − (λmax − 1)(x + sp1 + h + ℓ) < x (along with
+LU > x), so, by Proposition 3.2, we cannot have a ‘No sales’ (minimal) clearing solution. Thus, we
+can proceed by identifying the feasible regions yielding that the (minimal) clearing solution belongs to
+either of the two ‘Run without re-marking HtM’ scenarios in Proposition 3.2. We refer to these regions
+as partial or full withdrawals, and we denote the minimal attainable AfS over each by, respectively, sPW
+or sFW (assigning the value +∞ if the region is empty).
+   We begin by characterizing the partial withdrawal region. Since p1 ≤ 1, and since we assume
+L > x + ¯l(Ā + ℓ), by Proposition 3.2 partial withdrawals are feasible for s ∈ [0, Ā] if and only if
+
+              LU ≥ λmax L − (λmax − 1) x + γ̄(s)f¯(γ̄(s)) + (s − γ̄(s))f (γ̄(s)) + Ā − s + ℓ ,                   (19)
+                                                                                             
+
+              L − x − ¯l(Ā − s + ℓ) ≤ sf¯(s),        and                                                         (20)
+              γ̄(s)f¯(γ̄(s)) + ¯l(s − γ̄(s))f (γ̄(s)) = L − x − ¯l(Ā − s + ℓ),                                   (21)
+
+for some γ̄(s) ∈ (0, s]. Using f¯(s) = p1 (1 − bs/2) in (20), we obtain the quadratic expression
+
+                                    b
+                                   − p1 s2 + (p1 − ¯l)s ≥ L − x − ¯l(Ā + ℓ).                                     (22)
+                                    2
+
+As the right-hand side is strictly positive, we can confirm that this holds for s ≥ 0 if and only if
+
+           p1 − ¯l − M     p1 − ¯l + M
+                                                                   q
+                                                  with                 (p1 − ¯l)2 − 2bp1 L − x − ¯l(Ā + ℓ)       (23)
+                                                                                                              
+                       ≤s≤                                  M :=
+               bp1             bp1
+
+and                                               q
+                                      p1 > ¯l +       2bp1 L − x − ¯l(Ā + ℓ) .
+                                                                             
+
+
+The latter can be seen to hold if and only if
+
+                                       p1 ≥ ¯l + b L − x − ¯l(Ā + ℓ) + C                                         (24)
+                                                                     
+
+
+ for C as in the statement of the proposition. Now, for any s in the above range (recalling also that
+¯lsp1 ≤ L − x − ¯l(Ā − s + ℓ)), by Step 2 in the proof of Proposition 3.2, there is a unique γ̄(s) ∈ (0, s]
+ satisfying (21). Inserting the expressions for f and f¯ in (21), we obtain a quadratic equation
+
+                                  1
+                     γ̄ 2 p1 (¯l − )b + γ̄p1 [1 − ¯l(sb + 1)] = L − x − ¯l[Ā + ℓ − s(1 − p1 )],
+                                  2
+
+in γ̄. Knowing that each s in the above range corresponds to a unique γ̄ ∈ [0, s], we can solve the
+above equation to yield the expression for s 7→ γ̄(s) in the statement of the proposition. Further, we can
+observe that this map is strictly increasing in s, as follows directly from f (γ̄(s)) < 1 and the fact that,
+for fixed s, the left-hand side of (21) is strictly increasing in the value of γ̄(s) on [0, s]. This in turn
+ensures that the right-hand side of (19) is strictly increasing in s. Let G(s) denote the right-hand side
+of (19). If G(Ā) ≤ LU , then all s ∈ [0, Ā] satisfy (19), and we set s̄ := Ā. If G(0) ≥ LU , then at most
+s = 0 can satisfy (19), and we set s̄ := 0. If G(0) < LU < G(Ā), then we can define s̄ ∈ (0, Ā) to be the
+unique value for which there is equality in (19). With these definitions, we have that (19) holds for a
+given s ∈ (0, Ā] if and only if s ≤ s̄. Noting that (23)–(24) enforces s > 0, we conclude that the feasible
+region for partial withdrawals is given by the constraints (23)–(24) and s ≤ s̄. If this region is non-empty
+(in particular implying s̄ ∈ (0, Ā]), then clearly the minimal s over the region is s = (p1 − ¯l − M )/bp1 .
+   Next, we turn to full withdrawals. Given s ∈ [0, Ā], let γ ∗ ∈ [0, Ā] denote the corresponding quantity
+sold (in the minimal clearing solution). Since LU > x, by Proposition 3.2 full withdrawals are feasible if
+and only if γ ∗ f¯(γ ∗ ) = LU − x with
+
+                     sf¯(s) ≥ LU − x      and   LI ≥ ¯l (s − γ ∗ (s))f (γ ∗ (s)) + Ā − s + ℓ            (25)
+                                                                                             
+
+
+Writing out f¯(γ) = p1 (1 − bγ/2), the above equality yields a quadratic equation
+
+                                             b
+                                          −p1 (γ ∗ )2 + p1 γ ∗ = LU − x
+                                             2
+
+in γ ∗ . Since LU > x, this has positive solutions γ ∗ > 0 if and only if p1 > 2b(LU − x). We cannot have
+γ ∗ ≥ 1/b, as our assumptions enforce b < 1/Ā, so we would have γ ∗ > Ā. Solving for γ ∗ thus gives the
+result that the only value allowing for γ ∗ ∈ [0, Ā] is
+                                    p
+                               1−       1 − 2b(LU − x)/p1
+                           ∗
+                         γ =                                    with    p1 > 2b(LU − x).                 (26)
+                                              b
+
+It furthermore follows from these observations that sf¯(s) ≥ LU − x holds for a given s ∈ [0, Ā] if and
+only if s ≥ γ ∗ with γ ∗ given by (26). Since f¯(γ ∗ ) < 1, the second constraint in (25) holds if and only if
+
+                                           Ā + ℓ − γ ∗ p1 (1 − bγ ∗ ) − LI /¯l
+                                     s≥                                        ,                         (27)
+                                                   1 − p1 + p1 bγ ∗
+
+where we have written out the expressions for f and f¯. Set s1 := γ ∗ and let s2 denote the right-hand
+side of (27). For full withdrawals to be feasible, we need p1 > 2b(LU − x) and max{s1 , s2 } ≤ Ā. In
+that case, the feasible values are s ∈ [0, Ā] with s ≥ max{s1 , s2 }, so the minimum of (7) is achieved at
+max{s1 , s2 }, as desired. This completes the proof.
+
+
+References
+Altermatt, L., van Buggenum, H. and Voellmy, L. (2022), Systemic bank runs: How a misallocation of
+  liquidity may trigger a solvency crisis, Policy Brief 490, SUERF.
+
+Amini, H., Cao, Z. and Sulem, A. (2025), ‘Central limit theorems for price-mediated contagion in stochas-
+  tic financial networks’, SIAM Journal on Financial Mathematics 16(3), 1058–1103.
+
+Amini, H., Cont, R. and Minca, A. (2016), ‘Resilience to contagion in financial networks’, Mathematical
+  Finance 26(2), 329–365.
+
+Banerjee, T. and Feinstein, Z. (2021), ‘Price mediated contagion through capital ratio requirements with
+  VWAP liquidation prices’, European Journal of Operational Research 295(3), 1147–1160.
+Bichuch, M. and Feinstein, Z. (2019), ‘Optimization of fire sales and borrowing in systemic risk’, SIAM
+  Journal on Financial Mathematics 10(1), 68–88.
+
+Bischof, J., Laux, C. and Leuz, C. (2021), ‘Accounting for financial stability: Bank disclosure and loss
+  recognition in the financial crisis’, Journal of Financial Economics 141(3), 1188–1217.
+
+Cifuentes, R., Ferrucci, G. and Shin, H. (2005), ‘Liquidity risk and contagion’, Journal of the European
+  Economic Association 3(2/3), 556–566.
+
+Cipriani, M., Eisenbach, T. M. and Kovner, A. (2024), Tracing Bank Runs in Real Time, Staff Reports
+  1104, Federal Reserve Bank of New York.
+
+Dermine, J. (2015), ‘Basel iii leverage ratio requirement and the probability of bank runs’, Journal of
+  Banking & Finance 53(C), 266–277.
+
+Detering, N., Meyer-Brandis, T., Panagiotou, K. and Ritter, D. (2022), ‘Suffocating fire sales’, SIAM
+  Journal on Financial Mathematics 13(1), 70–108.
+
+Diamond, D. W. and Dybvig, P. H. (1983), ‘Bank Runs, Deposit Insurance, and Liquidity’, Journal of
+  Political Economy 91(3), 401–419.
+
+Diamond, D. W. and Rajan, R. G. (2005), ‘Liquidity shortages and banking crises’, Journal of Finance
+  60(2), 615–647.
+
+Drechsler, I., Savov, A. and Schnabl, P. (2017), ‘The deposits channel of monetary policy’, The Quarterly
+  Journal of Economics 132(4), 1819–1876.
+
+Drechsler, I., Savov, A., Schnabl, P. and Wang, O. (2023), Banking on uninsured deposits, Working
+  Paper 31138, National Bureau of Economic Research.
+  URL: https://ssrn.com/abstract=4411127
+
+Duca, M. L. and Peltonen, T. A. (2013), ‘Assessing systemic risks and predicting systemic events’,
+  Journal of Banking & Finance 37(7), 2183–2195.
+
+Fascione, L., Oosterhek, K., Scheubel, B., Stracca, L. and Wildmann, N. (2024), Keep calm, but watch
+  the outliers: deposit flows in recent crisis episodes and beyond, Occasional paper, European Cenrtal
+  Bank.
+
+FRB (2023), Review of the Federal Reserve’s Supervision and Regulation of Silicon Valley Bank, Guid-
+  ance and Supervision, Federal Reserve Board.
+
+Gertler, M. and Kiyotaki, N. (2015), ‘Banking, liquidity, and bank runs in an infinite horizon economy’,
+  American Economic Review 105(7), 2011–43.
+
+Goldstein, I. (2013), Empirical literature on financial crises: Fundamentals vs. panic, in G. Caprio, ed.,
+  ‘The Evidence and Impact of Financial Globalization’, Elsevier, chapter 36, pp. 523–534.
+
+Goldstein, I. and Pauzner, A. (2005), ‘Demand-deposit contracts and the probability of bank runs’,
+  Journal of Finance 60(3), 1293–1327.
+
+Granja, J. (2023), Bank fragility and reclassification of securities into HTM, Working Paper 4409834,
+  SSRN.
+Granja, J., Jiang, E. X., Matvos, G., Piskorski, T. and Seru, A. (2024), Book value risk management of
+  banks: Limited hedging, HTM accounting, and rising interest rates, Working Paper 32293, National
+  Bureau of Economic Research.
+  URL: https://ssrn.com/abstract=4779867
+
+Greenwood, R., Landier, A. and Thesmar, D. (2015), ‘Vulnerable banks’, Journal of Financial Economics
+  115(3), 471–485.
+
+Guiso, L., Sapienza, P. and Zingales, L. (2018), ‘Time varying risk aversion’, Journal of Financial
+  Economics 128(3), 403–421.
+
+Jiang, E. X., Matvos, G., Piskorski, T. and Seru, A. (2023a), Limited hedging and gambling for resur-
+  rection by U.S. banks during the 2022 monetary tightening?, Working Paper 4410201, SSRN.
+
+Jiang, E. X., Matvos, G., Piskorski, T. and Seru, A. (2023b), Monetary tightening and U.S. bank fragility
+  in 2023: Mark-to-market losses and uninsured depositor runs?, Working Paper 31048, National Bureau
+  of Economic Research.
+  URL: https://ssrn.com/abstract=4393389
+
+Kim, S., Kim, S. and Ryan, S. G. (2023), Banks’ motivations for designating securities as held to maturity,
+  Working Paper 4452667, SSRN.
+
+Morris, S. and Shin, H. (2003), Global games: Theory and applications, Cambridge University Press,
+  United Kingdom, pp. 56–114. Publisher Copyright: © Mathias Dewatripont, Lars Peter Hansen, and
+  Stephen J. Turnovsky 2003 and Cambridge University Press, 2009.
+
+Neumark, D. and Sharpe, S. A. (1992), ‘Market structure and the nature of price rigidity: Evidence from
+  the market for consumer deposits’, The Quarterly Journal of Economics 107(2), 657–680.
+
+Veraart, L. A. M. (2020), ‘Distress and default contagion in financial networks’, Mathematical Finance
+  30(3), 705–739.
+
+Vo, L. V. and Le, H. T. T. (2023), ‘From hero to zero: The case of Silicon Valley Bank’, Journal of
+  Economics and Business 127, 106138.
+
