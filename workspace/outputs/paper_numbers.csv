@@ -1,0 +1,889 @@
+key,value,formatted,source_file,selector,column
+frontier.base.income.cap0,2.1882423999999965,2.188,frontier_base.csv,cap_pct_tier1=0;theta=,income
+frontier.base.w_reserves.cap0,63.244,63.244,frontier_base.csv,cap_pct_tier1=0;theta=,w_reserves
+frontier.base.w_tbills.cap0,0.0,0.000,frontier_base.csv,cap_pct_tier1=0;theta=,w_tbills
+frontier.base.w_treasuries_2y.cap0,0.0,0.000,frontier_base.csv,cap_pct_tier1=0;theta=,w_treasuries_2y
+frontier.base.w_treasuries_5y.cap0,0.0,0.000,frontier_base.csv,cap_pct_tier1=0;theta=,w_treasuries_5y
+frontier.base.w_treasuries_10y.cap0,0.0,0.000,frontier_base.csv,cap_pct_tier1=0;theta=,w_treasuries_10y
+frontier.base.shadow_cap.cap0,,n/a,frontier_base.csv,cap_pct_tier1=0;theta=,shadow_cap
+frontier.base.worst_loss_usd_bn.cap0,0.0,0.000,frontier_base.csv,cap_pct_tier1=0;theta=,worst_loss_usd_bn
+frontier.base.sold_treasuries.cap0,20.647273,20.647,frontier_base.csv,cap_pct_tier1=0;theta=,sold_treasuries_usd_bn
+frontier.base.realized_loss_ub.cap0,0.9530614718109137,0.953,frontier_base.csv,cap_pct_tier1=0;theta=,realized_loss_ub_usd_bn
+frontier.base.income.cap1,2.217194320682776,2.217,frontier_base.csv,cap_pct_tier1=1;theta=,income
+frontier.base.w_reserves.cap1,59.222899905169534,59.223,frontier_base.csv,cap_pct_tier1=1;theta=,w_reserves
+frontier.base.w_tbills.cap1,0.0,0.000,frontier_base.csv,cap_pct_tier1=1;theta=,w_tbills
+frontier.base.w_treasuries_2y.cap1,0.0,0.000,frontier_base.csv,cap_pct_tier1=1;theta=,w_treasuries_2y
+frontier.base.w_treasuries_5y.cap1,0.0,0.000,frontier_base.csv,cap_pct_tier1=1;theta=,w_treasuries_5y
+frontier.base.w_treasuries_10y.cap1,4.021100094830466,4.021,frontier_base.csv,cap_pct_tier1=1;theta=,w_treasuries_10y
+frontier.base.shadow_cap.cap1,0.049140181412460855,0.0491,frontier_base.csv,cap_pct_tier1=1;theta=,shadow_cap
+frontier.base.worst_loss_usd_bn.cap1,0.5891700000000001,0.589,frontier_base.csv,cap_pct_tier1=1;theta=,worst_loss_usd_bn
+frontier.base.sold_treasuries.cap1,20.647273,20.647,frontier_base.csv,cap_pct_tier1=1;theta=,sold_treasuries_usd_bn
+frontier.base.realized_loss_ub.cap1,0.9530614718109137,0.953,frontier_base.csv,cap_pct_tier1=1;theta=,realized_loss_ub_usd_bn
+frontier.base.income.cap3,2.275098162048335,2.275,frontier_base.csv,cap_pct_tier1=3;theta=,income
+frontier.base.w_reserves.cap3,51.18069971550861,51.181,frontier_base.csv,cap_pct_tier1=3;theta=,w_reserves
+frontier.base.w_tbills.cap3,0.0,0.000,frontier_base.csv,cap_pct_tier1=3;theta=,w_tbills
+frontier.base.w_treasuries_2y.cap3,0.0,0.000,frontier_base.csv,cap_pct_tier1=3;theta=,w_treasuries_2y
+frontier.base.w_treasuries_5y.cap3,0.0,0.000,frontier_base.csv,cap_pct_tier1=3;theta=,w_treasuries_5y
+frontier.base.w_treasuries_10y.cap3,12.063300284491394,12.063,frontier_base.csv,cap_pct_tier1=3;theta=,w_treasuries_10y
+frontier.base.shadow_cap.cap3,0.049140181412460855,0.0491,frontier_base.csv,cap_pct_tier1=3;theta=,shadow_cap
+frontier.base.worst_loss_usd_bn.cap3,1.76751,1.768,frontier_base.csv,cap_pct_tier1=3;theta=,worst_loss_usd_bn
+frontier.base.sold_treasuries.cap3,20.647273,20.647,frontier_base.csv,cap_pct_tier1=3;theta=,sold_treasuries_usd_bn
+frontier.base.realized_loss_ub.cap3,0.9530614718109137,0.953,frontier_base.csv,cap_pct_tier1=3;theta=,realized_loss_ub_usd_bn
+frontier.base.income.cap5,2.3330020034138945,2.333,frontier_base.csv,cap_pct_tier1=5;theta=,income
+frontier.base.w_reserves.cap5,43.13849952584768,43.138,frontier_base.csv,cap_pct_tier1=5;theta=,w_reserves
+frontier.base.w_tbills.cap5,0.0,0.000,frontier_base.csv,cap_pct_tier1=5;theta=,w_tbills
+frontier.base.w_treasuries_2y.cap5,0.0,0.000,frontier_base.csv,cap_pct_tier1=5;theta=,w_treasuries_2y
+frontier.base.w_treasuries_5y.cap5,0.0,0.000,frontier_base.csv,cap_pct_tier1=5;theta=,w_treasuries_5y
+frontier.base.w_treasuries_10y.cap5,20.105500474152326,20.106,frontier_base.csv,cap_pct_tier1=5;theta=,w_treasuries_10y
+frontier.base.shadow_cap.cap5,0.049140181412460855,0.0491,frontier_base.csv,cap_pct_tier1=5;theta=,shadow_cap
+frontier.base.worst_loss_usd_bn.cap5,2.94585,2.946,frontier_base.csv,cap_pct_tier1=5;theta=,worst_loss_usd_bn
+frontier.base.sold_treasuries.cap5,20.647273,20.647,frontier_base.csv,cap_pct_tier1=5;theta=,sold_treasuries_usd_bn
+frontier.base.realized_loss_ub.cap5,0.9530614718109137,0.953,frontier_base.csv,cap_pct_tier1=5;theta=,realized_loss_ub_usd_bn
+frontier.base.income.cap10,2.477761606827792,2.478,frontier_base.csv,cap_pct_tier1=10;theta=,income
+frontier.base.w_reserves.cap10,23.03299905169535,23.033,frontier_base.csv,cap_pct_tier1=10;theta=,w_reserves
+frontier.base.w_tbills.cap10,0.0,0.000,frontier_base.csv,cap_pct_tier1=10;theta=,w_tbills
+frontier.base.w_treasuries_2y.cap10,0.0,0.000,frontier_base.csv,cap_pct_tier1=10;theta=,w_treasuries_2y
+frontier.base.w_treasuries_5y.cap10,0.0,0.000,frontier_base.csv,cap_pct_tier1=10;theta=,w_treasuries_5y
+frontier.base.w_treasuries_10y.cap10,40.21100094830465,40.211,frontier_base.csv,cap_pct_tier1=10;theta=,w_treasuries_10y
+frontier.base.shadow_cap.cap10,0.049140181412460855,0.0491,frontier_base.csv,cap_pct_tier1=10;theta=,shadow_cap
+frontier.base.worst_loss_usd_bn.cap10,5.8917,5.892,frontier_base.csv,cap_pct_tier1=10;theta=,worst_loss_usd_bn
+frontier.base.sold_treasuries.cap10,20.647273,20.647,frontier_base.csv,cap_pct_tier1=10;theta=,sold_treasuries_usd_bn
+frontier.base.realized_loss_ub.cap10,0.9530614718109137,0.953,frontier_base.csv,cap_pct_tier1=10;theta=,realized_loss_ub_usd_bn
+frontier.base.income.cap15,2.6225212102416897,2.623,frontier_base.csv,cap_pct_tier1=15;theta=,income
+frontier.base.w_reserves.cap15,2.9274985775430267,2.927,frontier_base.csv,cap_pct_tier1=15;theta=,w_reserves
+frontier.base.w_tbills.cap15,0.0,0.000,frontier_base.csv,cap_pct_tier1=15;theta=,w_tbills
+frontier.base.w_treasuries_2y.cap15,0.0,0.000,frontier_base.csv,cap_pct_tier1=15;theta=,w_treasuries_2y
+frontier.base.w_treasuries_5y.cap15,0.0,0.000,frontier_base.csv,cap_pct_tier1=15;theta=,w_treasuries_5y
+frontier.base.w_treasuries_10y.cap15,60.31650142245697,60.317,frontier_base.csv,cap_pct_tier1=15;theta=,w_treasuries_10y
+frontier.base.shadow_cap.cap15,0.049140181412460855,0.0491,frontier_base.csv,cap_pct_tier1=15;theta=,shadow_cap
+frontier.base.worst_loss_usd_bn.cap15,8.83755,8.838,frontier_base.csv,cap_pct_tier1=15;theta=,worst_loss_usd_bn
+frontier.base.sold_treasuries.cap15,20.647273,20.647,frontier_base.csv,cap_pct_tier1=15;theta=,sold_treasuries_usd_bn
+frontier.base.realized_loss_ub.cap15,0.9530614718109137,0.953,frontier_base.csv,cap_pct_tier1=15;theta=,realized_loss_ub_usd_bn
+frontier.cov1.income.cap3,2.26983205450727,2.270,frontier_theta.csv,theta=1;cap_pct_tier1=3,income
+frontier.cov1.w_reserves.cap3,51.91210354065657,51.912,frontier_theta.csv,theta=1;cap_pct_tier1=3,w_reserves
+frontier.cov1.w_tbills.cap3,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=3,w_tbills
+frontier.cov1.w_treasuries_2y.cap3,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=3,w_treasuries_2y
+frontier.cov1.w_treasuries_5y.cap3,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=3,w_treasuries_5y
+frontier.cov1.w_treasuries_10y.cap3,11.331896459343435,11.332,frontier_theta.csv,theta=1;cap_pct_tier1=3,w_treasuries_10y
+frontier.cov1.income.cap5,2.26983205450727,2.270,frontier_theta.csv,theta=1;cap_pct_tier1=5,income
+frontier.cov1.w_reserves.cap5,51.91210354065657,51.912,frontier_theta.csv,theta=1;cap_pct_tier1=5,w_reserves
+frontier.cov1.w_tbills.cap5,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=5,w_tbills
+frontier.cov1.w_treasuries_2y.cap5,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=5,w_treasuries_2y
+frontier.cov1.w_treasuries_5y.cap5,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=5,w_treasuries_5y
+frontier.cov1.w_treasuries_10y.cap5,11.331896459343435,11.332,frontier_theta.csv,theta=1;cap_pct_tier1=5,w_treasuries_10y
+frontier.cov1.income.cap15,2.26983205450727,2.270,frontier_theta.csv,theta=1;cap_pct_tier1=15,income
+frontier.cov1.w_reserves.cap15,51.91210354065657,51.912,frontier_theta.csv,theta=1;cap_pct_tier1=15,w_reserves
+frontier.cov1.w_tbills.cap15,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=15,w_tbills
+frontier.cov1.w_treasuries_2y.cap15,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=15,w_treasuries_2y
+frontier.cov1.w_treasuries_5y.cap15,0.0,0.000,frontier_theta.csv,theta=1;cap_pct_tier1=15,w_treasuries_5y
+frontier.cov1.w_treasuries_10y.cap15,11.331896459343435,11.332,frontier_theta.csv,theta=1;cap_pct_tier1=15,w_treasuries_10y
+frontier.base.income_per_cap_point,0.02895192068277955,0.029,derived,(v['frontier.base.income.cap15'] - v['frontier.base.income.cap0']) / 15,
+frontier.base.reserves_moved_per_cap_point,4.021100094830465,4.0,derived,(v['frontier.base.w_reserves.cap0'] - v['frontier.base.w_reserves.cap15']) / 15,
+frontier.base.w10y_added_per_cap_point,4.021100094830465,4.0,derived,(v['frontier.base.w_treasuries_10y.cap15'] - v['frontier.base.w_treasuries_10y.cap0']) / 15,
+sens.base_cov1.coverage_binds_from_cap,3.0,3,sensitivity_summary.csv,group=base;variant=base;theta=1,coverage_binds_from_cap
+asset.reserves.income_rate,0.03459999999999994,3.46,asset_risk.csv,asset=reserves,income_rate
+asset.reserves.duration,0.0,0.00,asset_risk.csv,asset=reserves,duration
+asset.reserves.convexity,0.0,0.00,asset_risk.csv,asset=reserves,convexity
+asset.reserves.loss_parallel_up,0.0,0.00,asset_risk.csv,asset=reserves,dpv_parallel_up
+asset.reserves.all_in_loss_usd_bn,-0.0,0.000,asset_risk.csv,asset=reserves,all_in_worst_loss_usd_bn
+asset.reserves.all_in_cap_pct_tier1,-0.0,0.0,asset_risk.csv,asset=reserves,all_in_cap_pct_tier1
+asset.reserves.income_per_unit_loss,0.0,0.000,asset_risk.csv,asset=reserves,income_per_unit_worst_loss
+asset.tbills.income_rate,0.03479999999999994,3.48,asset_risk.csv,asset=tbills,income_rate
+asset.tbills.duration,0.24772710382242924,0.25,asset_risk.csv,asset=tbills,duration
+asset.tbills.convexity,0.12273743593649726,0.12,asset_risk.csv,asset=tbills,convexity
+asset.tbills.loss_parallel_up,-0.004929994589261286,0.49,asset_risk.csv,asset=tbills,dpv_parallel_up
+asset.tbills.all_in_loss_usd_bn,0.43845802768440195,0.438,asset_risk.csv,asset=tbills,all_in_worst_loss_usd_bn
+asset.tbills.all_in_cap_pct_tier1,0.7441961194297094,0.7,asset_risk.csv,asset=tbills,all_in_cap_pct_tier1
+asset.tbills.income_per_unit_loss,0.02884837134081261,0.029,asset_risk.csv,asset=tbills,income_per_unit_worst_loss
+asset.treasuries_2y.income_rate,0.0347,3.47,asset_risk.csv,asset=treasuries_2y,income_rate
+asset.treasuries_2y.duration,1.916171299818349,1.92,asset_risk.csv,asset=treasuries_2y,duration
+asset.treasuries_2y.convexity,4.668237212750433,4.67,asset_risk.csv,asset=treasuries_2y,convexity
+asset.treasuries_2y.loss_parallel_up,-0.03738977855381689,3.74,asset_risk.csv,asset=treasuries_2y,dpv_parallel_up
+asset.treasuries_2y.all_in_loss_usd_bn,2.3646791548575954,2.365,asset_risk.csv,asset=treasuries_2y,all_in_worst_loss_usd_bn
+asset.treasuries_2y.all_in_cap_pct_tier1,4.013576989421721,4.0,asset_risk.csv,asset=treasuries_2y,all_in_cap_pct_tier1
+asset.treasuries_2y.income_per_unit_loss,0.0026745277417496234,0.003,asset_risk.csv,asset=treasuries_2y,income_per_unit_worst_loss
+asset.treasuries_5y.income_rate,0.0373,3.73,asset_risk.csv,asset=treasuries_5y,income_rate
+asset.treasuries_5y.duration,4.523182098575564,4.52,asset_risk.csv,asset=treasuries_5y,duration
+asset.treasuries_5y.convexity,23.74550589144228,23.75,asset_risk.csv,asset=treasuries_5y,convexity
+asset.treasuries_5y.loss_parallel_up,-0.08571454079322284,8.57,asset_risk.csv,asset=treasuries_5y,dpv_parallel_up
+asset.treasuries_5y.all_in_loss_usd_bn,5.420930417926585,5.421,asset_risk.csv,asset=treasuries_5y,all_in_worst_loss_usd_bn
+asset.treasuries_5y.all_in_cap_pct_tier1,9.200961382837864,9.2,asset_risk.csv,asset=treasuries_5y,all_in_cap_pct_tier1
+asset.treasuries_5y.income_per_unit_loss,0.031499906258770236,0.031,asset_risk.csv,asset=treasuries_5y,income_per_unit_worst_loss
+asset.treasuries_10y.income_rate,0.0418,4.18,asset_risk.csv,asset=treasuries_10y,income_rate
+asset.treasuries_10y.duration,8.105151019580967,8.11,asset_risk.csv,asset=treasuries_10y,duration
+asset.treasuries_10y.convexity,77.91707392412879,77.92,asset_risk.csv,asset=treasuries_10y,convexity
+asset.treasuries_10y.loss_parallel_up,-0.14651960560679358,14.65,asset_risk.csv,asset=treasuries_10y,dpv_parallel_up
+asset.treasuries_10y.all_in_loss_usd_bn,9.266485936996053,9.266,asset_risk.csv,asset=treasuries_10y,all_in_worst_loss_usd_bn
+asset.treasuries_10y.all_in_cap_pct_tier1,15.72803424647564,15.7,asset_risk.csv,asset=treasuries_10y,all_in_cap_pct_tier1
+asset.treasuries_10y.income_per_unit_loss,0.049140181412460855,0.049,asset_risk.csv,asset=treasuries_10y,income_per_unit_worst_loss
+lcr.model_4q25_pct,1.0646133334170746,106.46,lcr_check.csv,item^=published LCR 4Q25,value
+lcr.cov_m1_5_pct,0.6926603027645177,69.3,lcr_check.csv,item^=HQLA_w / (alpha*TNCO,value
+lcr.headroom_usd_bn,7.2014500000000226,7.2,lcr_check.csv,item^=HQLA_w minus alpha*T,value
+lcr.movable_share_pct,0.5330029665587918,53,lcr_check.csv,item^=movable share P/HQLA,value
+lcr.movable_share_upper_pct,0.5728829557713052,57,lcr_check.csv,item^=upper-bound movable ,value
+lcr.published_1q24,109.4,109.4,usb_lcr_quarterly.csv,quarter_end=2024-03-31,avg_lcr_pct
+lcr.published_2q24,107.5,107.5,usb_lcr_quarterly.csv,quarter_end=2024-06-30,avg_lcr_pct
+lcr.published_3q24,106.9,106.9,usb_lcr_quarterly.csv,quarter_end=2024-09-30,avg_lcr_pct
+lcr.published_4q24,106.6,106.6,usb_lcr_quarterly.csv,quarter_end=2024-12-31,avg_lcr_pct
+lcr.published_1q25,108.3,108.3,usb_lcr_quarterly.csv,quarter_end=2025-03-31,avg_lcr_pct
+lcr.published_2q25,108.3,108.3,usb_lcr_quarterly.csv,quarter_end=2025-06-30,avg_lcr_pct
+lcr.published_3q25,107.3,107.3,usb_lcr_quarterly.csv,quarter_end=2025-09-30,avg_lcr_pct
+lcr.published_4q25,106.5,106.5,usb_lcr_quarterly.csv,quarter_end=2025-12-31,avg_lcr_pct
+lcr.published_1q26,107.9,107.9,usb_lcr_quarterly.csv,quarter_end=2026-03-31,avg_lcr_pct
+lcr.published_2q26,107.6,107.6,usb_lcr_quarterly.csv,quarter_end=2026-06-30,avg_lcr_pct
+lcr.published_3q26,109.1,109.1,usb_lcr_quarterly.csv,quarter_end=2026-09-30,avg_lcr_pct
+lcr.min_avg,106.5,106.5,derived,min of usb_lcr_quarterly.csv avg_lcr_pct (all quarters),
+lcr.max_avg,109.4,109.4,derived,max of usb_lcr_quarterly.csv avg_lcr_pct (all quarters),
+lcr.4q25.hqla_w,118.656,118.656,usb_lcr_quarterly.csv,quarter_end=2025-12-31,row_29_weighted
+lcr.4q25.level1,108.529,108.529,usb_lcr_quarterly.csv,quarter_end=2025-12-31,row_2_weighted
+lcr.4q25.level2a_w,10.126,10.126,usb_lcr_quarterly.csv,quarter_end=2025-12-31,row_3_weighted
+lcr.4q25.outflows_w,140.824,140.824,usb_lcr_quarterly.csv,quarter_end=2025-12-31,row_19_weighted
+lcr.4q25.mismatch_addon,2.685,2.685,usb_lcr_quarterly.csv,quarter_end=2025-12-31,row_31_weighted
+lcr.4q25.tnco,131.123,131.123,usb_lcr_quarterly.csv,quarter_end=2025-12-31,row_32_weighted
+lcr.4q25.adj_tnco,111.455,111.455,usb_lcr_quarterly.csv,quarter_end=2025-12-31,row_34_weighted
+lcr.4q25.alpha_pct,85.0,85,usb_lcr_quarterly.csv,quarter_end=2025-12-31,outflow_adjustment_pct
+coverage.theta095.parallel_up.H_usd_bn,7.233072500000006,7.233,coverage_budgets.csv,theta=0.95;scenario=parallel_up,H_usd_bn
+coverage.theta095.parallel_up.implied_cap_pct,12.276715548992659,12.28,coverage_budgets.csv,theta=0.95;scenario=parallel_up,implied_cap_pct_tier1
+coverage.theta1.parallel_up.H_usd_bn,1.6603450000000208,1.660,coverage_budgets.csv,theta=1.0;scenario=parallel_up,H_usd_bn
+coverage.theta1.parallel_up.implied_cap_pct,2.818108525552932,2.82,coverage_budgets.csv,theta=1.0;scenario=parallel_up,implied_cap_pct_tier1
+a10.dur3.min_H_usd_bn,3.8767870000000215,3.877,a10_band.csv,fixed_duration=3,min_H_usd_bn
+a10.dur3.implied_cap_pct_tier1,6.580082149464538,6.58,a10_band.csv,fixed_duration=3,implied_cap_pct_tier1
+a10.dur3.coverage_binds_from_cap,7.0,7.0,a10_band.csv,fixed_duration=3,coverage_binds_from_cap
+a10.dur3.income_cap5_theta1,2.3330020034138945,2.333,a10_band.csv,fixed_duration=3,income_cap5_theta1
+a10.dur5.min_H_usd_bn,1.6603450000000208,1.660,a10_band.csv,fixed_duration=5,min_H_usd_bn
+a10.dur5.implied_cap_pct_tier1,2.818108525552932,2.82,a10_band.csv,fixed_duration=5,implied_cap_pct_tier1
+a10.dur5.coverage_binds_from_cap,3.0,3.0,a10_band.csv,fixed_duration=5,coverage_binds_from_cap
+a10.dur5.income_cap5_theta1,2.26983205450727,2.270,a10_band.csv,fixed_duration=5,income_cap5_theta1
+shock.maxgap_10y_pct,0.009945783612934536,1.0,shock_check_summary.csv,maturity=10,max_abs_gap_second_vs_cashflow
+shock.gap_10y_parallel_up_pct,0.0006055263498803976,0.06,shock_check.csv,maturity=10;scenario=parallel_up,gap_second_vs_cashflow
+reported_mix.income.base,2.2446681824999977,2.245,reported_mix.csv,item^=x0 all Treasuries in 5y,income
+reported_mix.worst_loss_usd_bn.base,1.7864877895909705,1.786,reported_mix.csv,item^=x0 all Treasuries in 5y,worst_loss_usd_bn
+reported_mix.worst_loss_pct.base,3.032211058932007,3.03,reported_mix.csv,item^=x0 all Treasuries in 5y,worst_loss_pct_tier1
+reported_mix.sc_min_m1_pct.base,0.9988682131901215,99.89,reported_mix.csv,item^=x0 all Treasuries in 5y,sc_min_m1
+reported_mix.frontier_income.base,2.276030734071643,2.276,reported_mix.csv,item^=x0 all Treasuries in 5y,frontier_income_nocov
+reported_mix.gap.base,0.03136255157164536,0.031,reported_mix.csv,item^=x0 all Treasuries in 5y,gap_to_frontier_nocov
+reported_mix.gap_pct.base,1.377949388035731,1.38,reported_mix.csv,item^=x0 all Treasuries in 5y,gap_pct_nocov
+reported_mix.frontier_income_cov1.base,2.26983205450727,2.270,reported_mix.csv,item^=x0 all Treasuries in 5y,frontier_income_cov1
+reported_mix.gap_cov1.base,0.025163872007272214,0.025,reported_mix.csv,item^=x0 all Treasuries in 5y,gap_to_frontier_cov1
+reported_mix.gap_pct_cov1.base,1.1086226382830218,1.11,reported_mix.csv,item^=x0 all Treasuries in 5y,gap_pct_cov1
+reported_mix.w_reserves.base,39.206,39.206,reported_mix.csv,item^=x0 all Treasuries in 5y,w_reserves
+reported_mix.w_tbills.base,3.390727,3.391,reported_mix.csv,item^=x0 all Treasuries in 5y,w_tbills
+reported_mix.w_treasuries_5y.base,20.647273,20.647,reported_mix.csv,item^=x0 all Treasuries in 5y,w_treasuries_5y
+reported_mix.income.third2y,2.226773879233331,2.227,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,income
+reported_mix.worst_loss_usd_bn.third2y,1.4538962700519353,1.454,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,worst_loss_usd_bn
+reported_mix.worst_loss_pct.third2y,2.467702479847812,2.47,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,worst_loss_pct_tier1
+reported_mix.sc_min_m1_pct.third2y,1.0018523131621642,100.19,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,sc_min_m1
+reported_mix.frontier_income.third2y,2.259687126465249,2.260,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,frontier_income_nocov
+reported_mix.gap.third2y,0.0329132472319178,0.033,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,gap_to_frontier_nocov
+reported_mix.gap_pct.third2y,1.4565400159358726,1.46,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,gap_pct_nocov
+reported_mix.frontier_income_cov1.third2y,2.259687126465249,2.260,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,frontier_income_cov1
+reported_mix.gap_cov1.third2y,0.0329132472319178,0.033,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,gap_to_frontier_cov1
+reported_mix.gap_pct_cov1.third2y,1.4565400159358726,1.46,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,gap_pct_cov1
+reported_mix.w_reserves.third2y,39.206,39.206,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,w_reserves
+reported_mix.w_tbills.third2y,3.390727,3.391,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,w_tbills
+reported_mix.w_treasuries_5y.third2y,13.764848666666666,13.765,reported_mix.csv,item^=x0 Treasuries 1/3 in 2y,w_treasuries_5y
+reported_mix.income.all10y,2.3375809109999977,2.338,reported_mix.csv,item^=x0 Treasuries all in 10y,income
+reported_mix.worst_loss_usd_bn.all10y,3.0419465625794597,3.042,reported_mix.csv,item^=x0 Treasuries all in 10y,worst_loss_usd_bn
+reported_mix.worst_loss_pct.all10y,5.163104982567781,5.16,reported_mix.csv,item^=x0 Treasuries all in 10y,worst_loss_pct_tier1
+reported_mix.sc_min_m1_pct.all10y,0.9876039016569585,98.76,reported_mix.csv,item^=x0 Treasuries all in 10y,sc_min_m1
+reported_mix.frontier_income.all10y,2.3377242059321626,2.338,reported_mix.csv,item^=x0 Treasuries all in 10y,frontier_income_nocov
+reported_mix.gap.all10y,0.00014329493216491684,0.000,reported_mix.csv,item^=x0 Treasuries all in 10y,gap_to_frontier_nocov
+reported_mix.gap_pct.all10y,0.006129676537604156,0.01,reported_mix.csv,item^=x0 Treasuries all in 10y,gap_pct_nocov
+reported_mix.frontier_income_cov1.all10y,2.26983205450727,2.270,reported_mix.csv,item^=x0 Treasuries all in 10y,frontier_income_cov1
+reported_mix.gap_cov1.all10y,-0.06774885649272777,-0.068,reported_mix.csv,item^=x0 Treasuries all in 10y,gap_to_frontier_cov1
+reported_mix.gap_pct_cov1.all10y,-2.9847519492993744,-2.98,reported_mix.csv,item^=x0 Treasuries all in 10y,gap_pct_cov1
+reported_mix.w_reserves.all10y,39.206,39.206,reported_mix.csv,item^=x0 Treasuries all in 10y,w_reserves
+reported_mix.w_tbills.all10y,3.390727,3.391,reported_mix.csv,item^=x0 Treasuries all in 10y,w_tbills
+reported_mix.w_treasuries_5y.all10y,0.0,0.000,reported_mix.csv,item^=x0 Treasuries all in 10y,w_treasuries_5y
+sens.base.income_0,2.1882423999999965,2.188,sensitivity_summary.csv,group=base;variant=base;theta=,income_0
+sens.iorb_flat.income_0,2.3084059999999997,2.308,sensitivity_summary.csv,group=A-03;variant=reserve path b: flat IORB;theta=,income_0
+sens.bucket2y.kappa_star,1.0,1.0,sensitivity_summary.csv,group=A-01;variant=single bucket M_T=2y;theta=,kappa_star
+sens.bucket3y.kappa_star,6.0,6.0,sensitivity_summary.csv,group=A-01;variant=single bucket M_T=3y;theta=,kappa_star
+sens.bucket4y.kappa_star,8.0,8.0,sensitivity_summary.csv,group=A-01;variant=single bucket M_T=4y;theta=,kappa_star
+sens.bucket5y.kappa_star,9.5,9.5,sensitivity_summary.csv,group=A-01;variant=single bucket M_T=5y;theta=,kappa_star
+sens.bucket6y.kappa_star,11.0,11.0,sensitivity_summary.csv,group=A-01;variant=single bucket M_T=6y;theta=,kappa_star
+sens.bucket7y.kappa_star,12.5,12.5,sensitivity_summary.csv,group=A-01;variant=single bucket M_T=7y;theta=,kappa_star
+switching.path_a.first_maturity,1.05,1.05,switching_points.csv,reserve_path=a,first_maturity_above_reserves
+switching.path_b.first_maturity,4.150000000000003,4.15,switching_points.csv,reserve_path=b,first_maturity_above_reserves
+switch.V0.lowest_cap,0.0,0.0,switch_summary.csv,variant=V0;theta=none,lowest_feasible_cap
+switch.V0.lowest_cap_theta095,0.0,0.0,switch_summary.csv,variant=V0;theta=0.95,lowest_feasible_cap
+switch.V0.income.cap3,2.275098162048335,2.2751,switch_summary.csv,variant=V0;theta=none,income_3
+switch.V0.tr_static.cap3,2.448891433687762,2.4489,switch_summary.csv,variant=V0;theta=none,tr_static_3
+switch.V0.payback.cap3,31.31981966326977,31.3,switch_summary.csv,variant=V0;theta=none,payback_3
+switch.V0.w_reserves.cap3,51.18069971550861,51.181,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=3,w_reserves
+switch.V0.w_treasuries_5y.cap3,0.0,0.000,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=3,w_treasuries_5y
+switch.V0.w_treasuries_10y.cap3,12.063300284491394,12.063,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=3,w_treasuries_10y
+switch.V0.m_star.cap3,0.9991047231254031,0.999,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=3,m_star
+switch.V0.sc_min_m1_pct.cap3,0.9990384869886426,99.90,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=3,sc_min_m1
+switch.V0.income.cap5,2.3330020034138945,2.3330,switch_summary.csv,variant=V0;theta=none,income_5
+switch.V0.tr_static.cap5,2.5425483894796037,2.5425,switch_summary.csv,variant=V0;theta=none,tr_static_5
+switch.V0.payback.cap5,10.789315597928315,10.8,switch_summary.csv,variant=V0;theta=none,payback_5
+switch.V0.w_reserves.cap5,43.13849952584768,43.138,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=5,w_reserves
+switch.V0.w_treasuries_5y.cap5,0.0,0.000,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=5,w_treasuries_5y
+switch.V0.w_treasuries_10y.cap5,20.105500474152326,20.106,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=5,w_treasuries_10y
+switch.V0.m_star.cap5,0.989260645745545,0.989,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=5,m_star
+switch.V0.sc_min_m1_pct.cap5,0.9884661056906159,98.85,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=5,sc_min_m1
+switch.V0.income.cap10,2.477761606827792,2.4778,switch_summary.csv,variant=V0;theta=none,income_10
+switch.V0.tr_static.cap10,2.776690778959207,2.7767,switch_summary.csv,variant=V0;theta=none,tr_static_10
+switch.V0.payback.cap10,4.088753145050729,4.1,switch_summary.csv,variant=V0;theta=none,payback_10
+switch.V0.w_reserves.cap10,23.03299905169535,23.033,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=10,w_reserves
+switch.V0.w_treasuries_5y.cap10,0.0,0.000,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=10,w_treasuries_5y
+switch.V0.w_treasuries_10y.cap10,40.21100094830465,40.211,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=10,w_treasuries_10y
+switch.V0.m_star.cap10,0.964650452295899,0.965,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=10,m_star
+switch.V0.sc_min_m1_pct.cap10,0.9620351524455486,96.20,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=10,sc_min_m1
+switch.V1.lowest_cap,3.5,3.5,switch_summary.csv,variant=V1;theta=none,lowest_feasible_cap
+switch.V1.lowest_cap_theta095,3.5,3.5,switch_summary.csv,variant=V1;theta=0.95,lowest_feasible_cap
+switch.V1.income.cap3,,n/a,switch_summary.csv,variant=V1;theta=none,income_3
+switch.V1.tr_static.cap3,,n/a,switch_summary.csv,variant=V1;theta=none,tr_static_3
+switch.V1.payback.cap3,,n/a,switch_summary.csv,variant=V1;theta=none,payback_3
+switch.V1.w_reserves.cap3,,n/a,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=3,w_reserves
+switch.V1.w_treasuries_5y.cap3,,n/a,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=3,w_treasuries_5y
+switch.V1.w_treasuries_10y.cap3,,n/a,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=3,w_treasuries_10y
+switch.V1.m_star.cap3,,n/a,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=3,m_star
+switch.V1.sc_min_m1_pct.cap3,,n/a,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=3,sc_min_m1
+switch.V1.income.cap5,2.301782746774414,2.3018,switch_summary.csv,variant=V1;theta=none,income_5
+switch.V1.tr_static.cap5,2.493907209597092,2.4939,switch_summary.csv,variant=V1;theta=none,tr_static_5
+switch.V1.payback.cap5,0.0,0.0,switch_summary.csv,variant=V1;theta=none,payback_5
+switch.V1.w_reserves.cap5,34.5699617674422,34.570,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=5,w_reserves
+switch.V1.w_treasuries_5y.cap5,20.647273,20.647,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=5,w_treasuries_5y
+switch.V1.w_treasuries_10y.cap5,8.0267652325578,8.027,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=5,w_treasuries_10y
+switch.V1.m_star.cap5,0.989260645745545,0.989,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=5,m_star
+switch.V1.sc_min_m1_pct.cap5,0.9884661056906159,98.85,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=5,sc_min_m1
+switch.V1.income.cap10,2.446542350188312,2.4465,switch_summary.csv,variant=V1;theta=none,income_10
+switch.V1.tr_static.cap10,2.7280495990766953,2.7280,switch_summary.csv,variant=V1;theta=none,tr_static_10
+switch.V1.payback.cap10,0.0,0.0,switch_summary.csv,variant=V1;theta=none,payback_10
+switch.V1.w_reserves.cap10,14.464461293289876,14.464,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=10,w_reserves
+switch.V1.w_treasuries_5y.cap10,20.647273,20.647,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=10,w_treasuries_5y
+switch.V1.w_treasuries_10y.cap10,28.132265706710125,28.132,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=10,w_treasuries_10y
+switch.V1.m_star.cap10,0.964650452295899,0.965,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=10,m_star
+switch.V1.sc_min_m1_pct.cap10,0.9620351524455486,96.20,frontier_switches.csv,variant=V1;theta=;cap_pct_tier1=10,sc_min_m1
+switch.V2.lowest_cap,1.5,1.5,switch_summary.csv,variant=V2;theta=none,lowest_feasible_cap
+switch.V2.lowest_cap_theta095,1.5,1.5,switch_summary.csv,variant=V2;theta=0.95,lowest_feasible_cap
+switch.V2.income.cap3,2.2550753280557485,2.2551,switch_summary.csv,variant=V2;theta=none,income_3
+switch.V2.tr_static.cap3,2.396362420178818,2.3964,switch_summary.csv,variant=V2;theta=none,tr_static_3
+switch.V2.payback.cap3,91.57760566577889,91.6,switch_summary.csv,variant=V2;theta=none,payback_3
+switch.V2.w_reserves.cap3,42.596727,42.597,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=3,w_reserves
+switch.V2.w_treasuries_5y.cap3,0.0,0.000,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=3,w_treasuries_5y
+switch.V2.w_treasuries_10y.cap3,9.122281796584623,9.122,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=3,w_treasuries_10y
+switch.V2.m_star.cap3,0.9991047231254031,0.999,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=3,m_star
+switch.V2.sc_min_m1_pct.cap3,0.9990384869886426,99.90,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=3,sc_min_m1
+switch.V2.income.cap5,2.3317382737043166,2.3317,switch_summary.csv,variant=V2;theta=none,income_5
+switch.V2.tr_static.cap5,2.5392330508511836,2.5392,switch_summary.csv,variant=V2;theta=none,tr_static_5
+switch.V2.payback.cap5,10.94591103131449,10.9,switch_summary.csv,variant=V2;theta=none,payback_5
+switch.V2.w_reserves.cap5,42.596727,42.597,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=5,w_reserves
+switch.V2.w_treasuries_5y.cap5,0.0,0.000,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=5,w_treasuries_5y
+switch.V2.w_treasuries_10y.cap5,19.919879775256202,19.920,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=5,w_treasuries_10y
+switch.V2.m_star.cap5,0.989260645745545,0.989,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=5,m_star
+switch.V2.sc_min_m1_pct.cap5,0.9884661056906159,98.85,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=5,sc_min_m1
+switch.V2.income.cap10,2.477761606827792,2.4778,switch_summary.csv,variant=V2;theta=none,income_10
+switch.V2.tr_static.cap10,2.776690778959207,2.7767,switch_summary.csv,variant=V2;theta=none,tr_static_10
+switch.V2.payback.cap10,4.088753145050729,4.1,switch_summary.csv,variant=V2;theta=none,payback_10
+switch.V2.w_reserves.cap10,23.03299905169535,23.033,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=10,w_reserves
+switch.V2.w_treasuries_5y.cap10,0.0,0.000,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=10,w_treasuries_5y
+switch.V2.w_treasuries_10y.cap10,40.21100094830465,40.211,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=10,w_treasuries_10y
+switch.V2.m_star.cap10,0.964650452295899,0.965,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=10,m_star
+switch.V2.sc_min_m1_pct.cap10,0.9620351524455486,96.20,frontier_switches.csv,variant=V2;theta=;cap_pct_tier1=10,sc_min_m1
+switch.V3.lowest_cap,0.0,0.0,switch_summary.csv,variant=V3;theta=none,lowest_feasible_cap
+switch.V3.lowest_cap_theta095,0.0,0.0,switch_summary.csv,variant=V3;theta=0.95,lowest_feasible_cap
+switch.V3.income.cap3,2.2728599121261683,2.2729,switch_summary.csv,variant=V3;theta=none,income_3
+switch.V3.tr_static.cap3,2.4656453468998136,2.4656,switch_summary.csv,variant=V3;theta=none,tr_static_3
+switch.V3.payback.cap3,33.806420693187164,33.8,switch_summary.csv,variant=V3;theta=none,payback_3
+switch.V3.w_reserves.cap3,0.0,0.000,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=3,w_reserves
+switch.V3.w_treasuries_5y.cap3,0.0,0.000,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=3,w_treasuries_5y
+switch.V3.w_treasuries_10y.cap3,10.281244589453001,10.281,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=3,w_treasuries_10y
+switch.V3.m_star.cap3,0.9991047231254031,0.999,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=3,m_star
+switch.V3.sc_min_m1_pct.cap3,0.9990384869886426,99.90,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=3,sc_min_m1
+switch.V3.income.cap5,2.3311154574357653,2.3311,switch_summary.csv,variant=V3;theta=none,income_5
+switch.V3.tr_static.cap5,2.5566697024192773,2.5567,switch_summary.csv,variant=V3;theta=none,tr_static_5
+switch.V3.payback.cap5,11.02477171801032,11.0,switch_summary.csv,variant=V3;theta=none,payback_5
+switch.V3.w_reserves.cap5,0.0,0.000,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=5,w_reserves
+switch.V3.w_treasuries_5y.cap5,0.0,0.000,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=5,w_treasuries_5y
+switch.V3.w_treasuries_10y.cap5,18.603465347966793,18.603,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=5,w_treasuries_10y
+switch.V3.m_star.cap5,0.989260645745545,0.989,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=5,m_star
+switch.V3.sc_min_m1_pct.cap5,0.9884661056906159,98.85,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=5,sc_min_m1
+switch.V3.income.cap10,2.476754320709757,2.4768,switch_summary.csv,variant=V3;theta=none,income_10
+switch.V3.tr_static.cap10,2.784230591217937,2.7842,switch_summary.csv,variant=V3;theta=none,tr_static_10
+switch.V3.payback.cap10,4.106498902358127,4.1,switch_summary.csv,variant=V3;theta=none,payback_10
+switch.V3.w_reserves.cap10,0.0,0.000,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=10,w_reserves
+switch.V3.w_treasuries_5y.cap10,0.0,0.000,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=10,w_treasuries_5y
+switch.V3.w_treasuries_10y.cap10,39.40901724425127,39.409,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=10,w_treasuries_10y
+switch.V3.m_star.cap10,0.964650452295899,0.965,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=10,m_star
+switch.V3.sc_min_m1_pct.cap10,0.9620351524455486,96.20,frontier_switches.csv,variant=V3;theta=;cap_pct_tier1=10,sc_min_m1
+switch.V4.lowest_cap,3.5,3.5,switch_summary.csv,variant=V4;theta=none,lowest_feasible_cap
+switch.V4.lowest_cap_theta095,3.5,3.5,switch_summary.csv,variant=V4;theta=0.95,lowest_feasible_cap
+switch.V4.income.cap3,,n/a,switch_summary.csv,variant=V4;theta=none,income_3
+switch.V4.tr_static.cap3,,n/a,switch_summary.csv,variant=V4;theta=none,tr_static_3
+switch.V4.payback.cap3,,n/a,switch_summary.csv,variant=V4;theta=none,payback_3
+switch.V4.w_reserves.cap3,,n/a,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=3,w_reserves
+switch.V4.w_treasuries_5y.cap3,,n/a,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=3,w_treasuries_5y
+switch.V4.w_treasuries_10y.cap3,,n/a,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=3,w_treasuries_10y
+switch.V4.m_star.cap3,,n/a,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=3,m_star
+switch.V4.sc_min_m1_pct.cap3,,n/a,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=3,sc_min_m1
+switch.V4.income.cap5,2.301782746774414,2.3018,switch_summary.csv,variant=V4;theta=none,income_5
+switch.V4.tr_static.cap5,2.493907209597092,2.4939,switch_summary.csv,variant=V4;theta=none,tr_static_5
+switch.V4.payback.cap5,0.0,0.0,switch_summary.csv,variant=V4;theta=none,payback_5
+switch.V4.w_reserves.cap5,34.5699617674422,34.570,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=5,w_reserves
+switch.V4.w_treasuries_5y.cap5,20.647273,20.647,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=5,w_treasuries_5y
+switch.V4.w_treasuries_10y.cap5,8.0267652325578,8.027,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=5,w_treasuries_10y
+switch.V4.m_star.cap5,0.989260645745545,0.989,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=5,m_star
+switch.V4.sc_min_m1_pct.cap5,0.9884661056906159,98.85,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=5,sc_min_m1
+switch.V4.income.cap10,2.446542350188312,2.4465,switch_summary.csv,variant=V4;theta=none,income_10
+switch.V4.tr_static.cap10,2.7280495990766953,2.7280,switch_summary.csv,variant=V4;theta=none,tr_static_10
+switch.V4.payback.cap10,0.0,0.0,switch_summary.csv,variant=V4;theta=none,payback_10
+switch.V4.w_reserves.cap10,14.464461293289876,14.464,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=10,w_reserves
+switch.V4.w_treasuries_5y.cap10,20.647273,20.647,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=10,w_treasuries_5y
+switch.V4.w_treasuries_10y.cap10,28.132265706710125,28.132,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=10,w_treasuries_10y
+switch.V4.m_star.cap10,0.964650452295899,0.965,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=10,m_star
+switch.V4.sc_min_m1_pct.cap10,0.9620351524455486,96.20,frontier_switches.csv,variant=V4;theta=;cap_pct_tier1=10,sc_min_m1
+switch.V5.lowest_cap,3.5,3.5,switch_summary.csv,variant=V5;theta=none,lowest_feasible_cap
+switch.V5.lowest_cap_theta095,3.5,3.5,switch_summary.csv,variant=V5;theta=0.95,lowest_feasible_cap
+switch.V5.income.cap3,,n/a,switch_summary.csv,variant=V5;theta=none,income_3
+switch.V5.tr_static.cap3,,n/a,switch_summary.csv,variant=V5;theta=none,tr_static_3
+switch.V5.payback.cap3,,n/a,switch_summary.csv,variant=V5;theta=none,payback_3
+switch.V5.w_reserves.cap3,,n/a,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=3,w_reserves
+switch.V5.w_treasuries_5y.cap3,,n/a,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=3,w_treasuries_5y
+switch.V5.w_treasuries_10y.cap3,,n/a,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=3,w_treasuries_10y
+switch.V5.m_star.cap3,,n/a,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=3,m_star
+switch.V5.sc_min_m1_pct.cap3,,n/a,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=3,sc_min_m1
+switch.V5.income.cap5,2.3002709226949194,2.3003,switch_summary.csv,variant=V5;theta=none,income_5
+switch.V5.tr_static.cap5,2.50522362657488,2.5052,switch_summary.csv,variant=V5;theta=none,tr_static_5
+switch.V5.payback.cap5,0.0,0.0,switch_summary.csv,variant=V5;theta=none,payback_5
+switch.V5.w_reserves.cap5,0.0,0.000,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=5,w_reserves
+switch.V5.w_treasuries_5y.cap5,20.647273,20.647,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=5,w_treasuries_5y
+switch.V5.w_treasuries_10y.cap5,6.823077170703064,6.823,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=5,w_treasuries_10y
+switch.V5.m_star.cap5,0.989260645745545,0.989,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=5,m_star
+switch.V5.sc_min_m1_pct.cap5,0.9884661056906159,98.85,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=5,sc_min_m1
+switch.V5.income.cap10,2.4459097859689116,2.4459,switch_summary.csv,variant=V5;theta=none,income_10
+switch.V5.tr_static.cap10,2.73278451537354,2.7328,switch_summary.csv,variant=V5;theta=none,tr_static_10
+switch.V5.payback.cap10,0.0,0.0,switch_summary.csv,variant=V5;theta=none,payback_10
+switch.V5.w_reserves.cap10,0.0,0.000,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=10,w_reserves
+switch.V5.w_treasuries_5y.cap10,20.647273,20.647,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=10,w_treasuries_5y
+switch.V5.w_treasuries_10y.cap10,27.62862906698754,27.629,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=10,w_treasuries_10y
+switch.V5.m_star.cap10,0.964650452295899,0.965,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=10,m_star
+switch.V5.sc_min_m1_pct.cap10,0.9620351524455486,96.20,frontier_switches.csv,variant=V5;theta=;cap_pct_tier1=10,sc_min_m1
+switch.V0.m_star_0.cap0,1.060162288513656,1.060,frontier_switches.csv,variant=V0;theta=;cap_pct_tier1=0,m_star_0
+switch.V0_minus_V1.income.cap5,0.03121925663948044,0.031,derived,v['switch.V0.income.cap5'] - v['switch.V1.income.cap5'],
+switch.V0_minus_V1.income.cap10,0.031219256639479998,0.031,derived,v['switch.V0.income.cap10'] - v['switch.V1.income.cap10'],
+switch.V3_minus_V0.max_abs_income,0.002589953866205086,0.0026,derived,"max |income V3 - income V0| over caps where both optimal, frontier_switches.csv theta blank",
+switch.reinvest.max_sc_min_m1_pct,0.9963953916641359,99.64,derived,"max sc_min_m1 over frontier_switches.csv rows variant in (V1,V4,V5), theta blank (no coverage row), all caps; the best any reinvest-only allocation reaches",
+switchoil.V0.income.cap3,0.7994465848094793,0.799,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,income
+switchoil.V0.mtm.cap3,-0.4370698363663674,-0.437,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,mtm
+switchoil.V0.net.cap3,0.36237674844311185,0.362,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,net
+switchoil.V0.x0_net.cap3,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,x0_net
+switchoil.V0.net_minus_x0.cap3,0.16449871200003918,0.164,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,net_minus_x0
+switchoil.V0.rank_vs_x0.cap3,2.0,2,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,rank_vs_x0
+switchoil.V0.n_ranked.cap3,4.0,4,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,n_ranked
+switchoil.V0.rank_vs_benchmarks.cap3,4.0,4,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switchoil.V0.n_ranked_benchmarks.cap3,7.0,7,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switchoil.V2.income.cap3,0.7872030697281023,0.787,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,income
+switchoil.V2.mtm.cap3,-0.44364445679035214,-0.444,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,mtm
+switchoil.V2.net.cap3,0.34355861293775014,0.344,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,net
+switchoil.V2.x0_net.cap3,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,x0_net
+switchoil.V2.net_minus_x0.cap3,0.14568057649467747,0.146,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,net_minus_x0
+switchoil.V2.rank_vs_x0.cap3,3.0,3,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,rank_vs_x0
+switchoil.V2.n_ranked.cap3,4.0,4,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,n_ranked
+switchoil.V2.rank_vs_benchmarks.cap3,5.0,5,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switchoil.V2.n_ranked_benchmarks.cap3,7.0,7,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switchoil.V3.income.cap3,0.8081722850501611,0.808,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,income
+switchoil.V3.mtm.cap3,-0.3682530116767726,-0.368,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,mtm
+switchoil.V3.net.cap3,0.43991927337338854,0.440,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,net
+switchoil.V3.x0_net.cap3,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,x0_net
+switchoil.V3.net_minus_x0.cap3,0.24204123693031587,0.242,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,net_minus_x0
+switchoil.V3.rank_vs_x0.cap3,1.0,1,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,rank_vs_x0
+switchoil.V3.n_ranked.cap3,4.0,4,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,n_ranked
+switchoil.V3.rank_vs_benchmarks.cap3,3.0,3,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switchoil.V3.n_ranked_benchmarks.cap3,7.0,7,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switchoil.V0.income.cap5,0.8138101746824654,0.814,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,income
+switchoil.V0.mtm.cap5,-0.7284497272772796,-0.728,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,mtm
+switchoil.V0.net.cap5,0.08536044740518578,0.085,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,net
+switchoil.V0.x0_net.cap5,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,x0_net
+switchoil.V0.net_minus_x0.cap5,-0.11251758903788689,-0.113,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,net_minus_x0
+switchoil.V0.rank_vs_x0.cap5,3.0,3,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,rank_vs_x0
+switchoil.V0.n_ranked.cap5,7.0,7,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,n_ranked
+switchoil.V0.rank_vs_benchmarks.cap5,6.0,6,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switchoil.V0.n_ranked_benchmarks.cap5,10.0,10,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switchoil.V1.income.cap5,0.7978035011460395,0.798,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,income
+switchoil.V1.mtm.cap5,-0.8774446192404772,-0.877,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,mtm
+switchoil.V1.net.cap5,-0.07964111809443775,-0.080,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,net
+switchoil.V1.x0_net.cap5,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,x0_net
+switchoil.V1.net_minus_x0.cap5,-0.2775191545375104,-0.278,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,net_minus_x0
+switchoil.V1.rank_vs_x0.cap5,6.0,6,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,rank_vs_x0
+switchoil.V1.n_ranked.cap5,7.0,7,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,n_ranked
+switchoil.V1.rank_vs_benchmarks.cap5,9.0,9,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switchoil.V1.n_ranked_benchmarks.cap5,10.0,10,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switchoil.V2.income.cap5,0.813037432234332,0.813,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,income
+switchoil.V2.mtm.cap5,-0.7288646806830827,-0.729,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,mtm
+switchoil.V2.net.cap5,0.08417275155124926,0.084,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,net
+switchoil.V2.x0_net.cap5,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,x0_net
+switchoil.V2.net_minus_x0.cap5,-0.11370528489182341,-0.114,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,net_minus_x0
+switchoil.V2.rank_vs_x0.cap5,4.0,4,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,rank_vs_x0
+switchoil.V2.n_ranked.cap5,7.0,7,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,n_ranked
+switchoil.V2.rank_vs_benchmarks.cap5,7.0,7,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switchoil.V2.n_ranked_benchmarks.cap5,10.0,10,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switchoil.V3.income.cap5,0.8211647754946338,0.821,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,income
+switchoil.V3.mtm.cap5,-0.670446328032174,-0.670,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,mtm
+switchoil.V3.net.cap5,0.15071844746245988,0.151,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,net
+switchoil.V3.x0_net.cap5,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,x0_net
+switchoil.V3.net_minus_x0.cap5,-0.04715958898061279,-0.047,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,net_minus_x0
+switchoil.V3.rank_vs_x0.cap5,2.0,2,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,rank_vs_x0
+switchoil.V3.n_ranked.cap5,7.0,7,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,n_ranked
+switchoil.V3.rank_vs_benchmarks.cap5,5.0,5,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switchoil.V3.n_ranked_benchmarks.cap5,10.0,10,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switchoil.V4.income.cap5,0.7978035011460395,0.798,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,income
+switchoil.V4.mtm.cap5,-0.8774446192404772,-0.877,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,mtm
+switchoil.V4.net.cap5,-0.07964111809443775,-0.080,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,net
+switchoil.V4.x0_net.cap5,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,x0_net
+switchoil.V4.net_minus_x0.cap5,-0.2775191545375104,-0.278,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,net_minus_x0
+switchoil.V4.rank_vs_x0.cap5,6.0,6,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,rank_vs_x0
+switchoil.V4.n_ranked.cap5,7.0,7,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,n_ranked
+switchoil.V4.rank_vs_benchmarks.cap5,9.0,9,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switchoil.V4.n_ranked_benchmarks.cap5,10.0,10,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switchoil.V5.income.cap5,0.8036972682377563,0.804,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,income
+switchoil.V5.mtm.cap5,-0.8309623512820377,-0.831,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,mtm
+switchoil.V5.net.cap5,-0.027265083044281324,-0.027,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,net
+switchoil.V5.x0_net.cap5,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,x0_net
+switchoil.V5.net_minus_x0.cap5,-0.225143119487354,-0.225,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,net_minus_x0
+switchoil.V5.rank_vs_x0.cap5,5.0,5,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,rank_vs_x0
+switchoil.V5.n_ranked.cap5,7.0,7,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,n_ranked
+switchoil.V5.rank_vs_benchmarks.cap5,8.0,8,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switchoil.V5.n_ranked_benchmarks.cap5,10.0,10,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switchoil.V0.income.cap10,0.849719149364931,0.850,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,income
+switchoil.V0.mtm.cap10,-1.4568994545545593,-1.457,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,mtm
+switchoil.V0.net.cap10,-0.6071803051896283,-0.607,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,net
+switchoil.V0.x0_net.cap10,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,x0_net
+switchoil.V0.net_minus_x0.cap10,-0.805058341632701,-0.805,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,net_minus_x0
+switchoil.V0.rank_vs_x0.cap10,3.0,3,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,rank_vs_x0
+switchoil.V0.n_ranked.cap10,7.0,7,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,n_ranked
+switchoil.V0.rank_vs_benchmarks.cap10,6.0,6,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switchoil.V0.n_ranked_benchmarks.cap10,10.0,10,switch_oil_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switchoil.V1.income.cap10,0.8337124758285049,0.834,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,income
+switchoil.V1.mtm.cap10,-1.6058943465177542,-1.606,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,mtm
+switchoil.V1.net.cap10,-0.7721818706892493,-0.772,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,net
+switchoil.V1.x0_net.cap10,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,x0_net
+switchoil.V1.net_minus_x0.cap10,-0.9700599071323219,-0.970,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,net_minus_x0
+switchoil.V1.rank_vs_x0.cap10,6.0,6,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,rank_vs_x0
+switchoil.V1.n_ranked.cap10,7.0,7,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,n_ranked
+switchoil.V1.rank_vs_benchmarks.cap10,9.0,9,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switchoil.V1.n_ranked_benchmarks.cap10,10.0,10,switch_oil_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switchoil.V2.income.cap10,0.849719149364931,0.850,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,income
+switchoil.V2.mtm.cap10,-1.4568994545545593,-1.457,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,mtm
+switchoil.V2.net.cap10,-0.6071803051896283,-0.607,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,net
+switchoil.V2.x0_net.cap10,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,x0_net
+switchoil.V2.net_minus_x0.cap10,-0.805058341632701,-0.805,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,net_minus_x0
+switchoil.V2.rank_vs_x0.cap10,3.0,3,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,rank_vs_x0
+switchoil.V2.n_ranked.cap10,7.0,7,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,n_ranked
+switchoil.V2.rank_vs_benchmarks.cap10,6.0,6,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switchoil.V2.n_ranked_benchmarks.cap10,10.0,10,switch_oil_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switchoil.V3.income.cap10,0.8536460016058335,0.854,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,income
+switchoil.V3.mtm.cap10,-1.42592961892068,-1.426,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,mtm
+switchoil.V3.net.cap10,-0.5722836173148466,-0.572,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,net
+switchoil.V3.x0_net.cap10,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,x0_net
+switchoil.V3.net_minus_x0.cap10,-0.7701616537579192,-0.770,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,net_minus_x0
+switchoil.V3.rank_vs_x0.cap10,2.0,2,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,rank_vs_x0
+switchoil.V3.n_ranked.cap10,7.0,7,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,n_ranked
+switchoil.V3.rank_vs_benchmarks.cap10,5.0,5,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switchoil.V3.n_ranked_benchmarks.cap10,10.0,10,switch_oil_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switchoil.V4.income.cap10,0.8337124758285049,0.834,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,income
+switchoil.V4.mtm.cap10,-1.6058943465177542,-1.606,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,mtm
+switchoil.V4.net.cap10,-0.7721818706892493,-0.772,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,net
+switchoil.V4.x0_net.cap10,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,x0_net
+switchoil.V4.net_minus_x0.cap10,-0.9700599071323219,-0.970,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,net_minus_x0
+switchoil.V4.rank_vs_x0.cap10,6.0,6,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,rank_vs_x0
+switchoil.V4.n_ranked.cap10,7.0,7,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,n_ranked
+switchoil.V4.rank_vs_benchmarks.cap10,9.0,9,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switchoil.V4.n_ranked_benchmarks.cap10,10.0,10,switch_oil_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switchoil.V5.income.cap10,0.8361784943489577,0.836,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,income
+switchoil.V5.mtm.cap10,-1.5864456421705597,-1.586,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,mtm
+switchoil.V5.net.cap10,-0.750267147821602,-0.750,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,net
+switchoil.V5.x0_net.cap10,0.19787803644307267,0.198,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,x0_net
+switchoil.V5.net_minus_x0.cap10,-0.9481451842646746,-0.948,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,net_minus_x0
+switchoil.V5.rank_vs_x0.cap10,5.0,5,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,rank_vs_x0
+switchoil.V5.n_ranked.cap10,7.0,7,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,n_ranked
+switchoil.V5.rank_vs_benchmarks.cap10,8.0,8,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switchoil.V5.n_ranked_benchmarks.cap10,10.0,10,switch_oil_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switch2023.V0.income.cap3,0.23741624328766875,0.237,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,income
+switch2023.V0.mtm.cap3,0.014356276742255147,0.014,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,mtm
+switch2023.V0.net.cap3,0.2517725200299239,0.252,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,net
+switch2023.V0.x0_net.cap3,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,x0_net
+switch2023.V0.net_minus_x0.cap3,-0.5081436473165585,-0.508,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,net_minus_x0
+switch2023.V0.rank_vs_x0.cap3,6.0,6,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,rank_vs_x0
+switch2023.V0.n_ranked.cap3,7.0,7,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,n_ranked
+switch2023.V0.rank_vs_benchmarks.cap3,8.0,8,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switch2023.V0.n_ranked_benchmarks.cap3,10.0,10,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switch2023.V1.income.cap3,0.2400508692513595,0.240,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,income
+switch2023.V1.mtm.cap3,0.519899363034193,0.520,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,mtm
+switch2023.V1.net.cap3,0.7599502322855525,0.760,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,net
+switch2023.V1.x0_net.cap3,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,x0_net
+switch2023.V1.net_minus_x0.cap3,3.4064939070099776e-05,0.000,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,net_minus_x0
+switch2023.V1.rank_vs_x0.cap3,1.0,1,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,rank_vs_x0
+switch2023.V1.n_ranked.cap3,7.0,7,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,n_ranked
+switch2023.V1.rank_vs_benchmarks.cap3,2.0,2,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switch2023.V1.n_ranked_benchmarks.cap3,10.0,10,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switch2023.V2.income.cap3,0.2372408828868458,0.237,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,income
+switch2023.V2.mtm.cap3,0.23632705760605432,0.236,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,mtm
+switch2023.V2.net.cap3,0.47356794049290013,0.474,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,net
+switch2023.V2.x0_net.cap3,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,x0_net
+switch2023.V2.net_minus_x0.cap3,-0.28634822685358224,-0.286,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,net_minus_x0
+switch2023.V2.rank_vs_x0.cap3,5.0,5,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,rank_vs_x0
+switch2023.V2.n_ranked.cap3,7.0,7,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,n_ranked
+switch2023.V2.rank_vs_benchmarks.cap3,6.0,6,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switch2023.V2.n_ranked_benchmarks.cap3,10.0,10,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switch2023.V3.income.cap3,0.23741624328766875,0.237,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,income
+switch2023.V3.mtm.cap3,0.014356276742255147,0.014,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,mtm
+switch2023.V3.net.cap3,0.2517725200299239,0.252,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,net
+switch2023.V3.x0_net.cap3,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,x0_net
+switch2023.V3.net_minus_x0.cap3,-0.5081436473165585,-0.508,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,net_minus_x0
+switch2023.V3.rank_vs_x0.cap3,6.0,6,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,rank_vs_x0
+switch2023.V3.n_ranked.cap3,7.0,7,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,n_ranked
+switch2023.V3.rank_vs_benchmarks.cap3,8.0,8,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switch2023.V3.n_ranked_benchmarks.cap3,10.0,10,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switch2023.V4.income.cap3,0.2400508692513595,0.240,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,income
+switch2023.V4.mtm.cap3,0.519899363034193,0.520,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,mtm
+switch2023.V4.net.cap3,0.7599502322855525,0.760,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,net
+switch2023.V4.x0_net.cap3,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,x0_net
+switch2023.V4.net_minus_x0.cap3,3.4064939070099776e-05,0.000,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,net_minus_x0
+switch2023.V4.rank_vs_x0.cap3,1.0,1,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,rank_vs_x0
+switch2023.V4.n_ranked.cap3,7.0,7,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,n_ranked
+switch2023.V4.rank_vs_benchmarks.cap3,2.0,2,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switch2023.V4.n_ranked_benchmarks.cap3,10.0,10,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switch2023.V5.income.cap3,0.2400508692513595,0.240,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,income
+switch2023.V5.mtm.cap3,0.519899363034193,0.520,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,mtm
+switch2023.V5.net.cap3,0.7599502322855525,0.760,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,net
+switch2023.V5.x0_net.cap3,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,x0_net
+switch2023.V5.net_minus_x0.cap3,3.4064939070099776e-05,0.000,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,net_minus_x0
+switch2023.V5.rank_vs_x0.cap3,1.0,1,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,rank_vs_x0
+switch2023.V5.n_ranked.cap3,7.0,7,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,n_ranked
+switch2023.V5.rank_vs_benchmarks.cap3,2.0,2,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,rank_vs_benchmarks
+switch2023.V5.n_ranked_benchmarks.cap3,10.0,10,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=3,n_ranked_benchmarks
+switch2023.V0.income.cap5,0.23741624328766875,0.237,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,income
+switch2023.V0.mtm.cap5,0.014356276742255147,0.014,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,mtm
+switch2023.V0.net.cap5,0.2517725200299239,0.252,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,net
+switch2023.V0.x0_net.cap5,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,x0_net
+switch2023.V0.net_minus_x0.cap5,-0.5081436473165585,-0.508,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,net_minus_x0
+switch2023.V0.rank_vs_x0.cap5,6.0,6,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,rank_vs_x0
+switch2023.V0.n_ranked.cap5,7.0,7,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,n_ranked
+switch2023.V0.rank_vs_benchmarks.cap5,8.0,8,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switch2023.V0.n_ranked_benchmarks.cap5,10.0,10,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switch2023.V1.income.cap5,0.22987574605232525,0.230,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,income
+switch2023.V1.mtm.cap5,0.5291332436387002,0.529,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,mtm
+switch2023.V1.net.cap5,0.7590089896910255,0.759,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,net
+switch2023.V1.x0_net.cap5,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,x0_net
+switch2023.V1.net_minus_x0.cap5,-0.0009071776554568922,-0.001,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,net_minus_x0
+switch2023.V1.rank_vs_x0.cap5,2.0,2,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,rank_vs_x0
+switch2023.V1.n_ranked.cap5,7.0,7,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,n_ranked
+switch2023.V1.rank_vs_benchmarks.cap5,3.0,3,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switch2023.V1.n_ranked_benchmarks.cap5,10.0,10,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switch2023.V2.income.cap5,0.2372408828868458,0.237,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,income
+switch2023.V2.mtm.cap5,0.23632705760605432,0.236,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,mtm
+switch2023.V2.net.cap5,0.47356794049290013,0.474,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,net
+switch2023.V2.x0_net.cap5,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,x0_net
+switch2023.V2.net_minus_x0.cap5,-0.28634822685358224,-0.286,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,net_minus_x0
+switch2023.V2.rank_vs_x0.cap5,5.0,5,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,rank_vs_x0
+switch2023.V2.n_ranked.cap5,7.0,7,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,n_ranked
+switch2023.V2.rank_vs_benchmarks.cap5,6.0,6,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switch2023.V2.n_ranked_benchmarks.cap5,10.0,10,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switch2023.V3.income.cap5,0.23741624328766875,0.237,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,income
+switch2023.V3.mtm.cap5,0.014356276742255147,0.014,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,mtm
+switch2023.V3.net.cap5,0.2517725200299239,0.252,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,net
+switch2023.V3.x0_net.cap5,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,x0_net
+switch2023.V3.net_minus_x0.cap5,-0.5081436473165585,-0.508,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,net_minus_x0
+switch2023.V3.rank_vs_x0.cap5,6.0,6,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,rank_vs_x0
+switch2023.V3.n_ranked.cap5,7.0,7,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,n_ranked
+switch2023.V3.rank_vs_benchmarks.cap5,8.0,8,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switch2023.V3.n_ranked_benchmarks.cap5,10.0,10,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switch2023.V4.income.cap5,0.22987574605232525,0.230,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,income
+switch2023.V4.mtm.cap5,0.5291332436387002,0.529,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,mtm
+switch2023.V4.net.cap5,0.7590089896910255,0.759,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,net
+switch2023.V4.x0_net.cap5,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,x0_net
+switch2023.V4.net_minus_x0.cap5,-0.0009071776554568922,-0.001,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,net_minus_x0
+switch2023.V4.rank_vs_x0.cap5,2.0,2,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,rank_vs_x0
+switch2023.V4.n_ranked.cap5,7.0,7,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,n_ranked
+switch2023.V4.rank_vs_benchmarks.cap5,3.0,3,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switch2023.V4.n_ranked_benchmarks.cap5,10.0,10,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switch2023.V5.income.cap5,0.22987574605232525,0.230,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,income
+switch2023.V5.mtm.cap5,0.5291332436387002,0.529,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,mtm
+switch2023.V5.net.cap5,0.7590089896910255,0.759,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,net
+switch2023.V5.x0_net.cap5,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,x0_net
+switch2023.V5.net_minus_x0.cap5,-0.0009071776554568922,-0.001,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,net_minus_x0
+switch2023.V5.rank_vs_x0.cap5,2.0,2,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,rank_vs_x0
+switch2023.V5.n_ranked.cap5,7.0,7,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,n_ranked
+switch2023.V5.rank_vs_benchmarks.cap5,3.0,3,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,rank_vs_benchmarks
+switch2023.V5.n_ranked_benchmarks.cap5,10.0,10,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=5,n_ranked_benchmarks
+switch2023.V0.income.cap10,0.23741624328766875,0.237,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,income
+switch2023.V0.mtm.cap10,0.014356276742255147,0.014,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,mtm
+switch2023.V0.net.cap10,0.2517725200299239,0.252,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,net
+switch2023.V0.x0_net.cap10,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,x0_net
+switch2023.V0.net_minus_x0.cap10,-0.5081436473165585,-0.508,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,net_minus_x0
+switch2023.V0.rank_vs_x0.cap10,6.0,6,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,rank_vs_x0
+switch2023.V0.n_ranked.cap10,7.0,7,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,n_ranked
+switch2023.V0.rank_vs_benchmarks.cap10,8.0,8,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switch2023.V0.n_ranked_benchmarks.cap10,10.0,10,switch_2023_summary.csv,variant=V0;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switch2023.V1.income.cap10,0.22987574605232525,0.230,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,income
+switch2023.V1.mtm.cap10,0.5291332436387002,0.529,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,mtm
+switch2023.V1.net.cap10,0.7590089896910255,0.759,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,net
+switch2023.V1.x0_net.cap10,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,x0_net
+switch2023.V1.net_minus_x0.cap10,-0.0009071776554568922,-0.001,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,net_minus_x0
+switch2023.V1.rank_vs_x0.cap10,2.0,2,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,rank_vs_x0
+switch2023.V1.n_ranked.cap10,7.0,7,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,n_ranked
+switch2023.V1.rank_vs_benchmarks.cap10,3.0,3,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switch2023.V1.n_ranked_benchmarks.cap10,10.0,10,switch_2023_summary.csv,variant=V1;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switch2023.V2.income.cap10,0.2372408828868458,0.237,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,income
+switch2023.V2.mtm.cap10,0.23632705760605432,0.236,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,mtm
+switch2023.V2.net.cap10,0.47356794049290013,0.474,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,net
+switch2023.V2.x0_net.cap10,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,x0_net
+switch2023.V2.net_minus_x0.cap10,-0.28634822685358224,-0.286,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,net_minus_x0
+switch2023.V2.rank_vs_x0.cap10,5.0,5,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,rank_vs_x0
+switch2023.V2.n_ranked.cap10,7.0,7,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,n_ranked
+switch2023.V2.rank_vs_benchmarks.cap10,6.0,6,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switch2023.V2.n_ranked_benchmarks.cap10,10.0,10,switch_2023_summary.csv,variant=V2;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switch2023.V3.income.cap10,0.23741624328766875,0.237,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,income
+switch2023.V3.mtm.cap10,0.014356276742255147,0.014,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,mtm
+switch2023.V3.net.cap10,0.2517725200299239,0.252,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,net
+switch2023.V3.x0_net.cap10,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,x0_net
+switch2023.V3.net_minus_x0.cap10,-0.5081436473165585,-0.508,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,net_minus_x0
+switch2023.V3.rank_vs_x0.cap10,6.0,6,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,rank_vs_x0
+switch2023.V3.n_ranked.cap10,7.0,7,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,n_ranked
+switch2023.V3.rank_vs_benchmarks.cap10,8.0,8,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switch2023.V3.n_ranked_benchmarks.cap10,10.0,10,switch_2023_summary.csv,variant=V3;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switch2023.V4.income.cap10,0.22987574605232525,0.230,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,income
+switch2023.V4.mtm.cap10,0.5291332436387002,0.529,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,mtm
+switch2023.V4.net.cap10,0.7590089896910255,0.759,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,net
+switch2023.V4.x0_net.cap10,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,x0_net
+switch2023.V4.net_minus_x0.cap10,-0.0009071776554568922,-0.001,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,net_minus_x0
+switch2023.V4.rank_vs_x0.cap10,2.0,2,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,rank_vs_x0
+switch2023.V4.n_ranked.cap10,7.0,7,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,n_ranked
+switch2023.V4.rank_vs_benchmarks.cap10,3.0,3,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switch2023.V4.n_ranked_benchmarks.cap10,10.0,10,switch_2023_summary.csv,variant=V4;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+switch2023.V5.income.cap10,0.22987574605232525,0.230,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,income
+switch2023.V5.mtm.cap10,0.5291332436387002,0.529,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,mtm
+switch2023.V5.net.cap10,0.7590089896910255,0.759,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,net
+switch2023.V5.x0_net.cap10,0.7599161673464824,0.760,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,x0_net
+switch2023.V5.net_minus_x0.cap10,-0.0009071776554568922,-0.001,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,net_minus_x0
+switch2023.V5.rank_vs_x0.cap10,2.0,2,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,rank_vs_x0
+switch2023.V5.n_ranked.cap10,7.0,7,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,n_ranked
+switch2023.V5.rank_vs_benchmarks.cap10,3.0,3,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,rank_vs_benchmarks
+switch2023.V5.n_ranked_benchmarks.cap10,10.0,10,switch_2023_summary.csv,variant=V5;theta=none;cap_pct_tier1=10,n_ranked_benchmarks
+replay.oil.net.cap3,0.36237674844311185,0.362,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=3;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.cap3,0.7994465848094793,0.799,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=3;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.cap3,-0.4370698363663674,-0.437,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=3;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.cap3,-0.45836092876334256,-0.458,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=3;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.cap3,-0.44916028699358307,-0.449,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=3;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.net.cap5,0.08536044740518578,0.085,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=5;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.cap5,0.8138101746824654,0.814,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=5;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.cap5,-0.7284497272772796,-0.728,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=5;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.cap5,-0.7639348812722417,-0.764,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=5;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.cap5,-0.7486004783226385,-0.749,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=5;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.net.cap10,-0.6071803051896283,-0.607,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=10;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.cap10,0.849719149364931,0.850,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=10;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.cap10,-1.4568994545545593,-1.457,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=10;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.cap10,-1.5278697625444835,-1.528,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=10;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.cap10,-1.497200956645277,-1.497,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=10;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.net.cap15,-1.2997210577844425,-1.300,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=15;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.cap15,0.8856281240473964,0.886,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=15;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.cap15,-2.185349181831839,-2.185,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=15;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.cap15,-2.291804643816718,-2.292,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=15;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.cap15,-2.2458014349679156,-2.246,replay_results.csv,set=frozen_loss_cap;cap_pct_tier1=15;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.net.all_reserves,0.7779011999999998,0.778,replay_results.csv,set=benchmark;label^=all_reserves;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.all_reserves,0.7779011999999998,0.778,replay_results.csv,set=benchmark;label^=all_reserves;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.all_reserves,0.0,0.000,replay_results.csv,set=benchmark;label^=all_reserves;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.all_reserves,0.0,0.000,replay_results.csv,set=benchmark;label^=all_reserves;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.all_reserves,0.0,0.000,replay_results.csv,set=benchmark;label^=all_reserves;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.net.all_bills,0.7971970376792967,0.797,replay_results.csv,set=benchmark;label^=all_bills;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.all_bills,0.7921214044064158,0.792,replay_results.csv,set=benchmark;label^=all_bills;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.all_bills,0.005075633272880964,0.005,replay_results.csv,set=benchmark;label^=all_bills;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.all_bills,0.005075633272880964,0.005,replay_results.csv,set=benchmark;label^=all_bills;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.all_bills,-0.03131898109549472,-0.031,replay_results.csv,set=benchmark;label^=all_bills;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.net.reported_mix,0.19787803644307267,0.198,replay_results.csv,set=benchmark;label^=reported_mix;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.reported_mix,0.7842298722904045,0.784,replay_results.csv,set=benchmark;label^=reported_mix;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.reported_mix,-0.5863518358473319,-0.586,replay_results.csv,set=benchmark;label^=reported_mix;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.reported_mix,-0.5909460086427747,-0.591,replay_results.csv,set=benchmark;label^=reported_mix;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.reported_mix,-0.6254051995488822,-0.625,replay_results.csv,set=benchmark;label^=reported_mix;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.net.equal_weight,0.19106009600411733,0.191,replay_results.csv,set=benchmark;label^=equal_weight;window=oil_feb27_jun30,total_return_usd_bn
+replay.oil.income.equal_weight,0.7883245645738222,0.788,replay_results.csv,set=benchmark;label^=equal_weight;window=oil_feb27_jun30,accrued_income_usd_bn
+replay.oil.mtm.equal_weight,-0.5972644685697048,-0.597,replay_results.csv,set=benchmark;label^=equal_weight;window=oil_feb27_jun30,mtm_change_usd_bn
+replay.oil.rate_realized.equal_weight,-0.60195522303842,-0.602,replay_results.csv,set=benchmark;label^=equal_weight;window=oil_feb27_jun30,mtm_rate_effect_usd_bn
+replay.oil.rate_pred.equal_weight,-0.6472781155848368,-0.647,replay_results.csv,set=benchmark;label^=equal_weight;window=oil_feb27_jun30,predicted_delta_pv_usd_bn
+replay.oil.pred_err_pct.cap5,2.0072918943124565,2.0,derived,abs(v['replay.oil.rate_pred.cap5'] - v['replay.oil.rate_realized.cap5']) / abs(v['replay.oil.rate_realized.cap5']) * 100,
+replay.oil.pred_err_pct.cap15,2.007291894312153,2.0,derived,abs(v['replay.oil.rate_pred.cap15'] - v['replay.oil.rate_realized.cap15']) / abs(v['replay.oil.rate_realized.cap15']) * 100,
+replay.oil.pred_err_pct.reported_mix,5.831191073656609,5.8,derived,abs(v['replay.oil.rate_pred.reported_mix'] - v['replay.oil.rate_realized.reported_mix']) / abs(v['replay.oil.rate_realized.reported_mix']) * 100,
+replay.oil.pred_err_pct.equal_weight,7.529279722442762,7.5,derived,abs(v['replay.oil.rate_pred.equal_weight'] - v['replay.oil.rate_realized.equal_weight']) / abs(v['replay.oil.rate_realized.equal_weight']) * 100,
+replay.mar23_curve.net.cap3,0.2517725200299239,0.252,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=3;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.cap3,0.23741624328766875,0.237,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=3;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.cap3,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=3;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.cap3,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=3;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.cap3,0.004691807387817684,0.005,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=3;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.net.cap5,0.2517725200299239,0.252,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=5;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.cap5,0.23741624328766875,0.237,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=5;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.cap5,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=5;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.cap5,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=5;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.cap5,0.004691807387817684,0.005,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=5;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.net.cap10,0.2517725200299239,0.252,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=10;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.cap10,0.23741624328766875,0.237,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=10;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.cap10,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=10;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.cap10,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=10;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.cap10,0.004691807387817684,0.005,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=10;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.net.cap15,0.2517725200299239,0.252,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=15;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.cap15,0.23741624328766875,0.237,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=15;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.cap15,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=15;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.cap15,0.014356276742255147,0.014,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=15;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.cap15,0.004691807387817684,0.005,replay_2023_results.csv,set=frozen_loss_cap_curve_only;cap_pct_tier1=15;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.net.all_reserves,0.25323590684931513,0.253,replay_2023_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.all_reserves,0.25323590684931513,0.253,replay_2023_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.all_reserves,0.0,0.000,replay_2023_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.all_reserves,0.0,0.000,replay_2023_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.all_reserves,0.0,0.000,replay_2023_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.net.all_bills,0.2517725200299239,0.252,replay_2023_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.all_bills,0.23741624328766875,0.237,replay_2023_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.all_bills,0.014356276742255147,0.014,replay_2023_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.all_bills,0.014356276742255147,0.014,replay_2023_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.all_bills,0.004691807387817684,0.005,replay_2023_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.net.reported_mix,0.7599161673464824,0.760,replay_2023_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.reported_mix,0.23968261673725955,0.240,replay_2023_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.reported_mix,0.5202335506092228,0.520,replay_2023_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.reported_mix,0.5295488370208896,0.530,replay_2023_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.reported_mix,0.5464073479659318,0.546,replay_2023_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.net.equal_weight,0.770160238582584,0.770,replay_2023_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_curve.income.equal_weight,0.23499044602739647,0.235,replay_2023_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_curve.mtm.equal_weight,0.5351697925551875,0.535,replay_2023_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_curve.rate_realized.equal_weight,0.5446809109454875,0.545,replay_2023_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_curve.rate_pred.equal_weight,0.5592013806499356,0.559,replay_2023_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_curve.pred_err_pct.cap5,67.31877302136297,67.3,derived,abs(v['replay.mar23_curve.rate_pred.cap5'] - v['replay.mar23_curve.rate_realized.cap5']) / abs(v['replay.mar23_curve.rate_realized.cap5']) * 100,
+replay.mar23_curve.pred_err_pct.cap15,67.31877302136297,67.3,derived,abs(v['replay.mar23_curve.rate_pred.cap15'] - v['replay.mar23_curve.rate_realized.cap15']) / abs(v['replay.mar23_curve.rate_realized.cap15']) * 100,
+replay.mar23_curve.pred_err_pct.reported_mix,3.183561130996719,3.2,derived,abs(v['replay.mar23_curve.rate_pred.reported_mix'] - v['replay.mar23_curve.rate_realized.reported_mix']) / abs(v['replay.mar23_curve.rate_realized.reported_mix']) * 100,
+replay.mar23_curve.pred_err_pct.equal_weight,2.665867191718294,2.7,derived,abs(v['replay.mar23_curve.rate_pred.equal_weight'] - v['replay.mar23_curve.rate_realized.equal_weight']) / abs(v['replay.mar23_curve.rate_realized.equal_weight']) * 100,
+replay.mar23_actual.net.cap3,0.17583779820924406,0.176,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=3;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.cap3,0.16581138193259193,0.166,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=3;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.cap3,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=3;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.cap3,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=3;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.cap3,0.0032767558611944544,0.003,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=3;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.net.cap5,0.17583779820924406,0.176,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=5;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.cap5,0.16581138193259193,0.166,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=5;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.cap5,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=5;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.cap5,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=5;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.cap5,0.0032767558611944544,0.003,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=5;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.net.cap10,0.17583779820924406,0.176,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=10;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.cap10,0.16581138193259193,0.166,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=10;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.cap10,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=10;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.cap10,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=10;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.cap10,0.0032767558611944544,0.003,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=10;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.net.cap15,0.17583779820924406,0.176,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=15;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.cap15,0.16581138193259193,0.166,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=15;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.cap15,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=15;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.cap15,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=15;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.cap15,0.0032767558611944544,0.003,replay_2023_actual_base_results.csv,set=frozen_loss_cap_actual_base;cap_pct_tier1=15;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.net.all_reserves,0.17685982680958906,0.177,replay_2023_actual_base_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.all_reserves,0.17685982680958906,0.177,replay_2023_actual_base_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.all_reserves,0.0,0.000,replay_2023_actual_base_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.all_reserves,0.0,0.000,replay_2023_actual_base_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.all_reserves,0.0,0.000,replay_2023_actual_base_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.net.all_bills,0.17583779820924406,0.176,replay_2023_actual_base_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.all_bills,0.16581138193259193,0.166,replay_2023_actual_base_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.all_bills,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.all_bills,0.010026416276652128,0.010,replay_2023_actual_base_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.all_bills,0.0032767558611944544,0.003,replay_2023_actual_base_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.net.reported_mix,0.47093426525535953,0.471,replay_2023_actual_base_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.reported_mix,0.1694780522693151,0.169,replay_2023_actual_base_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.reported_mix,0.3014562129860444,0.301,replay_2023_actual_base_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.reported_mix,0.3068619321064695,0.307,replay_2023_actual_base_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.reported_mix,0.31694027758911986,0.317,replay_2023_actual_base_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.net.equal_weight,0.53787951363626,0.538,replay_2023_actual_base_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_actual.income.equal_weight,0.16411720637643595,0.164,replay_2023_actual_base_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_actual.mtm.equal_weight,0.37376230725982396,0.374,replay_2023_actual_base_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_actual.rate_realized.equal_weight,0.380404867440971,0.380,replay_2023_actual_base_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_actual.rate_pred.equal_weight,0.3905459559977806,0.391,replay_2023_actual_base_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_actual.pred_err_pct.cap5,67.31877302137529,67.3,derived,abs(v['replay.mar23_actual.rate_pred.cap5'] - v['replay.mar23_actual.rate_realized.cap5']) / abs(v['replay.mar23_actual.rate_realized.cap5']) * 100,
+replay.mar23_actual.pred_err_pct.cap15,67.31877302137529,67.3,derived,abs(v['replay.mar23_actual.rate_pred.cap15'] - v['replay.mar23_actual.rate_realized.cap15']) / abs(v['replay.mar23_actual.rate_realized.cap15']) * 100,
+replay.mar23_actual.pred_err_pct.reported_mix,3.284325759623239,3.3,derived,abs(v['replay.mar23_actual.rate_pred.reported_mix'] - v['replay.mar23_actual.rate_realized.reported_mix']) / abs(v['replay.mar23_actual.rate_realized.reported_mix']) * 100,
+replay.mar23_actual.pred_err_pct.equal_weight,2.6658671917186227,2.7,derived,abs(v['replay.mar23_actual.rate_pred.equal_weight'] - v['replay.mar23_actual.rate_realized.equal_weight']) / abs(v['replay.mar23_actual.rate_realized.equal_weight']) * 100,
+replay.mar23_union.net.cap3,0.2061824379485273,0.206,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=3;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.cap3,0.19442574528711276,0.194,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=3;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.cap3,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=3;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.cap3,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=3;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.cap3,0.0038422314138581706,0.004,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=3;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.net.cap5,0.2061824379485273,0.206,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=5;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.cap5,0.19442574528711276,0.194,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=5;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.cap5,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=5;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.cap5,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=5;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.cap5,0.0038422314138581706,0.004,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=5;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.net.cap10,0.2061824379485273,0.206,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=10;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.cap10,0.19442574528711276,0.194,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=10;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.cap10,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=10;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.cap10,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=10;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.cap10,0.0038422314138581706,0.004,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=10;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.net.cap15,0.2061824379485273,0.206,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=15;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.cap15,0.19442574528711276,0.194,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=15;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.cap15,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=15;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.cap15,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=15;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.cap15,0.0038422314138581706,0.004,replay_2023_actual_with_union_results.csv,set=frozen_loss_cap_actual_with_union;cap_pct_tier1=15;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.net.all_reserves,0.2073808398315069,0.207,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.all_reserves,0.2073808398315069,0.207,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.all_reserves,0.0,0.000,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.all_reserves,0.0,0.000,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.all_reserves,0.0,0.000,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_reserves;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.net.all_bills,0.2061824379485273,0.206,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.all_bills,0.19442574528711276,0.194,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.all_bills,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.all_bills,0.011756692661414547,0.012,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.all_bills,0.0038422314138581706,0.004,replay_2023_actual_with_union_results.csv,set=benchmark;label^=all_bills;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.net.reported_mix,0.5221369875865094,0.522,replay_2023_actual_with_union_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.reported_mix,0.19941786738,0.199,replay_2023_actual_with_union_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.reported_mix,0.32271912020650934,0.323,replay_2023_actual_with_union_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.reported_mix,0.32850511878648664,0.329,replay_2023_actual_with_union_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.reported_mix,0.33925463154214763,0.339,replay_2023_actual_with_union_results.csv,set=benchmark;label^=reported_mix;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.net.equal_weight,0.6307023323399633,0.631,replay_2023_actual_with_union_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,total_return_usd_bn
+replay.mar23_union.income.equal_weight,0.19243920285972252,0.192,replay_2023_actual_with_union_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,accrued_income_usd_bn
+replay.mar23_union.mtm.equal_weight,0.4382631294802408,0.438,replay_2023_actual_with_union_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,mtm_change_usd_bn
+replay.mar23_union.rate_realized.equal_weight,0.446052008016693,0.446,replay_2023_actual_with_union_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,mtm_rate_effect_usd_bn
+replay.mar23_union.rate_pred.equal_weight,0.4579431621564114,0.458,replay_2023_actual_with_union_results.csv,set=benchmark;label^=equal_weight;window=stress_feb28_mar31,predicted_delta_pv_usd_bn
+replay.mar23_union.pred_err_pct.cap5,67.31877302135855,67.3,derived,abs(v['replay.mar23_union.rate_pred.cap5'] - v['replay.mar23_union.rate_realized.cap5']) / abs(v['replay.mar23_union.rate_realized.cap5']) * 100,
+replay.mar23_union.pred_err_pct.cap15,67.31877302135855,67.3,derived,abs(v['replay.mar23_union.rate_pred.cap15'] - v['replay.mar23_union.rate_realized.cap15']) / abs(v['replay.mar23_union.rate_realized.cap15']) * 100,
+replay.mar23_union.pred_err_pct.reported_mix,3.2722512195153,3.3,derived,abs(v['replay.mar23_union.rate_pred.reported_mix'] - v['replay.mar23_union.rate_realized.reported_mix']) / abs(v['replay.mar23_union.rate_realized.reported_mix']) * 100,
+replay.mar23_union.pred_err_pct.equal_weight,2.665867191718461,2.7,derived,abs(v['replay.mar23_union.rate_pred.equal_weight'] - v['replay.mar23_union.rate_realized.equal_weight']) / abs(v['replay.mar23_union.rate_realized.equal_weight']) * 100,
+usb.lcr.change_4q25_2q26.usb_pp,1.0999999999999943,1.1,usb_comparison.csv,"item=change 4Q25 to 2Q26, pool MTM only, reported mix",usb_value
+usb.lcr.change_4q25_2q26.model_pp,-0.33913416579788463,-0.34,usb_comparison.csv,"item=change 4Q25 to 2Q26, pool MTM only, reported mix",model_value
+usb.nii.4q25.p200.usb_usd_bn,0.13412000000000002,0.134,usb_comparison.csv,"item=NII sensitivity p200, 31 Dec 2025",usb_value
+usb.nii.4q25.p200.model_usd_bn,0.85193454,0.852,usb_comparison.csv,"item=NII sensitivity p200, 31 Dec 2025",model_value
+usb.nii.4q25.m200.usb_usd_bn,-0.3067995,-0.307,usb_comparison.csv,"item=NII sensitivity m200, 31 Dec 2025",usb_value
+usb.nii.4q25.m200.model_usd_bn,-0.85193454,-0.852,usb_comparison.csv,"item=NII sensitivity m200, 31 Dec 2025",model_value
+usb.nii.4q25.p50.usb_usd_bn,-0.011735500000000001,-0.012,usb_comparison.csv,"item=NII sensitivity p50, 31 Dec 2025",usb_value
+usb.nii.4q25.p50.model_usd_bn,0.212983635,0.213,usb_comparison.csv,"item=NII sensitivity p50, 31 Dec 2025",model_value
+usb.nii.4q25.m50.usb_usd_bn,-0.0033530000000000005,-0.003,usb_comparison.csv,"item=NII sensitivity m50, 31 Dec 2025",usb_value
+usb.nii.4q25.m50.model_usd_bn,-0.212983635,-0.213,usb_comparison.csv,"item=NII sensitivity m50, 31 Dec 2025",model_value
+usb.nii.2q26.p200.usb_usd_bn,0.048618499999999995,0.049,usb_comparison.csv,"item=NII sensitivity p200, 30 Jun 2026",usb_value
+usb.nii.2q26.p200.model_usd_bn,0.85193454,0.852,usb_comparison.csv,"item=NII sensitivity p200, 30 Jun 2026",model_value
+usb.nii.2q26.m200.usb_usd_bn,0.13244350000000002,0.132,usb_comparison.csv,"item=NII sensitivity m200, 30 Jun 2026",usb_value
+usb.nii.2q26.m200.model_usd_bn,-0.85193454,-0.852,usb_comparison.csv,"item=NII sensitivity m200, 30 Jun 2026",model_value
+usb.nii.2q26.p50.usb_usd_bn,0.0,0.000,usb_comparison.csv,"item=NII sensitivity p50, 30 Jun 2026",usb_value
+usb.nii.2q26.p50.model_usd_bn,0.212983635,0.213,usb_comparison.csv,"item=NII sensitivity p50, 30 Jun 2026",model_value
+usb.nii.2q26.m50.usb_usd_bn,0.0821485,0.082,usb_comparison.csv,"item=NII sensitivity m50, 30 Jun 2026",usb_value
+usb.nii.2q26.m50.model_usd_bn,-0.212983635,-0.213,usb_comparison.csv,"item=NII sensitivity m50, 30 Jun 2026",model_value
+usb.nii_sens_4q25.p200,0.8,0.80,workspace/scripts/validate.py,constant=USB_NII_SENS_4Q25[p200],value
+usb.nii_sens_4q25.m200,-1.83,-1.83,workspace/scripts/validate.py,constant=USB_NII_SENS_4Q25[m200],value
+usb.nii_sens_4q25.p50,-0.07,-0.07,workspace/scripts/validate.py,constant=USB_NII_SENS_4Q25[p50],value
+usb.nii_sens_4q25.m50,-0.02,-0.02,workspace/scripts/validate.py,constant=USB_NII_SENS_4Q25[m50],value
+usb.nii_sens_2q26.p200,0.29,0.29,workspace/scripts/validate.py,constant=USB_NII_SENS_2Q26[p200],value
+usb.nii_sens_2q26.m200,0.79,0.79,workspace/scripts/validate.py,constant=USB_NII_SENS_2Q26[m200],value
+usb.nii_sens_2q26.p50,0.0,0.00,workspace/scripts/validate.py,constant=USB_NII_SENS_2Q26[p50],value
+usb.nii_sens_2q26.m50,0.49,0.49,workspace/scripts/validate.py,constant=USB_NII_SENS_2Q26[m50],value
+usb.nii_fy2025_usd_bn,16.765,16.765,workspace/scripts/validate.py,constant=USB_NII_FY2025,value
+filing.reserves,39.206,39.206,workspace/scripts/assets.py,constant=RESERVES,value
+filing.afs_ust_agency_fv,28.77,28.770,workspace/scripts/assets.py,constant=AFS_UST_AGENCY_FV,value
+filing.afs_ust_agency_cost,30.098,30.098,workspace/scripts/assets.py,constant=AFS_UST_AGENCY_COST,value
+filing.book_yield_pct,0.0261,2.61,workspace/scripts/assets.py,constant=BOOK_YIELD,value
+filing.agencies_f33,4.732,4.732,workspace/scripts/assets.py,constant=AGENCIES_F33,value
+filing.bills_upper_bound,3.390727,3.391,workspace/scripts/assets.py,constant=MD_1Y,value
+filing.tier1_consol,58.917,58.917,workspace/scripts/assets.py,constant=T1_CONSOL,value
+inputs.pool_usd_bn,63.244,63.244,workspace/scripts/assets.py,build_inputs()['pool_usd_bn'],value
+inputs.iorb_2025-12-31,0.0365,3.65,workspace/scripts/assets.py,build_inputs()['iorb0'],value
+curve.2025-12-31.3m,0.036699999999999997,3.67,inputs/market_data/treasury_par_yield_2025.csv,Date=2025-12-31,3m par yield via curves.load_curve
+curve.2025-12-31.2y,0.0347,3.47,inputs/market_data/treasury_par_yield_2025.csv,Date=2025-12-31,2y par yield via curves.load_curve
+curve.2025-12-31.5y,0.0373,3.73,inputs/market_data/treasury_par_yield_2025.csv,Date=2025-12-31,5y par yield via curves.load_curve
+curve.2025-12-31.10y,0.0418,4.18,inputs/market_data/treasury_par_yield_2025.csv,Date=2025-12-31,10y par yield via curves.load_curve
+curve.2026-02-27.3m,0.036699999999999997,3.67,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-02-27,3m par yield via curves.load_curve
+curve.2026-02-27.2y,0.0338,3.38,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-02-27,2y par yield via curves.load_curve
+curve.2026-02-27.5y,0.0351,3.51,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-02-27,5y par yield via curves.load_curve
+curve.2026-02-27.10y,0.0397,3.97,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-02-27,10y par yield via curves.load_curve
+curve.2026-06-30.3m,0.0387,3.87,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-06-30,3m par yield via curves.load_curve
+curve.2026-06-30.2y,0.0414,4.14,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-06-30,2y par yield via curves.load_curve
+curve.2026-06-30.5y,0.04190000000000001,4.19,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-06-30,5y par yield via curves.load_curve
+curve.2026-06-30.10y,0.0444,4.44,inputs/market_data/treasury_par_yield_2026.csv,Date=2026-06-30,10y par yield via curves.load_curve

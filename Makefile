@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: all test check-memory check-outputs lcr model switches switchreplay validate s4tables
+.PHONY: all test check-memory check-outputs lcr model switches switchreplay validate s4tables paper paper-numbers
 all: lcr model switches validate switchreplay s4tables check-outputs
 
 model:
@@ -32,5 +32,9 @@ validate:
 s4tables:
 	$(PY) workspace/scripts/s4_tables.py
 
-paper:
-	cd docs/paper && pandoc paper.md -o paper.pdf --pdf-engine=typst --resource-path=.:../../workspace/outputs
+paper-numbers:
+	$(PY) workspace/scripts/paper_numbers.py
+
+paper: paper-numbers
+	$(PY) workspace/scripts/render_paper.py
+	cd docs/paper && pandoc build/paper.md -o paper.pdf --pdf-engine=typst --resource-path=.:../../workspace/outputs

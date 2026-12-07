@@ -1,0 +1,344 @@
+"""Registry of named numbers for the paper, read from workspace/outputs (or constants the scripts already load).
+
+Usage: paper_numbers.py [OUTPUT_DIR]   -> writes OUTPUT_DIR/paper_numbers.csv
+Columns: key, value, formatted, source_file, selector, column.
+- csv entries: value = (cell of source_file where selector matches exactly one row, column) * scale.
+  selector = "col=val;col2=val2;lab^=prefix" ('=' exact, blank = empty cell, '^=' starts with).
+- const entries: a constant or call already used by the scripts (assets.py, validate.py, curves.load_curve).
+- derived entries (source_file 'derived'): computed here from other keys or CSV columns; the selector column holds
+  the formula, so no derived number is ever typed.
+Formats (custom, formatting only): d<n> = n decimals (usd<n> is the same), pct<n> = value x 100 with n decimals
+(no % sign), a leading '-' negates first. Rounding is Python's f-string rule, as in s4_tables.py.
+Nothing here recomputes model results; derived values are differences, slopes and ratios of listed cells.
+"""
+import csv
+import math
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import assets  # noqa: E402
+import curves  # noqa: E402
+
+OUT = ROOT / "workspace" / "outputs"
+COLUMNS = ["key", "value", "formatted", "source_file", "selector", "column"]
+_FMT = re.compile(r"^(-?)(d|usd|pct)(\d)$")
+
+
+@dataclass
+class Entry:
+    key: str
+    value: float
+    fmt: str
+    source_file: str
+    selector: str
+    column: str
+    scale: float = 1.0
+
+    @property
+    def formatted(self) -> str:
+        return fmt_value(self.value, self.fmt)
+
+
+def fmt_value(value, fmt: str) -> str:
+    m = _FMT.match(fmt)
+    if not m:
+        raise ValueError(f"unknown format {fmt!r} (use d<n>, usd<n>, pct<n>, optional leading '-')")
+    neg, kind, n = m.group(1), m.group(2), int(m.group(3))
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return "n/a"
+    v = float(value) * (100.0 if kind == "pct" else 1.0) * (-1.0 if neg else 1.0)
+    s = f"{v:.{n}f}"
+    return s[1:] if s.startswith("-") and float(s) == 0 else s   # no "-0.000"
+
+
+_TERM = re.compile(r"^([A-Za-z0-9_.]+)(\^=|=)(.*)$")
+
+
+def _mask(series: pd.Series, target: str) -> pd.Series:
+    if target == "":
+        return series.isna() | (series.astype(str) == "")
+    m = series.astype(str) == target
+    try:
+        t = float(target)
+        num = pd.to_numeric(series, errors="coerce")
+        m = m | pd.Series(np.isclose(num.to_numpy(float), t, rtol=0, atol=1e-9), index=series.index)
+    except ValueError:
+        pass
+    return m
+
+
+def select_cell(df: pd.DataFrame, selector: str, column: str):
+    """The single cell of `column` in the one row of df matching every selector term; error if not exactly one."""
+    mask = pd.Series(True, index=df.index)
+    for term in selector.split(";"):
+        m = _TERM.match(term)
+        if not m:
+            raise ValueError(f"bad selector term {term!r}")
+        col, op, val = m.groups()
+        if col not in df.columns:
+            raise ValueError(f"selector column {col!r} not in file (columns: {list(df.columns)[:8]}...)")
+        mask &= df[col].astype(str).str.startswith(val) if op == "^=" else _mask(df[col], val)
+    if mask.sum() != 1:
+        raise ValueError(f"selector {selector!r} matched {int(mask.sum())} rows (need exactly 1)")
+    return df.loc[mask, column].iloc[0]
+
+
+class _Builder:
+    def __init__(self, out_dir):
+        self.out = Path(out_dir)
+        self.entries: dict = {}
+        self._cache: dict = {}
+
+    def df(self, name):
+        if name not in self._cache:
+            self._cache[name] = pd.read_csv(self.out / name)
+        return self._cache[name]
+
+    def _add(self, e: Entry):
+        if e.key in self.entries:
+            raise ValueError(f"duplicate key {e.key}")
+        self.entries[e.key] = e
+        return e
+
+    def csv(self, key, file, selector, column, fmt, scale=1.0):
+        cell = select_cell(self.df(file), selector, column)
+        v = float(cell) * scale if not (isinstance(cell, float) and math.isnan(cell)) else float("nan")
+        return self._add(Entry(key, v, fmt, file, selector, column, scale))
+
+    def const(self, key, value, fmt, source_file, selector, column="value"):
+        return self._add(Entry(key, float(value), fmt, source_file, selector, column))
+
+    def derived(self, key, expr, fmt, value=None):
+        """expr is a Python expression over v['key'] (earlier entries); evaluated here, shown as the selector."""
+        if value is None:
+            vv = {k: e.value for k, e in self.entries.items()}
+            value = eval(expr, {"__builtins__": {}}, {"v": vv, "abs": abs, "max": max, "min": min})
+        return self._add(Entry(key, float(value), fmt, "derived", expr, ""))
+
+
+def build_registry(out_dir=OUT):
+    b = _Builder(out_dir)
+    _frontier(b)
+    _assets_and_lcr(b)
+    _reported_mix_sens(b)
+    _switches(b)
+    _replays(b)
+    _usb_and_filings(b)
+    return list(b.entries.values())
+
+
+# ---------------------------------------------------------------- frontier
+def _frontier(b):
+    cols = [("income", "income", "d3"), ("w_reserves", "w_reserves", "d3"), ("w_tbills", "w_tbills", "d3"),
+            ("w_treasuries_2y", "w_treasuries_2y", "d3"), ("w_treasuries_5y", "w_treasuries_5y", "d3"),
+            ("w_treasuries_10y", "w_treasuries_10y", "d3"), ("shadow_cap", "shadow_cap", "d4"),
+            ("worst_loss_usd_bn", "worst_loss_usd_bn", "d3"), ("sold_treasuries", "sold_treasuries_usd_bn", "d3"),
+            ("realized_loss_ub", "realized_loss_ub_usd_bn", "d3")]
+    for cap in (0, 1, 3, 5, 10, 15):
+        for alias, col, f in cols:
+            b.csv(f"frontier.base.{alias}.cap{cap}", "frontier_base.csv", f"cap_pct_tier1={cap};theta=", col, f)
+    for cap in (3, 5, 15):
+        for alias, col, f in cols[:6]:
+            b.csv(f"frontier.cov1.{alias}.cap{cap}", "frontier_theta.csv", f"theta=1;cap_pct_tier1={cap}", col, f)
+    b.derived("frontier.base.income_per_cap_point",
+              "(v['frontier.base.income.cap15'] - v['frontier.base.income.cap0']) / 15", "d3")
+    b.derived("frontier.base.reserves_moved_per_cap_point",
+              "(v['frontier.base.w_reserves.cap0'] - v['frontier.base.w_reserves.cap15']) / 15", "d1")
+    b.derived("frontier.base.w10y_added_per_cap_point",
+              "(v['frontier.base.w_treasuries_10y.cap15'] - v['frontier.base.w_treasuries_10y.cap0']) / 15", "d1")
+    b.csv("sens.base_cov1.coverage_binds_from_cap", "sensitivity_summary.csv", "group=base;variant=base;theta=1",
+          "coverage_binds_from_cap", "d0")
+
+
+# ---------------------------------------------------------------- asset risk, LCR, coverage, shocks
+def _assets_and_lcr(b):
+    for a in ("reserves", "tbills", "treasuries_2y", "treasuries_5y", "treasuries_10y"):
+        s = f"asset={a}"
+        b.csv(f"asset.{a}.income_rate", "asset_risk.csv", s, "income_rate", "pct2")
+        b.csv(f"asset.{a}.duration", "asset_risk.csv", s, "duration", "d2")
+        b.csv(f"asset.{a}.convexity", "asset_risk.csv", s, "convexity", "d2")
+        b.csv(f"asset.{a}.loss_parallel_up", "asset_risk.csv", s, "dpv_parallel_up", "-pct2")
+        b.csv(f"asset.{a}.all_in_loss_usd_bn", "asset_risk.csv", s, "all_in_worst_loss_usd_bn", "d3")
+        b.csv(f"asset.{a}.all_in_cap_pct_tier1", "asset_risk.csv", s, "all_in_cap_pct_tier1", "d1")
+        b.csv(f"asset.{a}.income_per_unit_loss", "asset_risk.csv", s, "income_per_unit_worst_loss", "d3")
+    for k, item, f, key in [("published_model", "published LCR 4Q25", "pct2", "lcr.model_4q25_pct"),
+                            ("cov_m15", "HQLA_w / (alpha*TNCO(1.5)), any mix, no shock", "pct1", "lcr.cov_m1_5_pct"),
+                            ("headroom", "HQLA_w minus alpha*TNCO (USD bn headroom)", "d1", "lcr.headroom_usd_bn"),
+                            ("share", "movable share P/HQLA_w", "pct0", "lcr.movable_share_pct"),
+                            ("share_ub", "upper-bound movable share (pool 'upper')/HQLA_w", "pct0",
+                             "lcr.movable_share_upper_pct")]:
+        b.csv(key, "lcr_check.csv", f"item^={item[:20]}", "value", f)
+    q = b.df("usb_lcr_quarterly.csv")
+    for qe in q.quarter_end:
+        d = pd.Timestamp(qe)
+        b.csv(f"lcr.published_{(d.month - 1) // 3 + 1}q{d.year % 100}", "usb_lcr_quarterly.csv",
+              f"quarter_end={qe}", "avg_lcr_pct", "d1")
+    b.derived("lcr.min_avg", "", "d1", value=q.avg_lcr_pct.min())
+    b.entries["lcr.min_avg"].selector = "min of usb_lcr_quarterly.csv avg_lcr_pct (all quarters)"
+    b.derived("lcr.max_avg", "", "d1", value=q.avg_lcr_pct.max())
+    b.entries["lcr.max_avg"].selector = "max of usb_lcr_quarterly.csv avg_lcr_pct (all quarters)"
+    for alias, col in [("hqla_w", "row_29_weighted"), ("level1", "row_2_weighted"), ("level2a_w", "row_3_weighted"),
+                       ("outflows_w", "row_19_weighted"), ("mismatch_addon", "row_31_weighted"),
+                       ("tnco", "row_32_weighted"), ("adj_tnco", "row_34_weighted")]:
+        b.csv(f"lcr.4q25.{alias}", "usb_lcr_quarterly.csv", "quarter_end=2025-12-31", col, "d3", scale=0.001)
+    b.csv("lcr.4q25.alpha_pct", "usb_lcr_quarterly.csv", "quarter_end=2025-12-31", "outflow_adjustment_pct", "d0")
+    for th in (0.95, 1.0):
+        t = "095" if th == 0.95 else "1"
+        s = f"theta={th};scenario=parallel_up"
+        b.csv(f"coverage.theta{t}.parallel_up.H_usd_bn", "coverage_budgets.csv", s, "H_usd_bn", "d3")
+        b.csv(f"coverage.theta{t}.parallel_up.implied_cap_pct", "coverage_budgets.csv", s, "implied_cap_pct_tier1", "d2")
+    for d in (3, 5):
+        s = f"fixed_duration={d}"
+        for col, f in [("min_H_usd_bn", "d3"), ("implied_cap_pct_tier1", "d2"), ("coverage_binds_from_cap", "d1"),
+                       ("income_cap5_theta1", "d3")]:
+            b.csv(f"a10.dur{d}.{col}", "a10_band.csv", s, col, f)
+    b.csv("shock.maxgap_10y_pct", "shock_check_summary.csv", "maturity=10", "max_abs_gap_second_vs_cashflow", "pct1")
+    b.csv("shock.gap_10y_parallel_up_pct", "shock_check.csv", "maturity=10;scenario=parallel_up",
+          "gap_second_vs_cashflow", "pct2")
+
+
+# ---------------------------------------------------------------- reported mix, sensitivity
+def _reported_mix_sens(b):
+    rows = {"base": "x0 all Treasuries in 5y", "third2y": "x0 Treasuries 1/3 in 2y", "all10y": "x0 Treasuries all in 10y"}
+    cols = [("income", "income", "d3"), ("worst_loss_usd_bn", "worst_loss_usd_bn", "d3"),
+            ("worst_loss_pct", "worst_loss_pct_tier1", "d2"), ("sc_min_m1_pct", "sc_min_m1", "pct2"),
+            ("frontier_income", "frontier_income_nocov", "d3"), ("gap", "gap_to_frontier_nocov", "d3"),
+            ("gap_pct", "gap_pct_nocov", "d2"), ("frontier_income_cov1", "frontier_income_cov1", "d3"),
+            ("gap_cov1", "gap_to_frontier_cov1", "d3"), ("gap_pct_cov1", "gap_pct_cov1", "d2"),
+            ("w_reserves", "w_reserves", "d3"), ("w_tbills", "w_tbills", "d3"),
+            ("w_treasuries_5y", "w_treasuries_5y", "d3")]
+    for k, prefix in rows.items():
+        for alias, col, f in cols:
+            b.csv(f"reported_mix.{alias}.{k}", "reported_mix.csv", f"item^={prefix}", col, f)
+    b.csv("sens.base.income_0", "sensitivity_summary.csv", "group=base;variant=base;theta=", "income_0", "d3")
+    b.csv("sens.iorb_flat.income_0", "sensitivity_summary.csv",
+          "group=A-03;variant=reserve path b: flat IORB;theta=", "income_0", "d3")
+    for m in (2, 3, 4, 5, 6, 7):
+        b.csv(f"sens.bucket{m}y.kappa_star", "sensitivity_summary.csv",
+              f"group=A-01;variant=single bucket M_T={m}y;theta=", "kappa_star", "d1")
+    for p in ("a", "b"):
+        b.csv(f"switching.path_{p}.first_maturity", "switching_points.csv", f"reserve_path={p}",
+              "first_maturity_above_reserves", "d2")
+
+
+# ---------------------------------------------------------------- switch variants
+def _switches(b):
+    vs = ["V0", "V1", "V2", "V3", "V4", "V5"]
+    for v in vs:
+        s = f"variant={v};theta=none"
+        b.csv(f"switch.{v}.lowest_cap", "switch_summary.csv", s, "lowest_feasible_cap", "d1")
+        b.csv(f"switch.{v}.lowest_cap_theta095", "switch_summary.csv", f"variant={v};theta=0.95",
+              "lowest_feasible_cap", "d1")
+        for cap in (3, 5, 10):
+            for alias, col, f in [("income", f"income_{cap}", "d4"), ("tr_static", f"tr_static_{cap}", "d4"),
+                                  ("payback", f"payback_{cap}", "d1")]:
+                b.csv(f"switch.{v}.{alias}.cap{cap}", "switch_summary.csv", s, col, f)
+            fs = f"variant={v};theta=;cap_pct_tier1={cap}"
+            for alias, col, f in [("w_reserves", "w_reserves", "d3"), ("w_treasuries_5y", "w_treasuries_5y", "d3"),
+                                  ("w_treasuries_10y", "w_treasuries_10y", "d3"), ("m_star", "m_star", "d3"),
+                                  ("sc_min_m1_pct", "sc_min_m1", "pct2")]:
+                b.csv(f"switch.{v}.{alias}.cap{cap}", "frontier_switches.csv", fs, col, f)
+    b.csv("switch.V0.m_star_0.cap0", "frontier_switches.csv", "variant=V0;theta=;cap_pct_tier1=0", "m_star_0", "d3")
+    for cap in (5, 10):
+        b.derived(f"switch.V0_minus_V1.income.cap{cap}",
+                  f"v['switch.V0.income.cap{cap}'] - v['switch.V1.income.cap{cap}']", "d3")
+    fs = b.df("frontier_switches.csv")
+    nocov = fs[fs.theta.isna() & (fs.status == "optimal")]
+    a = nocov[nocov.variant == "V0"].set_index("cap_pct_tier1").income
+    c = nocov[nocov.variant == "V3"].set_index("cap_pct_tier1").income
+    j = a.index.intersection(c.index)
+    b.derived("switch.V3_minus_V0.max_abs_income", "", "d4", value=(c[j] - a[j]).abs().max())
+    b.entries["switch.V3_minus_V0.max_abs_income"].selector = (
+        "max |income V3 - income V0| over caps where both optimal, frontier_switches.csv theta blank")
+    cov = fs[fs.theta.isna() & fs.variant.isin(["V1", "V4", "V5"])]
+    b.derived("switch.reinvest.max_sc_min_m1_pct", "", "pct2", value=cov.sc_min_m1.max())
+    b.entries["switch.reinvest.max_sc_min_m1_pct"].selector = (
+        "max sc_min_m1 over frontier_switches.csv rows variant in (V1,V4,V5), theta blank (no coverage row), all caps; the best any reinvest-only allocation reaches")
+    for fname, pre in (("switch_oil_summary.csv", "switchoil"), ("switch_2023_summary.csv", "switch2023")):
+        d = b.df(fname)
+        for _, r in d[d.theta.astype(str) == "none"].iterrows():
+            s = f"variant={r.variant};theta=none;cap_pct_tier1={r.cap_pct_tier1:g}"
+            for col, f in [("income", "d3"), ("mtm", "d3"), ("net", "d3"), ("x0_net", "d3"), ("net_minus_x0", "d3"),
+                           ("rank_vs_x0", "d0"), ("n_ranked", "d0"), ("rank_vs_benchmarks", "d0"),
+                           ("n_ranked_benchmarks", "d0")]:
+                b.csv(f"{pre}.{r.variant}.{col}.cap{r.cap_pct_tier1:g}", fname, s, col, f)
+
+
+# ---------------------------------------------------------------- replays
+def _replays(b):
+    sets = [("oil", "replay_results.csv", "frozen_loss_cap", "oil_feb27_jun30"),
+            ("mar23_curve", "replay_2023_results.csv", "frozen_loss_cap_curve_only", "stress_feb28_mar31"),
+            ("mar23_actual", "replay_2023_actual_base_results.csv", "frozen_loss_cap_actual_base", "stress_feb28_mar31"),
+            ("mar23_union", "replay_2023_actual_with_union_results.csv", "frozen_loss_cap_actual_with_union",
+             "stress_feb28_mar31")]
+    mets = [("net", "total_return_usd_bn"), ("income", "accrued_income_usd_bn"), ("mtm", "mtm_change_usd_bn"),
+            ("rate_realized", "mtm_rate_effect_usd_bn"), ("rate_pred", "predicted_delta_pv_usd_bn")]
+    bench = ["all_reserves", "all_bills", "reported_mix", "equal_weight"]
+    for pre, fname, setname, win in sets:
+        for cap in (3, 5, 10, 15):
+            for m, col in mets:
+                b.csv(f"replay.{pre}.{m}.cap{cap}", fname, f"set={setname};cap_pct_tier1={cap};window={win}", col, "d3")
+        for bm in bench:
+            for m, col in mets:
+                b.csv(f"replay.{pre}.{m}.{bm}", fname, f"set=benchmark;label^={bm};window={win}", col, "d3")
+        for subj in ("cap5", "cap15", "reported_mix", "equal_weight"):
+            b.derived(f"replay.{pre}.pred_err_pct.{subj}",
+                      f"abs(v['replay.{pre}.rate_pred.{subj}'] - v['replay.{pre}.rate_realized.{subj}'])"
+                      f" / abs(v['replay.{pre}.rate_realized.{subj}']) * 100", "d1")
+
+
+# ---------------------------------------------------------------- USB comparison and filing facts
+def _usb_and_filings(b):
+    u = "usb_comparison.csv"
+    b.csv("usb.lcr.change_4q25_2q26.usb_pp", u, "item=change 4Q25 to 2Q26, pool MTM only, reported mix", "usb_value", "d1")
+    b.csv("usb.lcr.change_4q25_2q26.model_pp", u, "item=change 4Q25 to 2Q26, pool MTM only, reported mix",
+          "model_value", "d2")
+    for tag, date in (("4q25", "31 Dec 2025"), ("2q26", "30 Jun 2026")):
+        for k in ("p200", "m200", "p50", "m50"):
+            s = f"item=NII sensitivity {k}, {date}"
+            b.csv(f"usb.nii.{tag}.{k}.usb_usd_bn", u, s, "usb_value", "d3")
+            b.csv(f"usb.nii.{tag}.{k}.model_usd_bn", u, s, "model_value", "d3")
+    import validate  # imported late: heavy module
+    vp = "workspace/scripts/validate.py"
+    for tag, d in (("4q25", validate.USB_NII_SENS_4Q25), ("2q26", validate.USB_NII_SENS_2Q26)):
+        for k, val in d.items():
+            b.const(f"usb.nii_sens_{tag}.{k}", val, "d2", vp, f"constant=USB_NII_SENS_{tag.upper()}[{k}]")
+    b.const("usb.nii_fy2025_usd_bn", validate.USB_NII_FY2025, "d3", vp, "constant=USB_NII_FY2025")
+    ap = "workspace/scripts/assets.py"
+    for key, name, f in [("filing.reserves", "RESERVES", "d3"), ("filing.afs_ust_agency_fv", "AFS_UST_AGENCY_FV", "d3"),
+                         ("filing.afs_ust_agency_cost", "AFS_UST_AGENCY_COST", "d3"),
+                         ("filing.book_yield_pct", "BOOK_YIELD", "pct2"), ("filing.agencies_f33", "AGENCIES_F33", "d3"),
+                         ("filing.bills_upper_bound", "MD_1Y", "d3"), ("filing.tier1_consol", "T1_CONSOL", "d3")]:
+        b.const(key, getattr(assets, name), f, ap, f"constant={name}")
+    inp = assets.build_inputs()
+    b.const("inputs.pool_usd_bn", inp["pool_usd_bn"], "d3", ap, "build_inputs()['pool_usd_bn']")
+    b.const("inputs.iorb_2025-12-31", inp["iorb0"], "pct2", ap, "build_inputs()['iorb0']")
+    for date in ("2025-12-31", "2026-02-27", "2026-06-30"):
+        c = curves.load_curve(date)
+        for mat, tag in ((0.25, "3m"), (2.0, "2y"), (5.0, "5y"), (10.0, "10y")):
+            b.const(f"curve.{date}.{tag}", c.loc[mat], "pct2",
+                    f"inputs/market_data/treasury_par_yield_{date[:4]}.csv", f"Date={date}",
+                    f"{tag} par yield via curves.load_curve")
+
+
+def write_csv(entries, path):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(COLUMNS)
+        for e in entries:
+            w.writerow([e.key, "" if math.isnan(e.value) else repr(e.value), e.formatted,
+                        e.source_file, e.selector, e.column])
+
+
+if __name__ == "__main__":
+    o = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
+    es = build_registry(o)
+    write_csv(es, o / "paper_numbers.csv")
+    print(f"wrote {o / 'paper_numbers.csv'} ({len(es)} keys)")

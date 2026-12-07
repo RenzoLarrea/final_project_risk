@@ -2,3 +2,4 @@
 .superpowers/
 __pycache__/
 .pytest_cache/
+docs/paper/build/
