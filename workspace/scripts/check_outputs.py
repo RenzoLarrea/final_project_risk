@@ -28,7 +28,10 @@ def check_outputs(out_dir):
     files = {p.name for p in out.iterdir() if p.suffix in SUFFIXES}
     for f in sorted(files - rows.keys()):
         problems.append(f"{f}: no manifest row")
+    root = out.resolve().parents[1]  # rows named like docs/x.md are paths from the repo root
     for f in sorted(rows.keys() - files):
+        if "/" in f and (root / f).exists():
+            continue
         problems.append(f"{f}: manifest row but no file")
     for f, r in rows.items():
         for col in ("produced by", "command", "inputs", "what it shows"):

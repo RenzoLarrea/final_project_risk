@@ -2,8 +2,8 @@
 
 Written by the Lead at each stage gate or mid-stage reset. A fresh Lead reads `memories/global_plan.md` plus this file, then spot-checks 2-3 claims against sources (rule: spot-check, do not trust) before acting.
 
-## Stage (updated 2026-12-06, end of session "resume-here")
-S0-S3 approved. S4 (validation) built, committed, Verifier- and review-checked; the S4 user gate is NOT yet taken. Latest commit at time of writing: a1c1e4d (plus whatever is committed after; run `git log`). 137 tests; `make all` green.
+## Stage (updated 2026-12-07)
+S0-S3 approved. S4 (validation) built, committed, Verifier- and review-checked; the S4 user gate is NOT yet taken. Run `git log` for the latest commit. 145 tests; `make all` green. 2026-12-07 done: Verifier checked 2022 inputs (12 rows Verified, none Contradicted); Drehmann-Fu full text in lit_matrix (not Foundational; cite for LCR substitutability only); 2Q26 NII column in usb_comparison.csv; test gaps closed; docs/s4_tables.md (script-generated) and docs/s4_analysis.md written. Verifier checked s4_tables (168 of 168 values) and s4_analysis (one range corrected by the Lead); remaining: user gate S4.
 
 ## What the project is
 Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buffer across reserves, T-bills, longer Treasuries to maximize 12-month accrual income under LCR, stressed coverage and a Basel-shock loss cap swept 0-15% of Tier 1. Design: docs/specs/2026-12-06-liquidity-buffer-paper-design.md. Plan: docs/plans/2026-12-06-liquidity-buffer-paper-plan.md. Model: memories/model_spec.md (approved; s9 updated to the contractual replay). Decisions index: docs/decisions.md.
@@ -29,7 +29,7 @@ Built via assets.build_inputs_2022(variant) and validate.run_2023_actual; fronti
 Do BASE + VARIANT: base = USB N.A. alone as of 4Q22 (Call Report USBNA-Call-Report-4Q22, LCR 4Q22); variant = USB N.A. plus MUFG Union Bank N.A. as of 4Q22 (Union Bank's 4Q22 Call Report; U.S. Bancorp is its "new parent", push-down date 1 Dec 2022; the merger date itself is a GAP in the files). Up to the Lead whether the variant is too much; if dropped, say so at the gate. New 2022 frontier must be frozen (hash in global_plan.md) before any replay; 2025 frozen hashes must not change.
 
 ## Added 2026-12-06 (inputs)
-inputs/bank_filings: LCR 3Q22-2Q23 (extracted to usb_lcr_quarterly_2022_23.csv, 4Q22 LCR 122.1%, weighted HQLA 126,134 $m); USBNA Call Reports 3Q22-2Q23; MUFG Union Bank Call Reports 4Q22, 1Q23; USB 10-Q 2Q26. inputs/regulations: Fed Operating Circular 1 (eff. 2023-09-01). bank_profile.md has a new section 'Pre-shock 2022-23 and 2Q26 additions' (all Unverified; maturity buckets came from pdftotext layout, need a page-image check; USBNA not like-for-like 1Q23 to 2Q23 because of the merger: total assets 590 to 670 bn).
+inputs/bank_filings: LCR 3Q22-2Q23 (extracted to usb_lcr_quarterly_2022_23.csv, 4Q22 LCR 122.1%, consolidated eligible HQLA 126,134 $m (line 29; weighted total HQLA line 1 is 134,819)); USBNA Call Reports 3Q22-2Q23; MUFG Union Bank Call Reports 4Q22, 1Q23; USB 10-Q 2Q26. inputs/regulations: Fed Operating Circular 1 (eff. 2023-09-01). bank_profile.md has a new section 'Pre-shock 2022-23 and 2Q26 additions' (all Unverified; maturity buckets came from pdftotext layout, need a page-image check; USBNA not like-for-like 1Q23 to 2Q23 because of the merger: total assets 590 to 670 bn).
 Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstein et al. (arXiv 2407.03285) to inputs/papers with FULL TEXT rows in lit_matrix.md (Unverified; Ihrig eqs 3-5 are images, Verifier must check in the PDF). Drehmann-Fu (BIS WP 1372) download was blocked by a bot challenge: user to save it as inputs/papers/drehmann2026_bis1372.pdf (fetch list item 9). Downloads log: inputs/SOURCES.md.
 
 ## Open questions
@@ -41,12 +41,10 @@ Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstei
 - docs/methodology.md (agent-written) not checked by the Verifier; lists 5 internal disagreements to fix.
 
 ## Next steps
-1. Verifier checks the 2022 inputs for the actual-balance-sheet 2023 replay (page-image check of M.2 maturity buckets, Union Bank figures, bills split).
-2. Add the 30 Jun 2026 NII sensitivity column to usb_comparison.csv.
-3. Write the S4 analysis note in docs/ (script-generated table; both windows; honest framing: realized ranking depends on rate direction, prediction accuracy is good, no statistical test).
-4. Close remaining test gaps (bond-maturing ValueError, usb_comparison numeric checks, benchmark mix vs reported_mix.csv).
-5. Verifier pass on all S4 outputs; consolidation pass (add `consolidated:` to the S4 gate row, required by `make check-memory`); user gate S4.
-6. Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final regulatory re-check, final whole-branch review.
+1. User gate S4 (Verifier pass done 2026-12-07) (consolidated row already in global_plan gate log).
+2. Remaining literature: finish the review, then an Opus cross-paper synthesis pass (user wants it after the literature review; call the literature-triage or a general agent with model opus, Verifier checks it) before the paper's literature section.
+3. Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final regulatory re-check (reg_checklist LCR rows stale), final whole-branch review.
+4. Minor: unchecked Unverified rows in bank_profile (3Q22, 1Q23, 2Q23 USBNA; MUB 1Q23); docs/methodology.md not Verifier-checked; Ihrig eqs 3-5 not checked against the PDF images.
 
 ## File pointers
 memories/{global_plan,model_spec,formula_provenance,reg_checklist,bank_profile,lit_matrix,learning_log,anthropic_patterns,archive}.md; docs/user_fetch_list.md (what the user may download); workspace/scripts (validate.py, frontier.py, assets.py, optimize.py, extract_lcr.py); workspace/tests; workspace/outputs/MANIFEST.md; Makefile (`make test`, `make all`, `make validate`, `make check-memory`, `make check-outputs`, `make lcr`).

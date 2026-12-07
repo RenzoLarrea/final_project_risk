@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 
-.PHONY: all test check-memory check-outputs lcr model validate
-all: lcr model validate check-outputs
+.PHONY: all test check-memory check-outputs lcr model validate s4tables
+all: lcr model validate s4tables check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -22,3 +22,6 @@ lcr:
 validate:
 	$(PY) workspace/scripts/validate.py --build-2023
 	$(PY) workspace/scripts/validate.py
+
+s4tables:
+	$(PY) workspace/scripts/s4_tables.py

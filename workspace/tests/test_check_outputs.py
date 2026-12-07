@@ -32,3 +32,13 @@ def test_empty_command_flagged(tmp_path):
 
 def test_missing_manifest(tmp_path):
     assert check_outputs.check_outputs(tmp_path)
+
+
+def test_path_row_resolved_from_repo_root(tmp_path):
+    out = tmp_path / "workspace" / "outputs"
+    out.mkdir(parents=True)
+    (tmp_path / "docs").mkdir()
+    make(out, "| docs/t.md | s.py | make all | in.csv | shows t |\n", [])
+    assert any("docs/t.md: manifest row but no file" in p for p in check_outputs.check_outputs(out))
+    (tmp_path / "docs" / "t.md").write_text("x")
+    assert check_outputs.check_outputs(out) == []
