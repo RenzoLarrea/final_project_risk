@@ -45,3 +45,6 @@ Fields: source (file, page, section or URL), verified_on (YYYY-MM-DD), status (U
 - from memories/reg_checklist.md (line 36); superseded by: refresh block 2026-12-07 (249.30(c) Table 1)
 
 | U.S. LCR: regime applying to USB (full or modified) | UNRESOLVED. Not confirmed from any primary text. Category III implies full LCR only if weighted short-term wholesale funding is at or above 75 billion USD, otherwise the modified (reduced percentage) LCR; this is the analyst's recollection, not a source, and the 75 billion and percentage values must be found in 12 CFR 249.30 | https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-249 (not retrieved, GAP) | 2026-12-07 | Superseded |
+
+<!-- formula_provenance.md, superseded 2026-12-07 (Verifier: identity overstated without coupon reinvestment) -->
+| Holding-period (total) return = (end value + cash received - start value)/start value; tr_static repricing at unchanged par curve; tr_fwd = 1/D(1) - 1 for any Treasury cash flows under realized forwards | §12 (R4) | Definition; forward identity from Hull App B forward factors (row 1 of this table) | Hull App B eq (B.1), PDF pp.1005-1007; clean price per row 25 | workspace/scripts (switches) | 2026-12-07 | Superseded |

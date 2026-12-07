@@ -72,6 +72,17 @@ def solve(inputs: dict, cap_pct_tier1: float, coverage_min) -> dict:
         r["lcr_pub"] = lcr_pub
         return r
     A_loss = -np.asarray(inputs["dpv_per_usd"], float)
+    bounds = [tuple(b) for b in inputs["bounds_usd_bn"]]
+    c_obj = g
+    if inputs.get("objective", "accrual") == "tr_static":      # R4 switch (model_spec 12)
+        import switches
+        c_obj = np.asarray(inputs["tr_static"], float) if "tr_static" in inputs else switches.tr_static(inputs)
+    elif inputs.get("objective", "accrual") != "accrual":
+        raise ValueError(f"unknown objective {inputs['objective']!r}")
+    if inputs.get("reinvest_only", False):                     # R2: existing Treasuries cannot be sold
+        x0_ = np.asarray(inputs["reported_mix_usd_bn"], float)
+        bounds = [(max(lo, x0_[i]), hi) if inputs["asset_kinds"][i] == "treasury" else (lo, hi)
+                  for i, (lo, hi) in enumerate(bounds)]
     rows, rhs, labels = [A_loss], [np.full(6, cap_pct_tier1 / 100.0 * T1)], [f"cap:{s}" for s in scen]
     H = None
     if coverage_min is not None:
@@ -79,9 +90,13 @@ def solve(inputs: dict, cap_pct_tier1: float, coverage_min) -> dict:
             raise ValueError("coverage rows are imposed only at m = 1 (model_spec P2); m = 1.5 is report-only")
         H = coverage_budgets(inputs, coverage_min)
         rows.append(A_loss); rhs.append(H); labels += [f"cov:{s}" for s in scen]
+    if inputs.get("nii_down_limit", False):    # R3: DeltaNII_down200(x) >= DeltaNII_down200(x0), existing report_metrics path
+        a = np.array([report_metrics(inputs, e)["dnii_m200_usd_bn"] for e in np.eye(n)])
+        rows.append(-a[None, :]); rhs.append(np.array([-float(a @ np.asarray(inputs["reported_mix_usd_bn"], float))]))
+        labels.append("nii_down")
     A_ub, b_ub = np.vstack(rows), np.concatenate(rhs)
-    res = linprog(-g, A_ub=A_ub, b_ub=b_ub, A_eq=np.ones((1, n)), b_eq=[P],
-                  bounds=[(lo, hi) for lo, hi in inputs["bounds_usd_bn"]], method="highs")
+    res = linprog(-c_obj, A_ub=A_ub, b_ub=b_ub, A_eq=np.ones((1, n)), b_eq=[P],
+                  bounds=bounds, method="highs")
     if res.status == 2:
         r = _infeasible(inputs, "linprog reports infeasible (loss/coverage rows cannot all hold)", n)
         r["lcr_pub"] = lcr_pub
@@ -100,7 +115,7 @@ def solve(inputs: dict, cap_pct_tier1: float, coverage_min) -> dict:
     sc = sc_by_scenario(inputs, x, inputs["outflow_multiplier"])
     status = "not_binding" if all(s > tol for s in slack) else "optimal"
     at_bound = [inputs["assets"][i] for i in range(n)
-                if abs(x[i] - inputs["bounds_usd_bn"][i][0]) < tol and inputs["bounds_usd_bn"][i][0] > 0]
+                if abs(x[i] - bounds[i][0]) < tol and bounds[i][0] > 0]
     return dict(status=status, reason="", weights=x, income=float(g @ x), binding=binding, restrictive=restrictive,
                 shadow_price=shadow, worst_scenario=scen[w_idx], losses=L, lcr_pub=lcr_pub,
                 sc_min=float(sc.min()),

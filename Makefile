@@ -1,10 +1,13 @@
 PY := .venv/bin/python
 
-.PHONY: all test check-memory check-outputs lcr model validate s4tables
-all: lcr model validate s4tables check-outputs
+.PHONY: all test check-memory check-outputs lcr model switches validate s4tables
+all: lcr model switches validate s4tables check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
+
+switches:
+	$(PY) workspace/scripts/switches.py
 
 test:
 	$(PY) -m pytest workspace/tests -v
