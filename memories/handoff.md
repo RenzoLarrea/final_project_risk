@@ -47,7 +47,7 @@ Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstei
 ## Next steps
 1. S4b switches DONE 2026-12-07 (commits 9c14acc, 2bc124a, cc60845 + label fix): oil and 2023 curve-only replays run; Verifier matched 426/426 cells in docs/switch_tables.md and confirmed D1 claims; Lead byte-checked frozen hashes. User 2026-12-07: the variant and D1 choice are deferred to near the end (user presents to the team). S5 drafts the paper with all variants shown and the recommendation section written so either choice slots in (marked TEAM DECISION); do not block S5 on it. Team decisions (ours, not USB's) are listed in docs/team_decisions.md; each must appear in the paper as a sidenote stating it is the authors' choice (D1: coverage threshold option (a) no constraint + m* reported vs (b) 95%; a theta 0.95 switch run is queued as its own frozen file).
 2. Remaining literature: finish the review, then an Opus cross-paper synthesis pass (user wants it after the literature review; call the literature-triage or a general agent with model opus, Verifier checks it) before the paper's literature section.
-3. Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final regulatory re-check (reg_checklist LCR rows stale), final whole-branch review.
+3. Task 7 (S5 paper; pandoc 3.14 + typst 0.15.1 installed in ~/.local/bin 2026-12-07, render with `pandoc --pdf-engine=typst`, math verified), final regulatory re-check (reg_checklist LCR rows stale), final whole-branch review.
 4. Minor: unchecked Unverified rows in bank_profile (3Q22, 1Q23, 2Q23 USBNA; MUB 1Q23); docs/methodology.md not Verifier-checked; Ihrig eqs 3-5 not checked against the PDF images.
 
 ## File pointers

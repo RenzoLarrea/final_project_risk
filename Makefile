@@ -31,3 +31,6 @@ validate:
 
 s4tables:
 	$(PY) workspace/scripts/s4_tables.py
+
+paper:
+	cd docs/paper && pandoc paper.md -o paper.pdf --pdf-engine=typst --resource-path=.:../../workspace/outputs
