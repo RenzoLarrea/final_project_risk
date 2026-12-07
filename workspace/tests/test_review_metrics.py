@@ -206,10 +206,16 @@ def test_split_full_row_hand_check(built):
     r = d[(d.section == "A_reposition") & (d.placement == "base_5y") & (d.scope == "treasuries")].iloc[0]
     base = assets.build_inputs()
     loss = 20.647273 * base["book_loss_rate"]
-    pick = 20.647273 * (0.0373 - 0.0261)
+    cost = 20.647273 * (1 + base["book_loss_rate"])
+    pick = 20.647273 * 0.0373 - cost * 0.0261                    # headline: proceeds reinvested
     assert r.realized_loss_ub_usd_bn == pytest.approx(loss)
     assert r.book_pickup_usd_bn == pytest.approx(pick)
     assert r.earnback_years == pytest.approx(loss / pick)
+    assert r.book_pickup_cost_basis_usd_bn == pytest.approx(cost * (0.0373 - 0.0261))
+    assert r.earnback_cost_basis_years == pytest.approx(loss / (cost * (0.0373 - 0.0261)))
+    assert r.book_pickup_draft2_usd_bn == pytest.approx(20.647273 * (0.0373 - 0.0261))
+    assert r.earnback_draft2_years == pytest.approx(loss / (20.647273 * (0.0373 - 0.0261)))
+    assert r.earnback_years > r.earnback_draft2_years > r.earnback_cost_basis_years
     assert r.loss_pct_cet1 == pytest.approx(100 * loss / rm.CET1_USD_BN)
     assert r.loss_pct_tier1 == pytest.approx(100 * loss / rm.TIER1_USD_BN)
     assert r.worst_loss_new_usd_bn == pytest.approx(r.worst_loss_x0_usd_bn)
@@ -219,7 +225,9 @@ def test_split_earnback_invariant_to_tranche_and_losses_linear(built):
     d = _split(built)
     t = d[d.section.isin(["A_reposition", "B_tranche"]) & (d.placement == "base_5y") & (d.scope == "treasuries")].sort_values("fraction")
     assert list(t.fraction) == [0.2, 0.4, 0.6, 0.8, 1.0]
-    assert t.earnback_years.max() - t.earnback_years.min() < 1e-9
+    assert t.earnback_years.max() - t.earnback_years.min() < 1e-9     # proceeds basis stays linear in the fraction
+    assert t.earnback_cost_basis_years.max() - t.earnback_cost_basis_years.min() < 1e-9
+    assert t.earnback_draft2_years.max() - t.earnback_draft2_years.min() < 1e-9
     assert t.realized_loss_ub_usd_bn.to_numpy() == pytest.approx(t.fraction.to_numpy() * t.realized_loss_ub_usd_bn.iloc[-1])
 
 

@@ -8,4 +8,5 @@ less agencies held fixed (F33),4.732,"USBNA Call Report agency AFS fair value, o
 model bills in x0,3.390727,"min(MD_1Y, pool Treasuries)"
 difference to chain (should be 0),7.105427357601002e-15,check
 memo: X13 <=1y bucket fair value,1.701,disclosed Treasury-and-agency <=1y bucket; the model's bills bound is larger (all debt securities <=1y)
-memo: ratio model Treasury pool / X13 line cost,0.6860014951159544,share of the cost line the 20.647 pool represents
+"memo: ratio model Treasury pool / X13 line fair value (headline, like for like)",0.7176667709419533,20.647 / 28.770: FV pool over FV line (the line also holds 4.732 agencies and the bills bound)
+memo: ratio model Treasury pool (FV) / X13 line cost (not like for like),0.6860014951159544,20.647 / 30.098: divides an FV pool by a cost line; kept only to label the earlier memo ratio

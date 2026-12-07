@@ -101,13 +101,21 @@ def test_reset_rows(built):
     assert full.tr_fwd_keep_usd_bn == pytest.approx(full.sold_usd_bn * switches.tr_fwd(base)[2], abs=1e-9)
     # book year-1 effect: pickup minus loss
     assert full.book_pnl_diff_year1_usd_bn == pytest.approx(full.book_pickup_usd_bn - full.realized_loss_ub_usd_bn)
-    assert full.book_pickup_usd_bn == pytest.approx(0.231249, abs=1e-5)
+    # headline pickup = proceeds basis: FV x market yield - cost x book yield (cost = FV x (1 + loss rate))
+    cost = 20.647273 * (1 + base["book_loss_rate"])
+    assert full.book_pickup_usd_bn == pytest.approx(20.647273 * 0.0373 - cost * assets.BOOK_YIELD, abs=1e-5)
+    assert full.book_pickup_cost_basis_usd_bn == pytest.approx(cost * (0.0373 - assets.BOOK_YIELD), abs=1e-5)
+    assert full.book_pickup_draft2_usd_bn == pytest.approx(0.231249, abs=1e-5)
+    assert full.earnback_model_years == pytest.approx(full.realized_loss_ub_usd_bn / full.book_pickup_usd_bn)
+    assert full.earnback_cost_basis_years == pytest.approx(full.realized_loss_ub_usd_bn / full.book_pickup_cost_basis_usd_bn)
     # annuity inference on the model's own numbers
     y5 = float(assets._y_at(curves.load_curve("2025-12-31"), 5.0))
     A5 = rm.annuity_years(curves.load_curve("2025-12-31"), 5.0)
-    assert full.pv_coupon_shortfall_usd_bn == pytest.approx(20.647273 * (y5 - assets.BOOK_YIELD) * A5, rel=1e-6)
+    assert full.pv_coupon_shortfall_usd_bn == pytest.approx(full.book_pickup_usd_bn * A5, rel=1e-6)
+    assert full.pv_coupon_shortfall_cost_basis_usd_bn == pytest.approx(cost * (y5 - assets.BOOK_YIELD) * A5, rel=1e-6)
     assert full.loss_over_pv_shortfall == pytest.approx(full.realized_loss_ub_usd_bn / full.pv_coupon_shortfall_usd_bn)
     assert full.earnback_annuity_years == pytest.approx(A5, rel=1e-9)
+    assert full.book_income_keep_usd_bn == pytest.approx(cost * assets.BOOK_YIELD)
     # tranche scaling: linear in the fraction
     t = a[(a.placement == "base_5y") & (a.fraction == 0.2)].iloc[0]
     assert t.realized_loss_ub_usd_bn == pytest.approx(0.2 * full.realized_loss_ub_usd_bn)
@@ -123,6 +131,9 @@ def test_reset_bucket_rows_identity_and_loss_vs_pv(built):
     assert b.loc["1-5y", "realized_loss_ub_usd_bn"] == pytest.approx(20.649 - 20.175)       # cost - FV as disclosed
     assert b.loc["1-5y", "loss_over_pv_shortfall"] == pytest.approx(
         b.loc["1-5y", "realized_loss_ub_usd_bn"] / b.loc["1-5y", "pv_coupon_shortfall_usd_bn"])
+    y33 = float(assets._y_at(curves.load_curve("2025-12-31"), 3.3))
+    assert b.loc["1-5y", "book_pickup_usd_bn"] == pytest.approx(20.175 * y33 - 20.649 * 0.0279)      # proceeds basis headline
+    assert b.loc["1-5y", "book_pickup_cost_basis_usd_bn"] == pytest.approx(20.649 * (y33 - 0.0279))
 
 
 # ---------------------------------------------------------------- Q3
@@ -134,8 +145,11 @@ def test_bucket_earnback_hand_check(items):
     y33 = float(assets._y_at(c, 3.3))
     assert r.market_yield_at_wam == pytest.approx(y33)
     assert r.realized_loss_usd_bn == pytest.approx(0.474)
-    assert r.pickup_usd_bn == pytest.approx(20.649 * (y33 - 0.0279))
-    assert r.earnback_years == pytest.approx(0.474 / (20.649 * (y33 - 0.0279)))
+    assert r.pickup_usd_bn == pytest.approx(20.175 * y33 - 20.649 * 0.0279)          # headline: proceeds reinvested
+    assert r.earnback_years == pytest.approx(0.474 / (20.175 * y33 - 20.649 * 0.0279))
+    assert r.pickup_cost_basis_usd_bn == pytest.approx(20.649 * (y33 - 0.0279))       # sensitivity
+    assert r.earnback_cost_basis_years == pytest.approx(0.474 / (20.649 * (y33 - 0.0279)))
+    assert r.earnback_years > r.earnback_cost_basis_years                             # proceeds basis is the slower one
     tot = e[(e.section == "bucket") & (e.bucket == "total")].iloc[0]
     assert tot.realized_loss_usd_bn == pytest.approx(30.098 - 28.770)
     assert tot.pickup_usd_bn == pytest.approx(e[(e.section == "bucket") & (e.bucket != "total")].pickup_usd_bn.sum())
@@ -154,6 +168,33 @@ def test_tranche_schedule_cumulative_lowest_book_yield_first(items):
     assert o.cum_loss_usd_bn.iloc[-1] == pytest.approx(1.328)
 
 
+def test_gate_flags_and_note(items):
+    e = rm.bucket_earnback(rm.x13_buckets(items), curves.load_curve("2025-12-31"))
+    b = e[(e.section == "bucket") & (e.bucket != "total")].set_index("bucket")
+    assert (b.passes_3y_gate_proceeds == (b.earnback_years <= 3.0)).all()
+    assert (b.passes_3y_gate_cost_basis == (b.earnback_cost_basis_years <= 3.0)).all()
+    assert "line-level" in e.note.iloc[0] and "4.732" in e.note.iloc[0] and "GAP" in e.note.iloc[0]
+
+
+def test_tranche_lowest_earnback_first(items):
+    c = curves.load_curve("2025-12-31")
+    e = rm.bucket_earnback(rm.x13_buckets(items), c, cet1=51.665, rwa=480.382)
+    b = e[(e.section == "bucket") & (e.bucket != "total")]
+    s = e[e.section == "tranche_lowest_earnback_first"].reset_index(drop=True)
+    assert list(s.bucket) == list(b.sort_values("earnback_years").bucket)
+    assert s.earnback_years.is_monotonic_increasing
+    # equivalent ordering: highest pickup per unit loss first
+    assert list(s.bucket) == list(b.assign(r=b.pickup_usd_bn / b.realized_loss_usd_bn).sort_values("r", ascending=False).bucket)
+    assert s.cum_loss_usd_bn.iloc[-1] == pytest.approx(1.328)
+    assert s.cum_pickup_usd_bn.iloc[-1] == pytest.approx(b.pickup_usd_bn.sum())
+    assert s.cum_earnback_years.iloc[0] == pytest.approx(s.earnback_years.iloc[0])
+    assert s.cum_cet1_ratio_pct_t0.iloc[-1] == pytest.approx(100 * (51.665 - 1.328) / 480.382)
+    assert s.cum_cet1_ratio_pct_t21.iloc[-1] == pytest.approx(100 * (51.665 - 0.79 * 1.328) / 480.382)
+    y = e[e.section == "tranche_lowest_book_yield_first"]
+    assert y.cum_cet1_ratio_pct_t0.iloc[-1] == pytest.approx(s.cum_cet1_ratio_pct_t0.iloc[-1])   # same full sale
+    assert "cum_earnback_cost_basis_years" in s.columns
+
+
 def test_pool_link_reconciles_by_code(built):
     p = built["pool_to_x13_link"].set_index("item")
     base = assets.build_inputs()
@@ -165,6 +206,8 @@ def test_pool_link_reconciles_by_code(built):
              - p.loc["less bills upper bound (RC-B M.2.d, A-05)", "usd_bn"])
     assert chain == pytest.approx(ust)
     assert p.loc["difference to chain (should be 0)", "usd_bn"] == pytest.approx(0.0, abs=1e-9)
+    assert p.loc["memo: ratio model Treasury pool / X13 line fair value (headline, like for like)", "usd_bn"] == pytest.approx(ust / 28.770)
+    assert p.loc["memo: ratio model Treasury pool (FV) / X13 line cost (not like for like)", "usd_bn"] == pytest.approx(ust / 30.098)
 
 
 # ---------------------------------------------------------------- Q4
@@ -173,6 +216,7 @@ def test_pro_forma_cet1(built):
     u = d.loc["unadjusted"]
     assert u.ratio_pct_t0 == pytest.approx(100 * 51.665 / 480.382) and u.ratio_pct_t21 == pytest.approx(u.ratio_pct_t0)
     assert round(u.ratio_pct_t0, 1) == u.disclosed_ratio_pct == 10.8
+    assert u.ratio_pct_t0_2dp == 10.75 and u.ratio_pct_t21_2dp == 10.75
     f = d.loc["full_sale_model_pool"]
     assert f.realized_loss_usd_bn == pytest.approx(0.953061, abs=1e-5)
     assert f.ratio_pct_t0 == pytest.approx(100 * (51.665 - f.realized_loss_usd_bn) / 480.382)
@@ -188,6 +232,9 @@ def test_pro_forma_cet1(built):
     last = d[d.index.str.startswith("cum_lowest_book_yield_first")].iloc[-1]
     assert last.realized_loss_usd_bn == pytest.approx(1.328)
     assert (d.ratio_pct_t21 >= d.ratio_pct_t0 - 1e-12).all()
+    lastE = d[d.index.str.startswith("cum_lowest_earnback_first")]
+    assert len(lastE) == 3 and lastE.iloc[-1].realized_loss_usd_bn == pytest.approx(1.328)
+    assert "line-level" in d.note.iloc[0] and "4.732" in d.note.iloc[0]
 
 
 # ---------------------------------------------------------------- Q5
