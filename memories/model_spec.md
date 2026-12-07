@@ -260,6 +260,28 @@ The base model (sections 1-9) and its frozen outputs are unchanged. Switches are
 - **Variant table** (user-approved: build switches, run a small grid, not all combinations): V0 base; V1 R2; V2 R3; V3 R4 objective tr_static; V4 recommended = R2 + R3 (accrual objective; tr and m* reported); V5 = R2 + R3 + R4 objective. R5 changes no allocation, so it is a column in every variant rather than its own variant. Each variant is solved on caps 0-15 step 0.5, without and with coverage theta = 1.
 - **Freeze**: variant allocations are computed on the 31 Dec 2025 snapshot, written to `frontier_switches.csv`, and its SHA-256 is recorded in global_plan.md before the replays run on it. Replays: the 2026 oil window and the 2023 curve-only replay (section 9). The 2023 actual-balance-sheet replay is not rerun for variants (its x0 and pool differ; a 2022 R2/R3 anchor would be a new design).
 
+## 13. Extension: AFS agency MBS in the movable pool (user-approved 2026-12-07; plan docs/plans/2026-12-07-mbs-pool-extension.md)
+
+The base model (sections 1-9), the switches (section 12) and all their frozen outputs are unchanged. The extension is an option, `assets.build_inputs(include_mbs=True)`, default off. Outputs go to new files only. Numbers below come from the cited rows or from code, never from this text.
+
+- **Pool:** P_mbs = P + AFS residential agency FV + AFS commercial agency FV (bank_profile MBS-1, MBS-2). Non-agency AFS MBS (MBS-3, 7m) are excluded. HTM MBS (MBS-4) stay outside the pool; they enter only through the HQLA split below.
+- **Sleeves:** `mbs_l1`, `mbs_l2a`, `mbs_nonhqla`, kind "mbs", HQLA factors 1.0 / 0.85 / 0.0 (reg_checklist MBS-1, MBS-2, MBS-4). Sell-only: bounds (0, x0_i). Optional `mbs_new` (L2A, bounds (0, P_mbs)) in the buy sensitivity only.
+- **LCR rows (new; present only when HQLA factors are in the inputs):**
+  - HQLA_w(x) = HQLA_w,reported + sum_i f_i (x_i - x0_i) >= alpha·TNCO (section 4a, now not invariant because f_i < 1 for some assets).
+  - Level 2 cap: 0.85·L2A_unw(x) <= (0.40/0.60)·L1(x) (12 CFR 249.21(d)(1), reg_checklist MBS-5). The rule deducts excess Level 2 from HQLA (249.21(a)(4)); a hard row is a stricter modelling choice and is disclosed as such (reg_checklist MBS-6). Level 2B is nil (bank_profile MBS-6), so the 2B cap drops out. Unwind adjustments (249.21(h)) are ignored. Level 1 in the cap is net of the Regulation D reserve balance requirement (249.21(b)(1), reg_checklist MBS-5); the model takes that requirement as zero (reserve requirement ratios were set to 0% in March 2020; not yet a sourced row, GAP).
+  - Stressed coverage (section 4b) uses the same HQLA_w(x); with every f_i = 1 and sum x = P it reduces exactly to the section 4b row.
+- **Shock response:** dPV_i(s) = -D·dy_s + 0.5·C·dy_s^2, dy_s = the Basel shock read at the AFS MBS weighted-average maturity (bank_profile MBS-5). D, C from A-17.
+- **Income and realized loss:** income rate g_mbs from A-18. Realized loss on sale = (cost - FV)/FV per agency line (D7; same upper-bound convention as Treasuries, F13). NII: MBS do not reprice within 12 months; prepayment reinvestment ignored (dnii unchanged).
+- **Freeze:** MBS frontier files are hashed and the hashes recorded in global_plan.md and `validate.FROZEN_MBS*` before any MBS replay code exists. Replay (D10) prices MBS with MBB ETF closes; the actual-4Q22 replays stay Treasury-only.
+- **Look-ahead disclosure:** A-16..A-19 were chosen in December 2026; each uses only sources dated on or before 31 Dec 2025 (Note 4, FRED weekly value on or before the snapshot, a 2025 working paper with a 2020-2023 sample). The paper says so.
+
+| ID | Assumption | Base | Range / sensitivity | Source | Date | Status |
+|---|---|---|---|---|---|---|
+| A-16 | HQLA split of AFS agency MBS | pro rata: MBS-sourced L1 = Level 1 - P-part of L1 - agencies held fixed; MBS-sourced L2A = reported L2A unweighted (bank_profile MBS-6); each spread over all agency MBS (AFS + HTM, MBS-1, -2, -4) by fair value; AFS remainder = non-HQLA (encumbered; Note 4 pledged 17.2bn, bank_profile MBS-7, has no split by type) | AFS L2A = 0; AFS L2A = all reported L2A | inference: Ginnie = L1 (249.20(a)(4)), Fannie/Freddie = L2A (249.20(b)(1)) mapping is not disclosed by USB (reg_checklist MBS-1, MBS-2, MBS-6) | 2026-12-07 | Unverified |
+| A-17 | MBS effective duration and convexity | RMBS pool D 4.68, C -1.03; CMBS D 6.03, C -0.20, weighted by AFS FV; C in years^2 = 100 x quoted C | C = 0; D +/- 1.0y | Fuster, Paligorova, Vickery (2025 WP), Table A.4 panel B, PDF p.59 (lit_matrix row 55); values are 2020:Q1-2023:Q4 cost-weighted averages of large banks, not USB at 31 Dec 2025; the paper is silent on convexity units, so the x100 convention is the industry quote convention (duration per 100bp), assumed | 2026-12-07 | Unverified |
+| A-18 | MBS market yield | g_mbs = FRED MORTGAGE30US (last weekly value on or before the snapshot) - 0.65pp (servicing + guarantee-fee wedge) | wedge 0.40pp, 0.90pp | wedge not sourced (ours); a primary-mortgage rate is not a current-coupon MBS yield, disclosed | 2026-12-07 | Unverified |
+| A-19 | New-purchase MBS (buy sensitivity only) | L2A, yield g_mbs, D 4.68, C = 2 x RMBS pool C | none | ours: a current-coupon MBS has more negative convexity than a seasoned discount pool (Fuster pp.10-11 mechanism, lit_matrix row 55); factor 2 not sourced | 2026-12-07 | Unverified |
+
 ## F. Facts used (source, verified_on, status)
 
 | id | item | value | source | verified_on | status |
