@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+
+
+    <title>Collateral Eligibility</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/~/media/DW/Images/global/icons/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/~/media/DW/Images/global/icons/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/~/media/DW/Images/global/icons/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/~/media/DW/Images/global/icons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/~/media/DW/Images/global/icons/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/~/media/DW/Images/global/icons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/~/media/DW/Images/global/icons/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/~/media/DW/Images/global/icons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/~/media/DW/Images/global/icons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/~/media/DW/Images/global/icons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/~/media/DW/Images/global/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/~/media/DW/Images/global/icons/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/~/media/DW/Images/global/icons/favicon-16x16.png">
+
+
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/~/media/DW/Images/global/icons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/DW/google-fonts.css">
+    <link rel="stylesheet" href="/~/media/DW/css/bootstrapmin.css">
+    <link rel="stylesheet" href="/css/DW/jquery.sidr.light.min.css">
+    <link rel="stylesheet" href="/css/DW/regular.css">
+    <link rel="stylesheet" href="/css/DW/fontawesome.min.css">
+
+        <link rel="stylesheet" type="text/css" href="/~/media/DW/css/dw1996-styles.css">
+
+
+
+    <!-- JS Files -->
+    <script src="/~/media/DW/js/jquerymin.js"></script>
+    
+    <script src="/scripts/DW/jquery.touchSwipe.min.js"></script>
+    <script src="/~/media/DW/js/bootstrapbundlemin.js"></script>
+    <script src="/scripts/DW/jquery.sidr.min.js"></script>
+    <script src="/scripts/DW/polyfills/stickyfill.min.js"></script>
+    <script src="/~/media/DW/js/application.js"></script>
+</head>
+
+
+
+
+<body class="collateral" >
+
+
+    
+
+<header>
+    <nav class="navbar navbar-expand-xl navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <div class="logoTextContainer">
+                    <div class="logoTitle"><span class="logoTitleLight">The</span>&nbsp;<span class="logoTitleBold">Federal Reserve</span></div>
+                    <div class="logoTitle2"><span class="logoTitle2Italic">Discount Window &#124; Payment System Risk</span></div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#accordion" aria-controls="accordion" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="search searchNav" id="navbarSupportedContent">
+                <form name="searchform" id="searchform" class="form-inline my-2 my-lg-0 ml-auto" method="post" action="/forms/dwsearch/SubmitSearch">
+                 
+                    <div class="input-group stylish-input-group">
+                        <input name="text" id="text" class="form-control mr-sm-2" placeholder="Search for ..." aria-label="Search">
+                        <span class="input-group-addon">
+                            <button type="submit">
+                                <span class="search-button"></span>
+                            </button>
+                        </span>
+                    </div>
+                </form>
+                <div class="panel panel-default" id="savedSearches">
+                    <div class="panel-body">
+                        <ul></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="main-nav">
+        <div class="container-fluid">
+            <ul class="nav nav-fill">
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle " href="/pages/general-information" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                       ga-on="click" ga-event-category="main-nav" ga-event-action="General Information">General Information</a>
+                    <div class="dropdown-menu w-100 pt-4 pb-4">
+                        <div class="container-fluid">
+
+<div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/general-information/the-discount-window"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="The Discount Window">
+                                    <p class="mt-2 mb-0">The Discount Window</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/general-information/dw_modernization"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Discount Window Modernization">
+                                    <p class="mt-2 mb-0">Discount Window Modernization</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/general-information/discount_window_setup"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Discount Window Setup">
+                                    <p class="mt-2 mb-0">Discount Window Setup</p>
+                                </a>
+                            </div>
+</div><div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/general-information/faq"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Frequently Asked Questions">
+                                    <p class="mt-2 mb-0">Frequently Asked Questions</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/general-information/primary-and-secondary-credit-programs"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Primary and Secondary Credit Programs">
+                                    <p class="mt-2 mb-0">Primary and Secondary Credit Programs</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/general-information/seasonal-credit-program"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Seasonal Credit Program">
+                                    <p class="mt-2 mb-0">Seasonal Credit Program</p>
+                                </a>
+                            </div>
+</div><div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/general-information/historical_programs"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Historical Programs">
+                                    <p class="mt-2 mb-0">Historical Programs</p>
+                                </a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle " href="/pages/guidelines" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                       ga-on="click" ga-event-category="main-nav" ga-event-action="Guidelines">Guidelines</a>
+                    <div class="dropdown-menu w-100 pt-4 pb-4">
+                        <div class="container-fluid">
+
+<div class="row">                            <div class="col">
+                                <a class="dropdown-item" target="_blank" href="https://www.frbservices.org/resources/rules-regulations/operating-circulars.html#1"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Operating Circular 1: Account Relationships (FRB Services)">
+                                    <p class="mt-2 mb-0">Operating Circular 1: Account Relationships (FRB Services)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" target="_blank" href="https://www.frbservices.org/resources/rules-regulations/operating-circulars.html#10"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Operating Circular 10: Lending (FRB Services)">
+                                    <p class="mt-2 mb-0">Operating Circular 10: Lending (FRB Services)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" target="_blank" href="http://www.federalreserve.gov/aboutthefed/fract.htm"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="The Federal Reserve Act (federalreserve.gov)">
+                                    <p class="mt-2 mb-0">The Federal Reserve Act (federalreserve.gov)</p>
+                                </a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle " href="/pages/agreements" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                       ga-on="click" ga-event-category="main-nav" ga-event-action="Agreements">Agreements</a>
+                    <div class="dropdown-menu w-100 pt-4 pb-4">
+                        <div class="container-fluid">
+
+<div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/agreements/oc10_agreements"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="OC-10 Agreements">
+                                    <p class="mt-2 mb-0">OC-10 Agreements</p>
+                                </a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle " href="/pages/discount-rates" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                       ga-on="click" ga-event-category="main-nav" ga-event-action="Discount Rates">Discount Rates</a>
+                    <div class="dropdown-menu w-100 pt-4 pb-4">
+                        <div class="container-fluid">
+
+<div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/discount-rates"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Discount Rates">
+                                    <p class="mt-2 mb-0">Discount Rates</p>
+                                </a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle " href="/pages/collateral" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                       ga-on="click" ga-event-category="main-nav" ga-event-action="Collateral">Collateral</a>
+                    <div class="dropdown-menu w-100 pt-4 pb-4">
+                        <div class="container-fluid">
+
+<div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/collateral/collateral_eligibility"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Collateral Eligibility">
+                                    <p class="mt-2 mb-0">Collateral Eligibility</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/collateral/collateral_valuation"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Collateral Valuation">
+                                    <p class="mt-2 mb-0">Collateral Valuation</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/collateral/frbdw_pledging_loans"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Pledging Loans">
+                                    <p class="mt-2 mb-0">Pledging Loans</p>
+                                </a>
+                            </div>
+</div><div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/collateral/frbdw_pledging_securities"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Pledging Securities">
+                                    <p class="mt-2 mb-0">Pledging Securities</p>
+                                </a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle " href="/pages/payment-system-risk" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                       ga-on="click" ga-event-category="main-nav" ga-event-action="Payment System Risk">Payment System Risk</a>
+                    <div class="dropdown-menu w-100 pt-4 pb-4">
+                        <div class="container-fluid">
+
+<div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/payment-system-risk"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Payment System Risk">
+                                    <p class="mt-2 mb-0">Payment System Risk</p>
+                                </a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle " href="/pages/select-your-district" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                       ga-on="click" ga-event-category="main-nav" ga-event-action="Select Your District">Select Your District</a>
+                    <div class="dropdown-menu w-100 pt-4 pb-4">
+                        <div class="container-fluid">
+
+<div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/atlanta"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Atlanta (6th District)">
+                                    <p class="mt-2 mb-0">Atlanta (6th District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/boston"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Boston (1st District)">
+                                    <p class="mt-2 mb-0">Boston (1st District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/chicago"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Chicago (7th District)">
+                                    <p class="mt-2 mb-0">Chicago (7th District)</p>
+                                </a>
+                            </div>
+</div><div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/cleveland"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Cleveland (4th District)">
+                                    <p class="mt-2 mb-0">Cleveland (4th District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/dallas"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Dallas (11th District)">
+                                    <p class="mt-2 mb-0">Dallas (11th District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/kansas-city"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Kansas City (10th District)">
+                                    <p class="mt-2 mb-0">Kansas City (10th District)</p>
+                                </a>
+                            </div>
+</div><div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/minneapolis"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Minneapolis (9th District)">
+                                    <p class="mt-2 mb-0">Minneapolis (9th District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/new-york"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="New York (2nd District)">
+                                    <p class="mt-2 mb-0">New York (2nd District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/philadelphia"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Philadelphia (3rd District)">
+                                    <p class="mt-2 mb-0">Philadelphia (3rd District)</p>
+                                </a>
+                            </div>
+</div><div class="row">                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/richmond"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Richmond (5th District)">
+                                    <p class="mt-2 mb-0">Richmond (5th District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/san-francisco"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="San Francisco (12th District)">
+                                    <p class="mt-2 mb-0">San Francisco (12th District)</p>
+                                </a>
+                            </div>
+                            <div class="col">
+                                <a class="dropdown-item" href="/pages/select-your-district/st-louis"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="St. Louis (8th District)">
+                                    <p class="mt-2 mb-0">St. Louis (8th District)</p>
+                                </a>
+                            </div>
+</div><div class="row">                            <div class="col">
+                                <a class="dropdown-item" target="_blank" href="http://federalreserve.gov"
+                                   ga-on="click" ga-event-category="main-nav" ga-event-action="Federal Reserve Board">
+                                    <p class="mt-2 mb-0">Federal Reserve Board</p>
+                                </a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div id="accordion" class="collapse navbar-collapse hamburger">
+            <div class="card">
+                <div class="card-header" id="heading0">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-bs-toggle="collapse" data-bs-target="#topnav0" aria-expanded="false" aria-controls="topnav0">
+                            General Information
+                        </button>
+                    </h5>
+                </div>
+
+                <div id="topnav0" class="collapse" aria-labelledby="heading0" data-bs-parent="#accordion">
+                    <div class="card-body">
+                        <ul>
+                                    <li><a class="dropdown-item" href="/pages/general-information/the-discount-window"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="The Discount Window">The Discount Window</a></li>
+                                    <li><a class="dropdown-item" href="/pages/general-information/dw_modernization"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Discount Window Modernization">Discount Window Modernization</a></li>
+                                    <li><a class="dropdown-item" href="/pages/general-information/discount_window_setup"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Discount Window Setup">Discount Window Setup</a></li>
+                                    <li><a class="dropdown-item" href="/pages/general-information/faq"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Frequently Asked Questions">Frequently Asked Questions</a></li>
+                                    <li><a class="dropdown-item" href="/pages/general-information/primary-and-secondary-credit-programs"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Primary and Secondary Credit Programs">Primary and Secondary Credit Programs</a></li>
+                                    <li><a class="dropdown-item" href="/pages/general-information/seasonal-credit-program"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Seasonal Credit Program">Seasonal Credit Program</a></li>
+                                    <li><a class="dropdown-item" href="/pages/general-information/historical_programs"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Historical Programs">Historical Programs</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading1">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-bs-toggle="collapse" data-bs-target="#topnav1" aria-expanded="false" aria-controls="topnav1">
+                            Guidelines
+                        </button>
+                    </h5>
+                </div>
+
+                <div id="topnav1" class="collapse" aria-labelledby="heading1" data-bs-parent="#accordion">
+                    <div class="card-body">
+                        <ul>
+                                            <li><a class="dropdown-item" href="https://www.frbservices.org/resources/rules-regulations/operating-circulars.html#1"
+                                                   ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Operating Circular 1: Account Relationships (FRB Services)">Operating Circular 1: Account Relationships (FRB Services)</a></li>
+                                            <li><a class="dropdown-item" href="https://www.frbservices.org/resources/rules-regulations/operating-circulars.html#10"
+                                                   ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Operating Circular 10: Lending (FRB Services)">Operating Circular 10: Lending (FRB Services)</a></li>
+                                            <li><a class="dropdown-item" href="http://www.federalreserve.gov/aboutthefed/fract.htm"
+                                                   ga-on="click" ga-event-category="hamburger-nav" ga-event-action="The Federal Reserve Act (federalreserve.gov)">The Federal Reserve Act (federalreserve.gov)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading2">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-bs-toggle="collapse" data-bs-target="#topnav2" aria-expanded="false" aria-controls="topnav2">
+                            Agreements
+                        </button>
+                    </h5>
+                </div>
+
+                <div id="topnav2" class="collapse" aria-labelledby="heading2" data-bs-parent="#accordion">
+                    <div class="card-body">
+                        <ul>
+                                    <li><a class="dropdown-item" href="/pages/agreements/oc10_agreements"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="OC-10 Agreements">OC-10 Agreements</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading3">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-bs-toggle="collapse" data-bs-target="#topnav3" aria-expanded="false" aria-controls="topnav3">
+                            Discount Rates
+                        </button>
+                    </h5>
+                </div>
+
+                <div id="topnav3" class="collapse" aria-labelledby="heading3" data-bs-parent="#accordion">
+                    <div class="card-body">
+                        <ul>
+                                            <li><a class="dropdown-item" href="/pages/discount-rates"
+                                                   ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Discount Rates">Discount Rates</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading4">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-bs-toggle="collapse" data-bs-target="#topnav4" aria-expanded="false" aria-controls="topnav4">
+                            Collateral
+                        </button>
+                    </h5>
+                </div>
+
+                <div id="topnav4" class="collapse" aria-labelledby="heading4" data-bs-parent="#accordion">
+                    <div class="card-body">
+                        <ul>
+                                    <li><a class="dropdown-item" href="/pages/collateral/collateral_eligibility"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Collateral Eligibility">Collateral Eligibility</a></li>
+                                    <li><a class="dropdown-item" href="/pages/collateral/collateral_valuation"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Collateral Valuation">Collateral Valuation</a></li>
+                                    <li><a class="dropdown-item" href="/pages/collateral/frbdw_pledging_loans"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Pledging Loans">Pledging Loans</a></li>
+                                    <li><a class="dropdown-item" href="/pages/collateral/frbdw_pledging_securities"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Pledging Securities">Pledging Securities</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading5">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-bs-toggle="collapse" data-bs-target="#topnav5" aria-expanded="false" aria-controls="topnav5">
+                            Payment System Risk
+                        </button>
+                    </h5>
+                </div>
+
+                <div id="topnav5" class="collapse" aria-labelledby="heading5" data-bs-parent="#accordion">
+                    <div class="card-body">
+                        <ul>
+                                            <li><a class="dropdown-item" href="/pages/payment-system-risk"
+                                                   ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Payment System Risk">Payment System Risk</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading6">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-bs-toggle="collapse" data-bs-target="#topnav6" aria-expanded="false" aria-controls="topnav6">
+                            Select Your District
+                        </button>
+                    </h5>
+                </div>
+
+                <div id="topnav6" class="collapse" aria-labelledby="heading6" data-bs-parent="#accordion">
+                    <div class="card-body">
+                        <ul>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/atlanta"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Atlanta (6th District)">Atlanta (6th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/boston"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Boston (1st District)">Boston (1st District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/chicago"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Chicago (7th District)">Chicago (7th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/cleveland"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Cleveland (4th District)">Cleveland (4th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/dallas"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Dallas (11th District)">Dallas (11th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/kansas-city"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Kansas City (10th District)">Kansas City (10th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/minneapolis"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Minneapolis (9th District)">Minneapolis (9th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/new-york"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="New York (2nd District)">New York (2nd District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/philadelphia"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Philadelphia (3rd District)">Philadelphia (3rd District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/richmond"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Richmond (5th District)">Richmond (5th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/san-francisco"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="San Francisco (12th District)">San Francisco (12th District)</a></li>
+                                    <li><a class="dropdown-item" href="/pages/select-your-district/st-louis"
+                                           ga-on="click" ga-event-category="hamburger-nav" ga-event-action="St. Louis (8th District)">St. Louis (8th District)</a></li>
+                                            <li><a class="dropdown-item" href="http://federalreserve.gov"
+                                                   ga-on="click" ga-event-category="hamburger-nav" ga-event-action="Federal Reserve Board">Federal Reserve Board</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+    </div>
+</header>
+
+<section class="section-content">
+    <div class="container-fluid page-content">
+        <div class="row">
+            <div class="col">
+                <div class="content-heading">
+                            <h1>Collateral Information</h1>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col m-3 pt-5 pt-2-sm pt-4-md">
+                <div id="content">
+                    <h1>Collateral Eligibility – Securities and Loans</h1>
+
+                    <style>
+    p.small {font-size:.875em !important;}
+    ul.pagelinks {list-style-type: disc;}
+    ul.pagelinks li {white-space: nowrap;}
+</style>
+<div class="anchor" style="top:-200px;">
+<a name="TopOfPage"></a>
+</div>
+<div class="row justify-content-between">
+<div class="col-sm-8">
+<p class="small">Last Updated: 07.14.2026</p>
+<p>The Federal Reserve Banks (Reserve Banks) accept a wide range of securities and loans as collateral. This page includes information on the assets that are generally eligible to be pledged to the Reserve Banks.</p>
+<p>The information on this page is a summary and does not supersede or replace any Reserve Bank requirements. This information may be periodically updated, is subject to change without notice, and is not binding on the Reserve Banks in any particular transaction.</p>
+<p>Depository institutions looking to pledge collateral (also known as pledging institutions or institutions) should review the below criteria and contact their <a href="/pages/select-your-district">local Reserve Bank</a> to discuss any specific questions regarding collateral eligibility.</p>
+</div>
+<div class="col-sm-3">
+<div style="border:1px solid #ccc;border-radius: 6px;">
+<h4 style="background-color:#dedede;padding: 5px;font-size: 16px;font-weight: bold;margin: 0 0 10px 0;">On This Page</h4>
+<ul class="pagelinks">
+    <li><a href="#ACS">Acceptance Criteria for Securities</a></li>
+    <li><a href="#AET">Asset Eligibility Table</a></li>
+    <li><a href="#ACL">Acceptance Criteria for Loans</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="anchor">
+<a name="ACS"></a>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<h3>Acceptance Criteria for Securities </h3>
+<p>Securities pledged to Reserve Banks must meet the following criteria:</p>
+<ol style="list-style: decimal;padding-left: 30px;">
+    <li>A pledging institution must have rights in the securities that are sufficient to grant an enforceable security interest to the Reserve Bank. The Reserve Bank must be able to obtain a perfected, first priority security interest in the securities, free of the adverse claims of third parties, including the claims of an insolvency official or an affiliate of the pledging institution.</li>
+    <li>Securities should not be subject to any regulatory or other constraint(s) that impair their liquidation.</li>
+    <li>Securities may not be obligations of the pledging institution or an affiliate of the pledging institution, or otherwise correlated with the financial condition of the pledging institution.</li>
+    <li>In general, securities must meet the regulatory definition of &ldquo;investment grade&rdquo; at a minimum, and in some cases must be of "AAA" rating quality (where indicated). If a security has more than one credit rating assigned, the most conservative (lowest) rating will be utilized.</li>
+    <li>Intermediated securities must be pledged to the local Reserve Bank&rsquo;s account at Depository Trust Company (DTC), Euroclear, or Clearstream, or the pledging institution&rsquo;s restricted securities account at the Fedwire Securities Service (FSS). Certificated securities must be held at a custodian approved by the Reserve Bank or at the Reserve Bank.</li>
+    <li>Securities denominated in certain foreign currencies are acceptable. Eligible foreign currencies are: Japanese yen, euro, Australian dollars, Canadian dollars, British pounds, Danish krone, Swiss francs, and Swedish krona (Eligible Foreign Currencies).</li>
+</ol>
+<p><a href="#TopOfPage"><img style="border-width: 0px; border-style: solid; float: right;" alt="TopOfPage" src="/-/media/images/backtotop.gif?la=en&amp;hash=B13B263037234C40B0A5123C272AF1CB" /></a></p>
+</div>
+</div>
+<div class="anchor">
+<a name="AET"></a>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<h3>Asset Eligibility Table</h3>
+<table class="discountWindowAssetTable" border="1">
+    <thead>
+        <tr>
+            <th>Asset Type</th>
+            <th>General Eligibility Standards</th>
+            <th>Additional Information</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+            <p>U.S. Treasury and Fully Guaranteed Agency Securities (Bills, Notes, Bonds, Floating Rate Notes,
+            Inflation- Indexed and STRIPs)</p>
+            </td>
+            <td>&nbsp;</td>
+            <td>
+            <p>Pledged through FSS (and DTC on a limited basis)</p>
+            <p>This asset class also includes structured guaranteed notes issued by the Federal Deposit Insurance
+            Corporation (FDIC) or the National Credit Union Administration (NCUA) that do not accrue interest at
+            a stated rate and do not make payments prior to maturity.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Government Sponsored Enterprise (GSE) Securities (Bills, Notes, Bonds, Zero Coupons)</p>
+            </td>
+            <td>&nbsp;</td>
+            <td>
+            <p>Pledged through FSS (and DTC on a limited basis)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Foreign Government Guaranteed Securities and Brady Bonds</p>
+            </td>
+            <td>
+            <p>Investment grade rated foreign government, foreign government guaranteed securities, and Brady Bonds,
+            denominated in U.S. dollars or, where applicable, an <abbr title="Japanese Yen, Euro, Australian Dollars, Canadian Dollars, British Pounds, Danish Krone, Swiss Francs, and Swedish Krona">Eligible
+            Foreign Currency</abbr>, are generally eligible for pledge.</p>
+            </td>
+            <td>
+            <p>Pledged through Clearstream, Euroclear or DTC</p>
+            <p>Includes securities backed by guarantees of export credit agencies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Foreign Government Agencies Securities</p>
+            </td>
+            <td>
+            <p>Investment grade rated foreign government agency bonds denominated in U.S. dollars are generally
+            eligible for pledge, as are AAA-rated foreign government agency bonds denominated in an <abbr title="Japanese Yen, Euro, Australian Dollars, Canadian Dollars, British Pounds, Danish Krone, Swiss Francs, and Swedish Krona">Eligible
+            Foreign Currency</abbr>.</p>
+            </td>
+            <td>
+            <p>Pledged through Clearstream or Euroclear</p>
+            <p>Includes securities backed by guarantees of export credit agencies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Supranationals Securities (Bills, Notes, Bonds and Zero Coupons)</p>
+            </td>
+            <td>
+            <p>Investment grade-rated supranational bills, notes, and bonds denominated in U.S. dollars are
+            generally eligible for pledge, as are AAA-rated supranational bills, notes, and bonds denominated in
+            an <abbr title="Japanese Yen, Euro, Australian Dollars, Canadian Dollars, British Pounds, Danish Krone, Swiss Francs, and Swedish Krona">Eligible
+            Foreign Currency</abbr>.</p>
+            <p>Zero-coupon securities must be denominated in U.S. dollars to be eligible for pledge.</p>
+            </td>
+            <td>
+            <p>Pledged through FSS, DTC, Clearstream, or Euroclear</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Corporate Bonds</p>
+            </td>
+            <td>
+            <p>Investment grade-rated corporate bonds denominated in U.S. dollars are generally eligible for pledge,
+            as are AAA-rated corporate bonds denominated in an <abbr title="Japanese Yen, Euro, Australian Dollars, Canadian Dollars, British Pounds, Danish Krone, Swiss Francs, and Swedish Krona">Eligible
+            Foreign Currency</abbr>.</p>
+            <br />
+            The following are not eligible corporate bonds:
+            <ul class="discWinDotList">
+                <li>Convertible bonds,</li>
+                <li>Structured notes where the principal is structured as a derivative, and</li>
+                <li>Foreign issued covered bonds (except German Jumbo Pfandbriefe below).</li>
+            </ul>
+            <br />
+            </td>
+            <td>
+            <p>Pledged through DTC, Euroclear or Clearstream</p>
+            <p>Includes dollar denominated covered bonds issued by domestic institutions. Contact your local Reserve
+            Bank for details.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>German Jumbo Pfandbriefe</p>
+            </td>
+            <td>
+            <p>AAA-rated German Jumbo Pfandbriefe denominated in U.S. dollars or an <abbr title="Japanese Yen, Euro, Australian Dollars, Canadian Dollars, British Pounds, Danish Krone, Swiss Francs, and Swedish Krona">Eligible
+            Foreign Currency</abbr> are generally eligible for pledge.</p>
+            </td>
+            <td>
+            <p>Pledged through Clearstream or Euroclear</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Municipal Bonds</p>
+            </td>
+            <td>
+            <p>Investment grade-rated municipal bonds denominated in U.S. dollars are generally eligible for pledge,
+            as are AAA-rated municipal bonds denominated in an <abbr title="Japanese Yen, Euro, Australian Dollars, Canadian Dollars, British Pounds, Danish Krone, Swiss Francs, and Swedish Krona">Eligible
+            Foreign Currency</abbr>.</p>
+            <p>Unrated securities, including pre-refunded and escrowed to maturity bonds, may also be acceptable;
+            contact your local Reserve Bank for additional information.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC, Clearstream, or Euroclear</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Asset Backed Securities (ABS)</p>
+            </td>
+            <td>
+            <p>Investment grade-rated Asset-Backed Securities (ABS) denominated in U.S. dollars are generally
+            eligible with the exception of interest only (IOs), principal only (POs), IO-ette, residuals,
+            inverse floater, and Z tranches.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Collateralized Debt Obligations (CDOs)</p>
+            </td>
+            <td>
+            <p>AAA-rated collateralized debt obligations (CDOs) denominated in U.S. dollars are generally eligible
+            for pledge with the exception of interest only (IOs), principal only (POs), IO-ette, residuals,
+            inverse floater, and Z tranches.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Collateralized Loan Obligations (CLOs)</p>
+            </td>
+            <td>
+            <p>AAA-rated collateralized loan obligations (CLOs) denominated in U.S. dollars are generally eligible
+            for pledge with the exception of interest only (IOs), principal only (POs), IO-ette, residuals,
+            inverse floater, and Z tranches.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Agency-Backed Mortgage Securities (Pass-Throughs, Collateralized Mortgage Obligations, and Commercial
+            Mortgage-Backed Securities (CMBS))</p>
+            </td>
+            <td>
+            <p>Agency backed pass-through mortgage securities, commercial mortgage- backed securities, and
+            collateralized mortgage obligations (CMOs) denominated in U.S. dollars are generally eligible for
+            pledge, with the exception of interest only (IOs), principal only (POs), IO-ette, residuals, inverse
+            floater, and Z tranches.</p>
+            </td>
+            <td>
+            <p>Pledged through FSS (and DTC on a limited basis)</p>
+            <p>This class includes structured guaranteed notes issued by the FDIC or NCUA, which may be backed by
+            loans, RMBS, CMBS, or ABS.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Non-Agency Residential Mortgage- Backed Securities (RMBS)</p>
+            </td>
+            <td>
+            <p>Investment grade-rated non-agency residential mortgage-backed securities (RMBS) denominated in U.S.
+            dollars are generally eligible for pledge with the exception of interest only (IOs), principal only
+            (POs), IO-ette, residuals, inverse floater, and Z tranches.</p>
+            <p>Investment grade rated RMBS denominated in U.S. dollars backed by subprime mortgages are generally
+            eligible for pledge.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Commercial Mortgage-Backed Securities (CMBS)</p>
+            </td>
+            <td>
+            <p>AAA-rated commercial mortgage-backed securities (CMBS) denominated in U.S. dollars are generally
+            eligible for pledge with the exception of interest only (IOs), principal only (POs), IO-ette,
+            residuals, inverse floater, and Z tranches.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Trust Preferred Securities (TPS)</p>
+            </td>
+            <td>
+            <p>Investment grade-rated trust preferred securities denominated in U.S. dollars are generally eligible
+            for pledge.</p>
+            <p>Trust preferred securities that are currently deferring payments, even if not in default, are not
+            eligible for pledge.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            <p>Certificates of Deposit (CDs), Bankers' Acceptances, Commercial Paper, Asset-Backed Commercial Paper
+            (ABCP)</p>
+            </td>
+            <td>
+            <p>Unrated CDs may be acceptable; contact your Reserve Bank for additional information</p>
+            <p>Foreign denominated securities are not eligible.</p>
+            <p>Short-term ratings must be investment grade.</p>
+            </td>
+            <td>
+            <p>Pledged through DTC</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<p><a href="#TopOfPage"><img style="border-width: 0px; border-style: solid; float: right;" alt="TopOfPage" src="/-/media/images/backtotop.gif?la=en&amp;hash=B13B263037234C40B0A5123C272AF1CB" /></a></p>
+</div>
+</div>
+<div class="anchor">
+<a name="ACL"></a>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<h3>Acceptance Criteria for Loans</h3>
+<p>Loans pledged to Reserve Banks must be in US dollars governed by US law and meet the criteria listed below. For a list of Reserve Bank loan collateral categories by call report code, see the Loan Types and Call Report Mapping Table on the <a href="/pages/collateral/frbdw_pledging_loans">Pledging Loans</a> page.</p>
+<h4>Acceptance Criteria for Individual Loans</h4>
+<ol style="list-style: decimal; padding-left: 30px;">
+    <li>The following loans are generally accepted if not more than 30 days past due: commercial and industrial loans; agricultural production loans; agricultural loans secured by farmland; commercial real estate loans (nonfarm nonresidential); owner occupied nonfarm nonresidential commercial real estate; 5+ family residential mortgage loans; construction loans (1-4 family, construction, and other construction loans); raw land loans (land development and other land loans); U.S. agency loans, and obligations of states and political subdivisions (municipalities).</li>
+    <li>The following loans are generally accepted if not more than 60 days past due: consumer loans (both secured and unsecured); 1-4 family mortgage loans (second lien, home equity); 1-4 family residential mortgage loans; student loans; and credit card receivables.</li>
+    <li>The pledging institution must have rights in the loans that are sufficient to grant an enforceable security interest to the Reserve Bank. The Reserve Bank must be able to obtain a perfected, first priority security interest in the loans, free of the adverse claims of third parties, including the claims of an insolvency official bankruptcy trustee, or an affiliate or subsidiary of the pledging institution.</li>
+    <li>Loans cannot be subject to any regulatory or other constraint(s) that impairs their liquidation, including, but not limited to, environmental law or other forms of lender liability.</li>
+    <li>Loans must be in readily negotiable, transferable or assignable form (i.e., loans should not be subject to restrictions on assignments or transfer, such as provisions requiring consent to an assignment or transfer). Domestic syndicated loans that contain assignability restrictions are acceptable if they contain a provision explicitly allowing the pledging institution to pledge the loan(s) to a Reserve Bank.</li>
+    <li>Loans must be payable to the pledging institution, unless an alternative arrangement is approved by the Reserve Bank.</li>
+    <li>Loans may not be obligations of the pledging institution or otherwise correlated with the financial condition of the pledging institution.</li>
+    <li>Generally, notes originated and signed in paper form, note amendments/assignments, and other required loan documentation must be stored on the pledging institution&rsquo;s premises pursuant to a pre-approved Borrower-in-Custody (BIC) arrangement or at a Reserve Bank, unless an alternative arrangement is approved by the Reserve Bank. Exception: Participations may be copies if the pledging institution is not the lead bank.</li>
+    <li>Loans signed with digital signatures and stored electronically, and loans signed on paper and then imaged and stored electronically with the original paper copy destroyed may be pledged as collateral.  Some restrictions may apply based on the applicable state law; contact your <a href="/pages/select-your-district">local Reserve Bank</a> with any questions on this topic.</li>
+    <li>Loans must be pledged at the note level (e.g., if a drawdown under a master note is pledged, the master note itself must also be pledged). The maturity dates and outstanding balances of all drawdowns may not exceed the maturity date and current face amount of a pledged master note.</li>
+    <li>Loan participations are generally eligible for pledge but must be clearly structured as purchase-sale transactions. The eligibility criteria for pledged loans also apply to loans underlying pledged loan participations and/or to the pledged participations, as the case may be.</li>
+    <li>Loans secured by the stock or credit of the pledging institution or an affiliate are only acceptable in limited circumstances and with the approval of the local Reserve Bank.</li>
+    <li>Loans to foreign obligors are only acceptable in limited circumstances and with the prior written approval of the local Reserve Bank (see below).</li>
+    <li>Loans with any of the following characteristics are not acceptable:
+    <ol style="list-style:lower-alpha; padding-left: 60px;">
+        <li>Loans classified as Special Mention, Substandard, Doubtful or Loss, or that are otherwise deemed unacceptable by the Reserve Bank following a review of the pledging institution&rsquo;s internal risk rating policy;</li>
+        <li>Loans to insiders, including loans to directors, officers or principal shareholders; and</li>
+        <li>Loans to an affiliate, subsidiary or parent of the pledging institution (which may include loans to non-depository institutions, such as insurance companies and brokerages).</li>
+    </ol>
+    </li>
+</ol>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<h4>Loans to Foreign Obligors Pledged as Collateral</h4>
+<p>Generally, Reserve Banks do not accept foreign obligor loans as collateral except in limited circumstances. Depository institutions wishing to pledge foreign obligor loans should contact their local Reserve Bank to determine whether it accepts foreign obligor loans as collateral and if so, under what conditions.</p>
+<p><a href="#TopOfPage"><img style="border-width: 0px; border-style: solid; float: right;" alt="TopOfPage" src="/-/media/images/backtotop.gif?la=en&amp;hash=B13B263037234C40B0A5123C272AF1CB" /></a></p>
+</div>
+</div>
+
+                    <!-- JIRA DW-1486 -->
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section> <div id="content"></div>
+
+
+    
+
+
+
+
+
+
+
+
+<section class="mobile-footer-district-select text-center">
+    <div class="btn-group auto top">
+        <button type="button" class="btn dropdown-toggle btn-light district-select" data-bs-toggle="dropdown" aria-haspopup="true"
+                aria-expanded="false">
+            Select Your District
+        </button>
+        <div class="dropdown-menu district-list">
+                    <a class="dropdown-item" href="/pages/select-your-district/atlanta" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Atlanta (6th District)">
+                        <p class="mt-2 mb-0">Atlanta (6th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/boston" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Boston (1st District)">
+                        <p class="mt-2 mb-0">Boston (1st District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/chicago" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Chicago (7th District)">
+                        <p class="mt-2 mb-0">Chicago (7th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/cleveland" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Cleveland (4th District)">
+                        <p class="mt-2 mb-0">Cleveland (4th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/dallas" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Dallas (11th District)">
+                        <p class="mt-2 mb-0">Dallas (11th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/kansas-city" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Kansas City (10th District)">
+                        <p class="mt-2 mb-0">Kansas City (10th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/minneapolis" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Minneapolis (9th District)">
+                        <p class="mt-2 mb-0">Minneapolis (9th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/new-york" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="New York (2nd District)">
+                        <p class="mt-2 mb-0">New York (2nd District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/philadelphia" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Philadelphia (3rd District)">
+                        <p class="mt-2 mb-0">Philadelphia (3rd District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/richmond" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="Richmond (5th District)">
+                        <p class="mt-2 mb-0">Richmond (5th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/san-francisco" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="San Francisco (12th District)">
+                        <p class="mt-2 mb-0">San Francisco (12th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="/pages/select-your-district/st-louis" ga-on="click" ga-event-category="footer-nav-district" ga-event-action="St. Louis (8th District)">
+                        <p class="mt-2 mb-0">St. Louis (8th District)</p>
+                    </a>
+                    <a class="dropdown-item" href="http://federalreserve.gov" ga-on="click" ga-event-category="footer-nav" ga-event-action="Federal Reserve Board">
+                        <p class="mt-2 mb-0">Federal Reserve Board</p>
+                    </a>
+
+    </div>
+</div>
+</section>
+
+
+
+<footer>
+    <div class="links">
+<a class="desk" title="Interest Rates" href="/pages/discount-rates">Discount Rates</a><a href="/pages/collateral">Collateral</a><a class="desk" title="Select Your District" href="/pages/select-your-district">Select Your District</a><a href="/pages/general-information/faq">Frequently Asked Questions</a><a class="mobile" title="Privacy Policy &amp; Disclaimer" href="/utilities/privacy-policy-disclaimer">Privacy Policy | Legal Notices</a><a class="mobile" title="Contact Us" href="/utilities/contact-us">Contact Us</a>    </div>
+</footer>
+
+  
+
+
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0LGWE6DT6"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+           gtag('config', 'G-T0LGWE6DT6');
+
+            $('.tiles-section a').on("click", function () {
+                gtag('event', 'tile_click', { 'tilelink': $(this).text().trim() })
+            });
+
+            $('.nav .dropdown-item').on("click", function () {
+                gtag('event', 'navigation_click', { 'navlink': $(this).text().trim() })
+            });
+
+            $('footer a').on("click", function () {
+                gtag('event', 'footer_click', { 'footerlink': $(this).text().trim() })
+            });
+
+            $('.mobile-footer-district-select a').on("click", function () {
+                gtag('event', 'footer_click', { 'footerlink': $(this).text().trim() })
+            });
+
+        </script>
+
+
+<script type="text/javascript"  src="/UJgW0f/Q-3OT4/A/K07/g4WIQtzLHZ4/aYGY4t6LkbShbzuE3L/OH4vDE9pBQ/AWFyci/VSS3k"></script></body>
+
+</html>

@@ -166,3 +166,27 @@ def test_nan_entry_formats_na(reg):
 def test_reinvest_best_coverage_is_9964(reg):
     assert reg["switch.reinvest.max_sc_min_m1_pct"].formatted == "99.64"
     assert reg["reported_mix.sc_min_m1_pct.base"].formatted == "99.89"
+
+
+# ---- review_metrics keys (2026-12-07 reporting additions)
+def test_review_keys_equal_csv_cells(reg):
+    rp = pd.read_csv(OUT / "repositioning.csv")
+    r = rp[(rp.variant == "V0") & rp.theta.isna() & (rp.cap_pct_tier1 == 5.0)].iloc[0]
+    assert reg["review.repos.V0.earnback_book.cap5"].value == r.earnback_book_years
+    assert reg["review.repos.V0.loss_pct_cet1.cap5"].value == r.loss_pct_cet1
+    assert reg["review.repos.V0.earnback_book.cap5"].source_file == "repositioning.csv"
+    w = pd.read_csv(OUT / "replay_windows.csv")
+    g = w[(w.variant == "V1") & (w.cap_pct_tier1 == 5.0) & (w.window == "full_dec31_jun30")].iloc[0]
+    assert reg["review.rank.full.V1.cap5"].value == g["rank"]
+    assert reg["review.rank.full.x0"].value == w[(w.subject == "reported_mix") & (w.window == "full_dec31_jun30")].iloc[0]["rank"]
+    c = pd.read_csv(OUT / "category2_shortfall.csv")
+    assert reg["review.cat2.4q25.gap_alpha100_usd_bn"].value == c[c.quarter_label == "4Q25"].iloc[0].hqla_minus_1p00_tnco_usd_bn
+    assert reg["review.cat2.3q26.gap_alpha100_usd_bn"].value < 0
+    assert reg["review.funding.4q25.unsecured_wholesale_share"].value == pytest.approx(69.197 / 140.824)
+    assert reg["review.dur.x0"].value == pytest.approx(
+        pd.read_csv(OUT / "pool_duration.csv").query("variant == 'x0'").pool_mod_duration_years.iloc[0])
+
+
+def test_review_derived_ratio_not_typed(reg):
+    assert reg["review.cet1_usd_bn"].value == 51.665
+    assert reg["review.cet1_usd_bn"].source_file == "workspace/scripts/review_metrics.py"

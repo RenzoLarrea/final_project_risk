@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 
 .PHONY: all test check-memory check-outputs lcr model switches switchreplay validate s4tables paper paper-numbers
-all: lcr model switches validate switchreplay s4tables check-outputs
+all: lcr model switches validate switchreplay review s4tables check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -11,6 +11,9 @@ switches:
 
 switchreplay:
 	$(PY) workspace/scripts/switches.py --replay
+
+review:
+	$(PY) workspace/scripts/review_metrics.py
 
 test:
 	$(PY) -m pytest workspace/tests -v

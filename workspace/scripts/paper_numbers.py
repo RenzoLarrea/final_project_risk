@@ -131,6 +131,7 @@ def build_registry(out_dir=OUT):
     _switches(b)
     _replays(b)
     _usb_and_filings(b)
+    _review(b)
     return list(b.entries.values())
 
 
@@ -326,6 +327,71 @@ def _usb_and_filings(b):
             b.const(f"curve.{date}.{tag}", c.loc[mat], "pct2",
                     f"inputs/market_data/treasury_par_yield_{date[:4]}.csv", f"Date={date}",
                     f"{tag} par yield via curves.load_curve")
+
+
+# ---------------------------------------------------------------- review_metrics readouts (2026-12-07)
+def _review(b):
+    """Keys for repositioning, replay ranks, tr_fwd, limit use, pool duration, funding mix, Category II (all readouts)."""
+    import review_metrics as rm
+    rp = "workspace/scripts/review_metrics.py"
+    b.const("review.cet1_usd_bn", rm.CET1_USD_BN, "d3", rp, "constant=CET1_USD_BN")
+    f = "repositioning.csv"
+    for v, caps in (("V0", (3, 5, 10, 15)), ("V3", (3, 5, 10))):
+        for cap in caps:
+            s = f"variant={v};theta=;cap_pct_tier1={cap}"
+            for alias, col, fm in [("earnback_book", "earnback_book_years", "d1"), ("payback_market", "payback_market_years", "d1"),
+                                   ("loss", "realized_loss_ub_usd_bn", "d3"), ("loss_pct_cet1", "loss_pct_cet1", "d2"),
+                                   ("loss_pct_tier1", "loss_pct_tier1", "d2"), ("book_gain", "book_gain_usd_bn", "d3"),
+                                   ("market_gain", "market_gain_usd_bn", "d3")]:
+                b.csv(f"review.repos.{v}.{alias}.cap{cap}", f, s, col, fm)
+    b.csv("review.repos.x0.income_book", f, "variant=x0", "income_book_usd_bn", "d3")
+    b.csv("review.repos.x0.income_market", f, "variant=x0", "income_market_usd_bn", "d3")
+    short = {"drift_dec31_feb27": "drift", "oil_feb27_jun30": "oil", "full_dec31_jun30": "full"}
+    subj = [(f"V0.cap{c}", f"variant=V0;cap_pct_tier1={c}") for c in (3, 5, 10, 15)]
+    subj += [(f"{v}.cap{c}", f"variant={v};cap_pct_tier1={c}") for v, cs in (("V1", (3.5, 5, 10)), ("V4", (3.5, 5, 10)),
+                                                                          ("V3", (3, 5, 10))) for c in cs]
+    subj += [(k, f"variant=benchmark;subject={n}") for k, n in (("x0", "reported_mix"), ("all_reserves", "all_reserves"),
+                                                                ("all_bills", "all_bills"), ("equal_weight", "equal_weight"))]
+    for win, w in short.items():
+        for key, sel in subj:
+            b.csv(f"review.rank.{w}.{key}", "replay_windows.csv", f"{sel};window={win}", "rank", "d0")
+            b.csv(f"review.net.{w}.{key}", "replay_windows.csv", f"{sel};window={win}", "net_return_usd_bn", "d3")
+    b.csv("review.rank.n_ranked", "replay_windows.csv", "subject=reported_mix;window=full_dec31_jun30", "n_ranked", "d0")
+    for v in ("V0", "V1"):
+        for cap in (3, 5, 10):
+            s = f"variant={v};theta=;cap_pct_tier1={cap}"
+            for col, fm in (("tr_fwd", "d3"), ("tr_static", "d3"), ("income", "d3")):
+                if (v, cap) == ("V1", 3):
+                    continue          # V1 infeasible at a 3% cap
+                b.csv(f"review.ret.{v}.{col}.cap{cap}", "frontier_returns.csv", s, col, fm)
+    for v, cs in (("V0", (3, 5, 10, 15)), ("V1", (3.5, 5, 10))):
+        for cap in cs:
+            s = f"variant={v};theta=;cap_pct_tier1={cap}"
+            for tag in ("oil", "full"):
+                b.csv(f"review.limit.{v}.{tag}_pct_tier1.cap{cap}", "limit_utilization.csv", s,
+                      f"{tag}_rate_effect_pct_tier1", "-d2")
+                b.csv(f"review.limit.{v}.{tag}_over_cap.cap{cap}", "limit_utilization.csv", s, f"{tag}_loss_over_cap", "d2")
+    b.csv("review.dur.x0", "pool_duration.csv", "variant=x0", "pool_mod_duration_years", "d2")
+    for v, cs in (("V0", (0, 3, 5, 10, 15)), ("V1", (3.5, 5, 10))):
+        for cap in cs:
+            b.csv(f"review.dur.{v}.cap{cap}", "pool_duration.csv", f"variant={v};theta=;cap_pct_tier1={cap}",
+                  "pool_mod_duration_years", "d2")
+    for bm in ("all_reserves", "all_bills", "equal_weight"):
+        b.csv(f"review.dur.{bm}", "pool_duration.csv", f"variant={bm}", "pool_mod_duration_years", "d2")
+    for lab in ("1q24", "4q25", "3q26"):
+        for col, fm in [("retail_share", "pct1"), ("unsecured_wholesale_share", "pct1"), ("operational_share", "pct1"),
+                        ("non_operational_share", "pct1"), ("secured_share", "pct1"),
+                        ("additional_requirements_share", "pct1"), ("other_share", "pct1"),
+                        ("total_outflows_usd_bn", "d1"), ("inflows_usd_bn", "d1"), ("tnco_usd_bn", "d1"),
+                        ("retail_usd_bn", "d1"), ("unsecured_wholesale_usd_bn", "d1"), ("additional_requirements_usd_bn", "d1")]:
+            b.csv(f"review.funding.{lab}.{col}", "funding_profile.csv", f"quarter_label={lab.upper()}", col, fm)
+    for lab in ("4q25", "3q26", "1q24"):
+        s = f"quarter_label={lab.upper()}"
+        for alias, col, fm in [("gap_alpha100_usd_bn", "hqla_minus_1p00_tnco_usd_bn", "d1"),
+                               ("gap_alpha085_usd_bn", "hqla_minus_0p85_tnco_usd_bn", "d1"),
+                               ("shortfall_alpha100_usd_bn", "shortfall_alpha100_usd_bn", "d1"),
+                               ("lcr_alpha100_pct", "lcr_alpha100_pct", "d1"), ("lcr_alpha085_pct", "lcr_alpha085_pct", "d1")]:
+            b.csv(f"review.cat2.{lab}.{alias}", "category2_shortfall.csv", s, col, fm)
 
 
 def write_csv(entries, path):
