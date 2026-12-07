@@ -1,6 +1,6 @@
 # Decision rule: repositioning and duration (proposal for user review, 2026-12-07)
 
-Status: DRAFT for the user. Not yet in the paper. Replaces the draft-1 position "do not sell the AFS Treasuries", which failed the constraint-justification rule (.claude/skills/gap-review/SKILL.md).
+Status: ACCEPTED by the user 2026-12-07 (structure and levels). Being written into the paper. Replaces the draft-1 position "do not sell the AFS Treasuries", which failed the constraint-justification rule (.claude/skills/gap-review/SKILL.md).
 
 ## Two separate decisions
 A bank risk team judges them separately; the draft-1 frontier mixed them.
