@@ -17,3 +17,5 @@ Written 2026-12-06. These are items the agents could not reach (login walls, 404
 Notes
 - For anything from SEC EDGAR, please save the full page as PDF so page numbers can be cited.
 - Items 1 and 3 are the most useful; the rest are small gaps.
+
+| 10 | USB FY2025 Form 10-K including Exhibit 13 (Annual Report), saved as PDF | Gap review: MVE/EVE limits, securities duration, which AFS class is hedged ($25.1bn hedged AFS vs $24.0bn AFS Treasuries), Category II statement; earlier rows cite it via WebFetch only | `inputs/bank_filings/USB-10-K-2025.pdf` | SEC EDGAR (U.S. Bancorp, CIK 36104), filed Feb 2026 |

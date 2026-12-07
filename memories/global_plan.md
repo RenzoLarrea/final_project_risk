@@ -15,6 +15,7 @@ Narrative file, not parsed by check_memory.py (facts live in the checked notes f
 - Memory entries: source, verified_on, status (Unverified | Verified | Contradicted | Superseded); superseded go to archive.md. Check: `make check-memory`.
 - Subagents get Objective, Output Format, Allowed Sources/Tools, Exclusions; return a path and 3 bullets; never talk to each other. Lead never loads raw sources.
 - Resets at stage gates via memories/handoff.md. Patterns adopted: memories/anthropic_patterns.md.
+- Critic layer: the `gap-review` skill (.claude/skills/gap-review; agents gap-analyst, adversarial-reviewer, Opus) runs at every stage gate alongside the consolidation ("dream") pass; output in docs/review/.
 
 ## Stages (user approval gate after each)
 - S0 Scaffold, memory rules, patterns survey, agent definitions: approved.
@@ -26,10 +27,10 @@ Narrative file, not parsed by check_memory.py (facts live in the checked notes f
 | stage | date | outcome |
 |---|---|---|
 | S0 | 2026-12-06 | approved by user; consolidated: none (before this rule); Verifier checked patterns file 25/27 |
-| S1 | 2026-12-06 | approved by user; consolidated: with S2 pass (due); Verifier-checked. Changes made under spec 10b: USD shocks 200/300/225bp; LCR floor 85% (Category III, reduced). Open: LCR HQLA/outflow series (user to download), NII scenario names, OCC handbook text |
+| S1 | 2026-12-06 | approved by user; consolidated: with S2 pass (due); Verifier-checked. Changes made under spec 10b: USD shocks 200/300/225bp; LCR constraint HQLA >= 0.85 x net outflows, published LCR >= 100% (Category III reduced outflow adjustment, 12 CFR 249.30(c); wording corrected 2026-12-07, reg_checklist Contradiction 4). Open: LCR HQLA/outflow series (user to download), NII scenario names, OCC handbook text |
 | S2 | 2026-12-06 | approved by user; consolidated: 2026-12-06 (bank_profile movable share updated, lit_matrix F30 reworded, F11/F22/F26/F31 Verified, F30/F32 open). Changes under 10b: P1-P7, P9 (agencies removed from pool). User direction: expand asset set beyond 3 assets (ChatGPT narrowing was not firm); provenance rule for formulas; Hull audit added as extra check |
 | S3 | 2026-12-06 | approved by user; built and reviewed. consolidated: 2026-12-06 (learning_log S2-S3, F12-F15 Verified). Open: A-10 band to report, x0 placement sensitivity, F30/F32. User chose validation (S4) before any asset-expansion sensitivity; S3 approved by user 2026-12-06 (stated at start of the validation session); S4 started |
-| S4 | 2026-12-07 | built (oil window, curve-only and actual-balance-sheet 2023 replays, docs/s4_tables.md, docs/s4_analysis.md); user gate pending; consolidated: 2026-12-07 (handoff, lit_matrix Drehmann-Fu, bank_profile 2022 rows Verified) |
+| S4 | 2026-12-07 | built (oil window, curve-only and actual-balance-sheet 2023 replays, docs/s4_tables.md, docs/s4_analysis.md); user gate pending; consolidated: 2026-12-07 (handoff, lit_matrix Drehmann-Fu, bank_profile 2022 rows Verified); gap review 2026-12-07 (docs/review/review_2026-12-07.md; RETHINK R1-R6 with user) |
 
 ## Allocation freeze (S4, recorded 2026-12-06 before validate.py exists)
 Frozen allocations = the rows of `workspace/outputs/frontier_base.csv` and `frontier_theta.csv` computed on the 31 Dec 2025 snapshot at repo HEAD d3219f4 (no code changed since the S3 approval). SHA-256: frontier_base.csv b37ae06e99009bf6c8a38ff7ed6d675fa6b7085d96d5589426f02472c13e03b6; frontier_theta.csv abb8419afc1a2761b6bc2b646fa7e8b9098477d6512972de187d73c2103d9e4a; reported_mix.csv ddc56489524a56bd778533d5720854e79dba4d152a15e631693358979b147d97. `validate.py` must reload these files and fail if the hashes differ; any change to them after this point is a freeze violation.
