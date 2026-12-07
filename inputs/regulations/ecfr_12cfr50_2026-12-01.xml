@@ -1,0 +1,1010 @@
+<?xml version="1.0"?>
+<DIV5 N="50" TYPE="PART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50&amp;quot;}">
+<HEAD>PART 50&#x2014;LIQUIDITY RISK MEASUREMENT STANDARDS
+</HEAD>
+<AUTH>
+<HED>Authority:</HED><PSPACE>12 U.S.C. 1 <I>et seq.,</I> 93a, 481, 1818, 1828, and 1462 <I>et seq.</I>
+</PSPACE></AUTH>
+<SOURCE>
+<HED>Source:</HED><PSPACE>79 FR 61523, 61538, Oct. 10, 2014, unless otherwise noted.
+</PSPACE></SOURCE>
+<DIV6 N="A" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-A&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart A&amp;quot;}">
+<HEAD>Subpart A&#x2014;General Provisions</HEAD>
+<DIV8 N="50.1" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.1&quot;,&quot;citation&quot;:&quot;12 CFR 50.1&quot;}">
+<HEAD>&#xA7; 50.1 Purpose and applicability.</HEAD>
+<P>(a) <I>Purpose.</I> This part establishes a minimum liquidity standard and a minimum stable funding standard for certain national banks and Federal savings associations on a consolidated basis, as set forth herein.</P>
+<P>(b) <I>Applicability.</I> (1) A national bank or Federal savings association is subject to the minimum liquidity standard, minimum stable funding standard, and other requirements of this part if:</P>
+<P>(i) It is a:</P>
+<P>(A) GSIB depository institution supervised by the OCC;</P>
+<P>(B) Category II national bank or Federal savings association; or</P>
+<P>(C) Category III national bank or Federal savings association; or</P>
+<P>(ii) The OCC has determined that application of this part is appropriate in light of the national bank's or Federal savings association's asset size, level of complexity, risk profile, scope of operations, affiliation with foreign or domestic covered entities, or risk to the financial system.</P>
+<P>(2) This part does not apply to:</P>
+<P>(i) A bridge financial company as defined in 12 U.S.C. 5381(a)(3), or a subsidiary of a bridge financial company;</P>
+<P>(ii) A new depository institution or a bridge depository institution, as defined in 12 U.S.C. 1813(i); or</P>
+<P>(iii) A Federal branch or agency as defined by 12 CFR 28.11.</P>
+<P>(3) In making a determination under paragraph (b)(1)(ii) of this section, the OCC will apply notice and response procedures in the same manner and to the same extent as the notice and response procedures in 12 CFR 3.404.</P>
+<CITA TYPE="N">[84 FR 59266, Nov. 1, 2019, as amended at 86 FR 9207, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.2" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.2&quot;,&quot;citation&quot;:&quot;12 CFR 50.2&quot;}">
+<HEAD>&#xA7; 50.2 Reservation of authority.</HEAD>
+<P>(a) The OCC may require a national bank or Federal savings association to hold an amount of high-quality liquid assets (HQLA) greater than otherwise required under this part, or to take any other measure to improve the national bank's or Federal savings association's liquidity risk profile, if the OCC determines that the national bank's or Federal savings association's liquidity requirements as calculated under this part are not commensurate with the national bank's or Federal savings association's liquidity risks. In making determinations under this section, the OCC will apply notice and response procedures as set forth in 12 CFR 3.404.</P>
+<P>(b) The OCC may require a national bank or Federal savings association to maintain an amount of available stable funding greater than otherwise required under this part, or to take any other measure to improve the national bank's or Federal savings association's stable funding, if the OCC determines that the national bank's or Federal savings association's stable funding requirements as calculated under this part are not commensurate with the national bank's or Federal savings association's funding risks. In making determinations under this section, the OCC will apply notice and response procedures as set forth in 12 CFR 3.404.</P>
+<P>(c) Nothing in this part limits the authority of the OCC under any other provision of law or regulation to take supervisory or enforcement action, including action to address unsafe or unsound practices or conditions, deficient liquidity levels, deficient stable funding levels, or violations of law.</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 86 FR 9207, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.3" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.3&quot;,&quot;citation&quot;:&quot;12 CFR 50.3&quot;}">
+<HEAD>&#xA7; 50.3 Definitions.</HEAD>
+<P>For the purposes of this part:</P>
+<P><I>Affiliated depository institution</I> means with respect to a national bank or Federal savings association that is a depository institution, another depository institution that is a consolidated subsidiary of a bank holding company or savings and loan holding company of which the national bank or Federal savings association is also a consolidated subsidiary.</P>
+<P><I>Asset exchange</I> means a transaction in which, as of the calculation date, the counterparties have previously exchanged non-cash assets, and have each agreed to return such assets to each other at a future date. Asset exchanges do not include secured funding and secured lending transactions.</P>
+<P><I>Average weighted short-term wholesale funding</I> means the average of the national bank's or Federal savings association's weighted short-term wholesale funding for each of the four most recent calendar quarters as reported quarterly on the FR Y-15 or, if the national bank or Federal savings association has not filed the FR Y-15 for each of the four most recent calendar quarters, for the most recent quarter or averaged over the most recent quarters, as applicable.</P>
+<P><I>Bank holding company</I> is defined in section 2 of the Bank Holding Company Act of 1956, as amended (12 U.S.C. 1841 <I>et seq.</I>).</P>
+<P><I>Brokered deposit</I> means any deposit held at the national bank or Federal savings association that is obtained, directly or indirectly, from or through the mediation or assistance of a deposit broker as that term is defined in section 29 of the Federal Deposit Insurance Act (12 U.S.C. 1831f(g)) and the Federal Deposit Insurance Corporation's regulations.</P>
+<P><I>Brokered reciprocal deposit</I> means a brokered deposit that a national bank or Federal savings association receives through a deposit placement network on a reciprocal basis, such that:</P>
+<P>(1) For any deposit received, the national bank or Federal savings association (as agent for the depositors) places the same amount with other depository institutions through the network; and</P>
+<P>(2) Each member of the network sets the interest rate to be paid on the entire amount of funds it places with other network members.</P>
+<P><I>Calculation date</I> means, for subparts B through J of this part, any date on which a national bank or Federal savings association calculates its liquidity coverage ratio under &#xA7; 50.10, and for subparts K through M of this part, any date on which a national bank or Federal savings association calculates its net stable funding ratio under &#xA7; 50.100.</P>
+<P><I>Call Report</I> means the Consolidated Reports of Condition and Income.</P>
+<P><I>Carrying value</I> means, with respect to an asset, NSFR regulatory capital element, or NSFR liability, the value on the balance sheet of the national bank or Federal savings association, each as determined in accordance with GAAP.</P>
+<P><I>Category II national bank or Federal savings association</I> means:</P>
+<P>(1)(i) A national bank or Federal savings association that:</P>
+<P>(A) Is a consolidated subsidiary of:</P>
+<P>(<I>1</I>) A company that is identified as a Category II banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10, as applicable;</P>
+<P>(<I>2</I>) A U.S. intermediate holding company that is identified as a Category II banking organization pursuant to 12 CFR 252.5; or</P>
+<P>(<I>3</I>) A depository institution that meets the criteria in paragraph (2)(ii)(A) or (B) of this definition; and</P>
+<P>(B) Has total consolidated assets, calculated based on the average of the national bank's or Federal savings association's total consolidated assets for the four most recent calendar quarters as reported on the Call Report, equal to $10 billion or more.</P>
+<P>(ii) If the national bank or Federal savings association has not filed the Call Report for each of the four most recent calendar quarters, total consolidated assets is calculated based on its total consolidated assets, as reported on the Call Report, for the most recent quarter or the average of the most recent quarters, as applicable. After meeting the criteria under this paragraph (1), a national bank or Federal savings association continues to be a Category II national bank or Federal savings association until the national bank or Federal savings association has less than $10 billion in total consolidated assets, as reported on the Call Report, for each of the four most recent calendar quarters, or the national bank or Federal savings association is no longer a consolidated subsidiary of an entity described in paragraph (1)(i)(A)(<I>1</I>), (<I>2</I>), or (<I>3</I>) of this definition; or</P>
+<P>(2) A national bank or Federal savings association that:</P>
+<P>(i) Is not a subsidiary of a depository institution holding company; and</P>
+<P>(ii)(A) Has total consolidated assets, calculated based on the average of the depository institution's total consolidated assets for the four most recent calendar quarters as reported on the Call Report, equal to $700 billion or more. If the depository institution has not filed the Call Report for each of the four most recent calendar quarters, total consolidated assets is calculated based on its total consolidated assets, as reported on the Call Report, for the most recent quarter or the average of the most recent quarters, as applicable; or</P>
+<P>(B) Has:</P>
+<P>(<I>1</I>) Total consolidated assets, calculated based on the average of the depository institution's total consolidated assets for the four most recent calendar quarters as reported on the Call Report, of $100 billion or more but less than $700 billion. If the depository institution has not filed the Call Report for each of the four most recent calendar quarters, total consolidated assets means its total consolidated assets, as reported on the Call Report, for the most recent quarter or the average of the most recent quarters, as applicable; and</P>
+<P>(<I>2</I>) Cross-jurisdictional activity, calculated based on the average of its cross-jurisdictional activity for the four most recent calendar quarters, of $75 billion or more. Cross-jurisdictional activity is the sum of cross-jurisdictional claims and cross-jurisdictional liabilities, calculated in accordance with the instructions to the FR Y-15 or equivalent reporting form.</P>
+<P>(iii) After meeting the criteria in paragraphs (2)(i) and (ii) of this definition, a national bank or Federal savings association continues to be a Category II national bank or Federal savings association until the national bank or Federal savings association:</P>
+<P>(A)(<I>1</I>) Has less than $700 billion in total consolidated assets, as reported on the Call Report, for each of the four most recent calendar quarters; and</P>
+<P>(<I>2</I>) Has less than $75 billion in cross-jurisdictional activity for each of the four most recent calendar quarters. Cross-jurisdictional activity is the sum of cross-jurisdictional claims and cross-jurisdictional liabilities, calculated in accordance with the instructions to the FR Y-15 or equivalent reporting form;</P>
+<P>(B) Has less than $100 billion in total consolidated assets, as reported on the Call Report, for each of the four most recent calendar quarters; or</P>
+<P>(C) Is a GSIB depository institution.</P>
+<P><I>Category III national bank or Federal savings association</I> means:</P>
+<P>(1)(i) A national bank or Federal savings association that:</P>
+<P>(A) Is a consolidated subsidiary of:</P>
+<P>(<I>1</I>) A company that is identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10, as applicable; or</P>
+<P>(<I>2</I>) A U.S. intermediate holding company that is identified as a Category III banking organization pursuant to 12 CFR 252.5; or</P>
+<P>(<I>3</I>) A depository institution that meets the criteria in paragraph (2)(ii)(A) or (B) of this definition; and</P>
+<P>(B) Has total consolidated assets, calculated based on the average of the national bank's or Federal savings association's total consolidated assets for the four most recent calendar quarters as reported on the Call Report, equal to $10 billion or more.</P>
+<P>(ii) If the national bank or Federal savings association has not filed the Call Report for each of the four most recent calendar quarters, total consolidated assets means its total consolidated assets, as reported on the Call Report, for the most recent quarter or the average of the most recent quarters, as applicable. After meeting the criteria under this paragraph (1), a national bank or Federal savings association continues to be a Category III national bank or Federal savings association until the national bank or Federal savings association has less than $10 billion in total consolidated assets, as reported on the Call Report, for each of the four most recent calendar quarters, or the national bank or Federal savings association is no longer a consolidated subsidiary of an entity described in paragraph (1)(i)(A)(<I>1</I>), (<I>2</I>), or (<I>3</I>) of this definition; or</P>
+<P>(2) A national bank or Federal savings association that:</P>
+<P>(i) Is not a subsidiary of a depository institution holding company; and</P>
+<P>(ii)(A) Has total consolidated assets, calculated based on the average of the depository institution's total consolidated assets for the four most recent calendar quarters as reported on the Call Report, equal to $250 billion or more. If the depository institution has not filed the Call Report for each of the four most recent calendar quarters, total consolidated assets means its total consolidated assets, as reported on the Call Report, for the most recent quarter or the average of the most recent quarters, as applicable; or</P>
+<P>(B) Has:</P>
+<P>(<I>1</I>) Total consolidated assets, calculated based on the average of the depository institution's total consolidated assets for the four most recent calendar quarters as reported on the Call Report, of $100 billion or more but less than $250 billion. If the depository institution has not filed the Call Report for each of the four most recent calendar quarters, total consolidated assets means its total consolidated assets, as reported on the Call Report, for the most recent quarter or the average of the most recent quarters, as applicable; and</P>
+<P>(<I>2</I>) One or more of the following in paragraphs (2)(ii)(B)(<I>2</I>)(<I>i</I>) through (<I>iii</I>) of this definition, each measured as the average of the four most recent calendar quarters, or if the depository institution has not filed the FR Y-9LP or equivalent reporting form, Call Report, or FR Y-15 or equivalent reporting form, as applicable for each of the four most recent calendar quarters, for the most recent quarter or the average of the most recent quarters, as applicable:</P>
+<P>(<I>i</I>) Total nonbank assets, calculated in accordance with instructions to the FR Y-9LP or equivalent reporting form, equal to $75 billion or more;</P>
+<P>(<I>ii</I>) Off-balance sheet exposure, calculated in accordance with the instructions to the FR Y-15 or equivalent reporting form, minus the total consolidated assets of the depository institution, as reported on the Call Report, equal to $75 billion or more; or</P>
+<P>(<I>iii</I>) Weighted short-term wholesale funding, calculated in accordance with the instructions to the FR Y-15 or equivalent reporting form, equal to $75 billion or more.</P>
+<P>(iii) After meeting the criteria in paragraphs (2)(i) and (ii) of this definition, a national bank or Federal savings association continues to be a Category III national bank or Federal savings association until the national bank or Federal savings association:</P>
+<P>(A)(<I>1</I>) Has less than $250 billion in total consolidated assets, as reported on the Call Report, for each of the four most recent calendar quarters;</P>
+<P>(<I>2</I>) Has less than $75 billion in total nonbank assets, calculated in accordance with the instructions to the FR Y-9LP or equivalent reporting form, for each of the four most recent calendar quarters;</P>
+<P>(<I>3</I>) Has less than $75 billion in off-balance sheet exposure for each of the four most recent calendar quarters. Off-balance sheet exposure is calculated in accordance with the instructions to the FR Y-15 or equivalent reporting form, minus the total consolidated assets of the depository institution, as reported on the Call Report; and</P>
+<P>(<I>4</I>) Has less than $75 billion in weighted short-term wholesale funding, calculated in accordance with the instructions to the FR Y-15 or equivalent reporting form, for each of the four most recent calendar quarters; or</P>
+<P>(B) Has less than $100 billion in total consolidated assets, as reported on the Call Report, for each of the four most recent calendar quarters; or</P>
+<P>(C) Is a Category II national bank or Federal savings bank; or</P>
+<P>(D) Is a GSIB depository institution.</P>
+<P><I>Client pool security</I> means a security that is owned by a customer of the national bank or Federal savings association that is not an asset of the national bank or Federal savings association, regardless of a national bank's or Federal savings association's hypothecation rights with respect to the security.</P>
+<P><I>Collateralized deposit</I> means:</P>
+<P>(1) A deposit of a public sector entity held at the national bank or Federal savings association that is required to be secured under applicable law by a lien on assets owned by the national bank or Federal savings association and that gives the depositor, as holder of the lien, priority over the assets in the event the national bank or Federal savings association enters into receivership, bankruptcy, insolvency, liquidation, resolution, or similar proceeding;</P>
+<P>(2) A deposit of a fiduciary account awaiting investment or distribution held at the national bank or Federal savings association for which the national bank or Federal savings association is a fiduciary and is required under 12 CFR 9.10(b) (national banks) or 12 CFR 150.300 through 150.320 (Federal savings associations) to set aside assets owned by the national bank or Federal savings association as security, which gives the depositor priority over the assets in the event the national bank or Federal savings association enters into receivership, bankruptcy, insolvency, liquidation, resolution, or similar proceeding; or</P>
+<P>(3) A deposit of a fiduciary account awaiting investment or distribution held at the national bank or Federal savings association for which the national bank's or Federal savings association's affiliated insured depository institution is a fiduciary and where the national bank or Federal savings association under 12 CFR 9.10(c) (national banks), 12 CFR 150.310 (Federal savings associations), or applicable state law (state member and nonmember banks, and state savings associations) has set aside assets owned by the national bank or Federal savings association as security, which gives the depositor priority over the assets in the event the national bank or Federal savings association enters into receivership, bankruptcy, insolvency, liquidation, resolution, or similar proceeding.</P>
+<P><I>Committed</I> means, with respect to a credit or liquidity facility, that under the terms of the facility, it is not unconditionally cancelable.</P>
+<P><I>Company</I> means a corporation, partnership, limited liability company, depository institution, business trust, special purpose entity, association, or similar organization.</P>
+<P><I>Consolidated subsidiary</I> means a company that is consolidated on the balance sheet of a national bank or Federal savings association or other company under GAAP.</P>
+<P><I>Controlled subsidiary</I> means, with respect to a company or a national bank or Federal savings association, a consolidated subsidiary or a company that otherwise meets the definition of &#x201C;subsidiary&#x201D; in section 2(d) of the Bank Holding Company Act of 1956 (12 U.S.C. 1841(d)).</P>
+<P><I>Covered depository institution holding company</I> means a top-tier bank holding company or savings and loan holding company domiciled in the United States other than:</P>
+<P>(1) A top-tier savings and loan holding company that is:</P>
+<P>(i) A grandfathered unitary savings and loan holding company as defined in section 10(c)(9)(A) of the Home Owners' Loan Act (12 U.S.C. 1461 <I>et seq.</I>); and</P>
+<P>(ii) As of June 30 of the previous calendar year, derived 50 percent or more of its total consolidated assets or 50 percent of its total revenues on an enterprise-wide basis (as calculated under GAAP) from activities that are not financial in nature under section 4(k) of the Bank Holding Company Act (12 U.S.C. 1843(k));</P>
+<P>(2) A top-tier depository institution holding company that is an insurance underwriting company;</P>
+<P>(3)(i) A top-tier depository institution holding company that, as of June 30 of the previous calendar year, held 25 percent or more of its total consolidated assets in subsidiaries that are insurance underwriting companies (other than assets associated with insurance for credit risk); and</P>
+<P>(ii) For purposes of paragraph (3)(i) of this definition, the company must calculate its total consolidated assets in accordance with GAAP, or if the company does not calculate its total consolidated assets under GAAP for any regulatory purpose (including compliance with applicable securities laws), the company may estimate its total consolidated assets, subject to review and adjustment by the Board of Governors of the Federal Reserve System; or</P>
+<P>(4) A U.S. intermediate holding company.</P>
+<P><I>Covered Federal Reserve Facility Funding</I> means a non-recourse loan that is extended as part of the Money Market Mutual Fund Liquidity Facility or Paycheck Protection Program Liquidity Facility authorized by the Board of Governors of the Federal Reserve System pursuant to section 13(3) of the Federal Reserve Act.
+<SU>1</SU>
+<FTREF/></P>
+<FTNT>
+<P><SU>1</SU> The Money Market Mutual Fund Liquidity Facility was authorized on March 18, 2020, and the Paycheck Protection Program Liquidity Facility was authorized on April 6, 2020.</P></FTNT>
+<P><I>Credit facility</I> means a legally binding agreement to extend funds if requested at a future date, including a general working capital facility such as a revolving credit facility for general corporate or working capital purposes. A credit facility does not include a legally binding written agreement to extend funds at a future date to a counterparty that is made for the purpose of refinancing the debt of the counterparty when it is unable to obtain a primary or anticipated source of funding. <I>See liquidity facility.</I></P>
+<P><I>Customer short position</I> means a legally binding written agreement pursuant to which the customer must deliver to the national bank or Federal savings association a non-cash asset that the customer has already sold.</P>
+<P><I>Deposit</I> means &#x201C;deposit&#x201D; as defined in section 3(<I>l</I>) of the Federal Deposit Insurance Act (12 U.S.C. 1813(<I>l</I>)) or an equivalent liability of the national bank or Federal savings association in a jurisdiction outside of the United States.</P>
+<P><I>Depository institution</I> is defined in section 3(c) of the Federal Deposit Insurance Act (12 U.S.C. 1813(c)).</P>
+<P><I>Depository institution holding company</I> means a bank holding company or savings and loan holding company.</P>
+<P><I>Deposit insurance</I> means deposit insurance provided by the Federal Deposit Insurance Corporation under the Federal Deposit Insurance Act (12 U.S.C. 1811 <I>et seq.</I>).</P>
+<P><I>Derivative transaction</I> means a financial contract whose value is derived from the values of one or more underlying assets, reference rates, or indices of asset values or reference rates. Derivative contracts include interest rate derivative contracts, exchange rate derivative contracts, equity derivative contracts, commodity derivative contracts, credit derivative contracts, forward contracts, and any other instrument that poses similar counterparty credit risks. Derivative contracts also include unsettled securities, commodities, and foreign currency exchange transactions with a contractual settlement or delivery lag that is longer than the lesser of the market standard for the particular instrument or five business days. A derivative does not include any identified banking product, as that term is defined in section 402(b) of the Legal Certainty for Bank Products Act of 2000 (7 U.S.C. 27(b)), that is subject to section 403(a) of that Act (7 U.S.C. 27a(a)).</P>
+<P><I>Designated company</I> means a company that the Financial Stability Oversight Council has determined under section 113 of the Dodd-Frank Act (12 U.S.C. 5323) shall be supervised by the Board of Governors of the Federal Reserve System and for which such determination is still in effect.</P>
+<P><I>Dodd-Frank Act</I> means the Dodd-Frank Wall Street Reform and Consumer Protection Act, Public Law 111-203, 124 Stat. 1376 (2010).</P>
+<P><I>Eligible HQLA</I> means a high-quality liquid asset that meets the requirements set forth in &#xA7; 50.22.</P>
+<P><I>Encumbered</I> means, with respect to an asset, that the asset:</P>
+<P>(1) Is subject to legal, regulatory, contractual, or other restriction on the ability of the national bank or Federal savings association to monetize the asset; or</P>
+<P>(2) Is pledged, explicitly or implicitly, to secure or to provide credit enhancement to any transaction, not including when the asset is pledged to a central bank or a U.S. government-sponsored enterprise where:</P>
+<P>(i) Potential credit secured by the asset is not currently extended to the national bank or Federal savings association or its consolidated subsidiaries; and</P>
+<P>(ii) The pledged asset is not required to support access to the payment services of a central bank.</P>
+<P><I>Fair value</I> means fair value as determined under GAAP.</P>
+<P><I>Financial sector entity</I> means an investment adviser, investment company, pension fund, non-regulated fund, regulated financial company, or identified company.</P>
+<P><I>Foreign withdrawable reserves</I> means a national bank's or Federal savings association's balances held by or on behalf of the national bank or Federal savings association at a foreign central bank that are not subject to restrictions on the national bank's or Federal savings association's ability to use the reserves.</P>
+<P><I>FR Y-9LP</I> means the Parent Company Only Financial Statements for Large Holding Companies.</P>
+<P><I>FR Y-15</I> means the Systemic Risk Report.</P>
+<P><I>GAAP</I> means generally accepted accounting principles as used in the United States.</P>
+<P><I>Global systemically important BHC</I> means a bank holding company identified as a global systemically important BHC pursuant to 12 CFR 217.402.</P>
+<P><I>GSIB depository institution</I> means a depository institution that is a consolidated subsidiary of a global systemically important BHC and has total consolidated assets equal to $10 billion or more, calculated based on the average of the depository institution's total consolidated assets for the four most recent calendar quarters as reported on the Call Report. If the depository institution has not filed the Call Report for each of the four most recent calendar quarters, total consolidated assets means its total consolidated assets, as reported on the Call Report, for the most recent calendar quarter or the average of the most recent calendar quarters, as applicable. After meeting the criteria under this definition, a depository institution continues to be a GSIB depository institution until the depository institution has less than $10 billion in total consolidated assets, as reported on the Call Report, for each of the four most recent calendar quarters, or the depository institution is no longer a consolidated subsidiary of a global systemically important BHC.</P>
+<P><I>High-quality liquid asset (HQLA)</I> means an asset that is a level 1 liquid asset, level 2A liquid asset, or level 2B liquid asset, in accordance with the criteria set forth in &#xA7; 50.20.</P>
+<P><I>HQLA amount</I> means the HQLA amount as calculated under &#xA7; 50.21.</P>
+<P><I>Identified company</I> means any company that the OCC has determined should be treated for the purposes of this part the same as a regulated financial company, investment company, non-regulated fund, pension fund, or investment adviser, based on activities similar in scope, nature, or operations to those entities.</P>
+<P><I>Individual</I> means a natural person, and does not include a sole proprietorship.</P>
+<P><I>Investment adviser</I> means a company registered with the SEC as an investment adviser under the Investment Advisers Act of 1940 (15 U.S.C. 80b-1 <I>et seq.</I>) or foreign equivalents of such company.</P>
+<P><I>Investment company</I> means a person or company registered with the SEC under the Investment Company Act of 1940 (15 U.S.C. 80a-1 <I>et seq.</I>) or foreign equivalents of such persons or companies.</P>
+<P><I>Liquid and readily-marketable</I> has the meaning given the term in 12 CFR 249.3.</P>
+<P><I>Liquidity facility</I> means a legally binding written agreement to extend funds at a future date to a counterparty that is made for the purpose of refinancing the debt of the counterparty when it is unable to obtain a primary or anticipated source of funding. A liquidity facility includes an agreement to provide liquidity support to asset-backed commercial paper by lending to, or purchasing assets from, any structure, program or conduit in the event that funds are required to repay maturing asset-backed commercial paper. Liquidity facilities exclude facilities that are established solely for the purpose of general working capital, such as revolving credit facilities for general corporate or working capital purposes. If a facility has characteristics of both credit and liquidity facilities, the facility must be classified as a liquidity facility. <I>See credit facility.</I></P>
+<P><I>Multilateral development bank</I> means the International Bank for Reconstruction and Development, the Multilateral Investment Guarantee Agency, the International Finance Corporation, the Inter-American Development Bank, the Asian Development Bank, the African Development Bank, the European Bank for Reconstruction and Development, the European Investment Bank, the European Investment Fund, the Nordic Investment Bank, the Caribbean Development Bank, the Islamic Development Bank, the Council of Europe Development Bank, and any other entity that provides financing for national or regional development in which the U.S. government is a shareholder or contributing member or which the OCC determines poses comparable risk.</P>
+<P><I>Municipal obligation</I> means an obligation of:</P>
+<P>(1) A state or any political subdivision thereof; or</P>
+<P>(2) Any agency or instrumentality of a state or any political subdivision thereof.</P>
+<P><I>Non-regulated fund</I> means any hedge fund or private equity fund whose investment adviser is required to file SEC Form PF (Reporting Form for Investment Advisers to Private Funds and Certain Commodity Pool Operators and Commodity Trading Advisors), other than a small business investment company as defined in section 102 of the Small Business Investment Act of 1958 (15 U.S.C. 661 <I>et seq.</I>).</P>
+<P><I>Nonperforming exposure</I> means an exposure that is past due by more than 90 days or nonaccrual.</P>
+<P><I>NSFR liability</I> means any liability or equity reported on a national bank's or Federal savings association's balance sheet that is not an NSFR regulatory capital element.</P>
+<P><I>NSFR regulatory capital element</I> means any capital element included in a national bank's or Federal savings association's common equity tier 1 capital, additional tier 1 capital, and tier 2 capital, in each case as defined in 12 CFR 3.20, prior to application of capital adjustments or deductions as set forth in 12 CFR 3.22, excluding any debt or equity instrument that does not meet the criteria for additional tier 1 or tier 2 capital instruments in 12 CFR 3.22 and is being phased out of tier 1 capital or tier 2 capital pursuant to subpart G of 12 CFR part 3.</P>
+<P><I>Operational deposit</I> means short-term unsecured wholesale funding that is a deposit, unsecured wholesale lending that is a deposit, or a collateralized deposit, in each case that meets the requirements of &#xA7; 50.4(b) with respect to that deposit and is necessary for the provision of operational services as an independent third-party intermediary, agent, or administrator to the wholesale customer or counterparty providing the deposit.</P>
+<P><I>Operational services</I> means the following services, provided they are performed as part of cash management, clearing, or custody services:</P>
+<P>(1) Payment remittance;</P>
+<P>(2) Administration of payments and cash flows related to the safekeeping of investment assets, not including the purchase or sale of assets;</P>
+<P>(3) Payroll administration and control over the disbursement of funds;</P>
+<P>(4) Transmission, reconciliation, and confirmation of payment orders;</P>
+<P>(5) Daylight overdraft;</P>
+<P>(6) Determination of intra-day and final settlement positions;</P>
+<P>(7) Settlement of securities transactions;</P>
+<P>(8) Transfer of capital distributions and recurring contractual payments;</P>
+<P>(9) Customer subscriptions and redemptions;</P>
+<P>(10) Scheduled distribution of customer funds;</P>
+<P>(11) Escrow, funds transfer, stock transfer, and agency services, including payment and settlement services, payment of fees, taxes, and other expenses; and</P>
+<P>(12) Collection and aggregation of funds.</P>
+<P><I>Pension fund</I> means an employee benefit plan as defined in paragraphs (3) and (32) of section 3 of the Employee Retirement Income and Security Act of 1974 (29 U.S.C. 1001 <I>et seq.</I>), a &#x201C;governmental plan&#x201D; (as defined in 29 U.S.C. 1002(32)) that complies with the tax deferral qualification requirements provided in the Internal Revenue Code, or any similar employee benefit plan established under the laws of a foreign jurisdiction.</P>
+<P><I>Public sector entity</I> means a state, local authority, or other governmental subdivision below the U.S. sovereign entity level.</P>
+<P><I>Publicly traded</I> means, with respect to an equity security, that the equity security is traded on:</P>
+<P>(1) Any exchange registered with the SEC as a national securities exchange under section 6 of the Securities Exchange Act of 1934 (15 U.S.C. 78f); or</P>
+<P>(2) Any non-U.S.-based securities exchange that:</P>
+<P>(i) Is registered with, or approved by, a national securities regulatory authority; and</P>
+<P>(ii) Provides a liquid, two-way market for the security in question.</P>
+<P><I>QMNA netting set</I> means a group of derivative transactions with a single counterparty that is subject to a qualifying master netting agreement and is netted under the qualifying master netting agreement.</P>
+<P><I>Qualifying master netting agreement</I> means a written, legally enforceable agreement provided that:</P>
+<P>(1) The agreement creates a single legal obligation for all individual transactions covered by the agreement upon an event of default following any stay permitted by paragraph (2) of this definition, including upon an event of receivership, conservatorship, insolvency, liquidation, or similar proceeding, of the counterparty;</P>
+<P>(2) The agreement provides the national bank or Federal savings association the right to accelerate, terminate, and close-out on a net basis all transactions under the agreement and to liquidate or set-off collateral promptly upon an event of default, including upon an event of receivership, conservatorship, insolvency, liquidation, or similar proceeding, of the counterparty, provided that, in any such case:</P>
+<P>(i) Any exercise of rights under the agreement will not be stayed or avoided under applicable law in the relevant jurisdictions, other than:</P>
+<P>(A) In receivership, conservatorship, or resolution under the Federal Deposit Insurance Act, Title II of the Dodd-Frank Act, or under any similar insolvency law applicable to GSEs, or laws of foreign jurisdictions that are substantially similar to the U.S. laws referenced in this paragraph (2)(i)(A) in order to facilitate the orderly resolution of the defaulting counterparty; or</P>
+<P>(B) Where the agreement is subject by its terms to, or incorporates, any of the laws referenced in paragraph (2)(i)(A) of this definition; and</P>
+<P>(ii) The agreement may limit the right to accelerate, terminate, and close-out on a net basis all transactions under the agreement and to liquidate or set-off collateral promptly upon an event of default of the counterparty to the extent necessary for the counterparty to comply with the requirements of part 47, subpart I of part 225, or part 382 of this title, as applicable;</P>
+<P><I>Regulated financial company</I> means:</P>
+<P>(1) A depository institution holding company or designated company;</P>
+<P>(2) A company included in the organization chart of a depository institution holding company on the Form FR Y-6, as listed in the hierarchy report of the depository institution holding company produced by the National Information Center (NIC) website,
+<SU>2</SU>
+<FTREF/> provided that the top-tier depository institution holding company is subject to a minimum liquidity standard under 12 CFR part 249;</P>
+<FTNT>
+<P><SU>2</SU> <I>http://www.ffiec.gov/nicpubweb/nicweb/NicHome.aspx.</I></P></FTNT>
+<P>(3) A depository institution; foreign bank; credit union; industrial loan company, industrial bank, or other similar institution described in section 2 of the Bank Holding Company Act of 1956, as amended (12 U.S.C. 1841 <I>et seq.</I>); national bank, state member bank, or state non-member bank that is not a depository institution;</P>
+<P>(4) An insurance company;</P>
+<P>(5) A securities holding company as defined in section 618 of the Dodd-Frank Act (12 U.S.C. 1850a); broker or dealer registered with the SEC under section 15 of the Securities Exchange Act (15 U.S.C. 78o); futures commission merchant as defined in section 1a of the Commodity Exchange Act of 1936 (7 U.S.C. 1 <I>et seq.</I>); swap dealer as defined in section 1a of the Commodity Exchange Act (7 U.S.C. 1a); or security-based swap dealer as defined in section 3 of the Securities Exchange Act (15 U.S.C. 78c);</P>
+<P>(6) A designated financial market utility, as defined in section 803 of the Dodd-Frank Act (12 U.S.C. 5462);</P>
+<P>(7) A U.S. intermediate holding company; and</P>
+<P>(8) Any company not domiciled in the United States (or a political subdivision thereof) that is supervised and regulated in a manner similar to entities described in paragraphs (1) through (7) of this definition (<I>e.g.,</I> a foreign banking organization, foreign insurance company, foreign securities broker or dealer or foreign financial market utility).</P>
+<P>(9) A regulated financial company does not include:</P>
+<P>(i) U.S. government-sponsored enterprises;</P>
+<P>(ii) Small business investment companies, as defined in section 102 of the Small Business Investment Act of 1958 (15 U.S.C. 661 <I>et seq.</I>);</P>
+<P>(iii) Entities designated as Community Development Financial Institutions (CDFIs) under 12 U.S.C. 4701 <I>et seq.</I> and 12 CFR part 1805; or</P>
+<P>(iv) Central banks, the Bank for International Settlements, the International Monetary Fund, or multilateral development banks.</P>
+<P><I>Reserve Bank balances</I> means:</P>
+<P>(1) Balances held in a master account of the national bank or Federal savings association at a Federal Reserve Bank, less any balances that are attributable to any respondent of the national bank or Federal savings association if the national bank or Federal savings association is a correspondent for a pass-through account as defined in section 204.2(l) of Regulation D (12 CFR 204.2(l));</P>
+<P>(2) Balances held in a master account of a correspondent of the national bank or Federal savings association that are attributable to the national bank or Federal savings association if the national bank or Federal savings association is a respondent for a pass-through account as defined in section 204.2(l) of Regulation D;</P>
+<P>(3) &#x201C;Excess balances&#x201D; of the national bank or Federal savings association as defined in section 204.2(z) of Regulation D (12 CFR 204.2(z)) that are maintained in an &#x201C;excess balance account&#x201D; as defined in section 204.2(aa) of Regulation D (12 CFR 204.2(aa)) if the national bank or Federal savings association is an excess balance account participant; or</P>
+<P>(4) &#x201C;Term deposits&#x201D; of the national bank or Federal savings association as defined in section 204.2(dd) of Regulation D (12 CFR 204.2(dd)) if such term deposits are offered and maintained pursuant to terms and conditions that:</P>
+<P>(i) Explicitly and contractually permit such term deposits to be withdrawn upon demand prior to the expiration of the term, or that</P>
+<P>(ii) Permit such term deposits to be pledged as collateral for term or automatically-renewing overnight advances from the Federal Reserve Bank.</P>
+<P><I>Retail customer or counterparty</I> means a customer or counterparty that is:</P>
+<P>(1) An individual;</P>
+<P>(2) A business customer, but solely if and to the extent that:</P>
+<P>(i) The national bank or Federal savings association manages its transactions with the business customer, including deposits, unsecured funding, and credit facility and liquidity facility transactions, in the same way it manages its transactions with individuals;</P>
+<P>(ii) Transactions with the business customer have liquidity risk characteristics that are similar to comparable transactions with individuals; and</P>
+<P>(iii) The total aggregate funding raised from the business customer is less than $1.5 million; or</P>
+<P>(3) A living or testamentary trust that:</P>
+<P>(i) Is solely for the benefit of natural persons;</P>
+<P>(ii) Does not have a corporate trustee; and</P>
+<P>(iii) Terminates within 21 years and 10 months after the death of grantors or beneficiaries of the trust living on the effective date of the trust or within 25 years, if applicable under state law.</P>
+<P><I>Retail deposit</I> means a demand or term deposit that is placed with the national bank or Federal savings association by a retail customer or counterparty, other than a brokered deposit.</P>
+<P><I>Retail mortgage</I> means a mortgage that is primarily secured by a first or subsequent lien on one-to-four family residential property.</P>
+<P><I>Savings and loan holding company</I> means a savings and loan holding company as defined in section 10 of the Home Owners' Loan Act (12 U.S.C. 1467a).</P>
+<P><I>SEC</I> means the Securities and Exchange Commission.</P>
+<P><I>Secured funding transaction</I> means any funding transaction that is subject to a legally binding agreement that gives rise to a cash obligation of the national bank or Federal savings association to a wholesale customer or counterparty that is secured under applicable law by a lien on securities or loans provided by the national bank or Federal savings association, which gives the wholesale customer or counterparty, as holder of the lien, priority over the securities or loans in the event the national bank or Federal savings association enters into receivership, bankruptcy, insolvency, liquidation, resolution, or similar proceeding. Secured funding transactions include repurchase transactions, securities lending transactions, other secured loans, and borrowings from a Federal Reserve Bank. Secured funding transactions do not include securities.</P>
+<P><I>Secured lending transaction</I> means any lending transaction that is subject to a legally binding agreement that gives rise to a cash obligation of a wholesale customer or counterparty to the national bank or Federal savings association that is secured under applicable law by a lien on securities or loans provided by the wholesale customer or counterparty, which gives the national bank or Federal savings association, as holder of the lien, priority over the securities or loans in the event the counterparty enters into receivership, bankruptcy, insolvency, liquidation, resolution, or similar proceeding. Secured lending transactions include reverse repurchase transactions and securities borrowing transactions. Secured lending transactions do not include securities.</P>
+<P><I>Securities Exchange Act</I> means the Securities Exchange Act of 1934 (15 U.S.C. 78a <I>et seq.</I>).</P>
+<P><I>Sovereign entity</I> means a central government (including the U.S. government) or an agency, department, ministry, or central bank of a central government.</P>
+<P><I>Special purpose entity</I> means a company organized for a specific purpose, the activities of which are significantly limited to those appropriate to accomplish a specific purpose, and the structure of which is intended to isolate the credit risk of the special purpose entity.</P>
+<P><I>Stable retail deposit</I> means a retail deposit that is entirely covered by deposit insurance and:</P>
+<P>(1) Is held by the depositor in a transactional account; or</P>
+<P>(2) The depositor that holds the account has another established relationship with the national bank or Federal savings association such as another deposit account, a loan, bill payment services, or any similar service or product provided to the depositor that the national bank or Federal savings association demonstrates to the satisfaction of the OCC would make deposit withdrawal highly unlikely during a liquidity stress event.</P>
+<P><I>State</I> means any state, commonwealth, territory, or possession of the United States, the District of Columbia, the Commonwealth of Puerto Rico, the Commonwealth of the Northern Mariana Islands, American Samoa, Guam, or the United States Virgin Islands.</P>
+<P><I>Structured security</I> means a security whose cash flow characteristics depend upon one or more indices or that has embedded forwards, options, or other derivatives or a security where an investor's investment return and the issuer's payment obligations are contingent on, or highly sensitive to, changes in the value of underlying assets, indices, interest rates, or cash flows.</P>
+<P><I>Structured transaction</I> means a secured transaction in which repayment of obligations and other exposures to the transaction is largely derived, directly or indirectly, from the cash flow generated by the pool of assets that secures the obligations and other exposures to the transaction.</P>
+<P><I>Sweep deposit</I> means a deposit held at the national bank or Federal savings association by a customer or counterparty through a contractual feature that automatically transfers to the national bank or Federal savings association from another regulated financial company at the close of each business day amounts identified under the agreement governing the account from which the amount is being transferred.</P>
+<P><I>Two-way market</I> means a market where there are independent bona fide offers to buy and sell so that a price reasonably related to the last sales price or current bona fide competitive bid and offer quotations can be determined within one day and settled at that price within a relatively short time frame conforming to trade custom.</P>
+<P><I>U.S. government-sponsored enterprise</I> means an entity established or chartered by the Federal government to serve public purposes specified by the United States Congress, but whose debt obligations are not explicitly guaranteed by the full faith and credit of the United States government.</P>
+<P><I>U.S. intermediate holding company</I> means the top-tier company that is required to be established pursuant to 12 CFR 252.153.</P>
+<P><I>Unconditionally cancelable</I> means, with respect to a credit or liquidity facility, that a national bank or Federal savings association may, at any time, with or without cause, refuse to extend credit under the facility (to the extent permitted under applicable law).</P>
+<P><I>Unsecured wholesale funding</I> means a liability or general obligation of the national bank or Federal savings association to a wholesale customer or counterparty that is not a secured funding transaction. Unsecured wholesale funding includes wholesale deposits. Unsecured wholesale funding does not include asset exchanges.</P>
+<P><I>Unsecured wholesale lending</I> means a liability or general obligation of a wholesale customer or counterparty to the national bank or Federal savings association that is not a secured lending transaction or a security. Unsecured wholesale lending does not include asset exchanges.</P>
+<P><I>Wholesale customer or counterparty</I> means a customer or counterparty that is not a retail customer or counterparty.</P>
+<P><I>Wholesale deposit means</I> a demand or term deposit that is provided by a wholesale customer or counterparty.</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 79 FR 78294, Dec. 30, 2014; 82 FR 56669, Nov. 29, 2017; 83 FR 44454, Aug. 31, 2018; 84 FR 59266, Nov. 1, 2019; 85 FR 26841, May 6, 2020; 86 FR 9207, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.4" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.4&quot;,&quot;citation&quot;:&quot;12 CFR 50.4&quot;}">
+<HEAD>&#xA7; 50.4 Certain operational requirements.</HEAD>
+<P>(a) <I>Qualifying master netting agreements.</I> In order to recognize an agreement as a qualifying master netting agreement as defined in &#xA7; 50.3, a national bank or Federal savings association must:</P>
+<P>(1) Conduct sufficient legal review to conclude with a well-founded basis (and maintain sufficient written documentation of that legal review) that:</P>
+<P>(i) The agreement meets the requirements of the definition of qualifying master netting agreement in &#xA7; 50.3; and</P>
+<P>(ii) In the event of a legal challenge (including one resulting from default or from receivership, bankruptcy, insolvency, liquidation, resolution, or similar proceeding) the relevant judicial and administrative authorities would find the agreement to be legal, valid, binding, and enforceable under the law of the relevant jurisdictions; and</P>
+<P>(2) Establish and maintain written procedures to monitor possible changes in relevant law and to ensure that the agreement continues to satisfy the requirements of the definition of qualifying master netting agreement in &#xA7; 50.3.</P>
+<P>(b) <I>Operational deposits.</I> In order to recognize a deposit as an operational deposit as defined in &#xA7; 50.3:</P>
+<P>(1) The related operational services must be performed pursuant to a legally binding written agreement, and:</P>
+<P>(i) The termination of the agreement must be subject to a minimum 30 calendar-day notice period; or</P>
+<P>(ii) As a result of termination of the agreement or transfer of services to a third-party provider, the customer providing the deposit would incur significant contractual termination costs or switching costs (switching costs include significant technology, administrative, and legal service costs incurred in connection with the transfer of the operational services to a third-party provider);</P>
+<P>(2) The deposit must be held in an account designated as an operational account;</P>
+<P>(3) The customer must hold the deposit at the national bank or Federal savings association for the primary purpose of obtaining the operational services provided by the national bank or Federal savings association;</P>
+<P>(4) The deposit account must not be designed to create an economic incentive for the customer to maintain excess funds therein through increased revenue, reduction in fees, or other offered economic incentives;</P>
+<P>(5) The national bank or Federal savings association must demonstrate that the deposit is empirically linked to the operational services and that it has a methodology that takes into account the volatility of the average balance for identifying any excess amount, which must be excluded from the operational deposit amount;</P>
+<P>(6) The deposit must not be provided in connection with the national bank's or Federal savings association's provision of prime brokerage services, which, for the purposes of this part, are a package of services offered by the national bank or Federal savings association whereby the national bank or Federal savings association, among other services, executes, clears, settles, and finances transactions entered into by the customer or a third-party entity on behalf of the customer (such as an executing broker), and where the national bank or Federal savings association has a right to use or rehypothecate assets provided by the customer, including in connection with the extension of margin and other similar financing of the customer, subject to applicable law, and includes operational services provided to a non-regulated fund; and</P>
+<P>(7) The deposits must not be for arrangements in which the national bank or Federal savings association (as correspondent) holds deposits owned by another depository institution bank (as respondent) and the respondent temporarily places excess funds in an overnight deposit with the national bank or Federal savings association.</P>
+</DIV8>
+
+</DIV6>
+<DIV6 N="B" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-B&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart B&amp;quot;}">
+<HEAD>Subpart B&#x2014;Liquidity Coverage Ratio</HEAD>
+<DIV8 N="50.10" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.10&quot;,&quot;citation&quot;:&quot;12 CFR 50.10&quot;}">
+<HEAD>&#xA7; 50.10 Liquidity coverage ratio.</HEAD>
+<P>(a) <I>Minimum liquidity coverage ratio requirement.</I> Subject to the transition provisions in subpart F of this part, a national bank or Federal savings association must calculate and maintain a liquidity coverage ratio that is equal to or greater than 1.0 on each business day in accordance with this part. A national bank or Federal savings association must calculate its liquidity coverage ratio as of the same time on each calculation date (the elected calculation time). The national bank or Federal savings association must select this time by written notice to the OCC prior to December 31, 2019. The national bank or Federal savings association may not thereafter change its elected calculation time without prior written approval from the OCC.</P>
+<P>(b) <I>Calculation of the liquidity coverage ratio.</I> A national bank's or Federal savings association's liquidity coverage ratio equals:</P>
+<P>(1) The national bank's or Federal savings association's HQLA amount as of the calculation date, calculated under subpart C of this part; <I>divided by</I></P>
+<P>(2) The national bank's or Federal savings association's total net cash outflow amount as of the calculation date, calculated under subpart D of this part.</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 84 FR 59268, Nov. 1, 2019]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="C" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-C&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart C&amp;quot;}">
+<HEAD>Subpart C&#x2014;High-Quality Liquid Assets</HEAD>
+<DIV8 N="50.20" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.20&quot;,&quot;citation&quot;:&quot;12 CFR 50.20&quot;}">
+<HEAD>&#xA7; 50.20 High-quality liquid asset criteria.</HEAD>
+<P>(a) <I>Level 1 liquid assets.</I> An asset is a level 1 liquid asset if it is one of the following types of assets:</P>
+<P>(1) Reserve Bank balances;</P>
+<P>(2) Foreign withdrawable reserves;</P>
+<P>(3) A security that is issued by, or unconditionally guaranteed as to the timely payment of principal and interest by, the U.S. Department of the Treasury;</P>
+<P>(4) A security that is issued by, or unconditionally guaranteed as to the timely payment of principal and interest by, a U.S. government agency (other than the U.S. Department of the Treasury) whose obligations are fully and explicitly guaranteed by the full faith and credit of the U.S. government, provided that the security is liquid and readily-marketable;</P>
+<P>(5) A security that is issued by, or unconditionally guaranteed as to the timely payment of principal and interest by, a sovereign entity, the Bank for International Settlements, the International Monetary Fund, the European Central Bank, European Community, or a multilateral development bank, that is:</P>
+<P>(i) Assigned a zero percent risk weight under subpart D of (12 CFR part 3) as of the calculation date;</P>
+<P>(ii) Liquid and readily-marketable;</P>
+<P>(iii) Issued or guaranteed by an entity whose obligations have a proven record as a reliable source of liquidity in repurchase or sales markets during stressed market conditions; and</P>
+<P>(iv) Not an obligation of a financial sector entity and not an obligation of a consolidated subsidiary of a financial sector entity; or</P>
+<P>(6) A security issued by, or unconditionally guaranteed as to the timely payment of principal and interest by, a sovereign entity that is not assigned a zero percent risk weight under subpart D of (12 CFR part 3), where the sovereign entity issues the security in its own currency, the security is liquid and readily-marketable, and the national bank or Federal savings association holds the security in order to meet its net cash outflows in the jurisdiction of the sovereign entity, as calculated under subpart D of this part.</P>
+<P>(b) <I>Level 2A liquid assets.</I> An asset is a level 2A liquid asset if the asset is liquid and readily-marketable and is one of the following types of assets:</P>
+<P>(1) A security issued by, or guaranteed as to the timely payment of principal and interest by, a U.S. government-sponsored enterprise, that is investment grade under 12 CFR part 1 as of the calculation date, provided that the claim is senior to preferred stock; or</P>
+<P>(2) A security that is issued by, or guaranteed as to the timely payment of principal and interest by, a sovereign entity or multilateral development bank that is:</P>
+<P>(i) Not included in level 1 liquid assets;</P>
+<P>(ii) Assigned no higher than a 20 percent risk weight under subpart D of (12 CFR part 3) as of the calculation date;</P>
+<P>(iii) Issued or guaranteed by an entity whose obligations have a proven record as a reliable source of liquidity in repurchase or sales markets during stressed market conditions, as demonstrated by:</P>
+<P>(A) The market price of the security or equivalent securities of the issuer declining by no more than 10 percent during a 30 calendar-day period of significant stress, or</P>
+<P>(B) The market haircut demanded by counterparties to secured lending and secured funding transactions that are collateralized by the security or equivalent securities of the issuer increasing by no more than 10 percentage points during a 30 calendar-day period of significant stress; and</P>
+<P>(iv) Not an obligation of a financial sector entity, and not an obligation of a consolidated subsidiary of a financial sector entity.</P>
+<P>(c) <I>Level 2B liquid assets.</I> An asset is a level 2B liquid asset if the asset is liquid and readily-marketable and is one of the following types of assets:</P>
+<P>(1) A corporate debt security that is:</P>
+<P>(i) Investment grade under 12 CFR part 1 as of the calculation date;</P>
+<P>(ii) Issued or guaranteed by an entity whose obligations have a proven record as a reliable source of liquidity in repurchase or sales markets during stressed market conditions, as demonstrated by:</P>
+<P>(A) The market price of the corporate debt security or equivalent securities of the issuer declining by no more than 20 percent during a 30 calendar-day period of significant stress, or</P>
+<P>(B) The market haircut demanded by counterparties to secured lending and secured funding transactions that are collateralized by the corporate debt security or equivalent securities of the issuer increasing by no more than 20 percentage points during a 30 calendar-day period of significant stress; and</P>
+<P>(iii) Not an obligation of a financial sector entity and not an obligation of a consolidated subsidiary of a financial sector entity;</P>
+<P>(2) A publicly traded common equity share that is:</P>
+<P>(i) Included in:</P>
+<P>(A) The Russell 1000 Index; or</P>
+<P>(B) An index that a national bank's or Federal savings association's supervisor in a foreign jurisdiction recognizes for purposes of including equity shares in level 2B liquid assets under applicable regulatory policy, if the share is held in that foreign jurisdiction;</P>
+<P>(ii) Issued in:</P>
+<P>(A) U.S. dollars; or</P>
+<P>(B) The currency of a jurisdiction where the national bank or Federal savings association operates and the national bank or Federal savings association holds the common equity share in order to cover its net cash outflows in that jurisdiction, as calculated under subpart D of this part;</P>
+<P>(iii) Issued by an entity whose publicly traded common equity shares have a proven record as a reliable source of liquidity in repurchase or sales markets during stressed market conditions, as demonstrated by:</P>
+<P>(A) The market price of the security or equivalent securities of the issuer declining by no more than 40 percent during a 30 calendar-day period of significant stress, or</P>
+<P>(B) The market haircut demanded by counterparties to securities borrowing and lending transactions that are collateralized by the publicly traded common equity shares or equivalent securities of the issuer increasing by no more than 40 percentage points, during a 30 calendar day period of significant stress;</P>
+<P>(iv) Not issued by a financial sector entity and not issued by a consolidated subsidiary of a financial sector entity;</P>
+<P>(v) If held by a depository institution, is not acquired in satisfaction of a debt previously contracted (DPC); and</P>
+<P>(vi) If held by a consolidated subsidiary of a depository institution, the depository institution can include the publicly traded common equity share in its level 2B liquid assets only if the share is held to cover net cash outflows of the depository institution's consolidated subsidiary in which the publicly traded common equity share is held, as calculated by the national bank or Federal savings association under subpart D of this part; or</P>
+<P>(3) A municipal obligation that is investment grade under 12 CFR part 1 as of the calculation date.</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 83 FR 44454, Aug. 31, 2018]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.21" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.21&quot;,&quot;citation&quot;:&quot;12 CFR 50.21&quot;}">
+<HEAD>&#xA7; 50.21 High-quality liquid asset amount.</HEAD>
+<P>(a) <I>Calculation of the HQLA amount.</I> As of the calculation date, a national bank's or Federal savings association's HQLA amount equals:</P>
+<P>(1) The level 1 liquid asset amount; plus</P>
+<P>(2) The level 2A liquid asset amount; plus</P>
+<P>(3) The level 2B liquid asset amount; minus</P>
+<P>(4) The greater of:</P>
+<P>(i) The unadjusted excess HQLA amount; and</P>
+<P>(ii) The adjusted excess HQLA amount.</P>
+<P>(b) <I>Calculation of liquid asset amounts</I>&#x2014;(1) <I>Level 1 liquid asset amount.</I> The level 1 liquid asset amount equals the fair value of all level 1 liquid assets held by the national bank or Federal savings association as of the calculation date that are eligible HQLA, less the amount of the reserve balance requirement under section 204.5 of Regulation D (12 CFR 204.5).</P>
+<P>(2) <I>Level 2A liquid asset amount.</I> The level 2A liquid asset amount equals 85 percent of the fair value of all level 2A liquid assets held by the national bank or Federal savings association as of the calculation date that are eligible HQLA.</P>
+<P>(3) <I>Level 2B liquid asset amount.</I> The level 2B liquid asset amount equals 50 percent of the fair value of all level 2B liquid assets held by the national bank or Federal savings association as of the calculation date that are eligible HQLA.</P>
+<P>(c) <I>Calculation of the unadjusted excess HQLA amount.</I> As of the calculation date, the unadjusted excess HQLA amount equals:</P>
+<P>(1) The level 2 cap excess amount; <I>plus</I></P>
+<P>(2) The level 2B cap excess amount.</P>
+<P>(d) <I>Calculation of the level 2 cap excess amount.</I> As of the calculation date, the level 2 cap excess amount equals the greater of:</P>
+<P>(1) The level 2A liquid asset amount plus the level 2B liquid asset amount minus 0.6667 times the level 1 liquid asset amount; and</P>
+<P>(2) 0.</P>
+<P>(e) <I>Calculation of the level 2B cap excess amount.</I> As of the calculation date, the level 2B excess amount equals the greater of:</P>
+<P>(1) The level 2B liquid asset amount minus the level 2 cap excess amount minus 0.1765 times the sum of the level 1 liquid asset amount and the level 2A liquid asset amount; and</P>
+<P>(2) 0.</P>
+<P>(f) <I>Calculation of adjusted liquid asset amounts</I>&#x2014;(1) <I>Adjusted level 1 liquid asset amount.</I> A national bank's or Federal savings association's adjusted level 1 liquid asset amount equals the fair value of all level 1 liquid assets that would be eligible HQLA and would be held by the national bank or Federal savings association upon the unwind of any secured funding transaction (other than a collateralized deposit), secured lending transaction, asset exchange, or collateralized derivatives transaction that matures within 30 calendar days of the calculation date where the national bank or Federal savings association will provide an asset that is eligible HQLA and the counterparty will provide an asset that will be eligible HQLA; less the amount of the reserve balance requirement under section 204.5 of Regulation D (12 CFR 204.5).</P>
+<P>(2) <I>Adjusted level 2A liquid asset amount.</I> A national bank's or Federal savings association's adjusted level 2A liquid asset amount equals 85 percent of the fair value of all level 2A liquid assets that would be eligible HQLA and would be held by the national bank or Federal savings association upon the unwind of any secured funding transaction (other than a collateralized deposit), secured lending transaction, asset exchange, or collateralized derivatives transaction that matures within 30 calendar days of the calculation date where the national bank or Federal savings association will provide an asset that is eligible HQLA and the counterparty will provide an asset that will be eligible HQLA.</P>
+<P>(3) <I>Adjusted level 2B liquid asset amount.</I> A national bank's or Federal savings association's adjusted level 2B liquid asset amount equals 50 percent of the fair value of all level 2B liquid assets that would be eligible HQLA and would be held by the national bank or Federal savings association upon the unwind of any secured funding transaction (other than a collateralized deposit), secured lending transaction, asset exchange, or collateralized derivatives transaction that matures within 30 calendar days of the calculation date where the national bank or Federal savings association will provide an asset that is eligible HQLA and the counterparty will provide an asset that will be eligible HQLA.</P>
+<P>(g) <I>Calculation of the adjusted excess HQLA amount.</I> As of the calculation date, the adjusted excess HQLA amount equals:</P>
+<P>(1) The adjusted level 2 cap excess amount; <I>plus</I></P>
+<P>(2) The adjusted level 2B cap excess amount.</P>
+<P>(h) <I>Calculation of the adjusted level 2 cap excess amount.</I> As of the calculation date, the adjusted level 2 cap excess amount equals the greater of:</P>
+<P>(1) The adjusted level 2A liquid asset amount plus the adjusted level 2B liquid asset amount minus 0.6667 times the adjusted level 1 liquid asset amount; and</P>
+<P>(2) 0.</P>
+<P>(i) <I>Calculation of the adjusted level 2B excess amount.</I> As of the calculation date, the adjusted level 2B excess liquid asset amount equals the greater of:</P>
+<P>(1) The adjusted level 2B liquid asset amount minus the adjusted level 2 cap excess amount minus 0.1765 times the sum of the adjusted level 1 liquid asset amount and the adjusted level 2A liquid asset amount; and</P>
+<P>(2) 0.</P>
+</DIV8>
+
+<DIV8 N="50.22" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.22&quot;,&quot;citation&quot;:&quot;12 CFR 50.22&quot;}">
+<HEAD>&#xA7; 50.22 Requirements for eligible high-quality liquid assets.</HEAD>
+<P>(a) <I>Operational requirements for eligible HQLA.</I> With respect to each asset that is eligible for inclusion in a national bank's or Federal savings association's HQLA amount, a national bank or Federal savings association must meet all of the following operational requirements:</P>
+<P>(1) The national bank or Federal savings association must demonstrate the operational capability to monetize the HQLA by:</P>
+<P>(i) Implementing and maintaining appropriate procedures and systems to monetize any HQLA at any time in accordance with relevant standard settlement periods and procedures; and</P>
+<P>(ii) Periodically monetizing a sample of HQLA that reasonably reflects the composition of the national bank's or Federal savings association's eligible HQLA, including with respect to asset type, maturity, and counterparty characteristics;</P>
+<P>(2) The national bank or Federal savings association must implement policies that require eligible HQLA to be under the control of the management function in the national bank or Federal savings association that is charged with managing liquidity risk, and this management function must evidence its control over the HQLA by either:</P>
+<P>(i) Segregating the HQLA from other assets, with the sole intent to use the HQLA as a source of liquidity; or</P>
+<P>(ii) Demonstrating the ability to monetize the assets and making the proceeds available to the liquidity management function without conflicting with a business or risk management strategy of the national bank or Federal savings association;</P>
+<P>(3) The fair value of the eligible HQLA must be reduced by the outflow amount that would result from the termination of any specific transaction hedging eligible HQLA;</P>
+<P>(4) The national bank or Federal savings association must implement and maintain policies and procedures that determine the composition of its eligible HQLA on each calculation date, by:</P>
+<P>(i) Identifying its eligible HQLA by legal entity, geographical location, currency, account, or other relevant identifying factors as of the calculation date;</P>
+<P>(ii) Determining that eligible HQLA meet the criteria set forth in this section; and</P>
+<P>(iii) Ensuring the appropriate diversification of the eligible HQLA by asset type, counterparty, issuer, currency, borrowing capacity, or other factors associated with the liquidity risk of the assets; and</P>
+<P>(5) The national bank or Federal savings association must have a documented methodology that results in a consistent treatment for determining that the national bank's or Federal savings association's eligible HQLA meet the requirements set forth in this section.</P>
+<P>(b) <I>Generally applicable criteria for eligible HQLA.</I> A national bank's or Federal savings association's eligible HQLA must meet all of the following criteria:</P>
+<P>(1) The assets are not encumbered.</P>
+<P>(2) The asset is not:</P>
+<P>(i) A client pool security held in a segregated account; or</P>
+<P>(ii) An asset received from a secured funding transaction involving client pool securities that were held in a segregated account;</P>
+<P>(3) For eligible HQLA held in a legal entity that is a U.S. consolidated subsidiary of a national bank or Federal savings association:</P>
+<P>(i) If the U.S. consolidated subsidiary is subject to a minimum liquidity standard under this part, the national bank or Federal savings association may include the eligible HQLA of the U.S. consolidated subsidiary in its HQLA amount up to:</P>
+<P>(A) The amount of net cash outflows of the U.S. consolidated subsidiary calculated by the U.S. consolidated subsidiary for its own minimum liquidity standard under this part; <I>plus</I></P>
+<P>(B) Any additional amount of assets, including proceeds from the monetization of assets, that would be available for transfer to the top-tier national bank or Federal savings association during times of stress without statutory, regulatory, contractual, or supervisory restrictions, including sections 23A and 23B of the Federal Reserve Act (12 U.S.C. 371c and 12 U.S.C. 371c-1) and Regulation W (12 CFR part 223); and</P>
+<P>(ii) If the U.S. consolidated subsidiary is not subject to a minimum liquidity standard under this part, the national bank or Federal savings association may include the eligible HQLA of the U.S. consolidated subsidiary in its HQLA amount up to:</P>
+<P>(A) The amount of the net cash outflows of the U.S. consolidated subsidiary as of the 30th calendar day after the calculation date, as calculated by the national bank or Federal savings association for the national bank's or Federal savings association's minimum liquidity standard under this part; <I>plus</I></P>
+<P>(B) Any additional amount of assets, including proceeds from the monetization of assets, that would be available for transfer to the top-tier national bank or Federal savings association during times of stress without statutory, regulatory, contractual, or supervisory restrictions, including sections 23A and 23B of the Federal Reserve Act (12 U.S.C. 371c and 12 U.S.C. 371c-1) and Regulation W (12 CFR part 223);</P>
+<P>(4) For HQLA held by a consolidated subsidiary of the national bank or Federal savings association that is organized under the laws of a foreign jurisdiction, the national bank or Federal savings association may include the eligible HQLA of the consolidated subsidiary organized under the laws of a foreign jurisdiction in its HQLA amount up to:</P>
+<P>(i) The amount of net cash outflows of the consolidated subsidiary as of the 30th calendar day after the calculation date, as calculated by the national bank or Federal savings association for the national bank's or Federal savings association's minimum liquidity standard under this part; <I>plus</I></P>
+<P>(ii) Any additional amount of assets that are available for transfer to the top-tier national bank or Federal savings association during times of stress without statutory, regulatory, contractual, or supervisory restrictions;</P>
+<P>(5) The national bank or Federal savings association must not include as eligible HQLA any assets, or HQLA resulting from transactions involving an asset that the national bank or Federal savings association received with rehypothecation rights, if the counterparty that provided the asset or the beneficial owner of the asset has a contractual right to withdraw the assets without an obligation to pay more than de minimis remuneration at any time during the 30 calendar days following the calculation date; and</P>
+<P>(6) The national bank or Federal savings association has not designated the assets to cover operational costs.</P>
+<P>(c) <I>Maintenance of U.S. eligible HQLA.</I> A national bank or Federal savings association is generally expected to maintain as eligible HQLA an amount and type of eligible HQLA in the United States that is sufficient to meet its total net cash outflow amount in the United States under subpart D of this part.</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 86 FR 9209, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="D" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-D&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart D&amp;quot;}">
+<HEAD>Subpart D&#x2014;Total Net Cash Outflow</HEAD>
+<DIV8 N="50.30" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.30&quot;,&quot;citation&quot;:&quot;12 CFR 50.30&quot;}">
+<HEAD>&#xA7; 50.30 Total net cash outflow amount.</HEAD>
+<P>(a) <I>Calculation of total net cash outflow amount.</I> As of the calculation date, a national bank's or Federal savings association's total net cash outflow amount equals the national bank's or Federal savings association's outflow adjustment percentage as determined under paragraph (c) of this section multiplied by:</P>
+<P>(1) The sum of the outflow amounts calculated under &#xA7; 50.32(a) through (l); minus</P>
+<P>(2) The lesser of:</P>
+<P>(i) The sum of the inflow amounts calculated under &#xA7; 50.33(b) through (g); and</P>
+<P>(ii) 75 percent of the amount calculated under paragraph (a)(1) of this section; plus</P>
+<P>(3) The maturity mismatch add-on as calculated under paragraph (b) of this section.</P>
+<P>(b) <I>Calculation of maturity mismatch add-on.</I> (1) For purposes of this section:</P>
+<P>(i) The net cumulative maturity outflow amount for any of the 30 calendar days following the calculation date is equal to the sum of the outflow amounts for instruments or transactions identified in &#xA7; 50.32(g), (h)(1), (h)(2), (h)(5), (j), (k), and (l) that have a maturity date prior to or on that calendar day <I>minus</I> the sum of the inflow amounts for instruments or transactions identified in &#xA7; 50.33(c), (d), (e), and (f) that have a maturity date prior to or on that calendar day.</P>
+<P>(ii) The net day 30 cumulative maturity outflow amount is equal to, as of the 30th day following the calculation date, the sum of the outflow amounts for instruments or transactions identified in &#xA7; 50.32(g), (h)(1), (h)(2), (h)(5), (j), (k), and (l) that have a maturity date 30 calendar days or less from the calculation date <I>minus</I> the sum of the inflow amounts for instruments or transactions identified in &#xA7; 50.33(c), (d), (e), and (f) that have a maturity date 30 calendar days or less from the calculation date.</P>
+<P>(2) As of the calculation date, a national bank's or Federal savings association's maturity mismatch add-on is equal to:</P>
+<P>(i) The greater of:</P>
+<P>(A) 0; and</P>
+<P>(B) The largest net cumulative maturity outflow amount as calculated under paragraph (b)(1)(i) of this section for any of the 30 calendar days following the calculation date; <I>minus</I></P>
+<P>(ii) The greater of:</P>
+<P>(A) 0; and</P>
+<P>(B) The net day 30 cumulative maturity outflow amount as calculated under paragraph (b)(1)(ii) of this section.</P>
+<P>(3) Other than the transactions identified in &#xA7; 50.32(h)(2), (h)(5), or (j) or &#xA7; 50.33(d) or (f), the maturity of which is determined under &#xA7; 50.31(a), transactions that have an open maturity are not included in the calculation of the maturity mismatch add-on.</P>
+<P>(c) <I>Outflow adjustment percentage.</I> A national bank's or Federal savings association's outflow adjustment percentage is determined pursuant to Table 1 to this paragraph (c).</P>
+<DIV width="100%"><DIV class="gpotbl_div">
+<TABLE border="1" cellpadding="1" cellspacing="1" class="gpo_table" frame="void" width="100%" data-point-width="260">
+<CAPTION><P class="title">Table 1 to &#xA7; 50.30(<E T="01">c</E>)&#x2014;Outflow Adjustment Percentages</P></CAPTION>
+<THEAD>
+<TR>
+<TH class="center border-top-single border-bottom-single border-right-single"> </TH>
+<TH class="center border-top-single border-bottom-single">Percent</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD colspan="2" class="center border-bottom-single"><strong class="minor-caps">Outflow adjustment percentage</strong></TD>
+</TR>
+<TR>
+<TD class="left border-right-single">GSIB depository institution that is a national bank or Federal savings association</TD>
+<TD class="right">100</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">Category II national bank or Federal savings association</TD>
+<TD class="right">100</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">Category III national bank or Federal savings association that:</TD>
+<TD class="right">100</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(1) Is a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs
+(2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part, in each case with $75 billion or more in average weighted short-term wholesale funding; or</TD>
+<TD class="right"/>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(2) Has $75 billion or more in average weighted short-term wholesale funding and is not a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs (2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part</TD>
+<TD class="right"/>
+</TR>
+<TR>
+<TD class="left border-right-single">Category III national bank or Federal savings association that:</TD>
+<TD class="right">85</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(1) Is a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs (2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part, in each case with less than $75 billion in average weighted short-term wholesale funding; or</TD>
+<TD class="right"/>
+</TR>
+<TR>
+<TD class="left border-bottom-single border-right-single primary-indent-hanging-2">(2) Has less than $75 billion in average weighted short-term wholesale funding and is not a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs (2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part</TD>
+<TD class="right border-bottom-single"/>
+</TR>
+</TBODY>
+</TABLE>
+</DIV></DIV>
+<P>(d) <I>Transition into a different outflow adjustment percentage.</I> (1) A national bank or Federal savings association whose outflow adjustment percentage increases from a lower to a higher outflow adjustment percentage may continue to use its previous lower outflow adjustment percentage until the first day of the third calendar quarter after the outflow adjustment percentage increases.</P>
+<P>(2) A national bank or Federal savings association whose outflow adjustment percentage decreases from a higher to a lower outflow adjustment percentage must continue to use its previous higher outflow adjustment percentage until the first day of the first calendar quarter after the outflow adjustment percentage decreases.</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 84 FR 59268, Nov. 1, 2019; 86 FR 9209, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.31" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.31&quot;,&quot;citation&quot;:&quot;12 CFR 50.31&quot;}">
+<HEAD>&#xA7; 50.31 Determining maturity.</HEAD>
+<P>(a) For purposes of calculating its liquidity coverage ratio and the components thereof under this subpart, a national bank or Federal savings association shall assume an asset or transaction matures:</P>
+<P>(1) With respect to an instrument or transaction subject to &#xA7; 50.32, on the earliest possible contractual maturity date or the earliest possible date the transaction could occur, taking into account any option that could accelerate the maturity date or the date of the transaction, except that when considering the earliest possible contractual maturity date or the earliest possible date the transaction could occur, the national bank or Federal savings association should exclude any contingent options that are triggered only by regulatory actions or changes in law or regulation, as follows:</P>
+<P>(i) If an investor or funds provider has an option that would reduce the maturity, the national bank or Federal savings association must assume that the investor or funds provider will exercise the option at the earliest possible date;</P>
+<P>(ii) If an investor or funds provider has an option that would extend the maturity, the national bank or Federal savings association must assume that the investor or funds provider will not exercise the option to extend the maturity;</P>
+<P>(iii) If the national bank or Federal savings association has an option that would reduce the maturity of an obligation, the national bank or Federal savings association must assume that the national bank or Federal savings association will exercise the option at the earliest possible date, except if either of the following criteria are satisfied, in which case the maturity of the obligation for purposes of this part will be the original maturity date at issuance:</P>
+<P>(A) The original maturity of the obligation is greater than one year and the option does not go into effect for a period of 180 days following the issuance of the instrument; or</P>
+<P>(B) The counterparty is a sovereign entity, a U.S. government-sponsored enterprise, or a public sector entity.</P>
+<P>(iv) If the national bank or Federal savings association has an option that would extend the maturity of an obligation it issued, the national bank or Federal savings association must assume the national bank or Federal savings association will not exercise that option to extend the maturity; and</P>
+<P>(v) If an option is subject to a contractually defined notice period, the national bank or Federal savings association must determine the earliest possible contractual maturity date regardless of the notice period.</P>
+<P>(2) With respect to an instrument or transaction subject to &#xA7; 50.33, on the latest possible contractual maturity date or the latest possible date the transaction could occur, taking into account any option that could extend the maturity date or the date of the transaction, except that when considering the latest possible contractual maturity date or the latest possible date the transaction could occur, the national bank or Federal savings association may exclude any contingent options that are triggered only by regulatory actions or changes in law or regulation, as follows:</P>
+<P>(i) If the borrower has an option that would extend the maturity, the national bank or Federal savings association must assume that the borrower will exercise the option to extend the maturity to the latest possible date;</P>
+<P>(ii) If the borrower has an option that would reduce the maturity, the national bank or Federal savings association must assume that the borrower will not exercise the option to reduce the maturity;</P>
+<P>(iii) If the national bank or Federal savings association has an option that would reduce the maturity of an instrument or transaction, the national bank or Federal savings association must assume the national bank or Federal savings association will not exercise the option to reduce the maturity;</P>
+<P>(iv) If the national bank or Federal savings association has an option that would extend the maturity of an instrument or transaction, the national bank or Federal savings association must assume the national bank or Federal savings association will exercise the option to extend the maturity to the latest possible date; and</P>
+<P>(v) If an option is subject to a contractually defined notice period, the national bank or Federal savings association must determine the latest possible contractual maturity date based on the borrower using the entire notice period.</P>
+<P>(3) With respect to a transaction subject to &#xA7; 50.33(f)(1)(iii) through (vii) (secured lending transactions) or &#xA7; 50.33(f)(2)(ii) through (x) (asset exchanges), to the extent the transaction is secured by collateral that has been pledged in connection with either a secured funding transaction or asset exchange that has a remaining maturity of 30 calendar days or less as of the calculation date, the maturity date is the later of the maturity date determined under paragraph (a)(2) of this section for the secured lending transaction or asset exchange or the maturity date determined under paragraph (a)(1) of this section for the secured funding transaction or asset exchange for which the collateral has been pledged.</P>
+<P>(4) With respect to a transaction that has an open maturity, is not an operational deposit, and is subject to the provisions of &#xA7; 50.32(h)(2), (h)(5), (j), or (k) or &#xA7; 50.33(d) or (f), the maturity date is the first calendar day after the calculation date. Any other transaction that has an open maturity and is subject to the provisions of &#xA7; 50.32 shall be considered to mature within 30 calendar days of the calculation date.</P>
+<P>(5) With respect to a transaction subject to the provisions of &#xA7; 50.33(g), on the date of the next scheduled calculation of the amount required under applicable legal requirements for the protection of customer assets with respect to each broker-dealer segregated account, in accordance with the national bank's or Federal savings association's normal frequency of recalculating such requirements.</P>
+<P>(b) [Reserved]</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 86 FR 9209, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.32" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.32&quot;,&quot;citation&quot;:&quot;12 CFR 50.32&quot;}">
+<HEAD>&#xA7; 50.32 Outflow amounts.</HEAD>
+<P>(a) <I>Retail funding outflow amount.</I> A national bank's or Federal savings association's retail funding outflow amount as of the calculation date includes (regardless of maturity or collateralization):</P>
+<P>(1) 3 percent of all stable retail deposits held at the national bank or Federal savings association;</P>
+<P>(2) 10 percent of all other retail deposits held at the national bank or Federal savings association;</P>
+<P>(3) 20 percent of all deposits placed at the national bank or Federal savings association by a third party on behalf of a retail customer or counterparty that are not brokered deposits, where the retail customer or counterparty owns the account and the entire amount is covered by deposit insurance;</P>
+<P>(4) 40 percent of all deposits placed at the national bank or Federal savings association by a third party on behalf of a retail customer or counterparty that are not brokered deposits, where the retail customer or counterparty owns the account and where less than the entire amount is covered by deposit insurance; and</P>
+<P>(5) 40 percent of all funding from a retail customer or counterparty that is not:</P>
+<P>(i) A retail deposit;</P>
+<P>(ii) A brokered deposit provided by a retail customer or counterparty; or</P>
+<P>(iii) A debt instrument issued by the national bank or Federal savings association that is owned by a retail customer or counterparty (see paragraph (h)(2)(ii) of this section).</P>
+<P>(b) <I>Structured transaction outflow amount.</I> If the national bank or Federal savings association is a sponsor of a structured transaction where the issuing entity is not consolidated on the national bank's or Federal savings association's balance sheet under GAAP, the structured transaction outflow amount for each such structured transaction as of the calculation date is the greater of:</P>
+<P>(1) 100 percent of the amount of all debt obligations of the issuing entity that mature 30 calendar days or less from such calculation date and all commitments made by the issuing entity to purchase assets within 30 calendar days or less from such calculation date; and</P>
+<P>(2) The maximum contractual amount of funding the national bank or Federal savings association may be required to provide to the issuing entity 30 calendar days or less from such calculation date through a liquidity facility, a return or repurchase of assets from the issuing entity, or other funding agreement.</P>
+<P>(c) <I>Net derivative cash outflow amount.</I> The net derivative cash outflow amount as of the calculation date is the sum of the net derivative cash outflow amount for each counterparty. The net derivative cash outflow amount does not include forward sales of mortgage loans and any derivatives that are mortgage commitments subject to paragraph (d) of this section. The net derivative cash outflow amount for a counterparty is the sum of:</P>
+<P>(1) The amount, if greater than zero, of contractual payments and collateral that the national bank or Federal savings association will make or deliver to the counterparty 30 calendar days or less from the calculation date under derivative transactions other than transactions described in paragraph (c)(2) of this section, less the contractual payments and collateral that the national bank or Federal savings association will receive from the counterparty 30 calendar days or less from the calculation date under derivative transactions other than transactions described in paragraph (c)(2) of this section, provided that the derivative transactions are subject to a qualifying master netting agreement; and</P>
+<P>(2) The amount, if greater than zero, of contractual principal payments that the national bank or Federal savings association will make to the counterparty 30 calendar days or less from the calculation date under foreign currency exchange derivative transactions that result in the full exchange of contractual cash principal payments in different currencies within the same business day, less the contractual principal payments that the national bank or Federal savings association will receive from the counterparty 30 calendar days or less from the calculation date under foreign currency exchange derivative transactions that result in the full exchange of contractual cash principal payments in different currencies within the same business day.</P>
+<P>(d) <I>Mortgage commitment outflow amount.</I> The mortgage commitment outflow amount as of a calculation date is 10 percent of the amount of funds the national bank or Federal savings association has contractually committed for its own origination of retail mortgages that can be drawn upon 30 calendar days or less from such calculation date.</P>
+<P>(e) <I>Commitment outflow amount.</I> (1) A national bank's or Federal savings association's commitment outflow amount as of the calculation date includes:</P>
+<P>(i) Zero percent of the undrawn amount of all committed credit and liquidity facilities extended by a national bank or Federal savings association that is a depository institution to an affiliated depository institution that is subject to a minimum liquidity standard under this part;</P>
+<P>(ii) 5 percent of the undrawn amount of all committed credit and liquidity facilities extended by the national bank or Federal savings association to retail customers or counterparties;</P>
+<P>(iii) 10 percent of the undrawn amount of all committed credit facilities extended by the national bank or Federal savings association to a wholesale customer or counterparty that is not a financial sector entity or a consolidated subsidiary thereof, including a special purpose entity (other than those described in paragraph (e)(1)(viii) of this section) that is a consolidated subsidiary of such wholesale customer or counterparty;</P>
+<P>(iv) 30 percent of the undrawn amount of all committed liquidity facilities extended by the national bank or Federal savings association to a wholesale customer or counterparty that is not a financial sector entity or a consolidated subsidiary thereof, including a special purpose entity (other than those described in paragraph (e)(1)(viii) of this section) that is a consolidated subsidiary of such wholesale customer or counterparty;</P>
+<P>(v) 50 percent of the undrawn amount of all committed credit and liquidity facilities extended by the national bank or Federal savings association to depository institutions, depository institution holding companies, and foreign banks, but excluding commitments described in paragraph (e)(1)(i) of this section;</P>
+<P>(vi) 40 percent of the undrawn amount of all committed credit facilities extended by the national bank or Federal savings association to a financial sector entity or a consolidated subsidiary thereof, including a special purpose entity (other than those described in paragraph (e)(1)(viii) of this section) that is a consolidated subsidiary of a financial sector entity, but excluding other commitments described in paragraph (e)(1)(i) or (v) of this section;</P>
+<P>(vii) 100 percent of the undrawn amount of all committed liquidity facilities extended by the national bank or Federal savings association to a financial sector entity or a consolidated subsidiary thereof, including a special purpose entity (other than those described in paragraph (e)(1)(viii) of this section) that is a consolidated subsidiary of a financial sector entity, but excluding other commitments described in paragraph (e)(1)(i) or (v) of this section and liquidity facilities included in paragraph (b)(2) of this section;</P>
+<P>(viii) 100 percent of the undrawn amount of all committed credit and liquidity facilities extended to a special purpose entity that issues or has issued commercial paper or securities (other than equity securities issued to a company of which the special purpose entity is a consolidated subsidiary) to finance its purchases or operations, and excluding liquidity facilities included in paragraph (b)(2) of this section; and</P>
+<P>(ix) 100 percent of the undrawn amount of all other committed credit or liquidity facilities extended by the national bank or Federal savings association.</P>
+<P>(2) For the purposes of this paragraph (e), the undrawn amount of a committed credit facility or committed liquidity facility is the entire unused amount of the facility that could be drawn upon within 30 calendar days of the calculation date under the governing agreement, less the amount of level 1 liquid assets and the amount of level 2A liquid assets securing the facility.</P>
+<P>(3) For the purposes of this paragraph (e), the amount of level 1 liquid assets and level 2A liquid assets securing a committed credit or liquidity facility is the fair value of level 1 liquid assets and 85 percent of the fair value of level 2A liquid assets that are required to be pledged as collateral by the counterparty to secure the facility, provided that:</P>
+<P>(i) The assets pledged upon a draw on the facility would be eligible HQLA; and</P>
+<P>(ii) The national bank or Federal savings association has not included the assets as eligible HQLA under subpart C of this part as of the calculation date.</P>
+<P>(f) <I>Collateral outflow amount.</I> The collateral outflow amount as of the calculation date includes:</P>
+<P>(1) <I>Changes in financial condition.</I> 100 percent of all additional amounts of collateral the national bank or Federal savings association could be contractually required to pledge or to fund under the terms of any transaction as a result of a change in the national bank's or Federal savings association's financial condition;</P>
+<P>(2) <I>Derivative collateral potential valuation changes.</I> 20 percent of the fair value of any collateral securing a derivative transaction pledged to a counterparty by the national bank or Federal savings association that is not a level 1 liquid asset;</P>
+<P>(3) <I>Potential derivative valuation changes.</I> The absolute value of the largest 30-consecutive calendar day cumulative net mark-to-market collateral outflow or inflow realized during the preceding 24 months resulting from derivative transaction valuation changes;</P>
+<P>(4) <I>Excess collateral.</I> 100 percent of the fair value of collateral that:</P>
+<P>(i) The national bank or Federal savings association could be required by contract to return to a counterparty because the collateral pledged to the national bank or Federal savings association exceeds the current collateral requirement of the counterparty under the governing contract;</P>
+<P>(ii) Is not segregated from the national bank's or Federal savings association's other assets such that it cannot be rehypothecated; and</P>
+<P>(iii) Is not already excluded as eligible HQLA by the national bank or Federal savings association under &#xA7; 50.22(b)(5);</P>
+<P>(5) <I>Contractually required collateral.</I> 100 percent of the fair value of collateral that the national bank or Federal savings association is contractually required to pledge to a counterparty and, as of such calculation date, the national bank or Federal savings association has not yet pledged;</P>
+<P>(6) <I>Collateral substitution.</I> (i) Zero percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 1 liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with other assets that qualify as level 1 liquid assets, without the consent of the national bank or Federal savings association;</P>
+<P>(ii) 15 percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty, where the collateral qualifies as level 1 liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with assets that qualify as level 2A liquid assets, without the consent of the national bank or Federal savings association;</P>
+<P>(iii) 50 percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 1 liquid assets and eligible HQLA and where under, the contract governing the transaction, the counterparty may replace the pledged collateral with assets that qualify as level 2B liquid assets, without the consent of the national bank or Federal savings association;</P>
+<P>(iv) 100 percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 1 liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with assets that do not qualify as HQLA, without the consent of the national bank or Federal savings association;</P>
+<P>(v) Zero percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 2A liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with assets that qualify as level 1 or level 2A liquid assets, without the consent of the national bank or Federal savings association;</P>
+<P>(vi) 35 percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 2A liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with assets that qualify as level 2B liquid assets, without the consent of the national bank or Federal savings association;</P>
+<P>(vii) 85 percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 2A liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with assets that do not qualify as HQLA, without the consent of the national bank or Federal savings association;</P>
+<P>(viii) Zero percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 2B liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with other assets that qualify as HQLA, without the consent of the national bank or Federal savings association; and</P>
+<P>(ix) 50 percent of the fair value of collateral pledged to the national bank or Federal savings association by a counterparty where the collateral qualifies as level 2B liquid assets and eligible HQLA and where, under the contract governing the transaction, the counterparty may replace the pledged collateral with assets that do not qualify as HQLA, without the consent of the national bank or Federal savings association.</P>
+<P>(g) <I>Brokered deposit outflow amount for retail customers or counterparties.</I> The brokered deposit outflow amount for retail customers or counterparties as of the calculation date includes:</P>
+<P>(1) 100 percent of all brokered deposits at the national bank or Federal savings association provided by a retail customer or counterparty that are not described in paragraphs (g)(5) through (9) of this section and which mature 30 calendar days or less from the calculation date;</P>
+<P>(2) 10 percent of all brokered deposits at the national bank or Federal savings association provided by a retail customer or counterparty that are not described in paragraphs (g)(5) through (9) of this section and which mature later than 30 calendar days from the calculation date;</P>
+<P>(3) 20 percent of all brokered deposits at the national bank or Federal savings association provided by a retail customer or counterparty that are not described in paragraphs (g)(5) through (9) of this section and which are held in a transactional account with no contractual maturity date, where the entire amount is covered by deposit insurance;</P>
+<P>(4) 40 percent of all brokered deposits at the national bank or Federal savings association provided by a retail customer or counterparty that are not described in paragraphs (g)(5) through (9) of this section and which are held in a transactional account with no contractual maturity date, where less than the entire amount is covered by deposit insurance;</P>
+<P>(5) 10 percent of all brokered reciprocal deposits at the national bank or Federal savings association provided by a retail customer or counterparty, where the entire amount is covered by deposit insurance;</P>
+<P>(6) 25 percent of all brokered reciprocal deposits at the national bank or Federal savings association provided by a retail customer or counterparty, where less than the entire amount is covered by deposit insurance;</P>
+<P>(7) 10 percent of all sweep deposits at the national bank or Federal savings association provided by a retail customer or counterparty:</P>
+<P>(i) That are deposited in accordance with a contract between the retail customer or counterparty and the national bank or Federal savings association, a controlled subsidiary of the national bank or Federal savings association, or a company that is a controlled subsidiary of the same top-tier company of which the national bank or Federal savings association is a controlled subsidiary; and</P>
+<P>(ii) Where the entire amount of the deposits is covered by deposit insurance;</P>
+<P>(8) 25 percent of all sweep deposits at the national bank or Federal savings association provided by a retail customer or counterparty:</P>
+<P>(i) That are not deposited in accordance with a contract between the retail customer or counterparty and the national bank or Federal savings association, a controlled subsidiary of the national bank or Federal savings association, or a company that is a controlled subsidiary of the same top-tier company of which the national bank or Federal savings association is a controlled subsidiary; and</P>
+<P>(ii) Where the entire amount of the deposits is covered by deposit insurance; and</P>
+<P>(9) 40 percent of all sweep deposits at the national bank or Federal savings association provided by a retail customer or counterparty where less than the entire amount of the deposit balance is covered by deposit insurance.</P>
+<P>(h) <I>Unsecured wholesale funding outflow amount.</I> A national bank's or Federal savings association's unsecured wholesale funding outflow amount, for all transactions that mature within 30 calendar days or less of the calculation date, as of the calculation date includes:</P>
+<P>(1) For unsecured wholesale funding that is not an operational deposit and is not provided by a financial sector entity or consolidated subsidiary of a financial sector entity:</P>
+<P>(i) 20 percent of all such funding, where the entire amount is covered by deposit insurance and the funding is not a brokered deposit;</P>
+<P>(ii) 40 percent of all such funding, where:</P>
+<P>(A) Less than the entire amount is covered by deposit insurance; or</P>
+<P>(B) The funding is a brokered deposit;</P>
+<P>(2) 100 percent of all unsecured wholesale funding that is not an operational deposit and is not included in paragraph (h)(1) of this section, including:</P>
+<P>(i) Funding provided by a company that is a consolidated subsidiary of the same top-tier company of which the national bank or Federal savings association is a consolidated subsidiary; and</P>
+<P>(ii) Debt instruments issued by the national bank or Federal savings association, including such instruments owned by retail customers or counterparties;</P>
+<P>(3) 5 percent of all operational deposits, other than operational deposits that are held in escrow accounts, where the entire deposit amount is covered by deposit insurance;</P>
+<P>(4) 25 percent of all operational deposits not included in paragraph (h)(3) of this section; and</P>
+<P>(5) 100 percent of all unsecured wholesale funding that is not otherwise described in this paragraph (h).</P>
+<P>(i) <I>Debt security buyback outflow amount.</I> A national bank's or Federal savings association's debt security buyback outflow amount for debt securities issued by the national bank or Federal savings association that mature more than 30 calendar days after the calculation date and for which the national bank or Federal savings association or a consolidated subsidiary of the national bank or Federal savings association is the primary market maker in such debt securities includes:</P>
+<P>(1) 3 percent of all such debt securities that are not structured securities; and</P>
+<P>(2) 5 percent of all such debt securities that are structured securities.</P>
+<P>(j) <I>Secured funding and asset exchange outflow amount.</I> (1) A national bank's or Federal savings association's secured funding outflow amount, for all transactions that mature within 30 calendar days or less of the calculation date, as of the calculation date includes:</P>
+<P>(i) Zero percent of all funds the national bank or Federal savings association must pay pursuant to secured funding transactions, to the extent that the funds are secured by level 1 liquid assets;</P>
+<P>(ii) 15 percent of all funds the national bank or Federal savings association must pay pursuant to secured funding transactions, to the extent that the funds are secured by level 2A liquid assets;</P>
+<P>(iii) 25 percent of all funds the national bank or Federal savings association must pay pursuant to secured funding transactions with sovereign entities, multilateral development banks, or U.S. government-sponsored enterprises that are assigned a risk weight of 20 percent under subpart D of (12 CFR part 3), to the extent that the funds are not secured by level 1 or level 2A liquid assets;</P>
+<P>(iv) 50 percent of all funds the national bank or Federal savings association must pay pursuant to secured funding transactions, to the extent that the funds are secured by level 2B liquid assets;</P>
+<P>(v) 50 percent of all funds received from secured funding transactions that are customer short positions where the customer short positions are covered by other customers' collateral and the collateral does not consist of HQLA; and</P>
+<P>(vi) 100 percent of all other funds the national bank or Federal savings association must pay pursuant to secured funding transactions, to the extent that the funds are secured by assets that are not HQLA.</P>
+<P>(2) If an outflow rate specified in paragraph (j)(1) of this section for a secured funding transaction is greater than the outflow rate that the national bank or Federal savings association is required to apply under paragraph (h) of this section to an unsecured wholesale funding transaction that is not an operational deposit with the same counterparty, the national bank or Federal savings association may apply to the secured funding transaction the outflow rate that applies to an unsecured wholesale funding transaction that is not an operational deposit with that counterparty, except in the case of:</P>
+<P>(i) Secured funding transactions that are secured by collateral that was received by the national bank or Federal savings association under a secured lending transaction or asset exchange, in which case the national bank or Federal savings association must apply the outflow rate specified in paragraph (j)(1) of this section for the secured funding transaction; and</P>
+<P>(ii) Collateralized deposits that are operational deposits, in which case the national bank or Federal savings association may apply to the operational deposit amount, as calculated in accordance with &#xA7; 50.4(b), the operational deposit outflow rate specified in paragraph (h)(3) or (4) of this section, as applicable, if such outflow rate is lower than the outflow rate specified in paragraph (j)(1) of this section.</P>
+<P>(3) A national bank's or Federal savings association's asset exchange outflow amount, for all transactions that mature within 30 calendar days or less of the calculation date, as of the calculation date includes:</P>
+<P>(i) Zero percent of the fair value of the level 1 liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive level 1 liquid assets from the asset exchange counterparty;</P>
+<P>(ii) 15 percent of the fair value of the level 1 liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive level 2A liquid assets from the asset exchange counterparty;</P>
+<P>(iii) 50 percent of the fair value of the level 1 liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive level 2B liquid assets from the asset exchange counterparty;</P>
+<P>(iv) 100 percent of the fair value of the level 1 liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive assets that are not HQLA from the asset exchange counterparty;</P>
+<P>(v) Zero percent of the fair value of the level 2A liquid assets that national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where national bank or Federal savings association will receive level 1 or level 2A liquid assets from the asset exchange counterparty;</P>
+<P>(vi) 35 percent of the fair value of the level 2A liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive level 2B liquid assets from the asset exchange counterparty;</P>
+<P>(vii) 85 percent of the fair value of the level 2A liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive assets that are not HQLA from the asset exchange counterparty;</P>
+<P>(viii) Zero percent of the fair value of the level 2B liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive HQLA from the asset exchange counterparty; and</P>
+<P>(ix) 50 percent of the fair value of the level 2B liquid assets the national bank or Federal savings association must post to a counterparty pursuant to asset exchanges, not described in paragraphs (j)(3)(x) through (xiii) of this section, where the national bank or Federal savings association will receive assets that are not HQLA from the asset exchange counterparty;</P>
+<P>(x) Zero percent of the fair value of the level 1 liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to an asset exchange where the national bank or Federal savings association has rehypothecated the assets posted by the asset exchange counterparty, and, as of the calculation date, the assets will not be returned to the national bank or Federal savings association within 30 calendar days;</P>
+<P>(xi) 15 percent of the fair value of the level 2A liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to an asset exchange where the national bank or Federal savings association has rehypothecated the assets posted by the asset exchange counterparty, and, as of the calculation date, the assets will not be returned to the national bank or Federal savings association within 30 calendar days;</P>
+<P>(xii) 50 percent of the fair value of the level 2B liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to an asset exchange where the national bank or Federal savings association has rehypothecated the assets posted by the asset exchange counterparty, and, as of the calculation date, the assets will not be returned to the national bank or Federal savings association within 30 calendar days; and</P>
+<P>(xiii) 100 percent of the fair value of the non-HQLA the national bank or Federal savings association will receive from a counterparty pursuant to an asset exchange where the national bank or Federal savings association has rehypothecated the assets posted by the asset exchange counterparty, and, as of the calculation date, the assets will not be returned to the national bank or Federal savings association within 30 calendar days.</P>
+<P>(k) <I>Foreign central bank borrowing outflow amount.</I> A national bank's or Federal savings association's foreign central bank borrowing outflow amount is, in a foreign jurisdiction where the national bank or Federal savings association has borrowed from the jurisdiction's central bank, the outflow amount assigned to borrowings from central banks in a minimum liquidity standard established in that jurisdiction. If the foreign jurisdiction has not specified a central bank borrowing outflow amount in a minimum liquidity standard, the foreign central bank borrowing outflow amount must be calculated in accordance with paragraph (j) of this section.</P>
+<P>(l) <I>Other contractual outflow amount.</I> A national bank's or Federal savings association's other contractual outflow amount is 100 percent of funding or amounts, with the exception of operating expenses of the national bank or Federal savings association (such as rents, salaries, utilities, and other similar payments), payable by the national bank or Federal savings association to counterparties under legally binding agreements that are not otherwise specified in this section.</P>
+<P>(m) <I>Excluded amounts for intragroup transactions.</I> The outflow amounts set forth in this section do not include amounts arising out of transactions between:</P>
+<P>(1) The national bank or Federal savings association and a consolidated subsidiary of the national bank or Federal savings association; or</P>
+<P>(2) A consolidated subsidiary of the national bank or Federal savings association and another consolidated subsidiary of the national bank or Federal savings association.</P>
+<CITA TYPE="N">[79 FR 61523, 61538, Oct. 10, 2014, as amended at 86 FR 9209, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.33" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.33&quot;,&quot;citation&quot;:&quot;12 CFR 50.33&quot;}">
+<HEAD>&#xA7; 50.33 Inflow amounts.</HEAD>
+<P>(a) The inflows in paragraphs (b) through (g) of this section do not include:</P>
+<P>(1) Amounts the national bank or Federal savings association holds in operational deposits at other regulated financial companies;</P>
+<P>(2) Amounts the national bank or Federal savings association expects, or is contractually entitled to receive, 30 calendar days or less from the calculation date due to forward sales of mortgage loans and any derivatives that are mortgage commitments subject to &#xA7; 50.32(d);</P>
+<P>(3) The amount of any credit or liquidity facilities extended to the national bank or Federal savings association;</P>
+<P>(4) The amount of any asset that is eligible HQLA and any amounts payable to the national bank or Federal savings association with respect to that asset;</P>
+<P>(5) Any amounts payable to the national bank or Federal savings association from an obligation of a customer or counterparty that is a nonperforming asset as of the calculation date or that the national bank or Federal savings association has reason to expect will become a nonperforming exposure 30 calendar days or less from the calculation date; and</P>
+<P>(6) Amounts payable to the national bank or Federal savings association with respect to any transaction that has no contractual maturity date or that matures after 30 calendar days of the calculation date (as determined by &#xA7; 50.31).</P>
+<P>(b) <I>Net derivative cash inflow amount.</I> The net derivative cash inflow amount as of the calculation date is the sum of the net derivative cash inflow amount for each counterparty. The net derivative cash inflow amount does not include amounts excluded from inflows under paragraph (a)(2) of this section. The net derivative cash inflow amount for a counterparty is the sum of:</P>
+<P>(1) The amount, if greater than zero, of contractual payments and collateral that the national bank or Federal savings association will receive from the counterparty 30 calendar days or less from the calculation date under derivative transactions other than transactions described in paragraph (b)(2) of this section, less the contractual payments and collateral that the national bank or Federal savings association will make or deliver to the counterparty 30 calendar days or less from the calculation date under derivative transactions other than transactions described in paragraph (b)(2) of this section, provided that the derivative transactions are subject to a qualifying master netting agreement; and</P>
+<P>(2) The amount, if greater than zero, of contractual principal payments that the national bank or Federal savings association will receive from the counterparty 30 calendar days or less from the calculation date under foreign currency exchange derivative transactions that result in the full exchange of contractual cash principal payments in different currencies within the same business day, less the contractual principal payments that the national bank or Federal savings association will make to the counterparty 30 calendar days or less from the calculation date under foreign currency exchange derivative transactions that result in the full exchange of contractual cash principal payments in different currencies within the same business day.</P>
+<P>(c) <I>Retail cash inflow amount.</I> The retail cash inflow amount as of the calculation date includes 50 percent of all payments contractually payable to the national bank or Federal savings association from retail customers or counterparties.</P>
+<P>(d) <I>Unsecured wholesale cash inflow amount.</I> The unsecured wholesale cash inflow amount as of the calculation date includes:</P>
+<P>(1) 100 percent of all payments contractually payable to the national bank or Federal savings association from financial sector entities, or from a consolidated subsidiary thereof, or central banks; and</P>
+<P>(2) 50 percent of all payments contractually payable to the national bank or Federal savings association from wholesale customers or counterparties that are not financial sector entities or consolidated subsidiaries thereof, provided that, with respect to revolving credit facilities, the amount of the existing loan is not included in the unsecured wholesale cash inflow amount and the remaining undrawn balance is included in the outflow amount under &#xA7; 50.32(e)(1).</P>
+<P>(e) <I>Securities cash inflow amount.</I> The securities cash inflow amount as of the calculation date includes 100 percent of all contractual payments due to the national bank or Federal savings association on securities it owns that are not eligible HQLA.</P>
+<P>(f) <I>Secured lending and asset exchange cash inflow amount.</I> (1) A national bank's or Federal savings association's secured lending cash inflow amount as of the calculation date includes:</P>
+<P>(i) Zero percent of all contractual payments due to the national bank or Federal savings association pursuant to secured lending transactions, including margin loans extended to customers, to the extent that the payments are secured by collateral that has been rehypothecated in a transaction and, as of the calculation date, will not be returned to the national bank or Federal savings association within 30 calendar days;</P>
+<P>(ii) 100 percent of all contractual payments due to the national bank or Federal savings association pursuant to secured lending transactions not described in paragraph (f)(1)(vii) of this section, to the extent that the payments are secured by assets that are not eligible HQLA, but are still held by the national bank or Federal savings association and are available for immediate return to the counterparty at any time;</P>
+<P>(iii) Zero percent of all contractual payments due to the national bank or Federal savings association pursuant to secured lending transactions not described in paragraphs (f)(1)(i) or (ii) of this section, to the extent that the payments are secured by level 1 liquid assets;</P>
+<P>(iv) 15 percent of all contractual payments due to the national bank or Federal savings association pursuant to secured lending transactions not described in paragraphs (f)(1)(i) or (ii) of this section, to the extent that the payments are secured by level 2A liquid assets;</P>
+<P>(v) 50 percent of all contractual payments due to the national bank or Federal savings association pursuant to secured lending transactions not described in paragraphs (f)(1)(i) or (ii) of this section, to the extent that the payments are secured by level 2B liquid assets;</P>
+<P>(vi) 100 percent of all contractual payments due to the national bank or Federal savings association pursuant to secured lending transactions not described in paragraphs (f)(1)(i), (ii), or (vii) of this section, to the extent that the payments are secured by assets that are not HQLA; and</P>
+<P>(vii) 50 percent of all contractual payments due to the national bank or Federal savings association pursuant to collateralized margin loans extended to customers, not described in paragraph (f)(1)(i) of this section, provided that the loans are secured by assets that are not HQLA.</P>
+<P>(2) A national bank's or Federal savings association's asset exchange inflow amount as of the calculation date includes:</P>
+<P>(i) Zero percent of the fair value of assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, to the extent that the asset received by the national bank or Federal savings association from the counterparty has been rehypothecated in a transaction and, as of the calculation date, will not be returned to the national bank or Federal savings association within 30 calendar days;</P>
+<P>(ii) Zero percent of the fair value of level 1 liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post level 1 liquid assets to the asset exchange counterparty;</P>
+<P>(iii) 15 percent of the fair value of level 1 liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post level 2A liquid assets to the asset exchange counterparty;</P>
+<P>(iv) 50 percent of the fair value of level 1 liquid assets the national bank or Federal savings association will receive from counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post level 2B liquid assets to the asset exchange counterparty;</P>
+<P>(v) 100 percent of the fair value of level 1 liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post assets that are not HQLA to the asset exchange counterparty;</P>
+<P>(vi) Zero percent of the fair value of level 2A liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post level 1 or level 2A liquid assets to the asset exchange counterparty;</P>
+<P>(vii) 35 percent of the fair value of level 2A liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post level 2B liquid assets to the asset exchange counterparty;</P>
+<P>(viii) 85 percent of the fair value of level 2A liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post assets that are not HQLA to the asset exchange counterparty;</P>
+<P>(ix) Zero percent of the fair value of level 2B liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post assets that are HQLA to the asset exchange counterparty; and</P>
+<P>(x) 50 percent of the fair value of level 2B liquid assets the national bank or Federal savings association will receive from a counterparty pursuant to asset exchanges, not described in paragraph (f)(2)(i) of this section, where the national bank or Federal savings association must post assets that are not HQLA to the asset exchange counterparty.</P>
+<P>(g) <I>Broker-dealer segregated account inflow amount.</I> A national bank's or Federal savings association's broker-dealer segregated account inflow amount is the fair value of all assets released from broker-dealer segregated accounts maintained in accordance with statutory or regulatory requirements for the protection of customer trading assets, provided that the calculation of the broker-dealer segregated account inflow amount, for any transaction affecting the calculation of the segregated balance (as required by applicable law), shall be consistent with the following:</P>
+<P>(1) In calculating the broker-dealer segregated account inflow amount, the national bank or Federal savings association must calculate the fair value of the required balance of the customer reserve account as of 30 calendar days from the calculation date by assuming that customer cash and collateral positions have changed consistent with the outflow and inflow calculations required under &#xA7;&#xA7; 50.32 and 50.33.</P>
+<P>(2) If the fair value of the required balance of the customer reserve account as of 30 calendar days from the calculation date, as calculated consistent with the outflow and inflow calculations required under &#xA7;&#xA7; 50.32 and 50.33, is less than the fair value of the required balance as of the calculation date, the difference is the segregated account inflow amount.</P>
+<P>(3) If the fair value of the required balance of the customer reserve account as of 30 calendar days from the calculation date, as calculated consistent with the outflow and inflow calculations required under &#xA7;&#xA7; 50.32 and 50.33, is more than the fair value of the required balance as of the calculation date, the segregated account inflow amount is zero.</P>
+<P>(h) <I>Other cash inflow amounts.</I> A national bank's or Federal savings association's inflow amount as of the calculation date includes zero percent of other cash inflow amounts not included in paragraphs (b) through (g) of this section.</P>
+<P>(i) <I>Excluded amounts for intragroup transactions.</I> The inflow amounts set forth in this section do not include amounts arising out of transactions between:</P>
+<P>(1) The national bank or Federal savings association and a consolidated subsidiary of the national bank or Federal savings association; or</P>
+<P>(2) A consolidated subsidiary of the national bank or Federal savings association and another consolidated subsidiary of the national bank or Federal savings association.</P>
+</DIV8>
+
+<DIV8 N="50.34" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.34&quot;,&quot;citation&quot;:&quot;12 CFR 50.34&quot;}">
+<HEAD>&#xA7; 50.34 Cash flows related to Covered Federal Reserve Facility Funding.</HEAD>
+<P>(a) <I>Treatment of Covered Federal Reserve Facility Funding.</I> Notwithstanding any other section of this part and except as provided in paragraph (b) of this section, outflow amounts and inflow amounts related to Covered Federal Reserve Facility Funding and the assets securing Covered Federal Reserve Facility Funding are excluded from the calculation of a national bank's or Federal savings association's total net cash outflow amount calculated under &#xA7; 50.30.</P>
+<P>(b) <I>Exception.</I> To the extent the Covered Federal Reserve Facility Funding is secured by securities, debt obligations, or other instruments issued by the national bank or Federal savings association or one of its consolidated subsidiaries, the Covered Federal Reserve Facility Funding is not subject to paragraph (a) of this section and this outflow amount must be included in the national bank's or Federal savings association's total net cash outflow amount calculated under &#xA7; 50.30.</P>
+<CITA TYPE="N">[85 FR 26841, May 6, 2020]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="E" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-E&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart E&amp;quot;}">
+<HEAD>Subpart E&#x2014;Liquidity Coverage Shortfall</HEAD>
+<DIV8 N="50.40" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.40&quot;,&quot;citation&quot;:&quot;12 CFR 50.40&quot;}">
+<HEAD>&#xA7; 50.40 Liquidity coverage shortfall: Supervisory framework.</HEAD>
+<P>(a) <I>Notification requirements.</I> A national bank or Federal savings association must notify the OCC on any business day when its liquidity coverage ratio is calculated to be less than the minimum requirement in &#xA7; 50.10.</P>
+<P>(b) <I>Liquidity plan.</I> (1) For the period during which a national bank or Federal savings association must calculate a liquidity coverage ratio on the last business day of each applicable calendar month under subpart F of this part, if the national bank's or Federal savings association's liquidity coverage ratio is below the minimum requirement in &#xA7; 50.10 for any calculation date that is the last business day of the applicable calendar month, or if the OCC has determined that the national bank or Federal savings association is otherwise materially noncompliant with the requirements of this part, the national bank or Federal savings association must promptly consult with the OCC to determine whether the national bank or Federal savings association must provide to the OCC a plan for achieving compliance with the minimum liquidity requirement in &#xA7; 50.10 and all other requirements of this part.</P>
+<P>(2) For the period during which a national bank or Federal savings association must calculate a liquidity coverage ratio each business day under subpart F of this part, if a national bank's or Federal savings association's liquidity coverage ratio is below the minimum requirement in &#xA7; 50.10 for three consecutive business days, or if the OCC has determined that the national bank or Federal savings association is otherwise materially noncompliant with the requirements of this part, the national bank or Federal savings association must promptly provide to the OCC a plan for achieving compliance with the minimum liquidity requirement in &#xA7; 50.10 and all other requirements of this part.</P>
+<P>(3) The plan must include, as applicable:</P>
+<P>(i) An assessment of the national bank's or Federal savings association's liquidity position;</P>
+<P>(ii) The actions the national bank or Federal savings association has taken and will take to achieve full compliance with this part, including:</P>
+<P>(A) A plan for adjusting the national bank's or Federal savings association's risk profile, risk management, and funding sources in order to achieve full compliance with this part; and</P>
+<P>(B) A plan for remediating any operational or management issues that contributed to noncompliance with this part;</P>
+<P>(iii) An estimated time frame for achieving full compliance with this part; and</P>
+<P>(iv) A commitment to report to the OCC no less than weekly on progress to achieve compliance in accordance with the plan until full compliance with this part is achieved.</P>
+<P>(c) <I>Supervisory and enforcement actions.</I> The OCC may, at its discretion, take additional supervisory or enforcement actions to address noncompliance with the minimum liquidity standard and other requirements of this part.</P>
+</DIV8>
+
+</DIV6>
+<DIV6 N="F" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-F&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart F&amp;quot;}">
+<HEAD>Subpart F&#x2014;Transitions</HEAD>
+<DIV8 N="50.50" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.50&quot;,&quot;citation&quot;:&quot;12 CFR 50.50&quot;}">
+<HEAD>&#xA7; 50.50 Transitions.</HEAD>
+<P>(a) <I>No transition for certain national banks and Federal savings association.</I> A national bank or Federal savings association that is subject to the minimum liquidity standard and other requirements of this part prior to December 31, 2019 must comply with the minimum liquidity standard and other requirements of this part as of December 31, 2019.</P>
+<P>(b) [Reserved]</P>
+<P>(c) <I>Initial application.</I> (1) A national bank or Federal savings association that initially becomes subject to the minimum liquidity standard and other requirements of this part under &#xA7; 50.1(b)(1)(i) must comply with the requirements of this part beginning on the first day of the third calendar quarter after which the national bank or Federal savings association becomes subject to this part, except that a national bank or Federal savings association must:</P>
+<P>(i) For the first two calendar quarters after the national bank or Federal savings association begins complying with the minimum liquidity standard and other requirements of this part, calculate and maintain a liquidity coverage ratio monthly, on each calculation date that is the last business day of the applicable calendar month; and</P>
+<P>(ii) Beginning the first day of the fifth calendar quarter after the national bank or Federal savings association becomes subject to the minimum liquidity standard and other requirements of this part and continuing thereafter, calculate and maintain a liquidity coverage ratio on each calculation date.</P>
+<P>(2) A national bank or Federal savings association that becomes subject to the minimum liquidity standard and other requirements of this part under &#xA7; 50.1(b)(1)(ii), must comply with the requirements of this part subject to a transition period specified by the OCC.</P>
+<P>(d) <I>Transition into a different outflow adjustment percentage.</I> A national bank or Federal savings association whose outflow adjustment percentage changes is subject to transition periods as set forth in &#xA7; 50.30(d).</P>
+<P>(e) <I>Compliance date.</I> The OCC may extend or accelerate any compliance date of this part if the OCC determines that such extension or acceleration is appropriate. In determining whether an extension or acceleration is appropriate, the OCC will consider the effect of the modification on financial stability, the period of time for which the modification would be necessary to facilitate compliance with this part, and the actions the national bank or Federal savings association is taking to come into compliance with this part.</P>
+<CITA TYPE="N">[84 FR 59269, Nov. 1, 2019]
+</CITA>
+</DIV8>
+
+</DIV6>
+<DIV6 N="G-J" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-G-J&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart G-J&amp;quot;}">
+<HEAD>Subparts G-J [Reserved]</HEAD>
+</DIV6>
+<DIV6 N="K" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-K&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart K&amp;quot;}">
+<HEAD>Subpart K&#x2014;Net Stable Funding Ratio</HEAD>
+<SOURCE>
+<HED>Source:</HED><PSPACE>86 FR 9202, 9209, Feb. 11, 2021, unless otherwise noted.
+</PSPACE></SOURCE>
+<DIV8 N="50.100" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.100&quot;,&quot;citation&quot;:&quot;12 CFR 50.100&quot;}">
+<HEAD>&#xA7; 50.100 Net stable funding ratio.</HEAD>
+<P>(a) <I>Minimum net stable funding ratio requirement.</I> A national bank or Federal savings association must maintain a net stable funding ratio that is equal to or greater than 1.0 on an ongoing basis in accordance with this subpart.</P>
+<P>(b) <I>Calculation of the net stable funding ratio.</I> For purposes of this part, a national bank's or Federal savings association's net stable funding ratio equals:</P>
+<P>(1) The national bank's or Federal savings association's available stable funding (ASF) amount, calculated pursuant to &#xA7; 50.103, as of the calculation date; divided by</P>
+<P>(2) The national bank's or Federal savings association's required stable funding (RSF) amount, calculated pursuant to &#xA7; 50.105, as of the calculation date.</P>
+</DIV8>
+
+<DIV8 N="50.101" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.101&quot;,&quot;citation&quot;:&quot;12 CFR 50.101&quot;}">
+<HEAD>&#xA7; 50.101 Determining maturity.</HEAD>
+<P>For purposes of calculating its net stable funding ratio, including its ASF amount and RSF amount, under subparts K through N, a national bank or Federal savings association shall assume each of the following:</P>
+<P>(a) With respect to any NSFR liability, the NSFR liability matures according to &#xA7; 50.31(a)(1) of this part without regard to whether the NSFR liability is subject to &#xA7; 50.32;</P>
+<P>(b) With respect to an asset, the asset matures according to &#xA7; 50.31(a)(2) of this part without regard to whether the asset is subject to &#xA7; 50.33 of this part;</P>
+<P>(c) With respect to an NSFR liability or asset that is perpetual, the NSFR liability or asset matures one year or more after the calculation date;</P>
+<P>(d) With respect to an NSFR liability or asset that has an open maturity, the NSFR liability or asset matures on the first calendar day after the calculation date, except that in the case of a deferred tax liability, the NSFR liability matures on the first calendar day after the calculation date on which the deferred tax liability could be realized; and</P>
+<P>(e) With respect to any principal payment of an NSFR liability or asset, such as an amortizing loan, that is due prior to the maturity of the NSFR liability or asset, the payment matures on the date on which it is contractually due.</P>
+</DIV8>
+
+<DIV8 N="50.102" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.102&quot;,&quot;citation&quot;:&quot;12 CFR 50.102&quot;}">
+<HEAD>&#xA7; 50.102 Rules of construction.</HEAD>
+<P>(a) <I>Balance-sheet metric.</I> Unless otherwise provided in this subpart, an NSFR regulatory capital element, NSFR liability, or asset that is not included on a national bank's or Federal savings association's balance sheet is not assigned an RSF factor or ASF factor, as applicable; and an NSFR regulatory capital element, NSFR liability, or asset that is included on a national bank's or Federal savings association's balance sheet is assigned an RSF factor or ASF factor, as applicable.</P>
+<P>(b) <I>Netting of certain transactions.</I> Where a national bank or Federal savings association has secured lending transactions, secured funding transactions, or asset exchanges with the same counterparty and has offset the gross value of receivables due from the counterparty under the transactions by the gross value of payables under the transactions due to the counterparty, the receivables or payables associated with the offsetting transactions that are not included on the national bank's or Federal savings association's balance sheet are treated as if they were included on the national bank's or Federal savings association's balance sheet with carrying values, unless the criteria in 12 CFR 3.10(c)(2)(v)(A) through (C) are met.</P>
+<P>(c) <I>Treatment of Securities Received in an Asset Exchange by a Securities Lender.</I> Where a national bank or Federal savings association receives a security in an asset exchange, acts as a securities lender, includes the carrying value of the received security on its balance sheet, and has not rehypothecated the security received:</P>
+<P>(1) The security received by the national bank or Federal savings association is not assigned an RSF factor; and</P>
+<P>(2) The obligation to return the security received by the national bank or Federal savings association is not assigned an ASF factor.</P>
+</DIV8>
+
+<DIV8 N="50.103" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.103&quot;,&quot;citation&quot;:&quot;12 CFR 50.103&quot;}">
+<HEAD>&#xA7; 50.103 Calculation of available stable funding amount.</HEAD>
+<P>A national bank's or Federal savings association's ASF amount equals the sum of the carrying values of the national bank's or Federal savings association's NSFR regulatory capital elements and NSFR liabilities, in each case multiplied by the ASF factor applicable in &#xA7; 50.104 or &#xA7; 50.107(c) and consolidated in accordance with &#xA7; 50.109.</P>
+</DIV8>
+
+<DIV8 N="50.104" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.104&quot;,&quot;citation&quot;:&quot;12 CFR 50.104&quot;}">
+<HEAD>&#xA7; 50.104 ASF factors.</HEAD>
+<P>(a) <I>NSFR regulatory capital elements and NSFR liabilities assigned a 100 percent ASF factor.</I> An NSFR regulatory capital element or NSFR liability of a national bank or Federal savings association is assigned a 100 percent ASF factor if it is one of the following:</P>
+<P>(1) An NSFR regulatory capital element; or</P>
+<P>(2) An NSFR liability that has a maturity of one year or more from the calculation date, is not described in paragraph (d)(9) of this section, and is not a retail deposit or brokered deposit provided by a retail customer or counterparty.</P>
+<P>(b) <I>NSFR liabilities assigned a 95 percent ASF factor.</I> An NSFR liability of a national bank or Federal savings association is assigned a 95 percent ASF factor if it is one of the following:</P>
+<P>(1) A stable retail deposit (regardless of maturity or collateralization) held at the national bank or Federal savings association; or</P>
+<P>(2) A sweep deposit that:</P>
+<P>(i) Is deposited in accordance with a contract between the retail customer or counterparty and the national bank or Federal savings association, a controlled subsidiary of the national bank or Federal savings association, or a company that is a controlled subsidiary of the same top-tier company of which the national bank or Federal savings association is a controlled subsidiary;</P>
+<P>(ii) Is entirely covered by deposit insurance; and</P>
+<P>(iii) The national bank or Federal savings association demonstrates to the satisfaction of the OCC that a withdrawal of such deposit is highly unlikely to occur during a liquidity stress event.</P>
+<P>(c) <I>NSFR liabilities assigned a 90 percent ASF factor.</I> An NSFR liability of a national bank or Federal savings association is assigned a 90 percent ASF factor if it is funding provided by a retail customer or counterparty that is:</P>
+<P>(1) A retail deposit (regardless of maturity or collateralization) other than a stable retail deposit or brokered deposit;</P>
+<P>(2) A brokered reciprocal deposit where the entire amount is covered by deposit insurance;</P>
+<P>(3) A sweep deposit that is deposited in accordance with a contract between the retail customer or counterparty and the national bank or Federal savings association, a controlled subsidiary of the national bank or Federal savings association, or a company that is a controlled subsidiary of the same top-tier company of which the national bank or Federal savings association is a controlled subsidiary, where the sweep deposit does not meet the requirements of paragraph (b)(2) of this section; or</P>
+<P>(4) A brokered deposit that is not a brokered reciprocal deposit or a sweep deposit, that is not held in a transactional account, and that matures one year or more from the calculation date.</P>
+<P>(d) <I>NSFR liabilities assigned a 50 percent ASF factor.</I> An NSFR liability of a national bank or Federal savings association is assigned a 50 percent ASF factor if it is one of the following:</P>
+<P>(1) Unsecured wholesale funding that:</P>
+<P>(i) Is not provided by a financial sector entity, a consolidated subsidiary of a financial sector entity, or a central bank;</P>
+<P>(ii) Matures less than one year from the calculation date; and</P>
+<P>(iii) Is not a security issued by the national bank or Federal savings association or an operational deposit placed at the national bank or Federal savings association;</P>
+<P>(2) A secured funding transaction with the following characteristics:</P>
+<P>(i) The counterparty is not a financial sector entity, a consolidated subsidiary of a financial sector entity, or a central bank;</P>
+<P>(ii) The secured funding transaction matures less than one year from the calculation date; and</P>
+<P>(iii) The secured funding transaction is not a collateralized deposit that is an operational deposit placed at the national bank or Federal savings association;</P>
+<P>(3) Unsecured wholesale funding that:</P>
+<P>(i) Is provided by a financial sector entity, a consolidated subsidiary of a financial sector entity, or a central bank;</P>
+<P>(ii) Matures six months or more, but less than one year, from the calculation date; and</P>
+<P>(iii) Is not a security issued by the national bank or Federal savings association or an operational deposit;</P>
+<P>(4) A secured funding transaction with the following characteristics:</P>
+<P>(i) The counterparty is a financial sector entity, a consolidated subsidiary of a financial sector entity, or a central bank;</P>
+<P>(ii) The secured funding transaction matures six months or more, but less than one year, from the calculation date; and</P>
+<P>(iii) The secured funding transaction is not a collateralized deposit that is an operational deposit;</P>
+<P>(5) A security issued by the national bank or Federal savings association that matures six months or more, but less than one year, from the calculation date;</P>
+<P>(6) An operational deposit placed at the national bank or Federal savings association;</P>
+<P>(7) A brokered deposit provided by a retail customer or counterparty that is not described in paragraphs (c) or (e)(2) of this section;</P>
+<P>(8) A sweep deposit provided by a retail customer or counterparty that is not described in paragraphs (b) or (c) of this section;</P>
+<P>(9) An NSFR liability owed to a retail customer or counterparty that is not a deposit and is not a security issued by the national bank or Federal savings association; or</P>
+<P>(10) Any other NSFR liability that matures six months or more, but less than one year, from the calculation date and is not described in paragraphs (a) through (c) or (d)(1) through (d)(9) of this section.</P>
+<P>(e) <I>NSFR liabilities assigned a zero percent ASF factor.</I> An NSFR liability of a national bank or Federal savings association is assigned a zero percent ASF factor if it is one of the following:</P>
+<P>(1) A trade date payable that results from a purchase by the national bank or Federal savings association of a financial instrument, foreign currency, or commodity that is contractually required to settle within the lesser of the market standard settlement period for the particular transaction and five business days from the date of the sale;</P>
+<P>(2) A brokered deposit provided by a retail customer or counterparty that is not a brokered reciprocal deposit or sweep deposit, is not held in a transactional account, and matures less than six months from the calculation date;</P>
+<P>(3) A security issued by the national bank or Federal savings association that matures less than six months from the calculation date;</P>
+<P>(4) An NSFR liability with the following characteristics:</P>
+<P>(i) The counterparty is a financial sector entity, a consolidated subsidiary of a financial sector entity, or a central bank;</P>
+<P>(ii) The NSFR liability matures less than six months from the calculation date or has an open maturity; and</P>
+<P>(iii) The NSFR liability is not a security issued by the national bank or Federal savings association or an operational deposit placed at the national bank or Federal savings association; or</P>
+<P>(5) Any other NSFR liability that matures less than six months from the calculation date and is not described in paragraphs (a) through (d) or (e)(1) through (4) of this section.</P>
+</DIV8>
+
+<DIV8 N="50.105" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.105&quot;,&quot;citation&quot;:&quot;12 CFR 50.105&quot;}">
+<HEAD>&#xA7; 50.105 Calculation of required stable funding amount.</HEAD>
+<P>(a) <I>Required stable funding amount.</I> A national bank's or Federal savings association's RSF amount equals the national bank's or Federal savings association's required stable funding adjustment percentage as determined under paragraph (b) of this section multiplied by the sum of:</P>
+<P>(1) The carrying values of a national bank's or Federal savings association's assets (other than amounts included in the calculation of the derivatives RSF amount pursuant to &#xA7; 50.107(b)) and the undrawn amounts of a national bank's or Federal savings association's credit and liquidity facilities, in each case multiplied by the RSF factors applicable in &#xA7; 50.106; and</P>
+<P>(2) The national bank's or Federal savings association's derivatives RSF amount calculated pursuant to &#xA7; 50.107(b).</P>
+<P>(b) <I>Required stable funding adjustment percentage.</I> A national bank's or Federal savings association's required stable funding adjustment percentage is determined pursuant to table 1 to this paragraph (b).</P>
+<DIV width="100%"><DIV class="gpotbl_div">
+<TABLE border="1" cellpadding="1" cellspacing="1" class="gpo_table" frame="void" width="100%" data-point-width="260">
+<CAPTION><P class="title">Table 1 to Paragraph <E T="01">(b)</E>&#x2014;Required Stable Funding Adjustment Percentages</P></CAPTION>
+<THEAD>
+</THEAD>
+<TBODY>
+<TR>
+<TD class="left border-right-single">GSIB depository institution that is a national bank or Federal savings association</TD>
+<TD class="right">100</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">Category II national bank or Federal savings association</TD>
+<TD class="right">100</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">Category III national bank or Federal savings association that:</TD>
+<TD class="right">100</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(1) Is a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs (2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part, in each case with $75 billion or more in average weighted short-term wholesale funding; or</TD>
+<TD class="right"/>
+</TR>
+<TR>
+<TD class="left border-right-single">(2) Has $75 billion or more in average weighted short-term wholesale funding and is not a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs (2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part.</TD>
+<TD class="right"/>
+</TR>
+<TR>
+<TD class="left border-right-single">Category III national bank or Federal savings association that:</TD>
+<TD class="right">85</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(1) Is a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs (2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part, in each case with less than $75 billion in average weighted short-term wholesale funding; or</TD>
+<TD class="right"/>
+</TR>
+<TR>
+<TD class="left border-bottom-single border-right-single">(2) Has less than $75 billion in average weighted short-term wholesale funding and is not a consolidated subsidiary of (a) a covered depository institution holding company or U.S. intermediate holding company identified as a Category III banking organization pursuant to 12 CFR 252.5 or 12 CFR 238.10 or (b) a depository institution that meets the criteria set forth in paragraphs (2)(ii)(A) and (B) of the definition of Category III national bank or Federal savings association in this part.</TD>
+<TD class="right border-bottom-single"/>
+</TR>
+</TBODY>
+</TABLE>
+</DIV></DIV>
+<P>(c) <I>Transition into a different required stable funding adjustment percentage.</I> (1) A national bank or Federal savings association whose required stable funding adjustment percentage increases from a lower to a higher required stable funding adjustment percentage may continue to use its previous lower required stable funding adjustment percentage until the first day of the third calendar quarter after the required stable funding adjustment percentage increases.</P>
+<P>(2) A national bank or Federal savings association whose required stable funding adjustment percentage decreases from a higher to a lower required stable funding adjustment percentage must continue to use its previous higher required stable funding adjustment percentage until the first day of the first calendar quarter after the required stable funding adjustment percentage decreases.</P>
+<CITA TYPE="N">[86 FR 9202, 9209, Feb. 11, 2021, as amended at 86 FR 9209, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+<DIV8 N="50.106" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.106&quot;,&quot;citation&quot;:&quot;12 CFR 50.106&quot;}">
+<HEAD>&#xA7; 50.106 RSF factors.</HEAD>
+<P>(a) <I>Unencumbered assets and commitments.</I> All assets and undrawn amounts under credit and liquidity facilities, unless otherwise provided in &#xA7; 50.107(b) relating to derivative transactions or paragraphs (b) through (d) of this section, are assigned RSF factors as follows:</P>
+<P>(1) <I>Unencumbered assets assigned a zero percent RSF factor.</I> An asset of a national bank or Federal savings association is assigned a zero percent RSF factor if it is one of the following:</P>
+<P>(i) Currency and coin;</P>
+<P>(ii) A cash item in the process of collection;</P>
+<P>(iii) A Reserve Bank balance or other claim on a Reserve Bank that matures less than six months from the calculation date;</P>
+<P>(iv) A claim on a foreign central bank that matures less than six months from the calculation date;</P>
+<P>(v) A trade date receivable due to the national bank or Federal savings association resulting from the national bank's or Federal savings association's sale of a financial instrument, foreign currency, or commodity that is required to settle no later than the market standard, without extension, for the particular transaction, and that has yet to settle but is not more than five business days past the scheduled settlement date;</P>
+<P>(vi) Any other level 1 liquid asset not described in paragraphs (a)(1)(i) through (a)(1)(v) of this section; or</P>
+<P>(vii) A secured lending transaction with the following characteristics:</P>
+<P>(A) The secured lending transaction matures less than six months from the calculation date;</P>
+<P>(B) The secured lending transaction is secured by level 1 liquid assets;</P>
+<P>(C) The borrower is a financial sector entity or a consolidated subsidiary thereof; and</P>
+<P>(D) The national bank or Federal savings association retains the right to rehypothecate the collateral provided by the counterparty for the duration of the secured lending transaction.</P>
+<P>(2) <I>Unencumbered assets and commitments assigned a 5 percent RSF factor.</I> An undrawn amount of a committed credit facility or committed liquidity facility extended by a national bank or Federal savings association is assigned a 5 percent RSF factor. For the purposes of this paragraph (a)(2), the undrawn amount of a committed credit facility or committed liquidity facility is the entire unused amount of the facility that could be drawn upon within one year of the calculation date under the governing agreement.</P>
+<P>(3) <I>Unencumbered assets assigned a 15 percent RSF factor.</I> An asset of a national bank or Federal savings association is assigned a 15 percent RSF factor if it is one of the following:</P>
+<P>(i) A level 2A liquid asset; or</P>
+<P>(ii) A secured lending transaction or unsecured wholesale lending with the following characteristics:</P>
+<P>(A) The asset matures less than six months from the calculation date;</P>
+<P>(B) The borrower is a financial sector entity or a consolidated subsidiary thereof; and</P>
+<P>(C) The asset is not described in paragraph (a)(1)(vii) of this section and is not an operational deposit described in paragraph (a)(4)(iii) of this section.</P>
+<P>(4) <I>Unencumbered assets assigned a 50 percent RSF factor.</I> An asset of a national bank or Federal savings association is assigned a 50 percent RSF factor if it is one of the following:</P>
+<P>(i) A level 2B liquid asset;</P>
+<P>(ii) A secured lending transaction or unsecured wholesale lending with the following characteristics:</P>
+<P>(A) The asset matures six months or more, but less than one year, from the calculation date;</P>
+<P>(B) The borrower is a financial sector entity, a consolidated subsidiary thereof, or a central bank; and</P>
+<P>(C) The asset is not an operational deposit described in paragraph (a)(4)(iii) of this section;</P>
+<P>(iii) An operational deposit placed by the national bank or Federal savings association at a financial sector entity or a consolidated subsidiary thereof; or</P>
+<P>(iv) An asset that is not described in paragraphs (a)(1) through (a)(3) or (a)(4)(i) through (a)(4)(iii) of this section that matures less than one year from the calculation date, including:</P>
+<P>(A) A secured lending transaction or unsecured wholesale lending where the borrower is a wholesale customer or counterparty that is not a financial sector entity, a consolidated subsidiary thereof, or a central bank; or</P>
+<P>(B) Lending to a retail customer or counterparty.</P>
+<P>(5) <I>Unencumbered assets assigned a 65 percent RSF factor.</I> An asset of a national bank or Federal savings association is assigned a 65 percent RSF factor if it is one of the following:</P>
+<P>(i) A retail mortgage that matures one year or more from the calculation date and is assigned a risk weight of no greater than 50 percent under subpart D of 12 CFR part 3; or</P>
+<P>(ii) A secured lending transaction, unsecured wholesale lending, or lending to a retail customer or counterparty with the following characteristics:</P>
+<P>(A) The asset is not described in paragraphs (a)(1) through (a)(5)(i) of this section;</P>
+<P>(B) The borrower is not a financial sector entity or a consolidated subsidiary thereof;</P>
+<P>(C) The asset matures one year or more from the calculation date; and</P>
+<P>(D) The asset is assigned a risk weight of no greater than 20 percent under subpart D of 12 CFR part 3.</P>
+<P>(6) <I>Unencumbered assets assigned an 85 percent RSF factor.</I> An asset of a national bank or Federal savings association is assigned an 85 percent RSF factor if it is one of the following:</P>
+<P>(i) A retail mortgage that matures one year or more from the calculation date and is assigned a risk weight of greater than 50 percent under subpart D of 12 CFR part 3;</P>
+<P>(ii) A secured lending transaction, unsecured wholesale lending, or lending to a retail customer or counterparty with the following characteristics:</P>
+<P>(A) The asset is not described in paragraphs (a)(1) through (a)(6)(i) of this section;</P>
+<P>(B) The borrower is not a financial sector entity or a consolidated subsidiary thereof;</P>
+<P>(C) The asset matures one year or more from the calculation date; and</P>
+<P>(D) The asset is assigned a risk weight of greater than 20 percent under subpart D of 12 CFR part 3;</P>
+<P>(iii) A publicly traded common equity share that is not HQLA;</P>
+<P>(iv) A security, other than a publicly traded common equity share, that matures one year or more from the calculation date and is not HQLA; or</P>
+<P>(v) A commodity for which derivative transactions are traded on a U.S. board of trade or trading facility designated as a contract market under sections 5 and 6 of the Commodity Exchange Act (7 U.S.C. 7 and 8) or on a U.S. swap execution facility registered under section 5h of the Commodity Exchange Act (7 U.S.C. 7b-3) or on another exchange, whether located in the United States or in a jurisdiction outside of the United States.</P>
+<P>(7) <I>Unencumbered assets assigned a 100 percent RSF factor.</I> An asset of a national bank or Federal savings association is assigned a 100 percent RSF factor if it is not described in paragraphs (a)(1) through (a)(6) of this section, including a secured lending transaction or unsecured wholesale lending where the borrower is a financial sector entity or a consolidated subsidiary thereof and that matures one year or more from the calculation date.</P>
+<P>(b) <I>Nonperforming assets.</I> An RSF factor of 100 percent is assigned to any asset that is past due by more than 90 days or nonaccrual.</P>
+<P>(c) <I>Encumbered assets.</I> An encumbered asset, unless otherwise provided in &#xA7; 50.107(b) relating to derivative transactions, is assigned an RSF factor as follows:</P>
+<P>(1)(i) <I>Encumbered assets with less than six months remaining in the encumbrance period.</I> For an encumbered asset with less than six months remaining in the encumbrance period, the same RSF factor is assigned to the asset as would be assigned if the asset were not encumbered.</P>
+<P>(ii) <I>Encumbered assets with six months or more, but less than one year, remaining in the encumbrance period.</I> For an encumbered asset with six months or more, but less than one year, remaining in the encumbrance period:</P>
+<P>(A) If the asset would be assigned an RSF factor of 50 percent or less under paragraphs (a)(1) through (a)(4) of this section if the asset were not encumbered, an RSF factor of 50 percent is assigned to the asset.</P>
+<P>(B) If the asset would be assigned an RSF factor of greater than 50 percent under paragraphs (a)(5) through (a)(7) of this section if the asset were not encumbered, the same RSF factor is assigned to the asset as would be assigned if it were not encumbered.</P>
+<P>(iii) <I>Encumbered assets with one year or more remaining in the encumbrance period.</I> For an encumbered asset with one year or more remaining in the encumbrance period, an RSF factor of 100 percent is assigned to the asset.</P>
+<P>(2) <I>Assets encumbered for period longer than remaining maturity.</I> If an asset is encumbered for an encumbrance period longer than the asset's maturity, the asset is assigned an RSF factor under paragraph (c)(1) of this section based on the length of the encumbrance period.</P>
+<P>(3) <I>Segregated account assets.</I> An asset held in a segregated account maintained pursuant to statutory or regulatory requirements for the protection of customer assets is not considered encumbered for purposes of this paragraph solely because such asset is held in the segregated account.</P>
+<P>(d) <I>Off-balance sheet rehypothecated assets.</I> When an NSFR liability of a national bank or Federal savings association is secured by an off-balance sheet asset or results from the national bank or Federal savings association selling an off-balance sheet asset (for instance, in the case of a short sale), other than an off-balance sheet asset received by the national bank or Federal savings association as variation margin under a derivative transaction:</P>
+<P>(1) If the national bank or Federal savings association received the off-balance sheet asset under a lending transaction, an RSF factor is assigned to the lending transaction as if it were encumbered for the longer of:</P>
+<P>(i) The remaining maturity of the NSFR liability; and</P>
+<P>(ii) Any other encumbrance period applicable to the lending transaction;</P>
+<P>(2) If the national bank or Federal savings association received the off-balance sheet asset under an asset exchange, an RSF factor is assigned to the asset provided by the national bank or Federal savings association in the asset exchange as if the provided asset were encumbered for the longer of:</P>
+<P>(i) The remaining maturity of the NSFR liability; and</P>
+<P>(ii) Any other encumbrance period applicable to the provided asset; or</P>
+<P>(3) If the national bank or Federal savings association did not receive the off-balance sheet asset under a lending transaction or asset exchange, an RSF factor is assigned to the on-balance sheet asset resulting from the rehypothecation of the off-balance sheet asset as if the on-balance sheet asset were encumbered for the longer of:</P>
+<P>(i) The remaining maturity of the NSFR liability; and</P>
+<P>(ii) Any other encumbrance period applicable to the transaction through which the off-balance sheet asset was received.</P>
+</DIV8>
+
+<DIV8 N="50.107" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.107&quot;,&quot;citation&quot;:&quot;12 CFR 50.107&quot;}">
+<HEAD>&#xA7; 50.107 Calculation of NSFR derivatives amounts.</HEAD>
+<P>(a) <I>General requirement.</I> A national bank or Federal savings association must calculate its derivatives RSF amount and certain components of its ASF amount relating to the national bank's or Federal savings association's derivative transactions (which includes cleared derivative transactions of a customer with respect to which the national bank or Federal savings association is acting as agent for the customer that are included on the national bank's or Federal savings association's balance sheet under GAAP) in accordance with this section.</P>
+<P>(b) <I>Calculation of required stable funding amount relating to derivative transactions.</I> A national bank's or Federal savings association's derivatives RSF amount equals the sum of:</P>
+<P>(1) <I>Current derivative transaction values.</I> The national bank's or Federal savings association's NSFR derivatives asset amount, as calculated under paragraph (d)(1) of this section, multiplied by an RSF factor of 100 percent;</P>
+<P>(2) <I>Variation margin provided.</I> The carrying value of variation margin provided by the national bank or Federal savings association under each derivative transaction not subject to a qualifying master netting agreement and each QMNA netting set, to the extent the variation margin reduces the national bank's or Federal savings association's derivatives liability value under the derivative transaction or QMNA netting set, as calculated under paragraph (f)(2) of this section, multiplied by an RSF factor of zero percent;</P>
+<P>(3) <I>Excess variation margin provided.</I> The carrying value of variation margin provided by the national bank or Federal savings association under each derivative transaction not subject to a qualifying master netting agreement and each QMNA netting set in excess of the amount described in paragraph (b)(2) of this section for each derivative transaction or QMNA netting set, multiplied by the RSF factor assigned to each asset comprising the variation margin pursuant to &#xA7; 50.106;</P>
+<P>(4) <I>Variation margin received.</I> The carrying value of variation margin received by the national bank or Federal savings association, multiplied by the RSF factor assigned to each asset comprising the variation margin pursuant to &#xA7; 50.106;</P>
+<P>(5) <I>Potential valuation changes.</I> (i) An amount equal to 5 percent of the sum of the gross derivative values of the national bank or Federal savings association that are liabilities, as calculated under paragraph (b)(5)(ii) of this section, for each of the national bank's or Federal savings association's derivative transactions not subject to a qualifying master netting agreement and each of its QMNA netting sets, multiplied by an RSF factor of 100 percent;</P>
+<P>(ii) For purposes of paragraph (5)(i) of this section, the gross derivative value of a derivative transaction not subject to a qualifying master netting agreement or of a QMNA netting set is equal to the value to the national bank or Federal savings association, calculated as if no variation margin had been exchanged and no settlement payments had been made based on changes in the value of the derivative transaction or QMNA netting set.</P>
+<P>(6) <I>Contributions to central counterparty mutualized loss sharing arrangements.</I> The fair value of a national bank's or Federal savings association's contribution to a central counterparty's mutualized loss sharing arrangement (regardless of whether the contribution is included on the national bank's or Federal savings association's balance sheet), multiplied by an RSF factor of 85 percent; and</P>
+<P>(7) <I>Initial margin provided.</I> The fair value of initial margin provided by the national bank or Federal savings association for derivative transactions (regardless of whether the initial margin is included on the national bank's or Federal savings association's balance sheet), which does not include initial margin provided by the national bank or Federal savings association for cleared derivative transactions with respect to which the national bank or Federal savings association is acting as agent for a customer and the national bank or Federal savings association does not guarantee the obligations of the customer's counterparty to the customer under the derivative transaction (such initial margin would be assigned an RSF factor pursuant to &#xA7; 50.106 to the extent the initial margin is included on the national bank's or Federal savings association's balance sheet), multiplied by an RSF factor equal to the higher of 85 percent or the RSF factor assigned to each asset comprising the initial margin pursuant to &#xA7; 50.106.</P>
+<P>(c) <I>Calculation of available stable funding amount relating to derivative transactions.</I> The following amounts of a national bank or Federal savings association are assigned a zero percent ASF factor:</P>
+<P>(1) The national bank's or Federal savings association's NSFR derivatives liability amount, as calculated under paragraph (d)(2) of this section; and</P>
+<P>(2) The carrying value of NSFR liabilities in the form of an obligation to return initial margin or variation margin received by the national bank or Federal savings association.</P>
+<P>(d) <I>Calculation of NSFR derivatives asset or liability amount.</I> (1) A national bank's or Federal savings association's NSFR derivatives asset amount is the greater of:</P>
+<P>(i) Zero; and</P>
+<P>(ii) The national bank's or Federal savings association's total derivatives asset amount, as calculated under paragraph (e)(1) of this section, less the national bank's or Federal savings association's total derivatives liability amount, as calculated under paragraph (e)(2) of this section.</P>
+<P>(2) A national bank's or Federal savings association's NSFR derivatives liability amount is the greater of:</P>
+<P>(i) Zero; and</P>
+<P>(ii) The national bank's or Federal savings association's total derivatives liability amount, as calculated under paragraph (e)(2) of this section, less the national bank's or Federal savings association's total derivatives asset amount, as calculated under paragraph (e)(1) of this section.</P>
+<P>(e) <I>Calculation of total derivatives asset and liability amounts.</I> (1) A national bank's or Federal savings association's total derivatives asset amount is the sum of the national bank's or Federal savings association's derivatives asset values, as calculated under paragraph (f)(1) of this section, for each derivative transaction not subject to a qualifying master netting agreement and each QMNA netting set.</P>
+<P>(2) A national bank's or Federal savings association's total derivatives liability amount is the sum of the national bank's or Federal savings association's derivatives liability values, as calculated under paragraph (f)(2) of this section, for each derivative transaction not subject to a qualifying master netting agreement and each QMNA netting set.</P>
+<P>(f) <I>Calculation of derivatives asset and liability values.</I> For each derivative transaction not subject to a qualifying master netting agreement and each QMNA netting set:</P>
+<P>(1) The derivatives asset value is equal to the asset value to the national bank or Federal savings association, after taking into account:</P>
+<P>(i) Any variation margin received by the national bank or Federal savings association that is in the form of cash and meets the following conditions:</P>
+<P>(A) The variation margin is not segregated;</P>
+<P>(B) The variation margin is received in connection with a derivative transaction that is governed by a QMNA or other contract between the counterparties to the derivative transaction, which stipulates that the counterparties agree to settle any payment obligations on a net basis, taking into account any variation margin received or provided;</P>
+<P>(C) The variation margin is calculated and transferred on a daily basis based on mark-to-fair value of the derivative contract; and</P>
+<P>(D) The variation margin is in a currency specified as an acceptable currency to settle obligations in the relevant governing contract; and</P>
+<P>(ii) Any variation margin received by the national bank or Federal savings association that is in the form of level 1 liquid assets and meets the conditions of paragraph (f)(1)(i) of this section provided the national bank or Federal savings association retains the right to rehypothecate the asset for the duration of time that the asset is posted as variation margin to the national bank or Federal savings association; or</P>
+<P>(2) The derivatives liability value is equal to the liability value of the national bank or Federal savings association, after taking into account any variation margin provided by the national bank or Federal savings association.</P>
+</DIV8>
+
+<DIV8 N="50.108" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.108&quot;,&quot;citation&quot;:&quot;12 CFR 50.108&quot;}">
+<HEAD>&#xA7; 50.108 Funding related to Covered Federal Reserve Facility Funding.</HEAD>
+<P>(a) <I>Treatment of Covered Federal Reserve Facility Funding.</I> Notwithstanding any other section of this part and except as provided in paragraph (b) of this section, available stable funding amounts and required stable funding amounts related to Covered Federal Reserve Facility Funding and the assets securing Covered Federal Reserve Facility Funding are excluded from the calculation of a national bank's or Federal savings association's net stable funding ratio calculated under &#xA7; 50.100(b).</P>
+<P>(b) <I>Exception.</I> To the extent the Covered Federal Reserve Facility Funding is secured by securities, debt obligations, or other instruments issued by the national bank or Federal savings association or one of its consolidated subsidiaries, the Covered Federal Reserve Facility Funding and assets securing the Covered Federal Reserve Facility Funding are not subject to paragraph (a) of this section and the available stable funding amount and required stable funding amount must be included in the national bank's or Federal savings association's net stable funding ratio calculated under &#xA7; 50.100(b).</P>
+</DIV8>
+
+<DIV8 N="50.109" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.109&quot;,&quot;citation&quot;:&quot;12 CFR 50.109&quot;}">
+<HEAD>&#xA7; 50.109 Rules for consolidation.</HEAD>
+<P>(a) <I>Consolidated subsidiary available stable funding amount.</I> For available stable funding of a legal entity that is a consolidated subsidiary of a national bank or Federal savings association, including a consolidated subsidiary organized under the laws of a foreign jurisdiction, the national bank or Federal savings association may include the available stable funding of the consolidated subsidiary in its ASF amount up to:</P>
+<P>(1) The RSF amount of the consolidated subsidiary, as calculated by the national bank or Federal savings association for the national bank's or Federal savings association's net stable funding ratio under this part; plus</P>
+<P>(2) Any amount in excess of the RSF amount of the consolidated subsidiary, as calculated by the national bank or Federal savings association for the national bank's or Federal savings association's net stable funding ratio under this part, to the extent the consolidated subsidiary may transfer assets to the top-tier national bank or Federal savings association, taking into account statutory, regulatory, contractual, or supervisory restrictions, such as sections 23A and 23B of the Federal Reserve Act (12 U.S.C. 371c and 12 U.S.C. 371c-1) and Regulation W (12 CFR part 223).</P>
+<P>(b) <I>Required consolidation procedures.</I> To the extent a national bank or Federal savings association includes an ASF amount in excess of the RSF amount of the consolidated subsidiary, the national bank or Federal savings association must implement and maintain written procedures to identify and monitor applicable statutory, regulatory, contractual, supervisory, or other restrictions on transferring assets from any of its consolidated subsidiaries. These procedures must document which types of transactions the national bank or Federal savings association could use to transfer assets from a consolidated subsidiary to the national bank or Federal savings association and how these types of transactions comply with applicable statutory, regulatory, contractual, supervisory, or other restrictions.</P>
+</DIV8>
+
+</DIV6>
+<DIV6 N="L" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-L&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart L&amp;quot;}">
+<HEAD>Subpart L&#x2014;Net Stable Funding Shortfall</HEAD>
+<SOURCE>
+<HED>Source:</HED><PSPACE>86 FR 9202, 9209, Feb. 11, 2021, unless otherwise noted.
+</PSPACE></SOURCE>
+<DIV8 N="50.110" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.110&quot;,&quot;citation&quot;:&quot;12 CFR 50.110&quot;}">
+<HEAD>&#xA7; 50.110 NSFR shortfall: Supervisory framework.</HEAD>
+<P>(a) <I>Notification requirements.</I> A national bank or Federal savings association must notify the OCC no later than 10 business days, or such other period as the OCC may otherwise require by written notice, following the date that any event has occurred that would cause or has caused the national bank's or Federal savings association's net stable funding ratio to be less than 1.0 as required under &#xA7; 50.100.</P>
+<P>(b) <I>Liquidity Plan.</I> (1) A national bank or Federal savings association must within 10 business days, or such other period as the OCC may otherwise require by written notice, provide to the OCC a plan for achieving a net stable funding ratio equal to or greater than 1.0 as required under &#xA7; 50.100 if:</P>
+<P>(i) The national bank or Federal savings association has or should have provided notice, pursuant to &#xA7; 50.110(a), that the national bank's or Federal savings association's net stable funding ratio is, or will become, less than 1.0 as required under &#xA7; 50.100;</P>
+<P>(ii) The national bank's or Federal savings association's reports or disclosures to the OCC indicate that the national bank's or Federal savings association's net stable funding ratio is less than 1.0 as required under &#xA7; 50.100; or</P>
+<P>(iii) The OCC notifies the national bank or Federal savings association in writing that a plan is required and provides a reason for requiring such a plan.</P>
+<P>(2) The plan must include, as applicable:</P>
+<P>(i) An assessment of the national bank's or Federal savings association's liquidity profile;</P>
+<P>(ii) The actions the national bank or Federal savings association has taken and will take to achieve a net stable funding ratio equal to or greater than 1.0 as required under &#xA7; 50.100, including:</P>
+<P>(A) A plan for adjusting the national bank's or Federal savings association's liquidity profile;</P>
+<P>(B) A plan for remediating any operational or management issues that contributed to noncompliance with subpart K of this part; and</P>
+<P>(iii) An estimated time frame for achieving full compliance with &#xA7; 50.100.</P>
+<P>(3) The national bank or Federal savings association must report to the OCC at least monthly, or such other frequency as required by the OCC, on progress to achieve full compliance with &#xA7; 50.100.</P>
+<P>(c) <I>Supervisory and enforcement actions.</I> The OCC may, at its discretion, take additional supervisory or enforcement actions to address noncompliance with the minimum net stable funding ratio and other requirements of subparts K through N of this part (see also &#xA7; 50.2(c)).</P>
+</DIV8>
+
+</DIV6>
+<DIV6 N="M" TYPE="SUBPART" VOLUME="1" hierarchy_metadata="{&amp;quot;path&amp;quot;:&amp;quot;/on/_SUBSTITUTE_DATE_/title-12/part-50/subpart-M&amp;quot;,&amp;quot;citation&amp;quot;:&amp;quot;12 CFR Part 50 Subpart M&amp;quot;}">
+<HEAD>Subpart M&#x2014;Transitions</HEAD>
+<DIV8 N="50.120" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/section-50.120&quot;,&quot;citation&quot;:&quot;12 CFR 50.120&quot;}">
+<HEAD>&#xA7; 50.120 Transitions.</HEAD>
+<P>(a) <I>Initial application.</I> (1) A national bank or Federal savings association that initially becomes subject to the minimum net stable funding requirement under &#xA7; 50.1(b)(1)(i) after July 1, 2021, must comply with the requirements of subparts K through M of this part beginning on the first day of the third calendar quarter after which the national bank or Federal savings association becomes subject to this part.</P>
+<P>(2) A national bank or Federal savings association that becomes subject to the minimum net stable funding requirement under &#xA7; 50.1(b)(1)(ii) must comply with the requirements of subparts K through M of this part subject to a transition period specified by the OCC.</P>
+<P>(b) <I>Transition to a different required stable funding adjustment percentage.</I> (1) A national bank or Federal savings association whose required stable funding adjustment percentage changes is subject to the transition periods as set forth in &#xA7; 50.105(c).</P>
+<P>(2) A national bank or Federal savings association institution that is no longer subject to the minimum stable funding requirement of this part pursuant to &#xA7; 50.1(b)(1)(i) based on the size of total consolidated assets, cross-jurisdictional activity, total nonbank assets, weighted short-term wholesale funding, or off-balance sheet exposure calculated in accordance with the Call Report, or instructions to the FR Y-9LP, the FR Y-15, or equivalent reporting form, as applicable, for each of the four most recent calendar quarters may cease compliance with the requirements of subparts K through M of this part as of the first day of the first calendar quarter after it is no longer subject to &#xA7; 50.1(b).</P>
+<P>(c) <I>Reservation of authority.</I> The OCC may extend or accelerate any compliance date of this part if the OCC determines such extension or acceleration is appropriate. In determining whether an extension or acceleration is appropriate, the OCC will consider the effect of the modification on financial stability, the period of time for which the modification would be necessary to facilitate compliance with the requirements of subparts K through M of this part, and the actions the national bank or Federal savings association is taking to come into compliance with the requirements of subparts K through M of this part.</P>
+<CITA TYPE="N">[86 FR 9210, Feb. 11, 2021]
+</CITA>
+</DIV8>
+
+</DIV6>
+</DIV5>

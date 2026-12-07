@@ -23,4 +23,4 @@ The frozen frontier allocations, plus benchmarks (all reserves, all T-bills, USB
 
 ## Not done / for the gate
 - Drift windows and full windows are in `replay_results.csv` but not tabulated; the 2023 tables show the stress window only.
-- The Verifier has not yet re-checked the S4 outputs as a set (gate step 5).
+- Verifier gate check done 2026-12-07: s4_tables (168 of 168 values) and this note (one range corrected).

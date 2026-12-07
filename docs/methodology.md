@@ -169,7 +169,7 @@ At 4Q25: $\text{HQLA}_w=118.656$, TNCO $=131.123$, $\alpha=0.85$, LCR 106.5% (US
 
 ## (e) Ihrig et al. (2019) and Feinstein-Halaj-Sojmark (2024): descriptions only
 
-Source: `memories/lit_matrix.md` rows 2-3 (Ihrig, Feinstein-Halaj-Sojmark). No equations were extracted and none are used. Their status is "not read in full".
+Source: `memories/lit_matrix.md` rows 2-3 (Ihrig, Feinstein-Halaj-Sojmark). No equations were extracted and none are used. Their status is "not read in full". *Update 2026-12-07 (consolidation): both papers are now held in full text (`inputs/papers/ihrig2018_hqlacomposition.pdf`, `feinstein2024_hiddentomaturity.pdf`) with FULL TEXT rows in `memories/lit_matrix.md`; the "abstract only" descriptions below are superseded by those rows.*
 
 - Ihrig, Kim, Vojtech, Weinbach, "How Have Banks Been Managing the Composition of High-Quality Liquid Assets?" (Fed St. Louis Review Q3 2019; FEDS 2017-092r1). What it says (article page text, no equations): banks choose among reserves, Treasuries and certain MBS in a risk-return framework built on relative returns, their covariance and risk aversion, subject to the LCR. More risk-averse banks hold more reserves. About half of large banks appear to manage HQLA mainly on risk-return grounds. How we use it: motivation that HQLA composition is a risk-return choice and that USB's revealed mix is one point on a frontier (spec F29). Where we differ: ours has an explicit Basel-shock loss cap and a linear program; the paper's model section was not read.
 - Feinstein, Halaj, Sojmark, "The not-so-hidden risks of hidden-to-maturity accounting" (ECB WP 2970; arXiv 2407.03285). What it says (abstract page only): a depositor-run model linking run risk to balance-sheet composition, with an optimisation of how much can be designated HTM without remarking. How we use it: justification for treating HTM as fixed (no HTM sales) and the model-risk caveat on movable-pool size. Where we differ: no run model, no HTM designation choice. Status Unverified.
@@ -208,7 +208,7 @@ Spec §6. Solved with `scipy.optimize.linprog` (HiGHS). Status `infeasible`, `no
 See sections (a) and (c). Code: `assets.asset_shock` (used in the model) and `assets.cashflow_repricing` (the check).
 
 ### f7. Replay  [row 24]
-Spec §9. Freeze the optimal mixes at 31 Dec 2025, then replay the 27 Feb to 30 Jun 2026 window: realized mark-to-market against the predicted $\Delta PV$ from the realized shock $\Delta y_i=y_{30Jun}(M_i)-y_{27Feb}(M_i)$, accrued income, and benchmarks (reported mix, all reserves, all bills, equal weight). Code: not found in `workspace/scripts/`; `frontier.py` says the replay is Task 6. So the replay equations exist in the spec only.
+Spec §9. Freeze the optimal mixes at 31 Dec 2025, then replay the 27 Feb to 30 Jun 2026 window: realized mark-to-market against the predicted $\Delta PV$ from the realized shock $\Delta y_i=y_{30Jun}(M_i)-y_{27Feb}(M_i)$, accrued income, and benchmarks (reported mix, all reserves, all bills, equal weight). Code: `workspace/scripts/validate.py` (built in S4; this guide predates it). Outputs: `replay_results.csv`, `replay_2023*_results.csv`; summary in `docs/s4_tables.md`.
 
 ---
 

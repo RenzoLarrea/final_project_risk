@@ -217,8 +217,7 @@ Sensitivity design:
   - Context only, not comparable to a portfolio model: USB published LCR 4Q25 106.5%, 1Q26 107.9%, 2Q26 107.6% (F11); USB NII sensitivity Table 20 (F18).
 - Horizon mismatch: the window is about 4 months, against a 12-month objective. Window income is compared with the model's pro-rated prediction over the same window (base forwards at 27 Feb), and the claims are limited to (1) DeltaPV prediction accuracy and (2) the ranking of allocations by window income and by income net of MTM. No 12-month income claim is validated.
 - (ii) March 2023 replay (optional; first cut after the MV check): snapshot curve 2022-12-30, IORB 4.40% (F27), window 28 Feb-31 Mar 2023 (treasury_par_yield_2023.csv).
-  - GAP: no 2022 bank data in inputs. Call Reports and LCR disclosures start at 1Q24.
-  - The replay would therefore be curve-only, applying 2022 curves to the 2025 pool structure. It is labeled as such, or the 4Q22 filings are obtained first.
+  - Update 2026-12-07: the 4Q22 filings were obtained (USBNA and MUFG Union Bank Call Reports, LCR 3Q22-2Q23; bank_profile "Pre-shock 2022-23"). Built: a curve-only replay (2022 curves on the 2025 pool) and replays on the actual 4Q22 balance sheet, base and variant (validate.run_2023_actual; frozen hashes in global_plan.md).
 - In-sample (choice, Basel shocks at the snapshot) and held-out (replays) results are reported in separate tables.
 
 ## 10. What the model cannot claim
