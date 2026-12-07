@@ -23,6 +23,12 @@ Scope argument: `whole` (default; every stage so far) or a list of areas/files c
 7. **Re-run `gap-analyst` on the changed areas only** (scope = files touched in step 6), to confirm the fixes closed the gaps and opened none.
 8. **Log:** add the review to the gate row in `memories/global_plan.md`, and a short entry in `memories/learning_log.md` when the review taught something about how a risk team works.
 
+## Pre-review step: adverse-results inventory (Lead, before step 2; added 2026-12-07)
+Before a draft (paper, proposal, analysis note) goes to the critics, the Lead writes `docs/review/adverse_results_<date>.md`: every computed result in `workspace/outputs` or `docs/` that bears on the recommendation, especially results that cut against it (worse net return for the recommended point, windows or variants that reverse a ranking, metrics the spec promised but the draft omits, items an earlier review asked to "rank up"). For each: where it appears in the draft, or why it is set aside. The draft is not sent to review while any item is neither reported nor explicitly set aside. Reason: draft 1 of the paper omitted four already-computed adverse results (V1 oil-window loss, full-window reversal, tr_fwd, AFS hedges); the Verifier checks what is written, not what is missing.
+
+## Constraint-justification rule (user, 2026-12-07)
+A constraint, limit or decision rule in the model or the proposal stays only if it is justified the way a bank risk team would justify it: tied to a stated risk appetite, capital or earnings budget, regulatory requirement, or documented industry practice, with a source. A constraint chosen because it produces the preferred answer is not justified. If the justification is missing, gather the evidence first; if the evidence points the other way, the recommendation changes.
+
 ## Rules
 - Neither critic edits outside `docs/review/` or computes financial numbers.
 - Subagents return a path plus 5 one-line findings; the Lead reads the files, not raw sources.
