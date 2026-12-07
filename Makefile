@@ -17,6 +17,7 @@ check-outputs:
 
 lcr:
 	$(PY) workspace/scripts/extract_lcr.py
+	$(PY) workspace/scripts/extract_lcr.py --2022-23
 
 validate:
 	$(PY) workspace/scripts/validate.py --build-2023

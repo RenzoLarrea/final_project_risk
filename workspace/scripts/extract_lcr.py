@@ -15,6 +15,8 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[2]
 PDF_DIR = ROOT / "inputs" / "bank_filings"
 OUT_CSV = ROOT / "workspace" / "outputs" / "usb_lcr_quarterly.csv"
+OUT_CSV_2022_23 = ROOT / "workspace" / "outputs" / "usb_lcr_quarterly_2022_23.csv"
+QUARTERS_2022_23 = ["3Q22", "4Q22", "1Q23", "2Q23"]
 QUARTERS = ["1Q24", "2Q24", "3Q24", "4Q24", "1Q25", "2Q25", "3Q25", "4Q25",
             "1Q26", "2Q26", "3Q26"]
 
@@ -40,7 +42,11 @@ def _table(pages: list[str]) -> tuple[str, int]:
 
 
 def extract_lcr(pdf_path: str) -> dict:
-    pages = [p.extract_text() or "" for p in PdfReader(pdf_path).pages]
+    # 4Q22 and 2Q23 use NBSP (U+00A0) for spaces and U+2010 in "high-quality";
+    # normalise both so the same patterns match every vintage
+    pages = [(p.extract_text() or "").replace("\u00a0", " ")
+             .replace("\u2010", "-").replace("\u2011", "-")
+             for p in PdfReader(pdf_path).pages]
     full = "\n".join(pages)
     table, page = _table(pages)
     out = {"page_of_table": page}
@@ -59,7 +65,7 @@ def extract_lcr(pdf_path: str) -> dict:
     out["avg_lcr_prior_quarter_pct"] = float(p.group(1))
 
     starts = [(int(mm.group(1)), mm.start())
-              for mm in re.finditer(r"(?m)^\s*(\d{1,2}) (?=[A-Za-z])", table)]
+              for mm in re.finditer(r"(?m)^\s*(\d{1,2}) +(?=[A-Za-z])", table)]
     # keep the ascending 1..35 sequence only
     seq, want = [], 1
     for num, pos in starts:
@@ -94,9 +100,9 @@ def extract_lcr(pdf_path: str) -> dict:
     return out
 
 
-def main(out_path: str = str(OUT_CSV)) -> None:
+def _write(quarters: list[str], out_path: str) -> None:
     rows = []
-    for q in QUARTERS:
+    for q in quarters:
         f = PDF_DIR / f"US-Bank-Public-LCR-Disclosure-{q}.pdf"
         d = extract_lcr(str(f))
         d["source"] = f.name
@@ -110,5 +116,17 @@ def main(out_path: str = str(OUT_CSV)) -> None:
     print(f"wrote {len(rows)} rows to {out_path}")
 
 
+def main(out_path: str = str(OUT_CSV)) -> None:
+    _write(QUARTERS, out_path)
+
+
+def main_2022_23(out_path: str = str(OUT_CSV_2022_23)) -> None:
+    """3Q22-2Q23 disclosures, written to a separate CSV (same columns)."""
+    _write(QUARTERS_2022_23, out_path)
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if sys.argv[1:2] == ["--2022-23"]:
+        main_2022_23(*sys.argv[2:])
+    else:
+        main(*sys.argv[1:])
