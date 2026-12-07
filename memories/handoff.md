@@ -3,7 +3,7 @@
 Written by the Lead at each stage gate or mid-stage reset. A fresh Lead reads `memories/global_plan.md` plus this file, then spot-checks 2-3 claims against sources (rule: spot-check, do not trust) before acting.
 
 ## Stage (updated 2026-12-06, end of session "resume-here")
-S0-S3 approved. S4 (validation) built, committed, Verifier- and review-checked; the S4 user gate is NOT yet taken. Latest commit at time of writing: a1c1e4d (plus whatever is committed after; run `git log`). 118 tests; `make all` green.
+S0-S3 approved. S4 (validation) built, committed, Verifier- and review-checked; the S4 user gate is NOT yet taken. Latest commit at time of writing: a1c1e4d (plus whatever is committed after; run `git log`). 137 tests; `make all` green.
 
 ## What the project is
 Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buffer across reserves, T-bills, longer Treasuries to maximize 12-month accrual income under LCR, stressed coverage and a Basel-shock loss cap swept 0-15% of Tier 1. Design: docs/specs/2026-12-06-liquidity-buffer-paper-design.md. Plan: docs/plans/2026-12-06-liquidity-buffer-paper-plan.md. Model: memories/model_spec.md (approved; s9 updated to the contractual replay). Decisions index: docs/decisions.md.
@@ -22,7 +22,10 @@ Duke risk course Project D paper (due 21 Dec 2026): allocate USB's liquidity buf
 - Conventions open (model_spec s9): IORB day count unverified (act/365 used; act/360 = +1.4% reserve income, ranking unchanged); Operating Circular 1 has no interest text; bill MTM counted in rate effect.
 - Verifier confirmed: FY2025 NII $16,765m, clean-price convention (31 CFR 356 App. B), yields/IORB/LCR inputs. Hull has no bond-pricing chapter.
 
-## User decision (2026-12-06): 2023 replay on USB's actual 2022 balance sheet
+## 2023 replay on USB's actual 2022 balance sheet: BUILT (base + variant), Verifier check pending
+Built via assets.build_inputs_2022(variant) and validate.run_2023_actual; frontiers frozen (hashes in global_plan.md); files frontier_2023_actual_<base|with_union>.csv, replay_2023_actual_<variant>_results.csv, fig_replay_2023_actual_<variant>.png. Base pool $44.170bn (Fed balances 32.152 + AFS Treasury FV 12.017; Tier 1 47.127); variant pool $51.792bn (adds Union Bank 6.530 reserves + 1.093 Treasuries; Tier 1 58.015). Frontier is non-binding from 1% cap (2022 curve inverted: optimum = all bills). Stress window (28 Feb-31 Mar 2023) total return USD bn: base all-reserves 0.177, all-bills 0.176, reported mix 0.471, equal weight 0.538; variant 0.207 / 0.206 / 0.522 / 0.631. Assumptions to check: bills split = RC-B M.2.d upper bound (35.6m USBNA, 250m Union Bank); Treasury placement = 5y bucket (labeled assumption, range 2-10y); reserves = spot RC-A item 4 (no 2022 averages); LCR row is holdco consolidated average daily (not like-for-like with quarter-end bank balances); book_yield carried from 4Q25 (report columns only). Lead verified: tests, hashes, RC-A item 4 and RC-B item 1 against the 4Q22 Call Report. Not verified: M.2 maturity buckets (page-image check), Union Bank figures.
+
+(Original decision text:)
 Do BASE + VARIANT: base = USB N.A. alone as of 4Q22 (Call Report USBNA-Call-Report-4Q22, LCR 4Q22); variant = USB N.A. plus MUFG Union Bank N.A. as of 4Q22 (Union Bank's 4Q22 Call Report; U.S. Bancorp is its "new parent", push-down date 1 Dec 2022; the merger date itself is a GAP in the files). Up to the Lead whether the variant is too much; if dropped, say so at the gate. New 2022 frontier must be frozen (hash in global_plan.md) before any replay; 2025 frozen hashes must not change.
 
 ## Added 2026-12-06 (inputs)
@@ -38,7 +41,7 @@ Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstei
 - docs/methodology.md (agent-written) not checked by the Verifier; lists 5 internal disagreements to fix.
 
 ## Next steps
-1. 2023 replay with actual 2022 balance sheet (base + variant), TDD via quant-backtester; Verifier checks the 2022 inputs (page-image check of maturity buckets).
+1. Verifier checks the 2022 inputs for the actual-balance-sheet 2023 replay (page-image check of M.2 maturity buckets, Union Bank figures, bills split).
 2. Add the 30 Jun 2026 NII sensitivity column to usb_comparison.csv.
 3. Write the S4 analysis note in docs/ (script-generated table; both windows; honest framing: realized ranking depends on rate direction, prediction accuracy is good, no statistical test).
 4. Close remaining test gaps (bond-maturing ValueError, usb_comparison numeric checks, benchmark mix vs reported_mix.csv).

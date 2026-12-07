@@ -41,6 +41,24 @@ def build_frontier_2023(out: Path = OUT) -> Path:
     return p
 
 
+FROZEN_2023_ACTUAL = {
+    OUT / "frontier_2023_actual_base.csv": "79b05f4169f7ff28e665c9a7798b51e90351915bf1074f610fcf26d6b23baf7a",
+    OUT / "frontier_2023_actual_with_union.csv": "bdf898e10ca7065f4dc8df8011f651ec5bda50c22cf2a68c023904b93ea38311",
+}   # filled from memories/global_plan.md (Allocation freeze addendum) before any replay code was written
+
+
+def build_frontier_2023_actual(variant: str, out: Path = OUT) -> Path:
+    """March 2023 frontier on USB's actual 4Q22 balance sheet: optimal x*(cap), caps 0-15 step 0.5, no coverage
+    row, on assets.build_inputs_2022(variant) (pool, Tier 1 and x0 from the 4Q22 Call Reports; consolidated 4Q22 LCR
+    row; 2022-12-30 curve and IORB). Labelled 'USB N.A. 4Q22' / 'USB N.A. + Union Bank 4Q22'; no claim about USB's behaviour."""
+    import frontier
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    df = frontier.sweep(assets.build_inputs_2022(variant), frontier.CAPS, None)
+    p = out / f"frontier_2023_actual_{variant}.csv"
+    df.to_csv(p, index=False)
+    return p
+
+
 def check_freeze(frozen: dict = None) -> None:
     for path, h in (FROZEN if frozen is None else frozen).items():
         if hashlib.sha256(Path(path).read_bytes()).hexdigest() != h:
@@ -305,11 +323,46 @@ def run_2023(out: Path = OUT) -> pd.DataFrame:
     return res
 
 
+def run_2023_actual(variant: str, out: Path = OUT) -> pd.DataFrame:
+    """March 2023 replay on USB's actual 4Q22 balance sheet ('USB N.A. 4Q22' or 'USB N.A. + Union Bank 4Q22').
+    Frozen allocations = frontier_2023_actual_<variant>.csv (hash checked before anything is read), replayed over the
+    run_2023 windows with the same contractual replay; benchmarks use the 4Q22 reported mix x0 (inputs from
+    assets.build_inputs_2022). No claim about USB's actual behaviour; the LCR inputs are holding-company consolidated."""
+    check_freeze(FROZEN_2023_ACTUAL)
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    inp = assets.build_inputs_2022(variant)
+    lab, setname = inp["label"], f"frozen_loss_cap_actual_{variant}"
+    wcols = [f"w_{a}" for a in inp["assets"]]
+    fr = pd.read_csv(OUT / f"frontier_2023_actual_{variant}.csv")
+    fr = fr[fr["status"].isin(["optimal", "not_binding"])]
+    fr = fr.assign(set=setname)[["set", "cap_pct_tier1", "theta"] + wcols]
+    fr["label"] = [f"{lab} cap={c:g}" for c in fr["cap_pct_tier1"]]
+    bm = benchmarks(inp)
+    bm.insert(0, "set", "benchmark")
+    bm = bm.rename(columns={"benchmark": "label"})
+    bm["label"] = [f"{b} ({lab})" for b in bm["label"]]
+    rows = []
+    for _, a in pd.concat([fr, bm], ignore_index=True).iterrows():
+        w = a[wcols].to_numpy(float)
+        for wname, (s, e) in WINDOWS_2023.items():
+            rows.append(_result_row(a, wname, wcols, replay(w, s, e, inp)))
+    res = pd.DataFrame(rows)
+    res.to_csv(out / f"replay_2023_actual_{variant}_results.csv", index=False)
+    _figure(out, res, "stress_feb28_mar31", setname, f"fig_replay_2023_actual_{variant}.png",
+            f"loss cap, % of Tier 1 ({lab}; allocation chosen on 2022-12-30)",
+            "return over 28 Feb-31 Mar 2023, USD bn (replay of a model allocation)")
+    return res
+
+
 if __name__ == "__main__":
     import sys
     if "--build-2023" in sys.argv:
         print("frontier written to", build_frontier_2023())
+        for v in assets.VARIANTS_2022:
+            print("frontier written to", build_frontier_2023_actual(v))
     else:
         run_all()
         run_2023()
+        for v in assets.VARIANTS_2022:
+            run_2023_actual(v)
         print("outputs written to", OUT)

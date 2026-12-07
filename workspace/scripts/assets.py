@@ -32,6 +32,17 @@ RESERVES_RCK = 42.407131     # F24
 T1_CONSOL, T1_USBNA = 58.917, 61.819590   # F12, F23
 IORB_FILE = curves.DATA_DIR / "fred_IORB.csv"
 LCR_FILE = OUT_DIR / "usb_lcr_quarterly.csv"
+LCR_FILE_2022_23 = OUT_DIR / "usb_lcr_quarterly_2022_23.csv"
+
+# 4Q22 Call Report facts, USD thousands as printed (memories/bank_profile.md 'Pre-shock 2022-23 and 2Q26
+# additions', all Unverified; PDF page numbers of inputs/bank_filings/*-Call-Report-4Q22.pdf).
+# fed = Schedule RC-A item 4 balances due from Federal Reserve Banks (p.20); ust_fv / ust_cost = RC-B item 1
+# U.S. Treasury securities, AFS (p.20); agencies_fv = RC-B item 2 AFS fair value (p.20); md_1y = RC-B
+# Memorandum 2.d remaining maturity <= 1 yr, all debt securities (p.23); t1 = RC-R item 26 (p.66).
+USBNA_4Q22 = dict(fed=32_152_255, ust_fv=12_017_322, ust_cost=13_379_194, agencies_fv=4_791_462, md_1y=35_580,
+                  t1=47_126_871)       # USBNA-Call-Report-4Q22.pdf
+MUB_4Q22 = dict(fed=6_529_537, ust_fv=1_092_885, ust_cost=1_098_440, agencies_fv=3_518_214, md_1y=249_998,
+                t1=10_888_123)         # MUFG-UnionBank-Call-Report-4Q22.pdf
 
 
 def carry_income(weights: np.ndarray, yields: np.ndarray, horizon: float = 1.0) -> float:
@@ -187,8 +198,12 @@ def _iorb(date: str) -> float:
 
 
 def _lcr_4q25() -> dict:
-    df = pd.read_csv(LCR_FILE)
-    r = df[df["quarter_end"] == "2025-12-31"].iloc[0]
+    return _lcr_row(LCR_FILE, "2025-12-31")
+
+
+def _lcr_row(file, quarter_end: str) -> dict:
+    df = pd.read_csv(file)
+    r = df[df["quarter_end"] == quarter_end].iloc[0]
     k = lambda c: float(r[c]) / 1000.0
     return dict(hqla_w=k("row_29_weighted"), level1=k("row_2_weighted"), level2a_unw=k("row_3_unweighted"),
                 level2a_w=k("row_3_weighted"), outflows_w=k("row_19_weighted"), tnco=k("row_32_weighted"),
@@ -199,17 +214,21 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
                  pool: str = "base", reserve_path: str = "a", reserve_spread_shift: float = 0.0,
                  tier1: str = "consol", fixed_duration: float = 5.0, l2a_duration: float = 5.0,
                  agencies_l2a: bool = False, reserves_floor: float = 0.0, alpha: float = None, x0_split=None,
-                 outflow_multiplier: float = 1.0, bill_split: float = MD_1Y, sizes: dict = None) -> dict:
+                 outflow_multiplier: float = 1.0, bill_split: float = MD_1Y, sizes: dict = None,
+                 facts: dict = None) -> dict:
     """Build the `inputs` dict of model_spec section 7 for the 31 Dec 2025 snapshot.
 
     pool: base (63.244, F33) | upper (67.976, F15) | no_agency_bank_level (A-06 i) | rck_reserves (A-06 iii).
     buckets: Treasury maturities in years (A-01; P5). reserve_path: a (forward-consistent, A-03a) | b (flat IORB).
+    facts: None for the 2025 snapshot. build_inputs_2022 passes a dict (reserves, ust_pool, agencies, bills_ub,
+    tier1, lcr, book_yield, book_loss_rate, x0_target, label, provenance) that replaces the 2025 balance-sheet
+    constants; every curve-dependent construction below is shared and unchanged.
     """
     sizes = sizes or SIZES
     curve = curves.load_curve(snapshot_date)
     grid, df = bootstrap_discount(curve)
     iorb0 = _iorb(snapshot_date)
-    lc = _lcr_4q25()
+    lc = facts["lcr"] if facts else _lcr_4q25()
     alpha = lc["alpha"] if alpha is None else alpha
 
     res0, ust_pool, agencies_fixed = RESERVES, AFS_UST_AGENCY_FV - AGENCIES_F33, AGENCIES_F33
@@ -223,6 +242,11 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
         res0 = RESERVES_RCK
     else:
         raise ValueError(f"unknown pool {pool!r}")
+    if facts:
+        if pool != "base":
+            raise ValueError("facts supplies its own pool; use pool='base'")
+        res0, ust_pool, agencies_fixed = facts["reserves"], facts["ust_pool"], facts["agencies"]
+        bill_split = facts["bills_ub"]
     bills0 = min(bill_split, ust_pool)
     ust0 = ust_pool - bills0
     P = res0 + ust_pool
@@ -232,8 +256,9 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
     mats = np.array([0.0, bill_maturity] + [float(b) for b in buckets])
     n = len(names)
     x0 = np.zeros(n); x0[0], x0[1] = res0, bills0
+    x0_target = facts["x0_target"] if facts else 4.0
     if x0_split is None:   # A-01: all in the bucket nearest the 4.0y wtd-avg maturity (F13)
-        x0[2 + int(np.argmin([abs(b - 4.0) for b in buckets]))] = ust0
+        x0[2 + int(np.argmin([abs(b - x0_target) for b in buckets]))] = ust0
     else:                  # placement sensitivity: weights over buckets
         if len(x0_split) != len(buckets) or abs(sum(x0_split) - 1.0) > 1e-9:
             raise ValueError("x0_split must give one weight per bucket, summing to 1")
@@ -267,7 +292,7 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
     dy_f2 = np.array([asset_shock(curve, s, sizes, l2a_duration, "treasury") for s in curves.SCENARIOS])
     d_l1 = -l1_fix * fixed_duration * dy_f1
     d_2a = -0.85 * l2a * l2a_duration * dy_f2
-    t1 = {"consol": T1_CONSOL, "usbna": T1_USBNA}[tier1]
+    t1 = facts["tier1"] if facts else {"consol": T1_CONSOL, "usbna": T1_USBNA}[tier1]
     bounds = [(reserves_floor if i == 0 else 0.0, P) for i in range(n)]
 
     F, A = "model_spec F", "model_spec A"
@@ -288,7 +313,11 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
         "fixed_hqla_dpv_usd_bn": f"{A}-10 durations {fixed_duration}/{l2a_duration}y; {A}-12 | Unverified",
         "bounds_usd_bn": f"{A}-14 | Unverified",
     }
-    return dict(
+    by = facts["book_yield"] if facts else BOOK_YIELD
+    blr = facts["book_loss_rate"] if facts else (AFS_UST_AGENCY_COST - AFS_UST_AGENCY_FV) / AFS_UST_AGENCY_FV
+    if facts:
+        prov.update(facts["provenance"])
+    out = dict(
         assets=tuple(names), asset_kinds=tuple(kinds), scenarios=curves.SCENARIOS, snapshot_date=snapshot_date,
         pool_usd_bn=float(P), reported_mix_usd_bn=x0, income_rate=g, maturity_years=mats, durations=dur,
         convexities=conv, dpv_per_usd=dpv, dy=dy, tier1_usd_bn=t1,
@@ -296,6 +325,50 @@ def build_inputs(snapshot_date: str = "2025-12-31", buckets=(2.0, 5.0, 10.0), bi
         tnco_usd_bn=lc["tnco"], outflows_weighted_usd_bn=lc["outflows_w"], outflow_adjustment=alpha,
         outflow_multiplier=outflow_multiplier, fixed_hqla_dpv_usd_bn=d_l1 + d_2a,
         fixed_level1_dpv_usd_bn=d_l1, bounds_usd_bn=bounds,
-        book_yield=BOOK_YIELD, book_loss_rate=(AFS_UST_AGENCY_COST - AFS_UST_AGENCY_FV) / AFS_UST_AGENCY_FV,
+        book_yield=by, book_loss_rate=blr,
         iorb0=iorb0, sizes=sizes, provenance=prov,
     )
+    if facts:
+        out["label"] = facts["label"]
+    return out
+
+
+VARIANTS_2022 = {"base": "USB N.A. 4Q22", "with_union": "USB N.A. + Union Bank 4Q22"}
+
+
+def build_inputs_2022(variant: str = "base", snapshot_date: str = "2022-12-30", **kw) -> dict:
+    """`inputs` for the March 2023 replay on the actual 4Q22 balance sheet (custom; mirrors build_inputs).
+
+    variant 'base': USB N.A. alone. 'with_union': USB N.A. plus MUFG Union Bank N.A. (both 4Q22 Call Reports).
+    Pool = RC-A item 4 Fed balances (spot, not RC-K averages) + RC-B item 1 AFS Treasury fair value; RC-B item 2
+    agencies stay fixed outside the pool. Bills = min(RC-B M.2.d <= 1-yr remaining maturity, Treasury pool)
+    (A-05 rule; upper bound, covers all debt securities). Remaining Treasuries sit in the bucket nearest 4.0y
+    (A-01 placement kept from 2025: the Call Report has no Treasury-only maturity). Tier 1 = RC-R item 26
+    (sum of the two banks in the variant). LCR inputs = holding-company consolidated 4Q22 average-daily row in
+    BOTH variants (no bank-level LCR exists). book_yield is carried from 4Q25 (F13, not a 2022 fact; it enters
+    only the reported book-income columns, not the allocation). Not a statement about USB's actual behaviour.
+    """
+    if variant not in VARIANTS_2022:
+        raise ValueError(f"unknown variant {variant!r}; use one of {sorted(VARIANTS_2022)}")
+    banks = [USBNA_4Q22] + ([MUB_4Q22] if variant == "with_union" else [])
+    tot = lambda k: sum(b[k] for b in banks)
+    k = 1e-6
+    ust_pool = tot("ust_fv") * k
+    src = "bank_profile 'Pre-shock 2022-23' rows (USBNA" + (" + MUB" if variant == "with_union" else "") + " 4Q22) | Unverified"
+    facts = dict(
+        reserves=tot("fed") * k, ust_pool=ust_pool, agencies=tot("agencies_fv") * k,
+        bills_ub=tot("md_1y") * k, tier1=tot("t1") * k, lcr=_lcr_row(LCR_FILE_2022_23, "2022-12-31"),
+        book_yield=BOOK_YIELD, book_loss_rate=(tot("ust_cost") - tot("ust_fv")) / tot("ust_fv"),
+        x0_target=4.0, label=VARIANTS_2022[variant],
+        provenance={
+            "pool_usd_bn": f"RC-A item 4 + RC-B item 1 AFS FV; {src}",
+            "reported_mix_usd_bn": f"RC-A item 4, RC-B item 1, M.2.d (A-05 upper bound); {src}",
+            "tier1_usd_bn": f"RC-R item 26; {src}",
+            "hqla_weighted_usd_bn": "usb_lcr_quarterly_2022_23.csv 2022-12-31 row_29, holdco consolidated | Unverified",
+            "level1_usd_bn": "usb_lcr_quarterly_2022_23.csv 2022-12-31 | Unverified",
+            "level2a_unweighted_usd_bn": "usb_lcr_quarterly_2022_23.csv 2022-12-31 | Unverified",
+            "tnco_usd_bn": "usb_lcr_quarterly_2022_23.csv 2022-12-31 | Unverified",
+            "outflows_weighted_usd_bn": "usb_lcr_quarterly_2022_23.csv 2022-12-31 | Unverified",
+            "outflow_adjustment": "usb_lcr_quarterly_2022_23.csv 2022-12-31 (85%) | Unverified",
+        })
+    return build_inputs(snapshot_date=snapshot_date, facts=facts, **kw)
