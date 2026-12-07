@@ -14,4 +14,4 @@ These choices are ours, the authors', and not USB's or a regulator's. The model 
 
 **Either way, the paper says:** the threshold is a modelling choice by the authors; it is not a USB limit or a regulatory requirement; and the result is sensitive to the A-10 duration assumption.
 
-**Decision:** _pending (team)_
+**Decision:** _pending (team); deferred by the user to near the end, when the work is presented to the team. The paper draft keeps both options until then._
