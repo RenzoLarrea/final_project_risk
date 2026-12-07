@@ -2,6 +2,8 @@
 
 Income = 12-month accrual income of the pool, USD bn; tr_static = static-curve holding-period return, USD bn on the pool; payback = years of extra accrual to recover the realized-loss upper bound; n/a = infeasible cap or no income gain.
 
+Labels: all thresholds and limits here are the authors' choices, not USB limits or regulatory requirements. theta (1, 0.95) = our stressed-coverage threshold (model_spec 4b, A-15). R3 NII-down limit = ours, anchored at the model x0 (no more exposure to falling rates than x0). x0 = USB's reported reserves and AFS Treasury totals placed in model buckets by assumption (A-05/A-01: all Treasuries in 5y); its maturity split is ours, not USB's.
+
 | Variant | theta | Lowest feasible cap (% T1) | Income @3% | tr_static @3% | Payback yrs @3% | Income @5% | tr_static @5% | Payback yrs @5% | Income @10% | tr_static @10% | Payback yrs @10% |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | V0 base | none | 0.0000 | 2.2751 | 2.4489 | 31.3198 | 2.3330 | 2.5425 | 10.7893 | 2.4778 | 2.7767 | 4.0888 |

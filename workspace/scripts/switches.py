@@ -145,6 +145,10 @@ def write_doc(summ: pd.DataFrame, path: Path = DOC):
              "", "Income = 12-month accrual income of the pool, USD bn; tr_static = static-curve holding-period return, "
              "USD bn on the pool; payback = years of extra accrual to recover the realized-loss upper bound; "
              "n/a = infeasible cap or no income gain.", "",
+             "Labels: all thresholds and limits here are the authors' choices, not USB limits or regulatory requirements. "
+             "theta (1, 0.95) = our stressed-coverage threshold (model_spec 4b, A-15). R3 NII-down limit = ours, anchored at "
+             "the model x0 (no more exposure to falling rates than x0). x0 = USB's reported reserves and AFS Treasury totals "
+             "placed in model buckets by assumption (A-05/A-01: all Treasuries in 5y); its maturity split is ours, not USB's.", "",
              "| " + " | ".join(h) + " |", "|" + "---|" * len(h)]
     for _, r in summ.iterrows():
         cells = [f"{r['variant']} {r['description']}", r["theta"], _f(r["lowest_feasible_cap"])]
