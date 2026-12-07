@@ -173,16 +173,92 @@ def figure(df: pd.DataFrame, base: dict, path: Path):
     fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
 
 
-def main(out: Path = OUT):
+OIL = "oil_feb27_jun30"
+
+
+def run_replay(out: Path = OUT) -> pd.DataFrame:
+    """Phase B: replay (validate.replay, all three windows of run_all) every feasible row of the frozen
+    frontier_switches.csv on the 31 Dec 2025 inputs, plus the four benchmarks (variant = 'benchmark')."""
+    validate.check_freeze(validate.FROZEN_SWITCHES)
+    inp = assets.build_inputs()
+    wcols = [f"w_{a}" for a in inp["assets"]]
+    fr = pd.read_csv(out / "frontier_switches.csv")
+    fr = fr[fr["status"].isin(["optimal", "not_binding"])].copy()
+    fr["set"] = "switch_" + fr["variant"]
+    fr["label"] = [f"{v} cap={c:g} theta={'' if pd.isna(t) else t}" for v, c, t in
+                   zip(fr["variant"], fr["cap_pct_tier1"], fr["theta"])]
+    bm = validate.benchmarks(inp)
+    bm.insert(0, "set", "benchmark")
+    bm = bm.rename(columns={"benchmark": "label"})
+    bm["variant"] = "benchmark"
+    rows = []
+    for _, a in pd.concat([fr[["variant", "set", "label", "cap_pct_tier1", "theta"] + wcols], bm], ignore_index=True).iterrows():
+        w = a[wcols].to_numpy(float)
+        for wname, (s, e) in validate.WINDOWS.items():
+            row = validate._result_row(a, wname, wcols, validate.replay(w, s, e, inp))
+            rows.append(dict(variant=a["variant"], **row))
+    res = pd.DataFrame(rows)
+    res.to_csv(out / "replay_switches.csv", index=False)
+    return res
+
+
+def oil_summary(res: pd.DataFrame, caps=CAPS_SHOW) -> pd.DataFrame:
+    """Oil window per variant, theta and cap: income, MTM, income net of MTM (= total return), difference to the
+    x0 benchmark and rank among the variants plus x0 (1 = highest net). Copies replay numbers; ranks only."""
+    o = res[res["window"] == OIL]
+    x0 = float(o[(o["variant"] == "benchmark") & (o["label"] == "reported_mix")]["total_return_usd_bn"].iloc[0])
+    rows = []
+    for th in sorted(o.loc[o["variant"] != "benchmark", "theta"].fillna(-1).unique()):
+        for c in caps:
+            d = o[(o["variant"] != "benchmark") & (o["theta"].fillna(-1) == th) & (o["cap_pct_tier1"] == c)]
+            for _, r in d.iterrows():
+                net = r["total_return_usd_bn"]
+                rows.append(dict(variant=r["variant"], theta="none" if th == -1 else f"{th:g}", cap_pct_tier1=c,
+                                 income=r["accrued_income_usd_bn"], mtm=r["mtm_change_usd_bn"], net=net,
+                                 x0_net=x0, net_minus_x0=net - x0,
+                                 rank_vs_x0=1 + int((d["total_return_usd_bn"] > net).sum()) + int(x0 > net),
+                                 n_ranked=len(d) + 1))
+    return pd.DataFrame(rows)
+
+
+def write_oil_doc(oil: pd.DataFrame, path: Path = DOC):
+    h = ["Variant", "theta", "Cap (% T1)", "Income", "MTM", "Income net of MTM", "Net minus x0", "Rank vs x0 (of n)"]
+    lines = ["", "## 2026 oil window (27 Feb-30 Jun 2026), frozen allocations from 31 Dec 2025", "",
+             "USD bn; net = accrued income + MTM; x0 = reported mix; rank 1 = highest net among the variants "
+             "feasible at that cap and x0. Numbers copied from switch_oil_summary.csv (replay_switches.csv).", "",
+             "| " + " | ".join(h) + " |", "|" + "---|" * len(h)]
+    for _, r in oil.iterrows():
+        lines.append("| " + " | ".join([r["variant"], r["theta"], f"{r['cap_pct_tier1']:g}", _f(r["income"]), _f(r["mtm"]),
+                                         _f(r["net"]), _f(r["net_minus_x0"]), f"{r['rank_vs_x0']} of {r['n_ranked']}"]) + " |")
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def build_2023(out: Path = OUT) -> Path:
+    """BUILD ONLY (no replay): V0-V5 on the 2022-12-30 curve and IORB with the 4Q25 pool structure (curve-only,
+    as validate.build_frontier_2023), no coverage rows."""
+    p = out / "frontier_switches_2023.csv"
+    switch_frontier(assets.build_inputs(snapshot_date="2022-12-30"), frontier.CAPS, thetas=(None,)).to_csv(p, index=False)
+    return p
+
+
+def main(out: Path = OUT, replay: bool = False):
     base = assets.build_inputs()
     df = switch_frontier(base, frontier.CAPS)
     df.to_csv(out / "frontier_switches.csv", index=False)
-    s = summary(df)
+    df95 = switch_frontier(base, frontier.CAPS, thetas=(0.95,))   # BUILD ONLY, no replay (A-15 grid)
+    df95.to_csv(out / "frontier_switches_095.csv", index=False)
+    s = summary(pd.concat([df, df95], ignore_index=True))
     s.to_csv(out / "switch_summary.csv", index=False)
-    write_doc(s)
     figure(df, base, out / "fig_switches.png")
+    build_2023(out)
+    write_doc(s)
+    if replay:
+        oil = oil_summary(run_replay(out))
+        oil.to_csv(out / "switch_oil_summary.csv", index=False)
+        write_oil_doc(oil)
 
 
 if __name__ == "__main__":
-    main()
+    main(replay="--replay" in sys.argv)
     print("switch outputs written to", OUT)

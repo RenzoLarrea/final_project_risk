@@ -29,6 +29,9 @@ FROZEN = {   # SHA-256 recorded in memories/global_plan.md before this module ex
 FROZEN_2023 = {OUT / "frontier_2023.csv": "fa54ae511eb5fcf2b3198ab02ca8129fd3ebc98a2aac19651c1099431918ea28"}   # CURVE-ONLY March 2023 frontier: SHA-256 recorded in memories/global_plan.md before run_2023 existed
 
 
+FROZEN_SWITCHES = {OUT / "frontier_switches.csv": "b4b799ed794c3f66603b5117d840d8540e9eb116b00fc50e6d44f37bf0738aed"}   # model_spec 12 variants V0-V5: SHA-256 recorded in memories/global_plan.md before any replay on it
+
+
 def build_frontier_2023(out: Path = OUT) -> Path:
     """CURVE-ONLY March 2023 frontier: optimal x*(cap), caps 0-15 step 0.5, no coverage row, on
     assets.build_inputs(snapshot_date="2022-12-30"). That applies the 2022-12-30 par curve and IORB (4.40%)

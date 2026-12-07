@@ -157,3 +157,63 @@ def test_m_star_flag_and_r2_bound_from_x0():
     r = optimize.solve(inp, 15.0, None)
     k = [i for i, a in enumerate(inp["asset_kinds"]) if a == "treasury"]
     assert all(r["weights"][i] >= inp["reported_mix_usd_bn"][i] - 1e-9 for i in k)
+
+
+# ---- phase B: freeze, oil replay, 2023 build
+def test_frozen_switches_hash_enforced(tmp_path):
+    validate.check_freeze(validate.FROZEN_SWITCHES)
+    assert list(validate.FROZEN_SWITCHES.values()) == ["b4b799ed794c3f66603b5117d840d8540e9eb116b00fc50e6d44f37bf0738aed"]
+    f = tmp_path / "x.csv"
+    f.write_text("a")
+    with pytest.raises(RuntimeError):
+        validate.check_freeze({f: "0" * 64})
+
+
+def test_oil_summary_rank_and_net():
+    rows = []
+    for lab, th, tot in (("V0", np.nan, 1.0), ("V1", np.nan, 3.0), ("benchmark", np.nan, 2.0)):
+        rows.append(dict(variant=lab, label="reported_mix" if lab == "benchmark" else lab, theta=th, cap_pct_tier1=3.0,
+                         window="oil_feb27_jun30", accrued_income_usd_bn=0.5, mtm_change_usd_bn=tot - 0.5,
+                         total_return_usd_bn=tot))
+    s = switches.oil_summary(pd.DataFrame(rows), caps=(3.0,))
+    r = s.set_index("variant")
+    assert r.loc["V1", "rank_vs_x0"] == 1 and r.loc["V0", "rank_vs_x0"] == 3
+    assert r.loc["V1", "net_minus_x0"] == pytest.approx(1.0)
+
+
+def test_replay_switches_matches_validate_replay():
+    inp = assets.build_inputs()
+    fr = pd.read_csv(OUT / "frontier_switches.csv")
+    res = pd.read_csv(OUT / "replay_switches.csv")
+    assert set(res.loc[res.variant != "benchmark", "window"]) == set(validate.WINDOWS)
+    feas = fr[fr.status != "infeasible"]
+    assert len(res[(res.variant != "benchmark") & (res.window == "oil_feb27_jun30")]) == len(feas)
+    row = feas[(feas.variant == "V4") & feas.theta.isna()].iloc[0]
+    w = row[[f"w_{a}" for a in inp["assets"]]].to_numpy(float)
+    r = validate.replay(w, *validate.WINDOWS["oil_feb27_jun30"], inp)
+    m = res[(res.variant == "V4") & res.theta.isna() & (res.cap_pct_tier1 == row.cap_pct_tier1)
+            & (res.window == "oil_feb27_jun30")].iloc[0]
+    assert m.mtm_change_usd_bn == pytest.approx(r["mtm_change"], abs=1e-12)
+    assert (res.variant == "benchmark").any()
+
+
+def test_switches_2023_build_consistent_with_frozen_base_2023():
+    sw = pd.read_csv(OUT / "frontier_switches_2023.csv")
+    assert set(sw.variant) == {f"V{i}" for i in range(6)} and sw.theta.isna().all()
+    base = pd.read_csv(OUT / "frontier_2023.csv")
+    v0 = sw[sw.variant == "V0"].reset_index(drop=True)
+    cols = [c for c in base.columns if c.startswith("w_")]
+    pd.testing.assert_frame_equal(v0[cols], base[cols], check_exact=False, rtol=1e-12, atol=1e-12)
+
+
+def test_switches_095_build():
+    sw = pd.read_csv(OUT / "frontier_switches_095.csv")
+    assert set(sw.variant) == {f"V{i}" for i in range(6)} and (sw.theta == 0.95).all()
+    assert len(sw) == 6 * len(frontier.CAPS)
+    th = pd.read_csv(OUT / "frontier_theta.csv")
+    th = th[th.theta == 0.95].reset_index(drop=True)
+    v0 = sw[sw.variant == "V0"].reset_index(drop=True)
+    cols = [c for c in th.columns if c.startswith("w_")]
+    pd.testing.assert_frame_equal(v0[cols], th[cols], check_exact=False, rtol=1e-12, atol=1e-12)
+    summ = pd.read_csv(OUT / "switch_summary.csv")
+    assert set(summ.theta.astype(str)) == {"none", "0.95", "1"}

@@ -1,0 +1,15 @@
+# Decisions for the team
+
+These choices are ours, the authors', and not USB's or a regulator's. The model reports the consequences of each option; the team picks one. The paper must state the choice and say explicitly that it is our decision (S5: include each item below as a sidenote or footnote in the paper).
+
+## D1. Stressed-coverage threshold for the reinvest-only variants (raised 2026-12-07)
+
+**Issue.** Stressed coverage (model_spec §4b) is our own construct, not a regulatory test. At the reference threshold of 100%, every variant that keeps USB's existing bonds (V1 reinvest-only, V4 = R2 + R3, V5 = R2 + R3 + R4) is infeasible at every loss cap: the best such allocation reaches 99.64%, and USB's own reported mix reaches 99.89% (sources: `workspace/outputs/frontier_switches.csv`, column `sc_min_m1`; `reported_mix.csv`). The result also depends on an unsourced assumption: a 5-year duration for the fixed MBS and Level 2A holdings (model_spec A-10).
+
+**Options (our decision, either is defensible):**
+- **(a) Present the reinvest-only variants without the coverage constraint.** Report coverage as a metric instead, via the break-even outflow multiplier m* (R5). State in the paper that the bank's own mix falls just short of our 100% line, which shows the line is strict, not that the mix is unsafe. Lead's recommendation.
+- **(b) Present them at a 95% coverage threshold.** This level is already on the sensitivity grid (model_spec A-15, 0.95-1.10). Say in the paper that 95% is our choice, made because 100% admits no allocation that keeps the existing bonds. Numbers for this option: computing (the switch run covered only no-coverage and 100%; a 95% run is being added as its own frozen file, `frontier_switches_095.csv`). Feasibility at 95% is not yet known.
+
+**Either way, the paper says:** the threshold is a modelling choice by the authors; it is not a USB limit or a regulatory requirement; and the result is sensitive to the A-10 duration assumption.
+
+**Decision:** _pending (team)_

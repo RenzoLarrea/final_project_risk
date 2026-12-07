@@ -45,7 +45,7 @@ Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstei
 - docs/methodology.md (agent-written) not checked by the Verifier; lists 5 internal disagreements to fix.
 
 ## Next steps
-1. S4b switches: phase A build -> record hash -> phase B replays -> Verifier on docs/switch_tables.md -> user picks the variant(s) to present.
+1. S4b switches: phase A build -> record hash -> phase B replays -> Verifier on docs/switch_tables.md -> user picks the variant(s) to present. Team decisions (ours, not USB's) are listed in docs/team_decisions.md; each must appear in the paper as a sidenote stating it is the authors' choice (D1: coverage threshold option (a) no constraint + m* reported vs (b) 95%; a theta 0.95 switch run is queued as its own frozen file).
 2. Remaining literature: finish the review, then an Opus cross-paper synthesis pass (user wants it after the literature review; call the literature-triage or a general agent with model opus, Verifier checks it) before the paper's literature section.
 3. Task 7 (S5 paper; pandoc/typst install needs the user's OK under ~/.local/bin), final regulatory re-check (reg_checklist LCR rows stale), final whole-branch review.
 4. Minor: unchecked Unverified rows in bank_profile (3Q22, 1Q23, 2Q23 USBNA; MUB 1Q23); docs/methodology.md not Verifier-checked; Ihrig eqs 3-5 not checked against the PDF images.
