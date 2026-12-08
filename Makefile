@@ -1,8 +1,8 @@
 PY := .venv/bin/python
 
 ## acm prints the ACM / Kim-Wright term premia (stdout only, no output file)
-.PHONY: acm all test check-memory check-outputs lcr model switches mbs switchreplay mbsreplay validate s4tables paper paper-numbers
-all: lcr model switches mbs validate mbsreplay switchreplay review s4tables check-outputs
+.PHONY: acm all billscap test check-memory check-outputs lcr model switches mbs switchreplay mbsreplay validate s4tables paper paper-numbers
+all: lcr model switches mbs validate mbsreplay switchreplay review billscap s4tables check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -26,6 +26,10 @@ acm:
 
 review:
 	$(PY) workspace/scripts/review_metrics.py
+
+## billscap: reported-mix sensitivity to the bills cap (x0_bills_cap.csv); reporting only
+billscap:
+	$(PY) -c "import sys; sys.path.insert(0,'workspace/scripts'); import review_metrics as r; r.main_bills_cap()"
 
 test:
 	$(PY) -m pytest workspace/tests -v

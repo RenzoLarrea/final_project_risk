@@ -767,7 +767,56 @@ def main_draft3(out: Path = OUT, src: Path = OUT):
     return res
 
 
+# ---------------------------------------------------------------- bills cap (user decision 2026-12-08, option a)
+BILL_NOTE = ("Reporting-only sensitivity; the frozen reported mix x0 (bills 3.391, A-05) and every frozen output are unchanged. "
+             "assets.MD_1Y = 3.390727 (RC-B M.2.d upper bound, A-05) exceeds the disclosed AFS Treasury-and-agencies line maturing "
+             "within one year (X13 <=1y, FV 1.701, EX-13 Note 4 printed p.80); the Treasuries absorb the difference at the "
+             "placement's bucket(s) (pool total unchanged). Cases: base_a05 (3.391), x13_le1y_fv (bills capped at 1.701), no_bills (0). "
+             "Gap = frontier income (V0, theta none, same pool, cap = x0 worst loss, as reported_mix.csv) minus x0 market income; "
+             "pre-tax; book income is identical across cases by construction (x0 is retained at the 2.61% book yield in every case; only reserves earn g_R, which is unchanged); sc_min at m = 1; m* as switches.m_star; custom ratios")
+
+
+def x0_bills_cap(src: Path = OUT) -> pd.DataFrame:
+    fv = float(x13_buckets(gap_items(src)).set_index("bucket").loc["<=1y", "fv_usd_bn"])
+    cases = (("base_a05", assets.MD_1Y), ("x13_le1y_fv", fv), ("no_bills", 0.0))
+    rows = []
+    for pname, kw in PLACEMENTS:
+        ref = None
+        for case, bs in cases:
+            inp = assets.build_inputs(**dict(kw, bill_split=bs))
+            x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+            L = optimize.losses(inp, x0)
+            pct = 100 * float(L.max()) / inp["tier1_usd_bn"]
+            inc = float(np.asarray(inp["income_rate"], float) @ x0)
+            fr = optimize.solve(inp, min(max(pct, 0.0), 15.0), None)
+            m = dict(placement=pname, bill_case=case, bill_split_usd_bn=bs, pool_usd_bn=float(x0.sum()),
+                     bills_usd_bn=float(x0[1]), treasuries_usd_bn=float(x0[2:].sum()), income_usd_bn=inc,
+                     book_income_usd_bn=optimize.report_metrics(inp, x0)["book_income_usd_bn"],
+                     worst_loss_usd_bn=float(L.max()), worst_loss_pct_tier1=pct,
+                     worst_scenario=inp["scenarios"][int(L.argmax())],
+                     frontier_income_usd_bn=float(fr["income"]), gap_usd_bn=float(fr["income"]) - inc,
+                     gap_pct=100 * (float(fr["income"]) - inc) / float(fr["income"]),
+                     sc_min_m1=float(optimize.sc_by_scenario(inp, x0, 1.0).min()), m_star=switches.m_star(inp, x0),
+                     m_star_below_1=bool(switches.m_star(inp, x0) < 1.0),
+                     pool_duration_years=float(x0 @ np.asarray(inp["durations"], float) / x0.sum()))
+            ref = ref or m
+            m["change_worst_loss_pp_vs_base"] = m["worst_loss_pct_tier1"] - ref["worst_loss_pct_tier1"]
+            m["change_income_usd_bn_vs_base"] = m["income_usd_bn"] - ref["income_usd_bn"]
+            m["note"] = BILL_NOTE
+            rows.append(m)
+    return pd.DataFrame(rows)
+
+
+def main_bills_cap(out: Path = OUT, src: Path = OUT):
+    validate.check_freeze()
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    d = x0_bills_cap(Path(src))
+    d.to_csv(out / "x0_bills_cap.csv", index=False)
+    return d
+
+
 if __name__ == "__main__":
     main()
     main_draft3()
+    main_bills_cap()
     print("review outputs written to", OUT)

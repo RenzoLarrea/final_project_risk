@@ -133,6 +133,7 @@ def build_registry(out_dir=OUT):
     _usb_and_filings(b)
     _review(b)
     _draft3(b)
+    _bills(b)
     _mbs(b)
     return list(b.entries.values())
 
@@ -415,6 +416,20 @@ def _review(b):
 def _tag(x):
     """Key-safe tag: '<=1y' -> 'le1y', '1-5y' -> '1_5y'."""
     return str(x).replace("<=", "le").replace("-", "_")
+
+
+def _bills(b):
+    """bills.* keys: reported-mix sensitivity to the bills cap (x0_bills_cap.csv; user decision 2026-12-08, option a)."""
+    f = "x0_bills_cap.csv"
+    for pl in ("base_5y", "split_2y_5y", "all_10y"):
+        for case in ("base_a05", "x13_le1y_fv", "no_bills"):
+            s = f"placement={pl};bill_case={case}"
+            for alias, col, fm in [("bills_usd_bn", "bills_usd_bn", "d3"), ("income", "income_usd_bn", "d3"),
+                                   ("book_income", "book_income_usd_bn", "d3"),
+                                   ("worst_loss_pct_tier1", "worst_loss_pct_tier1", "d2"), ("gap_usd_bn", "gap_usd_bn", "d3"),
+                                   ("sc_min_m1", "sc_min_m1", "d3"), ("m_star", "m_star", "d4"),
+                                   ("pool_duration", "pool_duration_years", "d2")]:
+                b.csv(f"bills.{pl}.{case}.{alias}", f, s, col, fm)
 
 
 def _draft3(b):

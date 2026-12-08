@@ -285,3 +285,13 @@ def test_mbs_keys_unique_and_not_nan_except_declared(reg):
     assert len(ks) > 150
     nan = [k for k in ks if math.isnan(reg[k].value)]
     assert nan == [] or nan == ["mbs.M0.min_cap_keeps_all_mbs"]
+
+
+def test_bills_keys(reg):
+    d = pd.read_csv(OUT / "x0_bills_cap.csv")
+    r = d[(d.bill_case == "x13_le1y_fv") & (d.placement == "base_5y")].iloc[0]
+    assert reg["bills.base_5y.x13_le1y_fv.worst_loss_pct_tier1"].value == pytest.approx(r.worst_loss_pct_tier1)
+    assert reg["bills.base_5y.x13_le1y_fv.m_star"].value == pytest.approx(r.m_star)
+    assert reg["bills.base_5y.no_bills.gap_usd_bn"].value == pytest.approx(
+        d[(d.bill_case == "no_bills") & (d.placement == "base_5y")].gap_usd_bn.iloc[0])
+    assert len([k for k in reg if k.startswith("bills.")]) >= 3 * 3 * 8

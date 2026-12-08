@@ -332,3 +332,43 @@ def test_draft3_files_and_no_overwrite(built, tmp_path):
     before = {p.name: p.stat().st_mtime_ns for p in OUT.glob("*.csv")}
     rm.main_draft3(out=tmp_path, src=OUT)
     assert before == {p.name: p.stat().st_mtime_ns for p in OUT.glob("*.csv")}
+
+
+# ---------------------------------------------------------------- bills cap (user decision 2026-12-08, option a)
+def test_bills_cap_csv(tmp_path):
+    d = rm.x0_bills_cap(OUT)
+    assert list(d.bill_case.unique()) == ["base_a05", "x13_le1y_fv", "no_bills"]
+    assert list(d.placement.unique()) == [p for p, _ in rm.PLACEMENTS] and len(d) == 9
+    fv = rm.x13_buckets(rm.gap_items(OUT)).set_index("bucket").loc["<=1y", "fv_usd_bn"]
+    assert fv == pytest.approx(1.701)
+    assert d.set_index("bill_case").bill_split_usd_bn.to_dict() == pytest.approx(
+        {"base_a05": assets.MD_1Y, "x13_le1y_fv": fv, "no_bills": 0.0})
+    for _, r in d.iterrows():
+        kw = dict(dict(rm.PLACEMENTS)[r.placement], bill_split=r.bill_split_usd_bn)
+        inp = assets.build_inputs(**kw)
+        x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+        assert x0[1] == pytest.approx(r.bills_usd_bn) and x0.sum() == pytest.approx(r.pool_usd_bn)
+        L = optimize.losses(inp, x0)
+        assert r.worst_loss_pct_tier1 == pytest.approx(100 * L.max() / assets.T1_CONSOL)
+        assert r.income_usd_bn == pytest.approx(float(inp["income_rate"] @ x0))
+        assert r.book_income_usd_bn == pytest.approx(optimize.report_metrics(inp, x0)["book_income_usd_bn"])
+        assert r.sc_min_m1 == pytest.approx(optimize.sc_by_scenario(inp, x0, 1.0).min())
+        assert r.m_star == pytest.approx(switches.m_star(inp, x0))
+        assert r.pool_duration_years == pytest.approx(float(x0 @ inp["durations"] / x0.sum()))
+        assert r.gap_usd_bn == pytest.approx(r.frontier_income_usd_bn - r.income_usd_bn)
+    # base case equals the frozen reported_mix.csv / x0_m_star.csv rows (no change to the base)
+    rmx = pd.read_csv(OUT / "reported_mix.csv").iloc[0]
+    b = d[(d.bill_case == "base_a05") & (d.placement == "base_5y")].iloc[0]
+    assert b.income_usd_bn == pytest.approx(rmx.income) and b.worst_loss_pct_tier1 == pytest.approx(rmx.worst_loss_pct_tier1)
+    assert b.gap_usd_bn == pytest.approx(rmx.gap_to_frontier_nocov)
+    ms = pd.read_csv(OUT / "x0_m_star.csv").set_index("placement")
+    assert b.m_star == pytest.approx(ms.loc["base_5y", "m_star"])
+    # fewer bills means more Treasury duration: worst loss does not fall, market income does not fall
+    for p, g in d.groupby("placement"):
+        g = g.set_index("bill_case")
+        assert g.loc["no_bills", "worst_loss_pct_tier1"] >= g.loc["x13_le1y_fv", "worst_loss_pct_tier1"] >= g.loc["base_a05", "worst_loss_pct_tier1"]
+
+
+def test_bills_cap_default_build_unchanged():
+    a, b = assets.build_inputs(), assets.build_inputs(bill_split=assets.MD_1Y)
+    assert np.array_equal(a["reported_mix_usd_bn"], b["reported_mix_usd_bn"])
