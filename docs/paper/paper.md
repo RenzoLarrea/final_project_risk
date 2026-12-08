@@ -190,13 +190,59 @@ A coupon reset does not create value: before tax and costs, selling at fair valu
 
 > **Authors' choice (D1).** <!-- TEAM DECISION D1: keep one of the two sentences below. --> *Option (a):* We present the reinvest-only variants without the coverage constraint and report coverage through $m^*$. *Option (b):* We present them at a 95% coverage threshold. Either way the threshold is our modelling choice, not a USB limit or a regulatory requirement. Under base assumptions the model scores the reported mix at {{reported_mix.sc_min_m1_pct.base}}% stressed coverage ({{reported_mix.sc_min_m1_pct.third2y}}% or {{reported_mix.sc_min_m1_pct.all10y}}% under other placements), so under the base placement a 100% threshold admits no allocation that keeps the existing bonds.
 
+## 6.3 Extension: the whole AFS buffer, including agency MBS
+
+<!-- Sources: frontier_mbs.csv, frontier_mbs_2023.csv, mbs_summary.csv, replay_mbs.csv, replay_mbs_2023.csv, mbs_replay_summary.csv, mbs_replay_tr_basis.csv, mbs_dividend_check.csv; model_spec §13 (A-16 to A-19); bank_profile MBS-1 to MBS-7; lit_matrix Fuster row; reg_checklist MBS-1 to MBS-8. -->
+
+The base pool leaves out USB's \${{mbs.pool.afs_mbs_fv_usd_bn}} billion of AFS agency MBS (EX-13 Note 4, p. 79). Here we add them as holdings that can be sold but not increased, which raises the pool to \${{mbs.pool.p_mbs_usd_bn}} billion. Three inputs are assumptions:
+
+- **LCR level (A-16).** USB does not disclose the LCR level of each security, so we spread its reported Level 1 and Level 2A amounts over all its agency MBS, AFS and HTM, in proportion to fair value. That gives \${{mbs.x0.l1_usd_bn}} billion of Level 1, \${{mbs.x0.l2a_usd_bn}} billion of Level 2A (counted at 85%) and \${{mbs.x0.nonhqla_usd_bn}} billion treated as non-HQLA. The non-HQLA remainder stands in for the \$17.2 billion of securities USB reports as pledged (Note 4, p. 79).
+- **Shock response (A-17).** Effective duration ({{mbs.pool.duration_used}} years) and negative convexity come from Fuster, Paligorova and Vickery (2026, Table A.4). These are averages for large banks over 2020-23, not USB's book.
+- **Yield (A-18).** The 30-year mortgage rate at 31 December 2025 ({{mbs.pool.mortgage30us_pct}}%) less a 0.65-point servicing and guarantee-fee wedge, giving {{mbs.pool.g_mbs_pct}}%.
+
+Two new rows enforce the LCR and the Level 2 cap of 12 CFR 249.21(d)(1). The rule deducts excess Level 2 assets from HQLA rather than forbidding them, so our hard row is the stricter form. Every input is data dated on or before 31 December 2025, with one qualification: the Fuster et al. averages cover 2020-23, but the version of the paper we use is dated 2026. The MBS allocations were hashed before any replay code existed (Appendix A).
+
+**Most of the buffer's rate risk sits in the MBS.** In the parallel-up shock the AFS MBS alone lose {{mbs.x0.mbs_worst_loss_pct_tier1}}% of Tier 1. With the Treasury pool, the reported buffer loses {{mbs.x0.pool_worst_loss_pct_tier1}}%, against {{reported_mix.worst_loss_pct.base}}% for the Treasury pool alone. The 4% ceiling in Table 5 was set for the Treasury pool and does not carry over: a loss limit means nothing without the pool it applies to.
+
+**A tight cap forces MBS sales, which cost income and capital.** At a 3% cap the model sells \${{mbs.M0.cap3.mbs_sold}} billion of MBS and earns \${{mbs.M0.cap3.income}} billion, against \${{mbs.x0.income_usd_bn}} billion for the reported mix. The realized loss is \${{mbs.M0.cap3.realized_loss}} billion, of which \${{mbs.M0.cap3.realized_loss_mbs}} billion is on MBS (loss rate {{mbs.pool.realized_loss_rate_pct}}% of fair value). At 5% it sells \${{mbs.M0.cap5.mbs_sold}} billion and earns \${{mbs.M0.cap5.income}} billion. From a {{mbs.M0.min_cap_keeps_all_mbs}}% cap upward, all MBS are kept. Allowing purchases of new MBS (A-19) helps only at the 10% cap, where the model buys \${{mbs.M_BUY.cap10.mbs_bought}} billion and earns \${{mbs.M_BUY.cap10.gain}} billion a year more than the reported mix.
+
+The liquidity rows never bind. The lowest LCR on the frontier is {{mbs.frontier.min_lcr_pct}}%, and the Level 2 cap has at least \${{mbs.frontier.min_l2_slack_usd_bn}} billion of room, because reserves and Treasuries supply ample Level 1. The MBS's LCR treatment therefore does not move the allocation; the loss cap does. The three MBS sleeves share a yield and a shock, so how sales split among them is not determined. We report totals only.
+
+Sales at a 5% cap depend on the shock assumptions:
+
+- With zero convexity the model sells \${{mbs.sens.M_C0.cap5.mbs_sold}} billion.
+- One year more duration raises sales to \${{mbs.sens.M_Dp1.cap5.mbs_sold}} billion; one year less cuts them to \${{mbs.sens.M_Dm1.cap5.mbs_sold}} billion.
+- The Level 2A split and the yield wedge do not change sales.
+
+Selling pledged MBS would first require substitute collateral, which the model ignores.
+
+| | 2026 drift | 2026 oil | 2026 full | 2023 stress |
+|---|---|---|---|---|
+| Cap 3% | {{mbs.r26.drift.M0.cap3.net_minus_x0}} | {{mbs.r26.oil.M0.cap3.net_minus_x0}} | {{mbs.r26.full.M0.cap3.net_minus_x0}} | {{mbs.r23.stress.M0.cap3.net_minus_x0}} |
+| Cap 5% | {{mbs.r26.drift.M0.cap5.net_minus_x0}} | {{mbs.r26.oil.M0.cap5.net_minus_x0}} | {{mbs.r26.full.M0.cap5.net_minus_x0}} | {{mbs.r23.stress.M0.cap5.net_minus_x0}} |
+| Cap 10% | {{mbs.r26.drift.M0.cap10.net_minus_x0}} | {{mbs.r26.oil.M0.cap10.net_minus_x0}} | {{mbs.r26.full.M0.cap10.net_minus_x0}} | n/a |
+| Cap 10%, purchases allowed | {{mbs.r26.drift.M_BUY.cap10.net_minus_x0}} | {{mbs.r26.oil.M_BUY.cap10.net_minus_x0}} | {{mbs.r26.full.M_BUY.cap10.net_minus_x0}} | {{mbs.r23.stress.M_BUY.cap10.net_minus_x0}} |
+| MBB total-return basis, cap 5% | {{mbs.tr.r26.drift.M0.cap5.net_minus_x0}} | {{mbs.tr.r26.oil.M0.cap5.net_minus_x0}} | {{mbs.tr.r26.full.M0.cap5.net_minus_x0}} | {{mbs.tr.r23.stress.M0.cap5.net_minus_x0}} |
+
+: Table 3. MBS extension: net return (accrual plus mark-to-market) of the frozen allocations minus that of the reported mix, USD billion. MBS are marked with iShares MBB closes (unadjusted for dividends) and accrue at the A-18 yield. The last row instead uses MBB's total return (price change plus dividends). Windows as in Table 4; 2023 is curve-only on the 31 December 2025 pool. At a 10% cap in 2023 no constraint binds, so there is no row. Model output, not USB figures.
+
+<!-- src: mbs_replay_summary.csv, mbs_replay_tr_basis.csv -->
+
+**Replay.** The replay shows the same pattern as the base model. The MBS-aware allocations trail the reported mix before the oil shock, while yields fell. They lead it in the oil window, while yields rose. Over the full 2026 window they lead by \${{mbs.r26.full.M0.cap10.net_minus_x0}} to \${{mbs.r26.full.M_BUY.cap10.net_minus_x0}} billion (Table 3). Against all six subjects, though, the oil-window ranks are only {{mbs.r26.oil.M0.cap3.rank_vs_bench}} to {{mbs.r26.oil.M0.cap10.rank_vs_bench}} of {{mbs.r26.oil.M0.cap5.n_bench}}: all bills and all reserves did better. In the March 2023 stress the reported mix kept its MBS through the rally and the low-cap allocations had sold them, so those allocations trail.
+
+The MBS shock model is a rough guide. In the oil window, at a 5% cap, it predicted an MBS value change of USD {{mbs.r26.oil.M0.cap5.mbs_mtm_predicted}} billion against a realized USD {{mbs.r26.oil.M0.cap5.mbs_mtm_realized}} billion: the predicted loss was {{mbs.r26.oil.M0.cap5.pred_over_realized}} times the realized one. In the 2023 stress it erred the other way.
+
+**The yield assumption flatters the reported mix.** Over the full 2026 window MBB paid distributions at {{mbs.div.full.annualized_yield_pct}}% a year, against our {{mbs.pool.g_mbs_pct}}%. On the reported holding, our accrual exceeds MBB's dividends by \${{mbs.div.full.gap_usd_bn}} billion. The reported mix holds the most MBS, so it gains most from this. On MBB's total return, the 5%-cap allocation's full-window lead over the reported mix rises to \${{mbs.tr.r26.full.M0.cap5.net_minus_x0}} billion.
+
+The extension does not change the decision rule. It changes the size of the risk and the definition every limit must carry. The part of the buffer the base model held fixed carries most of its rate risk, and it is the part a tight cap would sell first.
+
 # 7. Validation
 
 <!-- Sources: replay_windows.csv (all three 2026 windows), docs/s4_tables.md, docs/switch_tables.md, limit_utilization.csv, usb_comparison.csv. -->
 
 We use three kinds of test. *In-sample:* every allocation is chosen on the 31 December 2025 snapshot under the six Basel shocks. *Out-of-period:* the frozen allocations are replayed, without re-optimizing, through realized 2026 rates. *Out-of-sample:* the same rules are applied to a different balance sheet and curve, USB National Association's 4Q22 position, and replayed through March 2023. Positions are contractual: notes bought at par on the freeze date, bills rolled at realized yields, reserves earning daily IORB.
 
-**2026: three windows.** The oil-shock window starts on 27 February 2026, a date we chose after the shock was known. We therefore also report the window from the freeze date (Table 3). Ranks are among 17 allocations.
+**2026: three windows.** The oil-shock window starts on 27 February 2026, a date we chose after the shock was known. We therefore also report the window from the freeze date (Table 4). Ranks are among 17 allocations.
 
 | Allocation | 31 Dec-27 Feb | 27 Feb-30 Jun (oil) | 31 Dec-30 Jun (full) |
 |---|---|---|---|
@@ -208,7 +254,7 @@ We use three kinds of test. *In-sample:* every allocation is chosen on the 31 De
 | Reinvest-only, 5% cap | {{review.net.drift.V1.cap5}} ({{review.rank.drift.V1.cap5}}) | {{review.net.oil.V1.cap5}} ({{review.rank.oil.V1.cap5}}) | {{review.net.full.V1.cap5}} ({{review.rank.full.V1.cap5}}) |
 | Total-return objective, 3% cap | {{review.net.drift.V3.cap3}} ({{review.rank.drift.V3.cap3}}) | {{review.net.oil.V3.cap3}} ({{review.rank.oil.V3.cap3}}) | {{review.net.full.V3.cap3}} ({{review.rank.full.V3.cap3}}) |
 
-: Table 3. Net return (accrued income plus mark-to-market), USD billion, with rank of 17 in parentheses. Frozen 31 December 2025 allocations. Model output; source files in Appendix A.
+: Table 4. Net return (accrued income plus mark-to-market), USD billion, with rank of 17 in parentheses. Frozen 31 December 2025 allocations. Model output; source files in Appendix A.
 
 The ranking depends on the window. Before the shock, when yields fell, the duration-heavy optima led. Over the oil window, when yields rose (2-year from 3.38% to 4.14%, 10-year from 3.97% to 4.44%), all bills and all reserves led and the optima fell to the lower half, the 15% cap last: the reinvest-only point at 5% returned {{review.net.oil.V1.cap5}} billion net. Over the full window the 5% base optimum beat the reported mix ({{review.net.full.V0.cap5}} against {{review.net.full.x0}} billion), but more duration did worse, and the short allocations still ranked first and second. No allocation wins in every window; the reported mix ranks between 5th and 14th of 17 across the three windows.
 
@@ -233,7 +279,7 @@ The ranking depends on the window. Before the shock, when yields fell, the durat
 | Size | Published LCR | 100% (rule) | below {{lcr.min_avg}}%, the lowest of the last 11 quarters | 12 CFR 249.10; 252.34(f) early-warning indicators |
 | Funding | Uninsured share of bank deposits | report quarterly | rise of 2 points from 31 Dec 2025 ({{review.uninsured.share_4q25}}%) | 12 CFR 252.34(g)(2)(i) funding-concentration limits; SVB; level ours |
 | Size | Category II readiness: HQLA shortfall at 100% outflows | report quarterly | four-quarter average assets within \$25 billion of \$700 billion | 12 CFR 252.5; shortfall \${{review.cat2.4q25.shortfall_alpha100_usd_bn}} billion at 4Q25 |
-| Mix | Buffer worst Basel loss, % of Tier 1 | 4% (ceiling, not a target) | 3.5% | reported mix uses {{reported_mix.worst_loss_pct.base}}% (unhedged); coupon resets add no loss, and roll-down lowers it ({{review.drift.base_5y.2026-06-30.repriced.worst_loss_pct_tier1}}% by 30 Jun 2026), so the margin is room for a curve move, not for adding duration; OCC 15% whole-bank scale |
+| Mix | Buffer worst Basel loss, % of Tier 1 (Treasury pool) | 4% (ceiling, not a target) | 3.5% | reported mix uses {{reported_mix.worst_loss_pct.base}}% (unhedged); with the AFS MBS added it uses {{mbs.x0.pool_worst_loss_pct_tier1}}%, so the level holds only for this pool (Section 6.3); coupon resets add no loss, and roll-down lowers it ({{review.drift.base_5y.2026-06-30.repriced.worst_loss_pct_tier1}}% by 30 Jun 2026), so the margin is room for a curve move, not for adding duration; OCC 15% whole-bank scale |
 | Mix | Stressed coverage (worst scenario, $m=1$) | report <!-- D1 (a) --> or 95% <!-- D1 (b) --> | fall of 1 point from 31 Dec 2025 ({{reported_mix.sc_min_m1_pct.base}}%) | our construct; A-10 sensitive |
 | Mix | Break-even outflow multiplier $m^*$ | report | fall of 0.01 from 31 Dec 2025 ({{review.mstar.base_5y.m_star}}, base placement) | combined rate-and-funding stress |
 | Repositioning | Pro forma CET1 ratio after the loss | at least 10% | n/a | peer targets 10.0-10.5% (Synovus), 10% (Comerica); USB {{review.cet1.unadjusted.t0}}% (reported 10.8%) |
@@ -241,7 +287,7 @@ The ranking depends on the window. Before the shock, when yields fell, the durat
 | Repositioning | Tranche size | about one fifth of the AFS Treasury book | n/a | peer average; USB's own small trades |
 | Repositioning | Hedges on lots sold | hedge unwind gain or loss counted in the loss | n/a | 12 CFR 249.22(a)(3); \$25.1 billion of AFS in fair-value hedges, cumulative adjustment \$75 million at 31 Dec 2025 |
 
-: Table 4. Proposed limits, gates and triggers. Size limits act on the amount of HQLA; mix limits act on duration; the repositioning gate acts on capital. All levels are the authors' proposals, not USB limits or regulatory requirements.
+: Table 5. Proposed limits, gates and triggers. Size limits act on the amount of HQLA; mix limits act on duration; the repositioning gate acts on capital. All levels are the authors' proposals, not USB limits or regulatory requirements.
 
 Today the gate is not met under our base placement: the earn-back is {{review.split.base_5y.full.earnback}} years against 3 ({{review.split.split_2y_5y.full.earnback}} under the 2y/5y placement, {{review.split.all_10y.full.earnback}} with all in 10 years, a placement USB's disclosed buckets rule out). By bucket, only the \${{review.bucket.le1y.cost}} billion due within a year passes ({{review.bucket.le1y.earnback}} years), and it would mature within the year anyway. The one-to-five-year bucket is close at {{review.bucket.1_5y.earnback}} years, inside the 1-3.3 years peers disclosed, and the five-to-ten-year bucket is far off at {{review.bucket.5_10y.earnback}} years. We apply the gate to each tranche on its own: selling the short and middle buckets together shows {{review.tranche.lowest_earnback_first.step2_1_5y.cum_earnback}} years only because the near-free short bucket pulls the average down, and bundling to clear a threshold is what a gate should prevent. The capital gate is met at every step: selling the whole line would take the CET1 ratio from {{review.cet1.unadjusted.t0}}% to {{review.cet1.full_sale_x13_line.t0}}% before tax ({{review.cet1.full_sale_x13_line.t21}}% after a 21% tax), and selling the one-to-five-year bucket alone changes the CET1 ratio by {{review.cet1.bucket_1_5y.chg_bp_t0}} basis points before tax<!-- src: bucket_earnback.csv, pro_forma_cet1.csv; RWA held constant; opt-out regime -->. So the binding condition is earn-back, and the decision turns on its level: at a 3.5-year gate the one-to-five-year bucket would pass. The gate opens as yields rise or bonds roll toward maturity, or if the team accepts a longer earn-back as Synovus did (docs/team_decisions.md, D2).
 
@@ -254,7 +300,7 @@ Today the gate is not met under our base placement: the earn-back is {{review.sp
 - **Portfolio-only.** The loss cap covers the movable pool (\${{inputs.pool_usd_bn}} billion, a provisional figure), not the whole balance sheet. The deposit-franchise hedge (Drechsler et al. 2018, 2023) is outside the model; the NII-down limit is a partial proxy. A whole-bank duration gap needs deposit durations we do not have.
 - **Hedges.** About \$25 billion of AFS securities are in fair-value hedges of undisclosed asset class. Our headline reported-mix risk and repositioning losses treat the Treasuries as unhedged; Section 6.2 gives the range across hedged shares, with no swap spread or basis risk.
 - **Funding behavior.** Outflows are the regulatory weighted figures, scaled as our own sensitivity. There are no deposit betas, no run dynamics (Jiang et al. 2023; Feinstein et al. 2024) and no behavioral link between rate shocks and outflows.
-- **Static, one period, narrow menu.** No rebalancing within the year. MBS, agency debt and hedges are held fixed; the 10-year bucket is the longest offered, which matches USB's AFS Treasury and agency book, with nothing beyond ten years (EX-13 Note 4, p. 80). Reserves may have payment value the model ignores (Drehmann and Fu 2026; Ihrig et al. 2018).
+- **Static, one period, narrow menu.** No rebalancing within the year. In the base, MBS, agency debt and hedges are held fixed. Section 6.3 adds the AFS agency MBS on assumed LCR levels (A-16), cross-bank average durations (A-17) and a mortgage-rate yield proxy (A-18); HTM MBS stay fixed. the 10-year bucket is the longest offered, which matches USB's AFS Treasury and agency book, with nothing beyond ten years (EX-13 Note 4, p. 80). Reserves may have payment value the model ignores (Drehmann and Fu 2026; Ihrig et al. 2018).
 - **Assumed inputs.** Durations of the fixed holdings (A-10), the placement of USB's Treasuries (A-01, A-05) and the reserve-rate path (A-03) are ours, and each changes reported results. The realized loss is an upper bound and pre-tax.
 - **Data mixing.** LCR figures are quarterly averages of holding-company values; securities and reserves are point-in-time, partly bank-level.
 - **Validation.** Three 2026 windows and one 2023 episode are directional evidence, not a statistical test; the oil window's start was chosen after the event. The IORB day count is not confirmed (act/365 used).
@@ -324,7 +370,7 @@ U.S. Bancorp. 2025 Form 10-K (Exhibit 13); Form 10-Q for 30 June 2026; Q4 2023 a
 
 All tables and figures are generated by Python scripts in `workspace/scripts` from public inputs in `inputs/`. One command, `make all`, rebuilds every output; the run is deterministic (HiGHS, no randomness): a clean-clone rerun on 6 December 2026 reproduced the CSV outputs byte for byte, and a full rerun on 7 December 2026, after the switch variants were added, left every committed output unchanged. Each output file has a row in `workspace/outputs/MANIFEST.md` giving its command, inputs and meaning; `make check-outputs` enforces this. Allocations used in the replays were frozen before any replay, and their SHA-256 hashes are recorded in `memories/global_plan.md` and checked by `validate.check_freeze` on every run. Every formula cites Hull (2023), a named regulatory or academic source, or is labeled custom (`memories/formula_provenance.md`). The test suite (`make test`, 212 tests) checks the formulas against textbook and Basel worked examples.
 
-Model numbers in the text are not typed: the Markdown source holds tokens (registry keys in double braces, such as `frontier.base.income.cap5`), and `make paper` fills them from `workspace/outputs/paper_numbers.csv`, which records each value's source file, row and column; an unknown token stops the build. Facts quoted from filings and rules are cited in the text. Table 5 maps sections to the files they draw on; all output files are in `workspace/outputs` unless a path is given.
+Model numbers in the text are not typed: the Markdown source holds tokens (registry keys in double braces, such as `frontier.base.income.cap5`), and `make paper` fills them from `workspace/outputs/paper_numbers.csv`, which records each value's source file, row and column; an unknown token stops the build. Facts quoted from filings and rules are cited in the text. Table 6 maps sections to the files they draw on; all output files are in `workspace/outputs` unless a path is given.
 
 | Section | Source files |
 |---|---|
@@ -333,8 +379,9 @@ Model numbers in the text are not typed: the Markdown source holds tokens (regis
 | 5. Model | `memories/model_spec.md` §1-6, §12; `memories/formula_provenance.md`; `asset_risk.csv`, `shock_check_summary.csv`, `coverage_budgets.csv` |
 | 6.1 Duration decision | `frontier_base.csv`, `frontier_theta.csv`, `reported_mix.csv`, `sensitivity_summary.csv`, `switching_points.csv`, `a10_band.csv`, `frontier_returns.csv`, `pool_duration.csv`, `fig_frontier.png` |
 | 6.2 Repositioning | `frontier_switches.csv`, `frontier_switches_095.csv`, `switch_summary.csv`, `docs/switch_tables.md`, `repositioning.csv`, `repositioning_split.csv`, `docs/team_decisions.md`; peer sources in `memories/lit_matrix.md` (REPOSITIONING rows) |
+| 6.3 MBS extension | `frontier_mbs.csv`, `frontier_mbs_2023.csv`, `mbs_summary.csv`, `replay_mbs.csv`, `replay_mbs_2023.csv`, `mbs_replay_summary.csv`, `mbs_replay_tr_basis.csv`, `mbs_dividend_check.csv`; `memories/model_spec.md` §13; `inputs/market_data/fred_MORTGAGE30US.csv`, `mbb_daily_yahoo.csv` |
 | 7. Validation | `replay_windows.csv`, `limit_utilization.csv`, `replay_results.csv`, `replay_2023_results.csv`, `replay_2023_actual_*_results.csv`, `replay_switches*.csv`, `usb_comparison.csv`, `docs/s4_tables.md`, `docs/s4_analysis.md`, `fig_replay_2023.png` |
 | 8. Proposal | `docs/decision_rule_repositioning.md`, `docs/team_decisions.md` (D1, D2), `repositioning_split.csv`, `category2_shortfall.csv`, `reported_mix.csv`; Sections 6-7 files |
 | 2, 9. Literature, limitations | `docs/lit_synthesis.md`; `memories/lit_matrix.md`; PDFs in `inputs/papers/` |
 
-: Table 5. Where the numbers come from.
+: Table 6. Where the numbers come from.

@@ -20,7 +20,7 @@ This plan was written for the blind copy. In this repo:
 4. **Model log:** A-16..A-19 and the LCR and Level 2 cap rows go into `memories/model_spec.md` (new section), formula sources into `memories/formula_provenance.md`, and the change into `docs/decisions.md`.
 5. **Checkpoint:** quant-backtester does Tasks 1-4; the lead verifies the hashes and records the freeze addendum before Tasks 5-6 start.
 6. **Test count:** 237 existing tests, not 212.
-7. **Paper:** results go into a new Section 6.3 (extension) with one table; the Treasury-pool results stay the base. Limits in Table 4 are stated per pool definition. One line discloses that A-16..A-19 were chosen in December 2026 using only pre-freeze-dated sources.
+7. **Paper:** results go into a new Section 6.3 (extension) with one table; the Treasury-pool results stay the base. Limits in Table 4 are stated per pool definition. One line discloses that A-16..A-19 were chosen in December 2026 using pre-freeze data (the Fuster et al. paper version itself is dated 2026).
 
 ## Decisions (the spec)
 

@@ -273,7 +273,7 @@ The base model (sections 1-9), the switches (section 12) and all their frozen ou
 - **Shock response:** dPV_i(s) = -D·dy_s + 0.5·C·dy_s^2, dy_s = the Basel shock read at the AFS MBS weighted-average maturity (bank_profile MBS-5). D, C from A-17.
 - **Income and realized loss:** income rate g_mbs from A-18. Realized loss on sale = (cost - FV)/FV per agency line (D7; same upper-bound convention as Treasuries, F13). NII: MBS do not reprice within 12 months; prepayment reinvestment ignored (dnii unchanged).
 - **Freeze:** MBS frontier files are hashed and the hashes recorded in global_plan.md and `validate.FROZEN_MBS*` before any MBS replay code exists. Replay (D10) prices MBS with MBB ETF closes; the actual-4Q22 replays stay Treasury-only.
-- **Look-ahead disclosure:** A-16..A-19 were chosen in December 2026; each uses only sources dated on or before 31 Dec 2025 (Note 4, FRED weekly value on or before the snapshot, a 2025 working paper with a 2020-2023 sample). The paper says so.
+- **Look-ahead disclosure:** A-16..A-19 were chosen in December 2026; each uses data dated on or before 31 Dec 2025 (Note 4, FRED weekly value on or before the snapshot, Fuster et al. averages over a 2020-2023 sample). Qualification: the Fuster et al. version used is dated 27 May 2026 (WP 25-31 first issued 2025), so the choice of that source is not strictly pre-freeze. The paper says so.
 
 | ID | Assumption | Base | Range / sensitivity | Source | Date | Status |
 |---|---|---|---|---|---|---|
