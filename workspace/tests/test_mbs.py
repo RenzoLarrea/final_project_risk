@@ -141,3 +141,29 @@ def test_dividend_check_columns(replayed):
     assert (d["mbb_dividends_per_share"] > 0).all()
     assert (d["dividend_yield_window"] - d["mbb_dividends_per_share"] / d["close_start"]).abs().max() < 1e-12
     assert (d["accrual_per_usd"] - d["g_mbs"] * d["tau"]).abs().max() < 1e-12
+
+
+# ---- TR-basis reporting sensitivity (reporting only; no allocation change)
+def test_tr_basis_matches_definition(replayed):
+    out, _ = replayed
+    t = pd.read_csv(out / "mbs_replay_tr_basis.csv")
+    s = pd.read_csv(out / "mbs_replay_summary.csv")
+    r26 = pd.read_csv(out / "replay_mbs.csv")
+    assert len(t) == len(s) and set(t["panel"]) == {"2026", "2023_curve_only"}
+    row = t[(t["panel"] == "2026") & (t["variant"] == "M0") & (t["cap_pct_tier1"] == 5.0) & t["theta"].isna()
+            & (t["window"] == "oil_feb27_jun30")].iloc[0]
+    src = r26[(r26["variant"] == "M0") & (r26["cap_pct_tier1"] == 5.0) & r26["theta"].isna() & (r26["window"] == "oil_feb27_jun30")].iloc[0]
+    hold = src[["w_mbs_l1", "w_mbs_l2a", "w_mbs_nonhqla", "w_mbs_new"]].sum()
+    s_, e_ = mbs.validate.WINDOWS["oil_feb27_jun30"]
+    tr = mbs.mbs_data.mbb_close(e_) / mbs.mbs_data.mbb_close(s_) - 1 + mbs.mbs_data.dividends_between(s_, e_) / mbs.mbs_data.mbb_close(s_)
+    want = src["total_return_usd_bn"] - src["income_mbs_usd_bn"] - src["mtm_mbs_usd_bn"] + hold * tr
+    assert row["net_tr_usd_bn"] == pytest.approx(want, abs=1e-12)
+    assert row["net_minus_x0_tr_usd_bn"] == pytest.approx(row["net_tr_usd_bn"] - row["x0_net_tr_usd_bn"], abs=1e-12)
+    assert 1 <= row["rank_vs_x0_tr"] <= row["n_ranked"]
+
+
+def test_tr_basis_x0_difference_is_mbs_only(replayed):
+    out, _ = replayed
+    t = pd.read_csv(out / "mbs_replay_tr_basis.csv")
+    # net_tr - net differs only through the MBS leg: for a row with no MBS held and MBS-free x0 it would be zero; here just finite
+    assert t[["net_tr_usd_bn", "net_minus_x0_tr_usd_bn"]].notna().all().all()

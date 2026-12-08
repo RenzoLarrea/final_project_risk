@@ -197,6 +197,36 @@ def replay_summary(res: pd.DataFrame, panel: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def tr_basis(r26: pd.DataFrame, r23: pd.DataFrame) -> pd.DataFrame:
+    """Reporting-only sensitivity: net return with the MBS sleeve on an MBB total-return basis, i.e. MBS income + MTM
+    replaced by holding x (MBB Close(end)/Close(start) - 1 + MBB dividends with ex-date in (start, end] / Close(start)).
+    Non-MBS legs and holdings are untouched; allocations stay frozen. Ranks follow replay_summary (M0/M_BUY rows at the same
+    theta and cap plus x0). Custom (MBB as the proxy for the MBS holding)."""
+    rows = []
+    for panel, res, windows in (("2026", r26, validate.WINDOWS), ("2023_curve_only", r23, validate.WINDOWS_2023)):
+        wc = [c for c in res.columns if c.startswith("w_mbs_")]
+        res = res.copy()
+        s_e = {w: windows[w] for w in windows}
+        tr = {w: mbs_data.mbb_close(e) / mbs_data.mbb_close(s) - 1 + mbs_data.dividends_between(s, e) / mbs_data.mbb_close(s)
+              for w, (s, e) in s_e.items()}
+        res["net_tr"] = (res["total_return_usd_bn"] - res["income_mbs_usd_bn"] - res["mtm_mbs_usd_bn"]
+                         + res[wc].sum(axis=1) * res["window"].map(tr))
+        res["mbs_tr_leg"] = res[wc].sum(axis=1) * res["window"].map(tr)
+        for wname in windows:
+            o = res[res["window"] == wname]
+            x0 = float(o[(o["variant"] == "benchmark") & (o["label"] == "reported_mix")]["net_tr"].iloc[0])
+            for _, r in o[o["variant"] != "benchmark"].iterrows():
+                same = o[(o["variant"] != "benchmark") & (o["cap_pct_tier1"] == r["cap_pct_tier1"])
+                         & (o["theta"].fillna(-1) == (-1 if pd.isna(r["theta"]) else r["theta"]))]
+                net = r["net_tr"]
+                rows.append(dict(panel=panel, window=wname, variant=r["variant"], theta=r["theta"], cap_pct_tier1=r["cap_pct_tier1"],
+                                 mbb_tr_window=tr[wname], mbs_tr_leg_usd_bn=r["mbs_tr_leg"],
+                                 mbs_income_plus_mtm_usd_bn=r["income_mbs_usd_bn"] + r["mtm_mbs_usd_bn"],
+                                 net_tr_usd_bn=net, x0_net_tr_usd_bn=x0, net_minus_x0_tr_usd_bn=net - x0,
+                                 rank_vs_x0_tr=1 + int((same["net_tr"] > net).sum()) + int(x0 > net), n_ranked=len(same) + 1))
+    return pd.DataFrame(rows)
+
+
 def dividend_check() -> pd.DataFrame:
     """Sanity check of the g_mbs accrual (does not change the design): MBB distributions with ex-date in (start, end]
     per USD of MBB at the start close, next to the model accrual g_mbs x tau per USD, and in USD bn on the reported
@@ -232,8 +262,9 @@ def main(out: Path = OUT, replay: bool = False) -> list:
         r26, r23 = run_replay(out), run_replay_2023(out)
         s = pd.concat([replay_summary(r26, "2026"), replay_summary(r23, "2023_curve_only")], ignore_index=True)
         s.to_csv(out / "mbs_replay_summary.csv", index=False)
+        tr_basis(r26, r23).to_csv(out / "mbs_replay_tr_basis.csv", index=False)
         dividend_check().to_csv(out / "mbs_dividend_check.csv", index=False)
-        paths = [out / n for n in ("replay_mbs.csv", "replay_mbs_2023.csv", "mbs_replay_summary.csv", "mbs_dividend_check.csv")]
+        paths = [out / n for n in ("replay_mbs.csv", "replay_mbs_2023.csv", "mbs_replay_summary.csv", "mbs_replay_tr_basis.csv", "mbs_dividend_check.csv")]
         print("MBS replay written:", ", ".join(p.name for p in paths))
         return paths
 

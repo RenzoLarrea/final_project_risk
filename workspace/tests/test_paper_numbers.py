@@ -251,3 +251,37 @@ def test_draft3_mstar_drift_reset_static_link_keys(reg):
         "tr_static_vs_fwd.csv", variant="V0", cap_pct_tier1=5.0).tr_static
     assert reg["review.static.x0.accrual"].formatted == "2.245"
     assert reg["review.link.fv_memo_ratio"].formatted == "0.718"
+
+
+# ---- MBS extension keys (model_spec 13)
+def test_mbs_keys_equal_csv_cells(reg):
+    s = pd.read_csv(OUT / "mbs_summary.csv")
+    r = s[(s.variant == "M0") & s.theta.isna() & (s.cap_pct_tier1 == 5)].iloc[0]
+    assert reg["mbs.M0.cap5.gain"].value == pytest.approx(r["income_gain"])
+    assert reg["mbs.M0.cap5.lcr_pct"].formatted == f"{100 * r['lcr']:.2f}"
+    assert reg["mbs.x0.mbs_worst_loss_pct_tier1"].value == pytest.approx(r["x0_mbs_worst_loss_pct_tier1"])
+    rs = pd.read_csv(OUT / "mbs_replay_summary.csv")
+    q = rs[(rs.panel == "2026") & (rs.window == "oil_feb27_jun30") & (rs.variant == "M0") & rs.theta.isna() & (rs.cap_pct_tier1 == 5)].iloc[0]
+    assert reg["mbs.r26.oil.M0.cap5.net_minus_x0"].value == pytest.approx(q["net_minus_x0_usd_bn"])
+    assert reg["mbs.r26.oil.M0.cap5.pred_over_realized"].value == pytest.approx(q["predicted_dpv_mbs_usd_bn"] / q["mtm_mbs_usd_bn"])
+    t = pd.read_csv(OUT / "mbs_replay_tr_basis.csv")
+    u = t[(t.panel == "2023_curve_only") & (t.window == "stress_feb28_mar31") & (t.variant == "M_BUY") & (t.cap_pct_tier1 == 10)].iloc[0]
+    assert reg["mbs.tr.r23.stress.M_BUY.cap10.net_minus_x0"].value == pytest.approx(u["net_minus_x0_tr_usd_bn"])
+
+
+def test_mbs_frontier_aggregates_and_dividend_gap(reg):
+    fr = pd.read_csv(OUT / "frontier_mbs.csv")
+    assert reg["mbs.frontier.n_infeasible"].value == (fr.status == "infeasible").sum()
+    assert reg["mbs.frontier.min_lcr_pct"].value == pytest.approx(fr.loc[fr.status != "infeasible", "lcr"].min())
+    d = pd.read_csv(OUT / "mbs_dividend_check.csv")
+    f = d[(d.panel == "2026") & (d.window == "full_dec31_jun30")].iloc[0]
+    assert reg["mbs.div.full.gap_usd_bn"].value == pytest.approx(f["accrual_usd_bn_on_x0_mbs"] - f["dividends_usd_bn_on_x0_mbs"])
+    assert reg["mbs.div.full.annualized_yield_pct"].value == pytest.approx(f["dividend_yield_window"] / f["tau"])
+    assert reg["mbs.pool.afs_mbs_fv_usd_bn"].value == pytest.approx(45.752)
+
+
+def test_mbs_keys_unique_and_not_nan_except_declared(reg):
+    ks = [k for k in reg if k.startswith("mbs.")]
+    assert len(ks) > 150
+    nan = [k for k in ks if math.isnan(reg[k].value)]
+    assert nan == [] or nan == ["mbs.M0.min_cap_keeps_all_mbs"]

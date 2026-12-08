@@ -133,6 +133,7 @@ def build_registry(out_dir=OUT):
     _usb_and_filings(b)
     _review(b)
     _draft3(b)
+    _mbs(b)
     return list(b.entries.values())
 
 
@@ -502,6 +503,113 @@ def _draft3(b):
             b.csv(f"review.static.V0.cap{cap}.{alias}", f, s, col, "d3")
     b.csv("review.link.fv_memo_ratio", "pool_to_x13_link.csv",
           "item^=memo: ratio model Treasury pool / X13 line fair value", "usd_bn", "d3")
+
+
+# ---------------------------------------------------------------- MBS extension (model_spec 13; paper Section 6.3)
+def _mbs(b):
+    ap = "assets.py"
+    inp = assets.build_inputs(include_mbs=True)
+    km = [i for i, k in enumerate(inp["asset_kinds"]) if k == "mbs"]
+    x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+    sel = "build_inputs(include_mbs=True)"
+    for n, tag in zip(("l1", "l2a", "nonhqla"), ("L1", "L2A", "nonhqla")):
+        i = inp["assets"].index(f"mbs_{n}")
+        b.const(f"mbs.x0.{n}_usd_bn", x0[i], "d3", ap, f"{sel}['reported_mix_usd_bn'][mbs_{n}]")
+    b.const("mbs.pool.afs_mbs_fv_usd_bn", x0[km].sum(), "d3", ap, f"{sel}: sum of the three mbs_* x0 sleeves")
+    b.const("mbs.pool.p_mbs_usd_bn", inp["pool_usd_bn"], "d3", ap, f"{sel}['pool_usd_bn'] (movable pool incl. AFS MBS)")
+    b.const("mbs.pool.mortgage30us_pct", assets.mbs_data.mortgage_rate("2025-12-31"), "pct2", "mbs_data.py",
+            "mortgage_rate('2025-12-31') = FRED MORTGAGE30US on or before 2025-12-31")
+    b.const("mbs.pool.g_mbs_pct", inp["income_rate"][km[0]], "pct2", ap, f"{sel}['income_rate'][mbs_l1] = MORTGAGE30US - wedge")
+    b.const("mbs.pool.realized_loss_rate_pct", inp["book_loss_rate_by_asset"][km[0]], "pct2", ap,
+            f"{sel}['book_loss_rate_by_asset'][mbs_l1]")
+    b.const("mbs.pool.duration_used", inp["durations"][km[0]], "d2", ap, f"{sel}['durations'][mbs_l1] (value-weighted RMBS/CMBS)")
+    b.const("mbs.pool.convexity_used", inp["convexities"][km[0]], "d2", ap, f"{sel}['convexities'][mbs_l1] (x100 units)")
+    # x0 on the MBS pool
+    f = "mbs_summary.csv"
+    s0 = "variant=M0;theta=;cap_pct_tier1=5"
+    b.csv("mbs.x0.mbs_worst_loss_pct_tier1", f, s0, "x0_mbs_worst_loss_pct_tier1", "d2")
+    b.csv("mbs.x0.mbs_worst_loss_usd_bn", f, s0, "x0_mbs_worst_loss_usd_bn", "d3")
+    b.csv("mbs.x0.pool_worst_loss_pct_tier1", f, s0, "x0_pool_worst_loss_pct_tier1", "d2")
+    b.csv("mbs.x0.income_usd_bn", f, s0, "income_x0", "d3")
+    for cap in (3, 5, 10):
+        s = f"variant=M0;theta=;cap_pct_tier1={cap}"
+        for alias, col, fm in (("income", "income", "d3"), ("gain", "income_gain", "d3"), ("mbs_sold", "mbs_sold_total", "d3"),
+                               ("realized_loss", "realized_loss_ub_usd_bn", "d3"),
+                               ("realized_loss_mbs", "realized_loss_mbs_ub_usd_bn", "d3"), ("lcr_pct", "lcr", "pct2")):
+            b.csv(f"mbs.M0.cap{cap}.{alias}", f, s, col, fm)
+    s = "variant=M_BUY;theta=;cap_pct_tier1=10"
+    b.csv("mbs.M_BUY.cap10.gain", f, s, "income_gain", "d3")
+    b.csv("mbs.M_BUY.cap10.mbs_bought", f, s, "mbs_new_bought", "d3")
+    fr = b.df("frontier_mbs.csv")
+    m0 = fr[(fr["variant"] == "M0") & fr["theta"].isna() & (fr["status"] != "infeasible")].sort_values("cap_pct_tier1")
+    keep = m0[m0["sold_mbs_usd_bn"].abs() < 1e-9]
+    lo = float(keep["cap_pct_tier1"].min()) if len(keep) else float("nan")
+    b.derived("mbs.M0.min_cap_keeps_all_mbs", "", "d1", value=lo)
+    b.entries["mbs.M0.min_cap_keeps_all_mbs"].selector = ("min cap_pct_tier1 over frontier_mbs.csv rows variant=M0, theta blank, "
+                                                          "non-infeasible, |sold_mbs_usd_bn| < 1e-9 (nan if none)")
+    ok = fr[fr["status"] != "infeasible"]
+    for key, val, fm, how in (("mbs.frontier.min_lcr_pct", ok["lcr"].min(), "pct2", "min of lcr (x100)"),
+                              ("mbs.frontier.min_l2_slack_usd_bn", ok["l2_cap_slack_usd_bn"].min(), "d3", "min of l2_cap_slack_usd_bn"),
+                              ("mbs.frontier.n_infeasible", float((fr["status"] == "infeasible").sum()), "d0",
+                               "count of status == infeasible")):
+        b.derived(key, "", fm, value=val)
+        b.entries[key].selector = f"{how} over non-infeasible rows of frontier_mbs.csv" if "n_inf" not in key else how
+    for cap in (5, 10):
+        for v in ("M_L2A0", "M_L2AMAX", "M_C0", "M_Dp1", "M_Dm1", "M_W40", "M_W90"):
+            s = f"variant={v};theta=;cap_pct_tier1={cap}"
+            b.csv(f"mbs.sens.{v}.cap{cap}.gain", f, s, "income_gain", "d3")
+            b.csv(f"mbs.sens.{v}.cap{cap}.mbs_sold", f, s, "mbs_sold_total", "d3")
+    # replays
+    f = "mbs_replay_summary.csv"
+    wins = {"drift": "drift_dec31_feb27", "oil": "oil_feb27_jun30", "full": "full_dec31_jun30"}
+    for w, wn in wins.items():
+        b.csv(f"mbs.r26.{w}.x0_net", f, f"panel=2026;window={wn};variant=M0;theta=;cap_pct_tier1=5", "x0_net_usd_bn", "d3")
+        for v, caps in (("M0", (3, 5, 10)), ("M_BUY", (10,))):
+            for cap in caps:
+                s = f"panel=2026;window={wn};variant={v};theta=;cap_pct_tier1={cap}"
+                for alias, col, fm in (("net_minus_x0", "net_minus_x0_usd_bn", "d3"), ("rank_vs_x0", "rank_vs_x0", "d0"),
+                                       ("n_ranked", "n_ranked", "d0"), ("rank_vs_bench", "rank_vs_benchmarks", "d0"),
+                                       ("n_bench", "n_ranked_benchmarks", "d0")):
+                    b.csv(f"mbs.r26.{w}.{v}.cap{cap}.{alias}", f, s, col, fm)
+        s = f"panel=2026;window={wn};variant=M0;theta=;cap_pct_tier1=5"
+        b.csv(f"mbs.r26.{w}.M0.cap5.mbs_pred_error", f, s, "mbs_prediction_error_usd_bn", "d3")
+        b.csv(f"mbs.r26.{w}.M0.cap5.mbs_mtm_realized", f, s, "mtm_mbs_usd_bn", "d3")
+        b.csv(f"mbs.r26.{w}.M0.cap5.mbs_mtm_predicted", f, s, "predicted_dpv_mbs_usd_bn", "d3")
+        b.derived(f"mbs.r26.{w}.M0.cap5.pred_over_realized",
+                  f"v['mbs.r26.{w}.M0.cap5.mbs_mtm_predicted'] / v['mbs.r26.{w}.M0.cap5.mbs_mtm_realized']", "d2")
+    for w, wn in (("drift", "drift_dec30_feb28"), ("stress", "stress_feb28_mar31"), ("full", "full_dec30_mar31")):
+        for v, caps in (("M0", (3, 5)), ("M_BUY", (10,))):
+            for cap in caps:
+                b.csv(f"mbs.r23.{w}.{v}.cap{cap}.net_minus_x0", f,
+                      f"panel=2023_curve_only;window={wn};variant={v};theta=;cap_pct_tier1={cap}", "net_minus_x0_usd_bn", "d3")
+    b.csv("mbs.r23.stress.M0.cap5.mbs_pred_error", f,
+          "panel=2023_curve_only;window=stress_feb28_mar31;variant=M0;theta=;cap_pct_tier1=5", "mbs_prediction_error_usd_bn", "d3")
+    # dividend check
+    f = "mbs_dividend_check.csv"
+    for w, wn in wins.items():
+        b.csv(f"mbs.div.{w}.dividend_over_accrual", f, f"panel=2026;window={wn}", "dividend_over_accrual", "d2")
+    s = "panel=2026;window=full_dec31_jun30"
+    b.csv("mbs.div.full.accrual_usd_bn", f, s, "accrual_usd_bn_on_x0_mbs", "d3")
+    b.csv("mbs.div.full.dividends_usd_bn", f, s, "dividends_usd_bn_on_x0_mbs", "d3")
+    b.derived("mbs.div.full.gap_usd_bn", "v['mbs.div.full.accrual_usd_bn'] - v['mbs.div.full.dividends_usd_bn']", "d3")
+    b.csv("mbs.div.full.dividend_yield_window_pct", f, s, "dividend_yield_window", "pct2")
+    b.csv("mbs.div.full.tau_years", f, s, "tau", "d3")
+    b.derived("mbs.div.full.annualized_yield_pct",
+              "v['mbs.div.full.dividend_yield_window_pct'] / v['mbs.div.full.tau_years']", "pct2")
+    # TR basis
+    f = "mbs_replay_tr_basis.csv"
+    for w, wn in wins.items():
+        for v, caps in (("M0", (3, 5, 10)), ("M_BUY", (10,))):
+            for cap in caps:
+                b.csv(f"mbs.tr.r26.{w}.{v}.cap{cap}.net_minus_x0", f,
+                      f"panel=2026;window={wn};variant={v};theta=;cap_pct_tier1={cap}", "net_minus_x0_tr_usd_bn", "d3")
+    for v, caps in (("M0", (3, 5, 10)), ("M_BUY", (10,))):
+        for cap in caps:
+            if v == "M0" and cap == 10:
+                continue
+            b.csv(f"mbs.tr.r23.stress.{v}.cap{cap}.net_minus_x0", f,
+                  f"panel=2023_curve_only;window=stress_feb28_mar31;variant={v};theta=;cap_pct_tier1={cap}",
+                  "net_minus_x0_tr_usd_bn", "d3")
 
 
 def write_csv(entries, path):
