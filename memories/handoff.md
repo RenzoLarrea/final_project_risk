@@ -66,7 +66,7 @@ Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstei
 4. **Reserve requirement (Reg D 0%):** GAP row reg_checklist MBS-6-regD. User will decide on downloading 12 CFR 204 "when needed"; it does not affect results (Level 2 cap slack 17.9bn). Do not fetch without asking.
 5. Final regulatory re-check, whole-repo review, page count (PDF is 23 pages vs the 12-15 target; see step 0).
 6. Near the end: user presents to the team -> fill TEAM DECISION spots (variant; D1; Table 5 levels) -> finalize; optional rough slides.
-7. Blind folder: after further code changes, overlay again (see rebuild rule above) if the user asks.
+7. Blind folder (standing rule, user 2026-12-08): after every verified commit that touches inputs/, workspace/ or the Makefile, overlay it onto the blind copy without asking. Use the rebuild rule above: first diff against BUILT_FROM.txt, then git archive overlay, then run the tests. Raw work only: no paper, reviews, handoff, decisions or memories. The user syncs the blind agent's own reviews. Last overlay: 822cae6 (319 pass, 2 skip there). There, check-outputs flags only the excluded docs/s4_tables.md and docs/switch_tables.md (expected).
 
 ## File pointers
 memories/{global_plan,model_spec,formula_provenance,reg_checklist,bank_profile,lit_matrix,learning_log,anthropic_patterns,archive}.md; docs/user_fetch_list.md (what the user may download); workspace/scripts (validate.py, frontier.py, assets.py, optimize.py, extract_lcr.py); workspace/tests; workspace/outputs/MANIFEST.md; Makefile (`make test`, `make all`, `make validate`, `make check-memory`, `make check-outputs`, `make lcr`).
