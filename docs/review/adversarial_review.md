@@ -1,366 +1,402 @@
-# Adversarial review: paper draft 1 (docs/paper/paper.md, baseline c65a221; written 2026-12-07)
+# Adversarial review: S5 thesis rewrite (paper draft 3)
 
-The Adversarial Reviewer wrote this review in a clean context. It replaces the pre-draft review (baseline 2dc13e2). It attacks the **argument**. Citations are the Verifier's job.
+- **Baseline commit:** 22385aa ("Paper: thesis rewrite ..."). The working tree also had uncommitted gap-review files and the adverse-results inventory, which were read as inputs.
+- **Reviewer and date:** Adversarial Reviewer, clean context, 2026-12-08.
+- **This file replaces** the earlier adversarial review (in git history).
+- **Scope:** the rewritten argument in `docs/paper/paper.md`, read as rendered in `docs/paper/build/paper.md`:
+  - the YAML abstract;
+  - Sec. 1 "Our argument" (points 1-3);
+  - Sec. 6.2 "The gate six months on";
+  - Sec. 6.3 "Hedges narrow the gap but do not close it" and "The MBS-aware optimum costs income";
+  - Sec. 8 "Answer to the research question" and the Table 5 whole-AFS-buffer row;
+  - Sec. 10 Conclusion.
 
-**Inputs read:**
-- `docs/paper/paper.md` (all sections)
-- `context/gradingRubric.md` and `context/brief.txt`
-- the spec `docs/specs/2026-12-06-liquidity-buffer-paper-design.md` (s3 anti-goals, s10b)
-- `docs/team_decisions.md`, `docs/s4_analysis.md` and `workspace/outputs/MANIFEST.md`
-- the gap analyst's `docs/review/gap_report.md` (cited as GA-1 to GA-11) and `docs/review/claim_evidence_matrix.md` (rows P, R, B, M, X, V, S, L, Q)
-- output CSVs I spot-read to ground objections: `replay_results.csv`, `replay_switches.csv`, `joint_grid.csv`
-- `inputs/regulations/ecfr_12cfr252_subpartD_2026-12-01.txt` (lines cited)
+  The rest of the paper was read as context.
 
-**Conventions:**
-- Every number below is quoted from a named repo file. I computed none of them. Where two numbers are set side by side, I compare their order only.
-- "Judgment" marks my own reading.
-- Where I agree with the gap analyst, I cite the GA number and add only what this reader's view adds.
-- Web use: one search on 2026-12-07 to ground the model-risk guidance (listed at the end).
+**Conventions**
+- "l." is a line in `docs/paper/build/paper.md`.
+- G1-G10 are the findings in `docs/review/gap_report.md`. T/S/R rows are in `docs/review/claim_evidence_matrix.md`. "Adverse #" is an item in `docs/review/adverse_results_2026-12-08.md`.
+- Where I agree with the gap analyst I cite the finding and add only the reader-specific angle.
+- I computed no financial numbers. Every figure is quoted from the repo file named beside it. Where I write "on its face", the point is a comparison of two quoted numbers, not new arithmetic.
+- **Judgment** marks my own reasoning.
+- Tags:
+  - **FILL:** sources, citations or data; an executor can do it.
+  - **ADAPT:** a design or numeric change backed by evidence; it proceeds under spec 10b once the Verifier confirms.
+  - **RETHINK:** changes the objective, constraints or framing, or drops a goal; it goes to the user.
 
-**What the draft does well (judgment).** These points are not attacked below:
-- every assumption is labelled;
-- there is no claim that USB runs the model;
-- the freeze is enforced by hash;
-- limitations are stated honestly;
-- the proposal has an owner, limits and a monitoring list.
-
-The first-draft review's top objection, "no proposal at all", is answered. The objections below are what remain.
-
----
-
-## Logic-chain audit (question → objective → constraints → data → results → recommendation)
-
-| link | does it follow? | where it breaks |
-|---|---|---|
-| Brief → question | Partly | The brief asks for a framework to "optimize its balance sheet while minimizing its exposure to liquidity and interest rate volatility", with funding liquidity in its title (brief l.1-9). The question covers the asset mix of half the buffer. The narrowing comes from the professor (spec s1), but Sec. 1 never says so (GA-5). |
-| Question → objective | Yes, formally | The objective maximises 12-month accrual. Sec. 5.2 never defends accrual as "profit" (GA-1). |
-| Objective → constraints | Partly | The regulatory LCR has zero coefficients (Sec. 5.4). This is stated, and it is a good finding. The only liquidity constraint that discriminates (SC) is our own construct. It rests on A-10, and Sec. 6.2 leaves its threshold undecided (D1). |
-| Constraints → data | Weak at binding points | Several inputs rest on assumptions: P is provisional (Sec. 4), the placement of x0 is assumed (A-01/A-05), A-10 is unsourced, and hedges are ignored (GA-2). |
-| Data → results | Results driven by assumptions | The frontier holds only reserves and 10y because of one ratio on one curve. The 10y is the longest bucket offered (PR-6). |
-| Results → recommendation | **Breaks** | The question asks how to maximise income. The answer is "keep what you have; add duration up to a 5% limit if wanted". That answer rests on quantities outside the V0 objective: realized loss, MTM and payback. The cap level, which is the actual decision, is not derived (PR-1). The replay evidence quoted in support omits the recommended point's own result (PR-3). The headline replay comparison also depends on the window start (PR-2). |
+**Does the thesis hold? Short verdict (judgment).**
+- **What holds:**
+  - The *direction* of each of the three claims holds on the repo's own evidence: the LCR is blind to the mix; the AFS MBS carry more modelled rate risk than the AFS Treasury pool; a coupon reset is value-neutral before tax.
+  - Nothing implies that USB runs the model. The anti-goal checks pass: the abstract l.6 and Sec. 1 l.29 say so explicitly.
+- **What would not survive questioning:**
+  - (a) The thesis's general form, "the mix is not where the risk is". It rests on one axis, one curve date and one placement.
+  - (b) The repositioning verdict ("just outside 3 years"). It turns as much on an undisclosed choice of earn-back *basis* as on the level the board picks.
+  - (c) The practical half of point 2. The pool that "matters" has no limit level, no remedy that works on it, and a supporting model that fails the paper's own model-review threshold.
+- **Examiner's view:** the governance shell (owners, 252.34 hooks, SR 10-6) is credible. The limits inside it are calibrated to today's position rather than to a stated risk tolerance.
 
 ---
 
-## Section 1: The professor (rubric lines and brief, read literally)
+## Part A. The professor (rubric `context/gradingRubric.md`, brief `context/brief.txt`)
 
-### PR-1. The answer does not match the question; the one real decision (the cap) is not derived
+The professor reads three things literally:
+- **The brief's objective:** "design and validate a framework that a selected bank can use to optimize its balance sheet while minimizing its exposure to liquidity and interest rate volatility".
+- **The validation requirement:** "monitor the actual results of recommended risk management strategies for the next quarter. Compare the results with industry benchmarks or regulatory metrics".
+- **The professor's own narrowing** (spec s1): maximize profit subject to Basel liquidity requirements, looking at demand and supply; and the yield-curve effect via EVE, NII and liquidity.
+
+### P1. The thesis tells the grader that the assigned optimization is small, and two of the three things that "matter more" do not come from the model
 - **Objection:**
-  - Sec. 1 asks how to allocate to **maximise income** under three constraints, and promises "the whole frontier, not a single answer".
-  - Sec. 8 answers with a status-quo policy plus an optional duration add-on capped at 5% of Tier 1. The only rationale for the 5% is "the reinvest-only frontier is feasible from 3.5%; the mix uses about 3%" (Table 4).
-  - So the model's optimum (V0: sell everything, go to reserves plus 10y) is overruled by arguments the V0 objective does not contain. The paper never states the choice it actually makes: a point on the V1 frontier, picked by a rule nobody wrote down.
-  - A grader reading "Clear statement of goals, well-defined problem" (rubric l.9) sees a question about maximising income and an answer about whether to sell bonds.
-  - This builds on GA-1 and GA-4. The professor-specific point is that the **question itself** should be restated to fit the answer, for example: "Is USB's buffer mix efficient, and what limits should govern changes to it?"
-- **Reader:** Professor
-- **Rubric line:** 1 (Objectives and problem formulation)
-- **Damage:** High. It is the first thing a grader checks, and a 20% line hinges on it.
-- **Where:** paper Sec. 1 para 2; Sec. 8 "Recommendation" and Table 4 row 1; Sec. 10.
+  - The research question (spec s2; Sec. 1 l.19) asks how to allocate among reserves, bills and notes. The answer (Sec. 8 l.285; Sec. 10 l.326) is "keep the reported mix's duration and govern elsewhere".
+  - Tracing the three "matters more" claims to their sources:
+    - **Size** comes from USB's disclosed LCR lines (category2_shortfall.csv). That is descriptive arithmetic, not the LP.
+    - **Repositioning** comes from bucket arithmetic on disclosed maturities (bucket_earnback.csv, gate_2q26.csv), again not the LP.
+    - Only **the pool** uses an optimizer, and that is the Sec. 6.3 *extension*, which rests on the weakest inputs (A-16 to A-18).
+  - The main LP's contribution to the recommendation is therefore a negative result. A professor grading "problem formulation" and "soundness of modeling" will ask why the model was built around the decision the paper calls unimportant.
+- **Reader:** Professor.
+- **Rubric line:** 1 (Clarity of objectives and problem formulation, 20%); it spills into line 2.
+- **Damage:** High. It is the first thing a grader checks (question → answer), and today the question and the answer do not match without an explicit re-scope.
+- **Where:** abstract l.6; Sec. 1 l.19 and l.23-27; Sec. 8 l.285; Sec. 10 l.326-330. Builds on G1, G7 and matrix T14. The angle added here is the *provenance* of each "matters more" claim (model vs disclosure arithmetic), which neither of those covers.
+- **What would answer it:** one of the following.
+  - (a) Re-scope the question in Sec. 1 openly: "where in the buffer do allocation and limit-setting change income and risk materially?" The LP then becomes the instrument that measures each lever, and the paper says which levers it measured by optimization and which by disclosure arithmetic.
+  - (b) Promote the MBS-aware LP to the main model, so that the optimizer answers the question the thesis cares about.
+
+  Either option changes the framing.
+- **Tag:** RETHINK.
+
+### P2. "The Treasury mix matters little" is a one-date result stated as general
+- **Objection:**
+  - The 0.19%-of-NII gap (income_gap_share.csv row 2) is computed on the 31 Dec 2025 curve, whose front end is flat: income rates of 3.46% (reserves), 3.48% (bills) and 3.47% (2-year) (Sec. 5.2 l.112). The size of the result is mainly a property of that curve.
+  - The paper's own sensitivities show how fragile it is:
+    - Flat IORB moves the first maturity that out-earns reserves from 1.05 to 4.15 years (l.173).
+    - On the inverted 4Q22 curve the optimizer chose all bills from a 1% cap (l.275).
+  - The 30 Jun 2026 curve is already loaded (gate_2q26.csv uses it), but the x0 gap was not recomputed at that date.
+  - The abstract and the Conclusion state the finding without a date qualifier.
+- **Reader:** Professor ("validity of results").
+- **Rubric line:** 2 (Soundness of modeling methods and results, 30%).
+- **Damage:** Medium-High. A one-snapshot result promoted to a thesis is the classic generalization overclaim. G1 covers the axis and placement dependence, not the time dependence.
+- **Where:** abstract l.6; Sec. 1 l.23; Sec. 10 l.326.
 - **What would answer it:**
-  - Restate the question in Sec. 1 as an efficiency-and-limits question, with income maximisation as the tool.
-  - Make the reinvest-only frontier (V1) the main decision set in Sec. 6, with V0 as the benchmark that shows what selling would buy.
-  - Write down the rule that picks the cap: an anchor to a risk tolerance (see EX-2), or to the point where SC or m* starts to bind.
-- **Tag:** RETHINK (it changes the stated question and the main decision set; goes to the user).
+  - A script recomputes the x0-to-frontier gap on the 30 Jun 2026 curve and balance sheet (post-freeze monitoring, not a re-optimization).
+  - Every statement of the result is qualified as "at the end-2025 curve".
+  - If the 2Q26 gap is of the same order, the claim gains a second date. If it is not, the claim must shrink.
+- **Tag:** ADAPT.
 
-### PR-2. The oil-window result depends on a window start chosen after the event; the full window reverses a comparison the paper relies on
+### P3. The optimizer is a ratio ranking, and a grader may see the modeling as thin
 - **Objection:**
-  - Allocations are frozen at 31 Dec 2025, but Sec. 7 evaluates them from **27 Feb 2026**, the eve of the shock. The spec says the 31 Dec snapshot was chosen as "the last public disclosure before the 28 Feb 2026 shock" (spec s5). The freeze is clean, but the window was picked knowing when the shock came.
-  - The full window from the freeze date to 30 Jun has already been computed. It is not reported (s4_analysis "Not done": "Drift windows and full windows are in replay_results.csv but not tabulated").
-  - In `replay_results.csv`, net return (total_return_usd_bn):
-
-    | allocation | oil window 27 Feb-30 Jun | full window 31 Dec-30 Jun |
-    |---|---|---|
-    | 5% cap optimum (line 33 / 34) | 0.0854 | 0.8312 |
-    | reported mix (benchmark rows) | 0.1979 | 0.7758 |
-    | all reserves | 0.7779 | 1.1447 |
-
-    In the full window the 5% optimum ranks **above** the reported mix. In the oil window it ranks below. Sec. 7 and Sec. 8 item 3 rely on the oil-window order.
-  - The brief's "for the next quarter" (l.24-25) would naturally mean 31 Dec-31 Mar. That window is tabulated nowhere either (GA-6).
-- **Reader:** Professor (and examiner: outcomes analysis)
-- **Rubric line:** 2 (Modelling soundness and validity of results)
-- **Damage:** High. A grader who opens the CSV sees that the result hangs on a date choice. The brief makes backtesting a named requirement.
-- **Where:** paper Sec. 7 "2026 oil window" and Table 3; Sec. 8 item 3; `docs/s4_analysis.md` "Not done".
+  - With one binding scenario the LP holds at most two assets (l.163).
+  - The frontier is a straight line with a constant shadow price of 0.0491 (l.161).
+  - The corner is "partly a product of the menu" (l.163).
+  - A skeptical grader will say the optimization reduces to sorting assets by income per unit of worst loss, which needs no LP.
+  - The richer parts (coverage rows, switches, the MBS-aware LP with the Level 2 cap) are where the method earns its keep, and they sit in variants and an extension.
+- **Reader:** Professor ("methodological rigor").
+- **Rubric line:** 2.
+- **Damage:** Medium. The paper is candid about it, which helps, but candour does not add rigor.
+- **Where:** Sec. 5.5, Sec. 6.1 l.161-163.
 - **What would answer it:**
-  - Tabulate all three windows (drift, oil, full) from the existing CSVs via `s4_tables.py`, plus a calendar-quarter window if one can be added to the script.
-  - Say plainly that the start date is a choice and that rankings depend on it.
-  - Reword Sec. 8 item 3 to the claim that holds in both windows: all reserves and all bills beat every bond-holding allocation in both.
-- **Tag:** ADAPT (outputs exist; reporting and wording).
+  - One paragraph in Sec. 5 saying what the LP adds beyond ranking: the shadow price as the marginal income price of risk appetite, joint feasibility under coverage plus the cap, and the Level 2 cap in the MBS-aware version.
+  - Move the MBS-aware LP up, as in P1(b).
+- **Tag:** ADAPT (wording). The structural fix is P1.
 
-### PR-3. The recommended policy point's own out-of-period result is not reported, and it is the worst of the set
+### P4. The *strategy* is not validated; only the allocations are
 - **Objection:**
-  - Sec. 8 recommends reinvest-only (V1/V4) with a 5% loss limit. The V1 frozen allocation at a 5% cap returned **-0.0796** net in the oil window (`replay_switches.csv` line 198, total_return_usd_bn) and **0.6497** over the full window (line 199).
-  - By comparison: the reported mix scored 0.1979 (oil) and 0.7758 (full), and the base 5% optimum 0.0854 (oil).
-  - Sec. 7 says only that "the reported mix beats every variant at caps of 5-10%". The reader is never told that the recommended limit level, if used, produced a negative net return in the one rising-rate test.
-  - Recommendation item 3 ("keeping the bonds paid off when rates fell") supports "don't sell". It does not support "add duration up to 5%" (matrix S1 says so too; this objection adds the number).
-- **Reader:** Professor
-- **Rubric line:** 3 (Soundness and practical application of the strategy)
-- **Damage:** High. Selective reporting of the recommended point is the kind of finding that drops a line by a full band.
-- **Where:** paper Sec. 7 "Variants in the replays"; Sec. 8 Recommendation and Table 4 row 1; Sec. 10 "within a buffer loss limit of 5% of Tier 1".
+  - The brief asks for monitoring of "recommended risk management strategies" against "industry benchmarks or regulatory metrics". The recommended strategy is now a set of limits and triggers (Table 5), not an allocation.
+  - The paper replays allocations (Sec. 7) and re-runs the earn-back gate at 2Q26. It never asks whether the triggers would have fired, or fired usefully, in a stress.
+  - The LCR trigger is set at 106.5%, "the lowest of the last 11 quarters" (l.291). It is calibrated on the same history it would be tested on, so it cannot have fired in-sample.
+  - There is no industry benchmark for USB's LCR headroom or buffer composition (for example Category III peers' disclosed LCRs). The only peer comparison is for repositioning.
+- **Reader:** Professor (brief, "Results Validation").
+- **Rubric line:** 3 (Soundness and practical application of the strategy, 30%); also line 2.
+- **Damage:** Medium-High. It is a literal brief requirement, and the change of recommendation (from an allocation to governance) left the validation behind.
+- **Where:** Sec. 7; Sec. 8 "Next-quarter monitoring" l.311; Table 5 l.291-297.
 - **What would answer it:**
-  - Report V1 at 3.5%, 5% and 10% in both windows beside x0.
-  - Then either lower the recommended limit to the level the evidence supports (for example, the 3.5% feasibility point, which means "no new duration") or argue explicitly why a 5% limit is still right despite the replay.
-- **Tag:** ADAPT (reporting). If the limit level or the "add duration" clause changes, it is ADAPT under 10b once the Verifier confirms the numbers. Dropping the add-duration option altogether would be a recommendation change and goes to the user.
+  - FILL: USB's 2022-23 LCR disclosures and two or three Category III peers' LCR disclosures for the same quarters.
+  - ADAPT: a script replays the Table 5 triggers (LCR, uninsured share, Treasury-pool loss, m*) over 4Q22-1Q23 and 1Q24-3Q26 and reports when each would have fired.
+  - Section 8 then states the triggers' hit record and how USB's LCR headroom compares with peers'.
+- **Tag:** FILL (data), then ADAPT (script and text).
 
-### PR-4. The brief's "out-of-sample" requirement is never addressed in words
+### P5. The headline repositioning verdict depends on an undisclosed choice of earn-back basis, not only on the level
 - **Objection:**
-  - The brief lists "Out-of-sample and out-of-period backtesting" (l.23). The phrases "out-of-sample" and "in-sample" do not occur anywhere in `paper.md` (grep, 2026-12-07).
-  - A literal grader ticks one of two boxes.
-  - The March 2023 test is a backward-in-time hypothetical: the 2025 pool on the 2022 curve, plus the 4Q22 balance sheet. On that test the optimiser picks all bills, so it "tests the benchmarks ... more than the optimizer's mix" (Sec. 7).
-  - This builds on GA-6 and matrix Q2. The professor-specific point is that the paper must **name** what out-of-sample means for a non-estimated LP, and show it.
-- **Reader:** Professor
-- **Rubric line:** 2 (Modelling)
-- **Damage:** Medium. It is a literal brief item, but cheap to answer.
-- **Where:** paper Sec. 7 opening paragraph.
+  - The abstract, Sec. 1 point 3, Sec. 8 and Sec. 10 say the one-to-five-year bucket sits "just outside" a 3-year gate (3.26y at end-2025, 3.10y at mid-2026), so "the level the board chooses decides the answer".
+  - The repo also computes a cost-basis earn-back (cost x (market - book yield)). On that basis the same bucket passes 3 years at both dates: 2.92 at 31 Dec 2025 (bucket_earnback.csv; MANIFEST l.64) and 2.75 at 30 Jun 2026 (gate_2q26.csv, `earnback_cost_basis_years`).
+  - The paper argues for the proceeds basis (l.191) but never reports that the verdict flips on the other basis.
+  - The accepted decision rule (`docs/decision_rule_repositioning.md`, rule 1(b)) says "earn-back on a **book basis**". The repo uses "book pickup" for both definitions (MANIFEST l.61: "HEADLINE book pickup (proceeds basis)"), so which basis the user accepted is ambiguous.
+  - Mercer's definition ("equity hit divided by the after-tax earnings uplift", l.191) does not settle it.
+  - Combined with G2 (the earn-back tracks remaining maturity), the verdict depends on three things: basis, level and maturity.
+- **Reader:** Professor (logical consistency). A practitioner on the panel would ask the same.
+- **Rubric line:** 3.
+- **Damage:** High. It is one of the three thesis points, the claim is printed in the abstract, and the opposite answer sits in the repo's own output columns.
+- **Where:** abstract l.6; Sec. 1 l.27; Sec. 8 l.305-307, Table 5 l.299 ("proceeds basis"); Sec. 10 l.328. The cost-basis columns are already in bucket_earnback.csv and gate_2q26.csv.
 - **What would answer it:**
-  - Add one paragraph defining the terms. In-sample means the snapshot Basel shocks used to choose the allocation. Out-of-sample means realized curve moves the choice never saw. Out-of-period means the 2023 episode.
-  - Map each replay to one of the three.
-  - The rolling quarter-end backtest (GA-6) is the stronger fix.
-- **Tag:** FILL (wording); the rolling backtest is ADAPT.
+  - Report both bases beside each other in Sec. 8 and say plainly that the 1-5y verdict flips between them.
+  - Have the user confirm which basis "book basis" meant in the accepted rule.
+  - If the user meant the cost basis, the paper's verdict reverses, and that is a RETHINK of the accepted rule's wording.
+- **Tag:** ADAPT (disclose both bases; numbers exist). This escalates to RETHINK only if the user's accepted basis turns out to be the cost basis.
 
-### PR-5. Unresolved team decisions and placeholders show in the rendered paper
-- **Objection:** The following render visibly in the paper (HTML comments do not, but these are body text):
-  - `author: "TEAM: author names"`;
-  - the "Authors' choice (D1)" block quote, which offers *Option (a)* and *Option (b)*;
-  - Table 4 "95% or reported only";
-  - "(the reinvest-only policy, V1/V4)" as a placeholder.
+### P6. Internal inconsistencies a careful grader will catch
+- **Objection:** Four places where the paper contradicts itself or leaves something open.
+  - Sec. 8 l.285 calls 4.6 years the earn-back "for the whole line under our base placement". l.307 then says the whole line is at 5.01/5.13 and that 4.6 is "on our Treasury-only placement". The same phrase is used for two figures.
+  - Table 5 l.300 sets tranches at "about one fifth of the AFS Treasury book". Sec. 8 l.305 then applies the gate to "selling the one-to-five-year bucket alone" (20.649bn cost, most of the 30.098bn line; bucket_earnback.csv) and quotes its CET1 effect (-9.9bp). A bucket-sized sale is not a one-fifth tranche, so the gate and the tranche rule do not describe the same trade.
+  - The capital gate (CET1 at least 10%) is met at every step, with the worst case 10.48% pre-tax (pro_forma_cet1.csv). Yet thesis point 3 calls repositioning "a capital decision". On the paper's own numbers, the binding test at USB is an earnings-timing test (earn-back); the capital test is slack.
+  - Sec. 6.2 l.199 still prints the "Authors' choice (D1)" block with both options. Sec. 9 l.318 has a sentence starting in lower case ("the 10-year bucket is the longest offered").
+- **Reader:** Professor (coherence).
+- **Rubric line:** 5 (Documentation quality, 10%) for the wording; 3 for the tranche and capital-gate points.
+- **Damage:** Medium. Each is small, but together they read as an argument that was rewritten faster than it was reconciled.
+- **Where:** l.285, l.300, l.305, l.199, l.318; Sec. 1 l.27.
+- **What would answer it:**
+  - Fix the "whole line" wording.
+  - Express the bucket results as tranche schedules, or say that the gate is evaluated per bucket and the tranche cap then limits each trade within it.
+  - Restate point 3 as "a capital-for-earnings trade, gated on earn-back with a capital floor that does not bind today".
+  - Resolve D1 and fix the typo.
+- **Tag:** ADAPT.
 
-  A grader reads this as an unfinished document. D1 is "deferred by the user to near the end" (`docs/team_decisions.md`), so it is a scheduled decision, not an oversight. It still blocks the final draft.
-- **Reader:** Professor
-- **Rubric line:** 5 (Documentation)
-- **Damage:** Medium. A 10% line, but entirely in the team's control.
-- **Where:** paper front matter; Sec. 6.2 D1 block; Sec. 8 Table 4 row 2.
-- **What would answer it:** The team settles D1 and the variant, and the Lead removes the alternatives.
-- **Tag:** RETHINK (team/user decision D1); removing the text afterwards is FILL.
-
-### PR-6. The optimisation reduces to one ratio on one curve, and the corner sits at the longest maturity offered
+### P7. Rubric line 4 is a *presentation*, and nothing is planned for it
 - **Objection:**
-  - Sec. 6.1 openly says the LP holds two assets because one scenario binds. A grader of "methodological rigor" will ask whether "10-year notes" is an economic result or the edge of the menu.
-  - The bucket menu stops at 10y. The single-bucket sensitivity in `joint_grid.csv` runs M_T from 2 to 7 only.
-  - Income per unit of worst loss rises with maturity on the 31 Dec 2025 curve (Sec. 6.1: 0.049 for 10y, 0.031 for 5y). Judgment: a 20y or 30y bucket could take the corner, and the paper does not show that it would not.
-  - The 2022 curve picks all bills (Sec. 7), so "reserves plus 10-year" is specific to the curve.
-  - The conclusion (Sec. 10) states it without that qualifier beyond "at 31 December 2025".
-- **Reader:** Professor
-- **Rubric line:** 2 (Modelling)
+  - The rubric sheet is titled "Final Presentation Evaluation Form". Line 4 grades "Organization, delivery, time management". The spec puts slides out of scope "for now" (spec s3 non-goals) and treats presentation as "not a focus".
+  - The paper is about 25 pages against a 12-15 page target (G10).
+  - Visible placeholders remain: "TEAM: author names", the D1 block.
+- **Reader:** Professor.
+- **Rubric lines:** 4 (10%) and 5 (10%).
+- **Damage:** Medium. It is 20% of the grade, and line 4 cannot be scored on a paper alone.
+- **Where:** spec s1, s3; paper front matter l.3; whole length.
+- **What would answer it:**
+  - The user decides whether a slide deck and talk are in scope before 21 Dec 2026.
+  - The paper is cut to about 15 pages along G10's plan.
+- **Tag:** RETHINK. Bringing slides into scope reverses a spec non-goal.
+
+### P8. The brief's named metric "duration gap" and the professor's "EVE, NII" are answered only for the pool
+- **Objection:**
+  - The brief names "liquidity coverage ratio, duration gap". The paper gives pool duration (l.167) and a buffer-only NII effect (l.279), and calls the whole-bank gap out of scope (spec non-goal; Sec. 9).
+  - A grader may accept that, but only if Sec. 1 says up front that the duration-gap metric is answered at buffer level and why. Today the point is spread across Sec. 7 and Sec. 9.
+- **Reader:** Professor.
+- **Rubric lines:** 1 and 2.
+- **Damage:** Low. The out-of-scope call is defensible and already stated.
+- **Where:** Sec. 1; Sec. 7 l.279; Sec. 9 l.315.
+- **What would answer it:** one sentence in Sec. 1 mapping each brief metric to where it is answered, and to what it is replaced with where it is not.
+- **Tag:** ADAPT.
+
+---
+
+## Part B. The examiner (OCC / Federal Reserve, reading the paper as an internal ALM/treasury proposal)
+
+The examiner asks:
+- Is the limit framework tied to a board-approved risk tolerance (12 CFR 252.34(a))?
+- Are limits "neither never nor routinely breached" (SR 10-1 p. 9; reg_checklist row 52)?
+- Does each trigger have an action and a time to cure?
+- Is the model fit for the use it is put to (SR 26-2, which the paper itself cites)?
+
+### E1. The proposal sets no remedy for the pool it says matters, and its "cost" of a pool limit assumes the bank would sell rather than hedge
+- **Objection:**
+  - Table 5 has a single remedy for a mix-limit breach: "letting bills mature into reserves and pausing reinvestment into notes, not by forced sales" (l.309). That works for the Treasury pool. It does nothing quickly for the AFS MBS, whose maturity runs about 5.8-6.3 years (bank_profile D1, D5; G8), and which the paper says carry most of the risk.
+  - The tool USB already uses, pay-fixed swaps on 25.062bn of AFS (Sec. 4 l.90), appears in the analysis as a hedge *band* but not in the proposal as a remedy.
+  - Sec. 6.3 l.217-219 then sizes the cost of a whole-buffer cap (4.05% / 2.81% / 0.16% of NII; income_gap_share.csv) and says "a tight cap forces MBS sales". That cost comes from a sell-only decision menu: hedges are excluded from the decision set by the spec (s3 non-goal: comparisons of swaps). It is an upper bound on the cost of complying, not the cost.
+  - An examiner will ask what ALCO does on day one if the whole-AFS trigger fires, and how long the cure takes.
+- **Reader:** Examiner; a practitioner on the grading panel would ask the same.
+- **Rubric line:** 3 (practical application); also 2, for the cost figure.
+- **Damage:** High. Thesis point 2 is the paper's main practical claim, and its limit has neither a level (G4) nor a workable remedy.
+- **Where:** Sec. 6.3 l.217-219; Sec. 8 l.309; Table 5 l.295. G4 covers the missing level and the market-basis yield. This objection adds the missing remedy and the sell-only menu.
+- **What would answer it:**
+  - Add a remedy hierarchy for the whole-AFS row: (1) a swap overlay (labelled "not modelled; USB already hedges 25.062bn of AFS"); (2) MBS run-off and reinvestment into shorter assets; (3) sales, subject to substitute collateral for pledged lots (adverse #24). State a time to cure for each.
+  - Qualify l.217-219 as "if met by sales alone, an upper bound".
+  - Modelling the swap overlay would be RETHINK (spec non-goal); naming it as a remedy is not.
+- **Tag:** ADAPT.
+
+### E2. The model behind thesis point 2 already breaches the paper's own model-review threshold
+- **Objection:**
+  - Sec. 8 l.311 adopts an SR 26-2-style rule: "a prediction error above 10% of the realized rate effect for bond-heavy allocations triggers a model review (our threshold)".
+  - Sec. 6.3 l.245 reports that the MBS shock model predicted an oil-window MBS loss 1.35 times the realized one, and erred the other way in March 2023. On its face, that exceeds the paper's own 10% threshold.
+  - The 2.4-4.0x ratio and the "never below 2.2x" floor rest on that model, with cross-bank durations (A-17) rather than USB's book.
+  - An examiner would say that, under the bank's own policy, the model supporting the headline is due for review before it is used to set a limit.
+- **Reader:** Examiner (model risk).
+- **Rubric line:** 2.
+- **Damage:** High. It turns an acknowledged limitation (G5, adverse #17) into an internal-consistency failure that is easy to spot.
+- **Where:** abstract l.6; Sec. 1 l.26; Sec. 6.3 l.215 and l.245; Sec. 8 l.311; Sec. 10 l.328. Builds on G5.
+- **What would answer it:**
+  - Apply the paper's own threshold in the text: say the MBS shock model fails it in the oil window, and present the ratio as an indicative model range pending review, not a floor.
+  - Optionally (G5), report the ratio with the MBS shock scaled by the realized/predicted factor, computed by script.
+  - Alternatively, justify why the threshold applies only to the Treasury allocations. That needs a stated reason, such as an MBS-specific tolerance.
+- **Tag:** ADAPT.
+
+### E3. The Category II readiness trigger appears to be live today, and no action is attached
+- **Objection:**
+  - Table 5 l.293 sets the trigger "four-quarter average assets within \$25 billion of \$700 billion". Sec. 3 l.65 reports Q2 2026 average total assets of \$694.7 billion and spot assets of \$725.9 billion. On its face the quarterly average is already inside the \$25 billion band. The four-quarter average is not computed (G6), so the trigger's status is unknown, and plausibly breached.
+  - An examiner would ask four things:
+    - Is the trigger breached?
+    - What has ALCO done?
+    - Where does the \$10.0-12.5bn of HQLA come from within the 249.30(d)(1) lag?
+    - What is the CET1 effect of losing the AOCI opt-out (bank AOCI loss \$6.789bn; l.92)?
+  - The paper's size remedy is one clause: "adding HQLA (term funding, slower loan growth)" (l.309).
+- **Reader:** Examiner.
+- **Rubric line:** 3.
+- **Damage:** High. Thesis point 1 says size matters most, yet the size tier's one forward-looking trigger has no status and no plan. G6 asks for the four-quarter average and the AOCI sizing; this objection adds that the trigger is probably already firing, so the proposal is incomplete on its own terms.
+- **Where:** Table 5 l.293; Sec. 8 l.309-311; Sec. 3 l.65; Sec. 4 l.75.
+- **What would answer it:**
+  - FILL: four-quarter average total assets from the 10-Qs held (G6).
+  - ADAPT: state the trigger's status at 2Q26 and 3Q26, and give a sized contingency path for the HQLA shortfall within the 249.30(d)(1) lag (sources of HQLA, with a labelled carry cost) plus the pro forma CET1 including AOCI (script, labelled).
+- **Tag:** FILL, then ADAPT.
+
+### E4. The triggers are calibrated to today's position, not to a stated risk tolerance
+- **Objection:** Three triggers are anchored on the current position.
+  - **LCR:** the trigger is 106.5%, the 4Q25 value and the 11-quarter minimum (l.291). It sits at the edge on day one (matrix S1).
+  - **Stressed coverage and m\*:** the triggers are re-based as "fall of 1 point from 99.89%" and "fall of 0.01 from 0.9989" (l.296-297). The accepted rule says this was done "so none is breached on day one" (decision_rule_repositioning.md, rule 3).
+  - **Whole AFS buffer:** the trigger is "rise of 1 point from 12.04% unhedged" (l.295). That is anchored on a figure the paper itself calls an overstatement, since hedges lower it to 7.31-9.21%.
+
+  An examiner reads this as limits fitted to the current book. 252.34(a) asks for a board-approved tolerance, and the limits should "reflect the capital structure and risk profile" (Sec. 3 l.59). Under base assumptions, the bank's own stressed-coverage construct sits below 100% at the start. A trigger that only measures drift from below 100% institutionalises that near-miss, so the examiner will ask what tolerance the board would actually accept.
+- **Reader:** Examiner.
+- **Rubric line:** 3.
+- **Damage:** Medium-High. The paper anticipates it (the near-miss is reported as assumption-driven, l.171), but Table 5's justification column does not tie any level to a tolerance.
+- **Where:** Table 5 l.291-297; decision_rule_repositioning.md rule 3; team_decisions.md D2 (no whole-buffer option).
+- **What would answer it:**
+  - For each trigger, one line in the justification column that ties its level to a tolerance statement. For example: "a board tolerance of X; the trigger sits at the level that leaves Y of room for a Z move".
+  - For SC and m\*, say explicitly that an absolute 100% line is not used because the base reading is assumption-driven (A-05, A-10), and set an absolute floor at the most adverse tested placement as a second line.
+  - Replacing the change-based design with absolute levels altogether would change the accepted rule (RETHINK).
+- **Tag:** ADAPT.
+
+### E5. Two mix limits in one table measure different pools: the coverage row includes HTM, the loss rows exclude it
+- **Objection:**
+  - Stressed coverage includes the value change of all fixed Level 1 and 2A holdings, at an assumed 5-year duration (A-10; Sec. 5.4 l.136), so HTM MBS that count as HQLA are inside it.
+  - The two Basel-loss rows (Treasury pool; whole AFS buffer) exclude HTM entirely.
+  - Table 5 thus applies three different perimeters, while the thesis's principle is "a loss limit means little unless it names its pool".
+  - An examiner who remembers SVB (HTM losses; Sec. 1 l.17) will ask which perimeter goes into the board report, and why the one carrying the largest Level 1/2A block (HTM MBS, \$67.079bn FV against \$76.170bn cost; l.85) has no loss metric at all.
+- **Reader:** Examiner.
+- **Rubric lines:** 3 and 2.
+- **Damage:** Medium-High. G3 shows the "whole AFS buffer" is mis-named. This objection adds that the proposal's own rows are mutually inconsistent in perimeter, which is the failure the thesis warns against.
+- **Where:** Table 5 l.294-297; Sec. 5.4 l.136; Sec. 6.3 l.213.
+- **What would answer it:**
+  - A perimeter column in Table 5 (Treasury pool / AFS portfolio / all HQLA including HTM) for every mix row.
+  - The reported-only HTM MBS loss row proposed in G3.
+- **Tag:** ADAPT.
+
+### E6. Buffer sub-limits on a whole-bank scale, without a cascade from the bank's existing IRR limits
+- **Objection:**
+  - USB already manages rate risk within ALCO guidelines approved by the board, centred on NII sensitivity (l.61; l.88).
+  - The proposal adds two portfolio-loss limits on a Tier 1 scale borrowed from the whole-bank outlier test (Table 5 "OCC 15% whole-bank scale"), but never says how they cascade from, or interact with, the existing NII limits.
+  - The interaction matters here: USB's NII fell under a 200bp *decline* at end-2025 (-1.83%; l.88). A tighter buffer loss limit pushes duration down, which worsens that exposure. The paper's R3 NII-down limit exists in the model (Sec. 5.5) but is not in Table 5.
+  - Supervisory guidance asks for limits on earnings and economic value. The FDIC's guidance, for example, says limits should consider "the effect on the value of the investment portfolio" (web, see Sources); it does not ask for free-standing pool limits.
+  - Judgment: an AFS-portfolio loss limit against capital is a recognizable practice once framed as a sub-limit, an "AOCI/capital-at-risk" limit cascading from the board's whole-bank tolerance. The paper does not frame it that way. A search for a published "AOCI at risk" limit standard found none (2026-12-08), so the framing is the authors' choice.
+- **Reader:** Examiner.
+- **Rubric line:** 3.
+- **Damage:** Medium. Matrix R3 and the gap report's supervisor questions raise the scale point. This objection adds the missing cascade and the conflict with the NII-down exposure.
+- **Where:** Table 5 justification column l.294-295; Sec. 8 l.309.
+- **What would answer it:**
+  - One paragraph and a Table 5 row: the board's whole-bank tolerance (USB's, undisclosed) → ALCO NII limit (USB's existing) → the authors' AFS capital-at-risk sub-limit, with the R3 NII-down check reported beside it.
+  - Drop "OCC 15% whole-bank scale" as a *justification*; keep it as context.
+- **Tag:** ADAPT.
+
+### E7. Funding demand is monitored but not linked to buffer size
+- **Objection:**
+  - The uninsured share (52.20% → 53.09%; l.73) is the paper's own SVB lesson, but the only action is a +2-point trigger (l.292).
+  - An examiner under the 2023 contingency-funding addendum would ask what share of uninsured deposits the buffer covers at each m\* reading. In other words: translate m\* into an uninsured-run coverage statement.
+  - The paper has no behavioral link between rate shocks and outflows (Sec. 9). That limitation is stated, so this is a gap in usefulness, not in honesty.
+- **Reader:** Examiner.
+- **Rubric line:** 3.
+- **Damage:** Medium. The demand side is half of the professor's narrowing ("looking at demand and supply").
+- **Where:** Sec. 4 l.73; Table 5 l.292, l.297; Sec. 9 l.317.
+- **What would answer it:** a script translating m\* into an implied uninsured-deposit runoff coverage, with a labelled assumption that the extra outflow comes from uninsured deposits, reported beside the trigger.
+- **Tag:** ADAPT.
+
+### E8. The capital half of the repositioning gate cannot bind
+- **Objection:**
+  - Pro forma CET1 after selling the whole line is 10.48% pre-tax, against a 10% floor (pro_forma_cet1.csv). The gate passes for every trade the paper considers.
+  - A supervisor would ask for the gate on an AOCI-inclusive CET1 as well. After 2023 many boards look at that view, and it becomes the regulatory view under Category II or the 2026 proposal (l.63, l.65, l.311).
+  - Without it the gate is decorative: "a capital-and-earn-back gate" is in effect an earn-back gate (see P6).
+- **Reader:** Examiner.
+- **Rubric line:** 3.
 - **Damage:** Medium.
-- **Where:** paper Sec. 6.1 "Why reserves and 10-year notes only?"; Sec. 10 sentence 3; `joint_grid.csv`.
-- **What would answer it:** Either of:
-  - one sentence explaining why the menu stops at 10y (USB discloses nil above 10y in the AFS Treasury line, bank_profile l.67, Unverified; GA-8 asks the Verifier to check it);
-  - a 20/30y bucket sensitivity (script).
+- **Where:** Table 5 l.298; Sec. 8 l.305.
+- **What would answer it:** a script computes the pro forma CET1 including AOCI (holding-company AOCI if sourced, otherwise the bank figure, labelled; G6 asks for the same figure). The gate is stated on both views.
+- **Tag:** ADAPT (with the FILL in G6 for the holding-company AOCI).
 
-  Add "on this curve and this menu" to the Sec. 10 claim.
-- **Tag:** FILL (justification) or ADAPT (sensitivity run).
-
-### PR-7. The economic stakes of the decision are small next to the risks the paper finds but sets aside
+### E9. Entity perimeter of the limits is mixed
 - **Objection:**
-  - The decision the model optimises is worth little in the paper's own figures:
-    - x0's gap to the frontier is \$0.031 billion (Sec. 6.1);
-    - the whole frontier runs from \$2.188 to \$2.623 billion between 0% and 15% caps (Sec. 6.1).
-  - The risks that could actually hurt USB sit outside the model:
-    - Category II (HQLA \$118.656 billion below unadjusted outflows \$131.123 billion, Sec. 3);
-    - AFS hedges (GA-2);
-    - AOCI recognition (Sec. 3).
-  - A grader marking "appropriate framing of the risk management issue" (rubric l.9) may conclude that the paper optimised the small problem.
-  - This builds on GA-5. The added point is materiality: the paper never says why a \$0.03 billion question deserves the headline over a funding-size question.
-- **Reader:** Professor
-- **Rubric line:** 1 (Formulation)
-- **Damage:** Medium.
-- **Where:** paper Sec. 1 para 3; Sec. 8 "Contingencies".
-- **What would answer it:**
-  - One framing paragraph in Sec. 1 saying the mix decision is small in income but large in tail value loss (cite the 15%-cap oil-window MTM of -2.1853, Table 3). That is the SVB lesson.
-  - Promote the Category II size result to a second finding (GA-5).
-- **Tag:** RETHINK (framing; goes to the user, as GA-5).
+  - The limits are scaled on consolidated Tier 1 (\$58.917bn). The AOCI opt-out, the uninsured share and the agency amount are bank-level (USBNA).
+  - The OCC supervises the bank and the Federal Reserve the holding company. Which entity's ALCO and board approve which row?
+- **Reader:** Examiner.
+- **Rubric line:** 3.
+- **Damage:** Low. The data mixing is stated (Sec. 9 l.320); only the governance consequence is missing.
+- **Where:** Table 5; Sec. 8 "Owner and process".
+- **What would answer it:** an entity column in Table 5.
+- **Tag:** ADAPT.
 
-### PR-8. Generalising from one episode per rate direction, and other overclaims
-- **Objection:** Each sentence below claims more than its evidence. Each needs rewording, not new work.
-  - Sec. 7: "Keeping the existing bonds costs little when rates rise and pays when they fall." There is one episode per direction, and the falling-rate one is curve-only on the 2025 pool. "Costs little" holds against the frontier optima, not against the short benchmarks: Table 3 shows the reported mix at 0.1979 and all reserves at 0.7779.
-  - Sec. 7: "The loss predictor is accurate for bonds." It was tested only on moves smaller than the Basel shocks (matrix V3).
-  - Sec. 7: "USB's deposits, loans and hedges offset what the buffer alone would show." This is stated as fact. It is an inference from a mismatch with USB's reported NII sensitivity and should be labelled as one (anti-goal: inference as fact).
-  - Sec. 6.1: "liquidity rather than the capital-based loss cap is the binding risk limit." Both are our constructs. Say "our coverage constraint binds before our loss cap".
-  - Sec. 6.2: "Selling is not worth it at moderate caps." It rests on a market-basis payback (GA-3).
-  - Sec. 8: "We recommend that USB treat its current buffer mix as near-efficient." The verdict depends on the placement (GA-8). Say "as placed in our buckets" here too, not only in item 1.
-- **Reader:** Professor (and examiner)
-- **Rubric line:** 5 (Documentation); the generalisation point also hits line 2.
-- **Damage:** Low to Medium.
-- **Where:** as listed.
-- **What would answer it:** Reword. Give the Verifier this list.
+### E10. Currency of the IRRBB framing
+- **Objection:**
+  - On 9 November 2026 the Basel Committee opened a consultation on additional Pillar 2 guidance for IRRBB, which includes model risk management and governance (comments due 9 February 2027; web, see Sources). Nothing in `memories/reg_checklist.md` records it.
+  - The paper's Basel-as-benchmark section (Sec. 3) and its SR 26-2 model-governance line (Sec. 8) are exactly what that consultation addresses.
+  - The LCR discount-window item still cites "press reports" although the primary speeches are held locally (G9).
+- **Reader:** Examiner (an up-to-date supervisor).
+- **Rubric line:** 2 (and 5 for citations).
+- **Damage:** Low.
+- **Where:** Sec. 3 l.61; Sec. 8 l.311; Sec. 9 l.322.
+- **What would answer it:** the regulatory agent reads the BIS consultation, adds a reg_checklist row, and the paper adds one sentence.
 - **Tag:** FILL.
 
-### PR-9. The rubric grades a presentation; slides are still unplanned
-- **Objection:** The rubric is a "Final Presentation Evaluation Form", and line 4 grades "delivery, time management" (rubric l.7, l.17-18). The gate log records "R6 slides = team, Lead may draft a rough deck from final figures" (global_plan l.33). There is no deck yet. This is unchanged from the pre-draft review (old P-10).
-- **Reader:** Professor
-- **Rubric line:** 4 (Presentation)
-- **Damage:** Medium. It is 10%, and it defaults low if a talk is graded.
-- **Where:** spec s3 non-goals; global_plan gate log S4.
-- **What would answer it:** The team confirms whether a talk is graded. If one is, build a 10-12 slide deck from Figure 1, Tables 2-4 and the window comparison in PR-2.
-- **Tag:** RETHINK (it changes a stated non-goal; team/user).
+---
+
+## Part C. Logic chain: question → objective → constraints → data → results → recommendation
+
+| Link | Follows? | Driven by data or by an assumption? |
+|---|---|---|
+| Question (allocate reserves, bills and notes) → objective (12-month accrual) | Yes, defended for an opt-out bank (l.114) | Assumption, labelled. Total return is reported beside it |
+| Objective → constraints (LCR, Basel loss cap, SC) | Yes. The LCR cannot bind on the mix (l.130), which the paper turns into a finding | The cap scale (0-15% of Tier 1) is borrowed and labelled |
+| Constraints → data (movable pool 63.244, x0 placement) | Partly | x0's placement (A-01, A-05) drives the 0.19% (about 0 if all 10y; adverse #19), the 3.03% denominator and m\* below or above 1 |
+| Data → result "the mix matters little" | Only at x0's risk, on 31 Dec 2025, base placement | Driven by the curve shape (P2) and the placement (G1) |
+| Result → "three things matter more" | **Break.** Size and repositioning are not outputs of the model (P1); the pool comes from the extension with A-16 to A-18 | Size: data. Repositioning: data plus the earn-back basis and level (P5, G2). Pool: assumptions (A-17 durations), and the model fails its own review threshold (E2) |
+| "Matter more" → "keep the reported mix's duration" | **Break.** No decision criterion (G7); positive term-premium estimates point the other way | Absence of evidence used as a reason |
+| Recommendation → Table 5 limits | Partly | Levels calibrated to the current position (E4). The pool that matters has no level and no remedy (G4, E1). The perimeters are inconsistent (E5) |
+| Table 5 → validation and monitoring | **Break.** Triggers are not backtested and not benchmarked (P4); the whole-AFS metric is not recomputed at 2Q26 (G8); the Category II trigger's status is not stated (E3) | n/a |
+
+## Part D. Overclaims
+
+| Claim (where) | Why it overclaims | Fix |
+|---|---|---|
+| "The Treasury mix turns out to matter little" (abstract l.6); "the mix is not where the risk is" (l.326) | One axis (G1), one date (P2), one placement | "At end-2025, at the reported mix's own risk, re-mixing Treasuries adds little accrual" |
+| "never below 2.2 times" (l.26, l.328) | A floor stated for a model that fails its own accuracy threshold (E2); the all-10y placement gives 1.83x (adverse #26, under Verifier re-check) | "about 2-4 times under assumed MBS durations; a model range" |
+| "That is why the choice of pool ... is the decision that matters" (l.217) | The cost of a chosen cap level on a sell-only menu (G4, E1) | Attribute the cost to the cap level and the remedy set |
+| "just outside a three-year earn-back gate" (abstract; l.27; l.328) | Inside on the cost basis the repo also computes (P5) | Report both bases |
+| "Repositioning ... does not add economic value" (Sec. 8 l.285) | Sec. 6.2 qualifies it "before tax and costs"; Sec. 1 and Sec. 8 drop the qualifier. Realizing a loss changes tax timing | Carry the qualifier into Sec. 1 and Sec. 8 |
+| "replay the frozen 31 December 2025 allocations through 2026 and March 2023" (abstract) | The actual-balance-sheet 2023 test uses 4Q22 frontiers (G10) | Fix the sentence |
+| "which is what a bet looks like" (l.326) | Any risky position looks like that; it is not evidence about the premium | Drop the phrase or soften it |
+| USB runs the model / allocations are USB policy | **Not overclaimed.** The disclaimers at l.6, l.29 and l.330 hold, and "consistent with, but not evidence for" (l.279, l.307) is the right register | Keep |
 
 ---
 
-## Section 2: The OCC / Federal Reserve examiner (the paper read as an internal ALM proposal)
+## Part E. Combined ranking (most damaging first)
 
-Frame (judgment). The examiner asks four questions:
-1. Does each limit map to a requirement or to a board-approved tolerance?
-2. Can each limit be acted on with the levers the proposal names?
-3. Is the model fit for this use? The current interagency model-risk guidance is SR 26-2 / OCC Bulletin 2026-13 (17 Apr 2026), which supersedes SR 11-7 (search result, primary letter not read in full).
-4. Does the evidence describe the bank's actual position?
-
-### EX-1. The LCR limit and trigger have no lever in the proposal
-- **Objection:**
-  - The paper proves that the LCR does not depend on the mix (Sec. 5.4: "the LCR does not depend on x").
-  - Table 4 still sets an LCR limit (100%) and trigger (105%) inside a buffer-mix limit table.
-  - The only remediation the proposal names, "let bills mature into reserves, or stop reinvesting into notes" (Sec. 8), cannot move the LCR.
-  - An examiner asks: "Your LCR trigger fires. What does Treasury do?" The paper has no answer, because the levers that move the LCR (buffer size, funding mix, outflow categories) are outside the model.
-  - This is a logical-consistency failure that GA-4 does not cover.
-- **Reader:** Examiner
-- **Rubric line:** 3 (Strategy: "logical consistency, feasibility")
-- **Damage:** High. It is a one-line demonstration that the limit framework is not actionable as written.
-- **Where:** paper Table 4 row 4; Sec. 8 "Owner and process"; Sec. 5.4.
-- **What would answer it:**
-  - Split Table 4 into two tiers. **Mix limits** (value loss, SC, m*, realized loss) are owned by the buffer decision. **Size and regime indicators** (LCR headroom, Category II proximity) are escalated to the funding plan and contingency funding plan.
-  - Name the size levers: add HQLA, term out wholesale funding, reduce outflow-heavy balances. Say they are not modelled.
-  - This also absorbs the Category II contingency (GA-5).
-- **Tag:** ADAPT.
-
-### EX-2. Limits are set without a board-approved risk tolerance
-- **Objection:**
-  - Reg YY requires the board to "approve the acceptable level of liquidity risk ... (liquidity risk tolerance) at least annually" (12 CFR 252.34(a)(1)(i); local file `ecfr_12cfr252_subpartD_2026-12-01.txt` l.113-115).
-  - It also requires the bank to "establish limits on liquidity risk that are consistent with the company's established liquidity risk tolerance" (252.34(g)(1), l.210).
-  - SR 10-1 likewise places IRR limits under board-approved policy (reg_checklist row 52).
-  - The paper makes ALCO the owner and never links the 5% / 4% levels to any tolerance. That is why the levels look arbitrary (GA-4).
-  - The examiner adds that the governance chain itself is incomplete: there is no board level, no reporting frequency to the board (252.34(b)(2), l.129: quarterly), and no contingency-funding-plan link (GA-11).
-- **Reader:** Examiner
-- **Rubric line:** 3 (Strategy)
-- **Damage:** Medium. It is easy to fix, but an examiner would raise it first.
-- **Where:** paper Sec. 8 "Owner and process"; Table 4.
-- **What would answer it:**
-  - Add one governance sentence: the board sets liquidity and IRR tolerance; ALCO sets the mix limits inside it; quarterly reporting goes to the risk committee.
-  - Express the 5% loss limit as a share of a stated tolerance, for example a pool share of the 15%-of-Tier 1 whole-bank reference (GA-4), with the share labelled as our choice.
-  - Cite 252.34(a) and (g) from the local file.
-- **Tag:** FILL (citations) + ADAPT (anchoring the level).
-
-### EX-3. The stress design treats rate shocks and outflows as independent; Reg YY requires a combined scenario
-- **Objection:**
-  - SC combines a Basel price shock with **unchanged** regulatory outflows at m = 1. Outflows are scaled by m only as a separate sensitivity, uniform across scenarios (Sec. 5.4).
-  - Reg YY requires a "scenario reflecting combined market and idiosyncratic stresses" (252.35(a)(3)(iii)(C); local file l.276).
-  - The literature the paper cites says outflows and rate rises move together: deposit-franchise runs (Drechsler et al. 2023) and uninsured runs (Jiang et al. 2023), both in Sec. 2. SVB is the case in Sec. 1.
-  - The worst case for a bond-heavy buffer is parallel-up **with** elevated outflows. The model can show that through m*, but it never names it as the joint scenario.
-- **Reader:** Examiner
-- **Rubric line:** 2 (Modelling: "appropriateness of modeling assumptions")
-- **Damage:** Medium to High. It goes to the SVB lesson the paper opens with.
-- **Where:** paper Sec. 5.4 SC definition; Sec. 9 "No deposit behavior or runs".
-- **What would answer it:**
-  - Re-label m* under parallel-up as the combined-scenario break-even ("how much extra run the buffer survives after the worst rate shock"), and report it for x0 and V1.
-  - Optionally, a script-computed outflow uplift applied only to unsecured wholesale and uninsured retail lines from `usb_lcr_quarterly.csv` (GA-5's funding profile).
-  - Cite 252.35(a)(3)(iii).
-- **Tag:** ADAPT (relabel and report); a deposit-run model would be RETHINK (non-goal).
-
-### EX-4. The "reported mix" replayed in Sec. 7 is not USB's bonds
-- **Objection:** Sec. 7 replays every allocation as "notes bought at par on 31 December with coupon equal to that day's yield". The x0 benchmark therefore differs from USB's actual AFS Treasuries in three ways:
-  - (i) it earns 3.73% (5y par) rather than the book yield of 2.61% (Sec. 4), so its accrual in Table 3 is overstated on the NII basis the paper uses to defend accrual (GA-1);
-  - (ii) it carries no fair-value hedge, while hedged AFS is 25,062 USD m against an AFS Treasury line of 24,038 (GA-2);
-  - (iii) it sits entirely in the 5y bucket (GA-8).
-
-  If the hedged AFS is largely these Treasuries (undisclosed), the existing bonds have little net rate exposure. Both the rising-rate loss and the falling-rate gain in Sec. 7 would then belong to a hypothetical book. Recommendation item 3 rests on that evidence. GA-2 covers the risk figure and the sale. This objection extends it to the **validation**.
-- **Reader:** Examiner
-- **Rubric line:** 2 (Modelling: "validity of results")
-- **Damage:** Medium to High.
-- **Where:** paper Sec. 7 opening paragraph and Table 3 "Reported mix" row; Sec. 8 item 3.
-- **What would answer it:**
-  - Label the x0 replay as "a par-bond proxy for USB's AFS Treasuries".
-  - Add a hedged-share band (0% and 100% hedged) to the x0 replay rows, by script.
-  - State the book-yield difference in one sentence.
-- **Tag:** ADAPT (+ FILL for the hedge asset class, as GA-2).
-
-### EX-5. The m* trigger fires exactly where the formula stops being valid
-- **Objection:**
-  - Table 4 sets the m* early warning at "below 1.0".
-  - Sec. 6.2 says "Values below 1 lie outside the inflow-cap assumption of the coverage formula (A-08) and are flagged in the data".
-  - The trigger is therefore defined on the region where the paper itself calls the metric unreliable.
-  - GA-4 shows that the trigger fires on day one (m* 0.989 at the 5% cap). The examiner adds that, once fired, the number cannot be trusted to measure how far into breach the bank is.
-- **Reader:** Examiner
-- **Rubric line:** 3 (Strategy)
-- **Damage:** Medium.
-- **Where:** paper Table 4 row 3; Sec. 6.2 "Break-even multiplier".
-- **What would answer it:**
-  - Replace the trigger with SC under the worst scenario at m = 1, which has no such validity edge.
-  - Or set the m* trigger above 1 (a stated margin, our choice) so it fires while the formula still holds.
-  - Either way, reconcile with GA-4's day-one breach.
-- **Tag:** ADAPT.
-
-### EX-6. The model has no performance thresholds or ongoing-monitoring criteria of its own
-- **Objection:**
-  - Model-risk guidance asks for ongoing monitoring and outcomes analysis with stated criteria (SR 26-2, which supersedes SR 11-7).
-  - Sec. 8 item (v) promises "realized against predicted MTM", but gives no tolerance: what predictor error, or what gap between the reported LCR and the model, triggers recalibration?
-  - Validation was done by the model builders. There is no independent challenge (judgment: the repo's Verifier and review agents are a partial analogue, but the paper does not mention them).
-  - There is no limit-utilisation check: realized MTM against each frozen cap (GA-6).
-- **Reader:** Examiner
-- **Rubric line:** 3 (Strategy: "effectiveness")
-- **Damage:** Low to Medium.
-- **Where:** paper Sec. 8 "Next-quarter monitoring"; Sec. 7 "Accuracy of the loss predictor"; Appendix A.
-- **What would answer it:**
-  - Add a model-monitoring row to Table 4, for example "predicted vs realized rate effect, error above X% of realized for bond allocations → review" (X is our choice).
-  - Add one sentence in Appendix A describing the independent verification step.
-  - Cite SR 26-2 (FILL: read the primary letter first).
-- **Tag:** FILL + ADAPT.
-
-### EX-7. The size regime is the examiner's first question, not a contingency (reinforces GA-5)
-- **Objection:**
-  - USB's total assets passed \$700 billion at 30 Jun 2026 (Sec. 3).
-  - The paper's own figures show HQLA below unadjusted outflows at 4Q25.
-  - An examiner's first question is "what is the shortfall at alpha = 1, and what is the transition timeline?" The paper's answer is a sentence ("The first response is a larger buffer"), with no size or date.
-  - I agree with GA-5. The examiner adds that EX-1's two-tier table is where this belongs: as a size indicator with a named owner, not a footnote.
-- **Reader:** Examiner
-- **Rubric line:** 3 (Strategy)
-- **Damage:** Medium.
-- **Where:** paper Sec. 3 "Category risk"; Sec. 8 "Contingencies".
-- **What would answer it:**
-  - Script-compute the shortfall at alpha = 1 (GA-5).
-  - Cite the 249.30 transition text.
-  - Place the size indicator in Table 4 tier 2.
-- **Tag:** FILL + ADAPT (framing as a second result is RETHINK per GA-5).
-
-### EX-8. Points where I agree with the gap analyst and the examiner adds nothing new
-I do not repeat these:
-- GA-1: tr_fwd is flat, so the frontier is a term-premium bet. The examiner wording would be "show the earnings-at-risk and value-at-risk of the term-premium bet".
-- GA-3: market-basis payback.
-- GA-7: monetisation without sale.
-- GA-9: entity mixing and the "reportedly" Category II claim.
-- GA-10: duration gap.
-
----
-
-## Combined ranking (judgment: expected grade damage × likelihood a reader raises it)
-
-| rank | id | objection (short) | reader | rubric line | damage | tag |
+| Rank | ID | One line | Reader | Rubric line | Damage | Tag |
 |---|---|---|---|---|---|---|
-| 1 | PR-1 | The question (maximise income) does not match the answer (keep the bonds, optional 5% add-on); the cap choice is not derived | Prof | 1 | High | RETHINK |
-| 2 | PR-3 | The recommended V1 5% point returned -0.0796 net in the oil window, worst of the set, and is not reported | Prof | 3 | High | ADAPT |
-| 3 | PR-2 | Oil window starts 27 Feb, chosen ex post; the full 31 Dec-30 Jun window reverses 5% optimum vs reported mix (0.8312 vs 0.7758) | Prof / Exam | 2 | High | ADAPT |
-| 4 | GA-1 (+PR-1) | Accrual "income" gain is a term-premium bet (tr_fwd flat); not stated | Both | 2 | High | ADAPT |
-| 5 | EX-1 | LCR limit and trigger in a mix table with no mix lever; remediation cannot move the LCR | Exam | 3 | High | ADAPT |
-| 6 | GA-2 + EX-4 | Hedges ignored; the replayed x0 is a par, unhedged, 5y proxy at market coupon, not USB's bonds | Exam | 2 | Med-High | ADAPT + FILL |
-| 7 | EX-3 | Rate shock and outflows independent; Reg YY requires a combined scenario; SVB lesson | Exam | 2 | Med-High | ADAPT |
-| 8 | GA-4 + EX-5 | Triggers breached on day one; the m* trigger sits in the formula's invalid region | Both | 3 | Medium | ADAPT |
-| 9 | GA-5 + PR-7 + EX-7 | Funding side absent; materiality of a \$0.031bn decision vs the Category II size gap | Both | 1 | Medium | RETHINK |
-| 10 | EX-2 | No board-approved tolerance; limits not anchored (252.34(a), (g)) | Exam | 3 | Medium | FILL + ADAPT |
-| 11 | PR-9 | Rubric grades a presentation; no deck | Prof | 4 | Medium | RETHINK |
-| 12 | PR-5 | D1, variant and author placeholders render in the paper | Prof | 5 | Medium | RETHINK (then FILL) |
-| 13 | PR-4 | "Out-of-sample" never named or mapped | Prof | 2 | Medium | FILL |
-| 14 | PR-6 | Corner at the longest bucket on one curve; no >10y check | Prof | 2 | Medium | FILL / ADAPT |
-| 15 | GA-3 | Payback ignores the book-yield pickup | Both | 3 | Medium | ADAPT + FILL |
-| 16 | EX-6 | No model performance thresholds; SR 26-2 | Exam | 3 | Low-Med | FILL + ADAPT |
-| 17 | PR-8 | Overclaim wording list (one episode per direction, inference stated as fact) | Both | 5 | Low-Med | FILL |
+| 1 | P1 | The thesis says the assigned optimization is small; two of three "matters more" claims come from disclosure arithmetic, not the model; the question must be openly re-scoped or the MBS-aware LP made the main model | Professor | 1 | High | RETHINK |
+| 2 | E1 | The pool that "matters" has no remedy that works on it, and its 4.05%-of-NII cost assumes sales on a sell-only menu while USB already hedges 25.062bn of AFS | Examiner | 3 | High | ADAPT |
+| 3 | P5 | The repositioning verdict ("just outside 3 years") flips on the cost basis the repo already computes (2.92y / 2.75y); "book basis" in the accepted rule is ambiguous | Professor | 3 | High | ADAPT (RETHINK if the user meant the cost basis) |
+| 4 | E2 | The MBS shock model behind the 2.4-4.0x ratio missed by 1.35x, which on its face breaches the paper's own 10% model-review threshold | Examiner | 2 | High | ADAPT |
+| 5 | E3 | The Category II readiness trigger is probably already live (Q2 average 694.7bn), with no stated status, no sized HQLA plan and no AOCI-inclusive capital effect | Examiner | 3 | High | FILL, then ADAPT |
+| 6 | P2 | "The mix matters little" is a one-curve-date result (flat front end) presented as general; not re-run on the 30 Jun 2026 curve already in the repo | Professor | 2 | Medium-High | ADAPT |
+| 7 | E4 | Triggers are fitted to today's book (LCR at its 11-quarter minimum; SC and m\* re-based from below 100%; AFS trigger on an overstated figure), not tied to a tolerance | Examiner | 3 | Medium-High | ADAPT |
+| 8 | P4 | The recommended strategy (triggers) is neither backtested through 2022-23 nor benchmarked against peers, as the brief asks | Professor | 3 | Medium-High | FILL, then ADAPT |
+| 9 | E5 | Table 5's mix rows use three different perimeters (SC includes HTM; the loss rows do not) | Examiner | 3 | Medium-High | ADAPT |
+| 10 | E6 | Buffer sub-limits on a whole-bank scale, with no cascade from USB's NII limits and no check against its falling-rate NII exposure | Examiner | 3 | Medium | ADAPT |
+| 11 | P6 | Internal inconsistencies: "whole line" 4.6 vs 5.01; bucket-sized sales vs one-fifth tranches; a "capital decision" whose capital gate cannot bind; D1 block and a typo left in | Professor | 5 / 3 | Medium | ADAPT |
+| 12 | E8 | The capital gate never binds (10.48% worst against a 10% floor); there is no AOCI-inclusive view | Examiner | 3 | Medium | ADAPT |
+| 13 | P7 | Rubric line 4 grades a presentation, and slides are out of scope; the paper is about 25 pages against 12-15 | Professor | 4 / 5 | Medium | RETHINK |
+| 14 | E7 | Uninsured-deposit share is monitored but not translated into buffer coverage | Examiner | 3 | Medium | ADAPT |
+| 15 | P3 | The LP reduces to a ratio ranking; the paper should say what the LP adds | Professor | 2 | Medium | ADAPT |
+| 16 | P8 | The brief's "duration gap" is answered only at pool level; say so up front | Professor | 1 / 2 | Low | ADAPT |
+| 17 | E9 | Entity perimeter (holding company vs bank) of each limit is unstated | Examiner | 3 | Low | ADAPT |
+| 18 | E10 | The BCBS IRRBB Pillar 2 consultation (Nov 2026) is not recorded; "press reports" are cited instead of the speeches held locally | Examiner | 2 / 5 | Low | FILL |
+
+The gap findings G1-G10 stand alongside this list. G1 (one-axis claim), G2 (earn-back roughly equals remaining maturity), G3 (pool mis-named) and G4 (no whole-buffer level) are of the same rank as items 1-5 here. The objections above add to them and do not replace them.
 
 ---
 
-## Score bands per rubric line (judgment, not a grade)
+## Part F. Score bands by rubric line (judgment, not a grade)
 
-| line (weight) | current band (judgment) | why | what moves it up one band |
+| Rubric line (weight) | Current band (judgment) | Why | What moves it up one band |
 |---|---|---|---|
-| 1. Objectives and formulation (20%) | 3 | The question is precise and well motivated (SVB; the LCR's indifference to mix is a real finding). But the answer does not match the question (PR-1), the funding side is missing (GA-5), and materiality is not argued (PR-7). | Restate the question as efficiency plus limits, with V1 as the decision set. Add the funding profile and the Category II size result as the second half of the answer. |
-| 2. Modelling soundness and results (30%) | 3 | Mechanics, provenance, the hash freeze, labelled assumptions and sensitivity grids are above course standard. But the headline replay depends on the window (PR-2), the objective is undefended (GA-1), the x0 replay is a proxy (EX-4), the stress design is not joint (EX-3), and "out-of-sample" is unaddressed (PR-4). | Tabulate all windows. Add tr_fwd beside accrual. Label the x0 proxy and add a hedge band. Define in-sample, out-of-sample and out-of-period. Relabel m* under parallel-up as the combined-scenario break-even. |
-| 3. Strategy soundness and practicality (30%) | 3 | A real proposal exists, with an owner, limits, monitoring and contingencies. But the recommended point's own test result is missing and negative (PR-3), the LCR trigger has no lever (EX-1), triggers fire on day one (GA-4, EX-5), and there is no board tolerance (EX-2). | Report V1 in the replays and set the limit level the evidence supports. Use a two-tier limit table (mix vs size). Fix the triggers. Add one governance sentence citing 252.34(a) and (g). |
-| 4. Presentation (10%) | 2-3 if a talk is graded (no deck); 4 if only the paper's structure is judged | The paper is well organised, with clear section flow and tables. There is no deck. | The team confirms the format. If a talk is graded, a short deck from Figure 1 and Tables 2-4. |
-| 5. Documentation (10%) | 3 (4 once placeholders are resolved) | Appendix A, the MANIFEST, `make all`, formula provenance and per-number source comments are strong. But team placeholders render (PR-5), and there are overclaims (PR-8) and a "reportedly" claim (GA-9). | Resolve D1, the variant and authors. Apply the PR-8 rewording. Drop or verify "reportedly". |
+| 1. Clarity of objectives and problem formulation (20%) | 3 to 4 | The question is precise and well framed in regulation (Sec. 1, 3), but the thesis answers a broader question than the one posed (P1, G1, T14) | P1: re-scope the question openly in Sec. 1 and restate the central claim in its defensible form (G1) |
+| 2. Soundness of modeling methods and results (30%) | 3 to 4 | Strong discipline: freeze by hash, labelled assumptions, reproducibility, the forward vs static curve bound. The headline results are one-date (P2), placement-sensitive (G1), and the MBS ratio fails the paper's own accuracy threshold (E2, G5) | P2 (second date) and E2 (apply own threshold; range, not floor), plus G3's perimeter fix |
+| 3. Soundness and practical application of the strategy (30%) | 3 | The governance shell is credible (owners, 252.34, SR 10-6, monitoring). The decisive limit has no level or remedy (G4, E1), the repositioning verdict is basis-sensitive (P5, G2), triggers are fitted to the current book (E4), the Category II trigger has no plan (E3), and the strategy is not validated (P4) | E1 + P5 + E3 together. Then a level for the whole-AFS row (G4) and a trigger backtest (P4) would move it again |
+| 4. Presentation quality (10%) | 2 to 3, if graded on the paper; not scorable without a talk | Slides are out of scope; the paper is too long (P7) | A user decision on a deck and talk (P7); cut to about 15 pages (G10) |
+| 5. Documentation quality (10%) | 3 to 4 | Clear, sourced, well-labelled writing, but placeholders, the open D1 block, the "whole line" inconsistency, the abstract replay sentence and the length (P6, G10) | Fix P6 and G10's items; resolve D1; add author names |
 
-## Web sources (retrieved 2026-12-07; used only to ground objections)
-- SR 26-2, interagency model risk management guidance (issued 17 Apr 2026; supersedes SR 11-7 and SR 21-8; OCC Bulletin 2026-13), per search result summary. Primary letter not read in full: https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm
-- Secondary commentary confirming the supersession (exists, not read): https://www.sia-partners.com/en/insights/publications/sr-11-7-vs-sr-26-2-model-risk-management-modernization
+---
+
+## Sources (web; retrieved 2026-12-08, used only to ground objections)
+- [FDIC Supervisory Insights, Winter 2014, interest rate risk article](https://www.fdic.gov/regulations/examinations/supervisory/insights/siwin14/siwinter2014-article01.html). Used for E6: limits should consider net income and EVE, "taking into consideration the effect on the value of the investment portfolio". Search snippet only; not read in full.
+- [BIS, Interest rate risk in the banking book: additional Pillar 2 guidance (consultative document)](https://www.bis.org/publications/interest-rate-risk-banking-book-additional-pillar-2-guidance.pdf) and [BIS publication page](https://www.bis.org/publications/interest-rate-risk-banking-book---additional-pillar-2-guidance). Used for E10: published 9 Nov 2026, comments by 9 Feb 2027, includes model risk management and governance. Search summary only; not read in full.
+- The search for a published "AOCI at risk" limit standard found none (E6). Results seen included the [OCC Comptroller's Handbook, Interest Rate Risk](https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/interest-rate-risk/pub-ch-interest-rate-risk.pdf) (held locally) and [Risk.net AOCI topic page](https://www.risk.net/topics/accumulated-other-comprehensive-income-aoci?page=1) (headlines only).

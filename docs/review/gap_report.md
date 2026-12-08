@@ -1,279 +1,224 @@
-# Gap report: paper draft 1 (docs/paper/paper.md, baseline c65a221; written 2026-12-07)
+# Gap report: S5 thesis rewrite (paper draft 3)
 
-Gap Analyst, clean context. This file replaces the S0-S4 gap report (baseline 2dc13e2). Earlier reviews are kept in `review_2026-12-07.md` and `gap_recheck_2026-12-07.md`. Row IDs (P, R, B, M, X, V, S, L, Q) refer to `docs/review/claim_evidence_matrix.md`.
+Baseline commit **22385aa**. Gap Analyst, clean context, 2026-12-08. This file replaces the draft-1 gap report (baseline c65a221; in git history). Row IDs (T, P, R, B, M, X, V, S, Q) refer to `docs/review/claim_evidence_matrix.md`. Line numbers ("l.") refer to `docs/paper/build/paper.md`.
 
-**Scope and limits:**
-- I read the paper against the spec s2 question, `context/brief.txt` and `context/gradingRubric.md`. I weighted Sections 1, 5, 6, 7 and 8 most heavily.
-- I did not re-check numbers. Every number below is quoted from a repo file named beside it; none was computed.
-- "Inference" marks my reasoning. Web items were found by search on 2026-12-07. I did not read them, so each is labelled "exists, not read".
+**Scope and limits**
+- I read the rewritten argument against three things: the spec s2 research question, `context/brief.txt` and `context/gradingRubric.md`. I also checked it against the Lead's adverse-results inventory (`docs/review/adverse_results_2026-12-08.md`).
+- I computed no numbers. Every figure is quoted from the repo file named beside it.
+- "Inference" marks my own reasoning.
+- Web items come from searches on 2026-12-08. Each is marked "exists, not read".
+- Most draft-1 findings are now addressed in the paper: accrual vs total return, hedges, the funding profile, re-based triggers, discount-window monetisation, limit utilisation, next-quarter LCR, and citing SR 10-6, BCBS 2023 and DIS70. They are not repeated here.
 
 ## Ranked findings (most damaging first)
 
-### 1. By the model's own forward curve, the frontier's "income" gain is almost entirely expected mark-to-market, and the paper never says so
-- **Gap:** The objective credits notes with their coupon and excludes expected price change. The total return under the 31 Dec 2025 forward curve (`tr_fwd`, already computed) is nearly flat along the frontier, but it is absent from the paper.
+### 1. "The Treasury mix matters little" is measured on one axis only, and the repo's own results contradict the general form of the claim
+- **Gap:** The 0.19%-of-NII figure is the accrual gain *at x0's own worst loss*. The paper turns it into "the mix is not where the risk is" (Sec. 10 l.326), yet the same mix sets the pool's risk and drove realized outcomes as large as the effects the paper calls material.
 - **Why it matters:**
-  - Modelling soundness (30%): "appropriateness of modeling assumptions ... validity of results".
-  - Problem formulation (20%): the professor asked to "maximize profit".
-  - Rows M2, M8, X1, X3, L2. Sections 5.2, 6.1 and 10 all present accrual as the thing maximised.
+  - Rubric 2 (30%, "validity of results") and rubric 1 (20%, framing).
+  - Rows T1, T14, X2, V1.
+  - This is the central claim of the abstract, Sec. 1, Sec. 8 and Sec. 10.
 - **Evidence:**
-  - `workspace/outputs/frontier_switches.csv`, V0 rows (lines 2, 12, 32):
-
-    | cap | accrual income | tr_fwd |
-    |---|---|---|
-    | 0% | 2.1882 | 2.1882 |
-    | 5% | 2.3330 | 2.1923 |
-    | 15% | 2.6225 | 2.2003 |
-
-  - `memories/model_spec.md` s12 R4: under the forward convention, tr_fwd "equals 1/D(1) - 1 for bills and Treasuries (no-arbitrage identity)".
-  - Paper Sec. 5.5 uses only the **static-curve** total return (R4/V3).
-  - Inference: the frontier is an accounting frontier. Its slope buys term premium only to the extent forwards overstate future rates. The oil-window result (optima lose on net return, Table 3) is what this predicts when rates rise.
+  - Risk axis: the pool spans from no loss (all reserves) to 15.7% of Tier 1 (whole pool in 10y; Sec. 6.1 l.161). x0 uses 3.03% (reported_mix.csv).
+  - Realized: Table 4 (replay_windows.csv) full-window net returns run from 0.518 (10% cap) to 1.161 (all bills), and oil-window returns from -0.607 to 0.797. The 15% cap returned -1.300 in the oil window (handoff, S4 results). For comparison, the MBS-aware leads in Table 3 are 0.307-0.377, and the paper calls the MBS-aware income cost of 0.47-0.68bn (income_gap_share.csv) "the decision that matters".
+  - Placement: under the all-10y placement the gap is 0.006% of pool income (reported_mix.csv row 4; adverse item 19). The abstract and Sec. 1 quote only the base figure.
+  - Basis: the gain is market-basis model accrual on a 63bn pool, set against whole-bank reported NII (income_gap_share.csv note).
+  - Inference: what the evidence supports is narrower: "at the risk USB already takes in this pool, re-mixing Treasuries adds little expected accrual". The mix still decides how much rate risk the pool carries, and ex post it decided outcomes.
 - **Suggested fix:**
-  - Report tr_fwd beside accrual income in Sec. 6.1 (one column; the data exist).
-  - Add one paragraph to Sec. 5.2 defending accrual as the relevant measure for an AOCI opt-out bank: NII is what reaches earnings and regulatory capital, and MTM goes to AOCI (F22).
-  - State plainly that the income pickup is a bet that the curve's term premium is positive, not a free gain.
-  - Consider renaming "income-maximizing" in Sec. 10 to "accrual-maximizing".
-- **Tag:** ADAPT (reporting and wording; the evidence is the model's own Verified output). Changing the objective itself would be RETHINK.
+  - Restate T1 everywhere (abstract, Sec. 1, 8, 10) as "the optimizer adds little to the reported mix at the reported mix's risk", with the placement band beside it (0.19% base; about 0 if all 10y).
+  - Add one sentence that the mix still sets the risk (0-15.7% of Tier 1) and that realized outcomes across mixes were wide (Table 4).
+  - Drop "the mix is not where the risk is". Replace it with "most of the buffer's *current* rate risk sits outside the Treasury mix".
+- **Tag:** RETHINK. It changes the framing of the central claim, which still awaits the user's approval (handoff step 0). The wording itself is ADAPT once approved.
 
-### 2. USB hedges about as much AFS as the whole AFS Treasury book, and the paper ignores it, so x0's risk, the sale analysis and the recommendation may be misstated
-- **Gap:** The paper never mentions the AFS fair-value hedges. That leaves three open questions:
-  - the modelled risk of the reported mix (3.03% of Tier 1);
-  - the cost of "selling the whole AFS book", which would require de-designating swaps;
-  - the "near-efficient" verdict.
-
-  The U.S. LCR also has an explicit rule for hedged HQLA that the paper does not cite.
+### 2. The repositioning gate's earn-back is, by construction, close to a remaining-maturity rule, so "the level the board chooses decides the answer" misreads what the gate measures
+- **Gap:** The paper defines the coupon reset as selling at fair value and buying back the *same maturity* at market (value-neutral, l.191). For that trade, the simple earn-back depends mainly on remaining maturity (inference). A 3-year gate therefore admits only bonds within about 3 years of maturity, whose losses pull to par over the same horizon anyway. The peer earn-backs used to set the level come from differently built trades.
 - **Why it matters:**
-  - Practicality (30%): "real-world applicability". This is a practitioner's first question.
-  - Modelling soundness (30%).
-  - Rows B2, B6, P3, M5, X3, S1.
+  - Rubric 3 (30%, "logical consistency ... real-world applicability").
+  - Rows T11, S7.
+  - Thesis point 3 (abstract, Sec. 1, Sec. 8, Sec. 10).
 - **Evidence:**
-  - `memories/bank_profile.md` H2-H4 (Verified), at 31 Dec 2025:
-    - hedged AFS carrying amount in fair-value hedges 25,062 USD m;
-    - pay-fixed swap notional 25,154 USD m.
-  - Inferred AFS Treasuries (Level 1) are 24,038 USD m (bank_profile l.64). The asset class of the hedged AFS is undisclosed (H1, H4).
-  - 12 CFR 249.22(a)(3): "The fair value of the eligible HQLA must be reduced by the outflow amount that would result from the termination of any specific transaction hedging eligible HQLA" (`inputs/regulations/ecfr_12cfr249_2026-12-01.txt` l.753).
-  - Paper Sec. 9 lists hedges only as "held fixed" in the asset-menu bullet.
-  - This was raised before (gap_recheck GA-8/N3, "rank up") and is still not in the paper.
+  - gate_2q26.csv shows earn-back tracking weighted-average maturity in the two shorter buckets: <=1y WAM 0.8 / EB 0.87; 1-5y WAM 3.3 / EB 3.26 (Dec 2025) and WAM 3.1 / EB 3.10 (Jun 2026). The 3.26 to 3.10 "improvement" (l.307) matches six months of roll-down.
+  - The 5-10y bucket shows EB 9.04 against WAM 6.7 (and 8.62 against 6.2). Inference: under value-neutrality, an earn-back well above remaining life suggests the bucket's fair value and the Treasury par yield at its WAM are not consistent (agency debt, spread, or a wide maturity spread within the bucket; gate_2q26.csv note: "Treasury par curve without agency spread"). The "far off" verdict and the remark that selling the lowest-yielding lots first is "the worst choice here" (l.191) may partly be an artifact of this.
+  - Peer anchors: Mercer 1-2.8y and small-bank disclosures 1-3.27y (lit_matrix REPOSITIONING). Inference: short earn-backs on long bonds are possible only if the reinvestment differs in tenor or asset (loans, higher-spread securities) or the computation differs. The paper does not show that the peers' trades were same-maturity resets, so the level is borrowed from a different metric.
+  - Web check: no source states this rule in "earn-back" language. Practitioners call it a "breakeven horizon" (search 2026-12-08; nothing read).
 - **Suggested fix:**
-  - FILL: download the FY2025 10-K/EX-13 locally (still not held, bank_profile l.133) and search the hedge note for the hedged asset class.
-  - ADAPT: add one paragraph to Sec. 4 with the H2-H3 figures. In Sec. 6.1, 6.2 and 8, report x0's worst loss and the sale analysis under a hedged-share band of 0% to 100% of the AFS Treasury line (reporting only, no new constraint).
-  - Cite 249.22(a)(3) in Sec. 3. Inference: under it, a hedged Treasury is not fully equivalent to reserves in the LCR when rates fall.
-  - Add hedges to the Sec. 9 limitations.
-- **Tag:** FILL + ADAPT.
+  - ADAPT: have the quant-backtester script the breakeven horizon of a value-neutral same-maturity reset as a function of remaining maturity and yield, and add a remaining-maturity column beside every earn-back in Table 2, Sec. 8 and Table 5 (no LLM arithmetic). Re-derive the 5-10y figure with an agency spread or cash-flow-level pricing, or flag it.
+  - FILL: literature-triage reads one or two peer trades (Synovus 8-K, Mercer p. 4, already local) to record what was bought with the proceeds and how the earn-back was computed.
+  - RETHINK (user): if the gate is in effect a maturity rule, either (a) say so and justify it as a capital-timing rule ("realize losses only on bonds near maturity"), or (b) re-specify it on a comparable basis, for example capital hit against total-return pickup including any change in duration. The accepted decision rule (`docs/decision_rule_repositioning.md`) would change.
+- **Tag:** RETHINK (with the ADAPT and FILL parts above).
 
-### 3. The "don't sell" evidence (payback of 10.8 years at 5%) compares a capital hit with a duration premium, omits book-yield pickup, and runs against 2023-25 industry practice
-- **Gap:** Payback = realized loss / (frontier accrual - x0 accrual), with **both** at market yields (model_spec s2, "market-yield basis").
-  - x0's existing bonds actually yield 2.61% (F13).
-  - The payback therefore measures only the 5y-to-10y duration premium, not the coupon reset that motivates real repositioning trades.
-  - model_spec P4 promised book-basis income as a side metric. It is not in the paper.
+### 3. The pool the thesis names is mis-named: "the buffer's worst Basel loss" includes MBS the model treats as non-HQLA and excludes the HTM MBS that make up much of HQLA
+- **Gap:**
+  - The whole-buffer figure (12.04%) includes all 45.752bn of AFS agency MBS, of which A-16 treats 24.300bn as non-HQLA (Sec. 6.3 l.207).
+  - It excludes the HTM MBS (66.146bn FV; bank_profile MBS-4, MBS-5b), over which A-16 spreads USB's Level 1 and Level 2A amounts. These count toward the LCR buffer at fair value.
+  - The abstract says the LCR counts the AFS MBS "as Level 1 or as Level 2A at 85%" (l.6).
 - **Why it matters:**
-  - Practicality (30%): Sec. 8 recommendation item 2 rests on this number.
-  - Logical consistency.
-  - Rows X5, P8, S1, L2.
+  - The thesis's own principle is "a loss limit means little unless it names its pool".
+  - Rubric 2 (validity) and rubric 3 (applicability).
+  - Rows T5, T7, M6, P2.
+  - A supervisor will note that SVB's losses were in HTM (Sec. 1 l.17).
 - **Evidence:**
-  - frontier_switches.csv `payback_years` 10.789 (cap 5) and 4.089 (cap 10). Paper Table 2.
-  - model_spec s2: "Book-yield accrual would reward selling low-coupon bonds simply to raise reported accrual. The book-basis income ... reported as side metrics (section 11, P4)".
-  - Counter-practice (exists, not read): S&P Global on U.S. banks' loss-sale repositionings in 2023-25, reinvesting "into higher-yielding securities", e.g. https://www.spglobal.com/market-intelligence/en/news-insights/research/more-banks-bite-the-bullet-reposition-bond-portfolios ; https://www.spglobal.com/market-intelligence/en/news-insights/articles/2024/3/us-banks-still-executing-bond-loss-trades-to-boost-net-interest-margins-income-80709897 ; https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/m-and-a-serves-as-catalyst-for-recent-securities-restructurings-at-us-banks
-  - Supporting side, already Verified: Fuster et al. (underwater bonds rarely sold; the effect is stronger at opt-out banks); 91 FR 15336 (opt-out banks "often reluctant to sell").
-  - Inference: on a book-yield basis the earn-back would be materially shorter. Economically, selling at fair value and buying at market is roughly NPV-neutral before costs. The real cost is the realized-loss hit to regulatory capital under the opt-out, plus any hedge unwind (finding 2).
+  - mbs_hedged_band.csv note ("Whole AFS buffer = Treasury pool + AFS agency MBS sleeves L1/L2A/non-HQLA").
+  - Sec. 6.3 A-16 bullet. bank_profile MBS-6 (HQLA L1 108.529, L2A 11.913 unweighted; no split by security type).
+  - Inference: the 24.300bn non-HQLA stand-in exceeds the 17.2bn of *all* securities pledged (bank_profile E1, MBS-7), so A-16 is generous to the non-HQLA share.
 - **Suggested fix:**
-  - ADAPT: report book-basis earn-back (realized loss over book-yield pickup) beside the market-basis payback. Rest "don't sell" on the capital and hedge cost, and on the AOCI proposal (under full recognition the capital argument fades; R5), not on a decade of payback.
-  - FILL: one practice source on repositioning earn-back, read, not snippet.
-- **Tag:** ADAPT (metric is already in model_spec P4) + FILL. Whether the recommendation survives is for the team (RETHINK only if it flips).
+  - ADAPT: rename the measure throughout to "AFS portfolio (reserves, Treasuries, AFS MBS)" or similar. Report the loss on its HQLA-only part as a second line.
+  - Add one reported row for the HTM MBS's worst Basel loss under A-17 (new output file; reporting only, no constraint), so that the three pools (Treasury, AFS, HQLA including HTM) are named and sized.
+  - Fix the abstract sentence.
+- **Tag:** ADAPT (definitions and reporting; the inputs are Verified rows).
 
-### 4. The proposal breaches its own triggers on day one, and its limit levels have no anchor
-- **Gap:** Table 4 has three problems:
-  - It sets the m* early-warning at "below 1.0", but at the recommended 5% cap m* = 0.989 (0.999 even at 3%).
-  - It sets the stressed-coverage trigger at 100%, but the model scores the reported mix at 99.89%.
-  - The 5% limit and 4% trigger are justified only by "the mix uses about 3%". Under the base assumptions, coverage already fails beyond about 3% (Sec. 6.1).
+### 4. The proposal sets a tight limit on the pool with little risk and no level on the pool with most risk, and its "cost" argument is a non sequitur on a flattering basis
+- **Gap:**
+  - Table 5 sets a 4% ceiling for the Treasury pool (x0 at 3.03%) but only "report; level a team decision (D2)" for the whole AFS buffer at 12.04% (l.294-295).
+  - The argument that the pool "is the decision that matters" (l.217) rests on the income given up under 3% and 5% whole-buffer caps. Inference: that measures the cost of a chosen *level* far below current exposure, not the importance of the pool.
 - **Why it matters:**
-  - Practicality (30%): "logical consistency, feasibility, effectiveness".
-  - SR 10-1 p. 9 says limits should be "neither never breached nor routinely breached" (reg_checklist row 52). Two triggers that are breached from inception fail that test.
-  - Rows S2, X2, X7, X8.
+  - Rubric 3 (30%, "logical consistency, feasibility, effectiveness").
+  - Rows T7, T8, S4, S5.
+  - SR 10-1 asks for limits that are neither never nor routinely breached (reg_checklist row 52). A limit without a level cannot be tested against that.
 - **Evidence:**
-  - frontier_switches.csv V0 cap 5 `m_star` 0.98926 (line 12).
-  - reported_mix.csv row 1 `sc_min_m1` 0.99887.
-  - Paper Sec. 6.2 "Break-even multiplier"; Table 4.
-  - docs/team_decisions.md D1 (the threshold was chosen so that the preferred variants are feasible).
-  - Inference: a reader will see the thresholds as tuned to fit the recommendation.
+  - income_gap_share.csv rows 5-7 (-4.05 / -2.81 / -0.16% of NII) are market-basis. A-18 credits x0's MBS at 5.50% (l.209), while USB discloses an AFS MBS book yield of 3.91% (bank_profile MBS-5) and MBB paid 3.52% (mbs_dividend_check.csv; adverse item 23, "not linked to item 21").
+  - Table 2 already uses a proceeds basis for the Treasury repositioning. Using the same basis for MBS sales would be consistent (inference: the income given up would be smaller).
+  - Table 3: over the full 2026 window the MBS-aware allocations *lead* x0 by 0.307-0.377bn.
+  - team_decisions.md D2 lists no whole-buffer option (only Treasury-pool levels, l.28).
 - **Suggested fix:**
-  - Either re-base the triggers relative to the snapshot (e.g., trigger on a change in m* or SC from the 31 Dec 2025 level), or state that the recommended point starts in the warning zone and say what ALCO does about it.
-  - Anchor the loss limit to something external: the OCC 15%-of-Tier-1 whole-bank reference with a stated share for the pool, or bp of pool value (gap_recheck GA-11).
-  - Add an NII-down limit level that comes from USB's own "relatively neutral to 50bp" statement (bank_profile l.32).
-  - Cite the FDIC OIG case study (reg_checklist row 39: examiners required NII and EVE limits).
-- **Tag:** ADAPT (wording and levels are the team's call under D1; the conflict itself is a fact from the files).
+  - ADAPT: recompute the MBS-aware income cost on the proceeds/book basis (script) and show both bases. Link the yield-proxy bias to the cost sentence.
+  - Rewrite l.217 so the cost is attributed to the cap level.
+  - Add whole-buffer options to D2, with evidence for each, for example: the current hedge band (7.31-12.04%); the OCC/Basel 15% scale (whole-bank, labelled); or "no increase from the snapshot" as a ratchet. The team picks the level.
+- **Tag:** ADAPT (basis and wording). The level itself is a team decision (RETHINK only if the team declines to set any level, which would drop the practicality of thesis point 2).
 
-### 5. The funding-liquidity (demand) side of the brief is absent although the data are in the repo, and the biggest liquidity risk found (Category II) sits outside the question
-- **Gap:** The brief's title is "Funding Liquidity and Interest Rate Risk", and the professor asked for "demand and supply" (spec s1). Against that:
-  - Sec. 4 has no funding profile: no outflow composition, no retail versus wholesale, no uninsured share.
-  - Liquidity enters the model only through a zero-coefficient precondition and our own price-risk construct.
-  - The one finding where funding liquidity bites is that under Category II (alpha = 1) HQLA falls below net outflows. The paper treats it as a contingency in one sentence.
+### 5. The MBS ratio (2.4-4.0x, "never below 2.2x") is presented as a floor, but its main driver is a cross-bank duration the model over-predicted by 1.35x out of period
+- **Gap:** The thesis statements (abstract, Sec. 1 point 2, Sec. 10) carry the ratio and the 2.2x floor without the out-of-period accuracy evidence (adverse item 17) or the denominator's placement dependence (adverse items 19, 26, 31).
 - **Why it matters:**
-  - Problem formulation (20%): "appropriate framing of the risk management issue".
-  - Practicality (30%).
-  - Rows P1, B7, R6, S5, Q4, Q5.
+  - Rubric 2 (30%, "validity of results").
+  - Rows T6, M7.
 - **Evidence:**
-  - `workspace/outputs/usb_lcr_quarterly.csv` carries row_2 to row_20 outflow lines (retail, unsecured wholesale, operational, secured, facilities) for 11 quarters, and none is used.
-  - sensitivity_summary.csv "A-08, alpha 1.00 (Category II)": infeasible.
-  - Paper Sec. 3: HQLA 118.656 below unadjusted TNCO 131.123.
-  - USB says it is preparing for, and is "close to", Category II: 2025 Annual Report and shareholder letter (exists, not read: https://s203.q4cdn.com/711684571/files/doc_financials/2025/ar/2025-Annual-Report_ADA_F.pdf ; https://www.usbank.com/about-us-bank/annual-report/2025/index/shareholder-letter.html).
-  - Earlier R5 (review_2026-12-07 #7) was answered only with m*.
+  - mbs_hedged_band_summary.csv: 3.97 (unhedged), 2.41 (all hedges on MBS), 2.18 (duration -1y, all on MBS).
+  - Sec. 6.3 l.245: predicted MBS loss 1.35x the realized loss in the oil window, wrong in the other direction in March 2023.
+  - x0_bills_cap.csv: the denominator rises to 3.26% when bills are capped. Adverse item 26: all-10y gives 1.83x (under Verifier re-check).
+  - A-17 is a 2020-23 cross-bank average (Fuster Table A.4), not USB's book. USB discloses only maturities (WAM 5.8y; bank_profile D5).
 - **Suggested fix:**
-  - FILL/ADAPT: add a short funding profile to Sec. 4 from the LCR lines already extracted (script-produced shares, not prose arithmetic).
-  - Quantify the Category II buffer shortfall by script and make it a second, sized result: "under alpha = 1, the buffer must grow by X before the mix question arises".
-  - Optionally add the uninsured-deposit share from the 10-K.
-  - Re-frame Sec. 1 so that size (funding side, regime) and mix (rate side) are the two halves of the answer.
-- **Tag:** RETHINK (framing; goes to the user). The data and shortfall pieces are FILL/ADAPT.
-
-### 6. Validation shows that rates moved, not that the risk framework worked: there is no limit-utilisation test and no next-quarter run of the proposal
-- **Gap:** The replays rank allocations by net return. That ranking is fixed by the direction of rates, which the paper itself concludes. The replays never ask:
-  - (a) did realized losses stay within each frozen point's cap budget?
-  - (b) what would the Table 4 metrics have read at 31 Mar, 30 Jun and 30 Sep 2026?
-  - (c) did USB's actual next-quarter behaviour match the recommendation?
-
-  The "loss predictor accuracy" checks a bullet-pricing identity on moves smaller than the Basel shocks.
-- **Why it matters:**
-  - Modelling soundness (30%: "validity of results").
-  - The brief's "Results Validation": "monitor the actual results of recommended risk management strategies for the next quarter. Compare ... with industry benchmarks or regulatory metrics" (brief l.22-26).
-  - Rows V1, V3, V5, S4, Q2, Q3.
-- **Evidence:**
-  - Paper Sec. 7 "What the replays show".
-  - Repo already holds the next-quarter data:
-    - 1Q26-3Q26 LCR (usb_lcr_quarterly.csv);
-    - 2Q26 AFS Treasury 30,120 / 28,755, essentially unchanged from 31 Dec 2025 (bank_profile l.127);
-    - 2Q26 NII sensitivity (Part C);
-    - 2Q26 and 3Q26 Call Reports.
-  - The earlier GA-7 (rolling backtest) is still open.
-- **Suggested fix (ADAPT, within spec goals, new output files only):**
-  - Add a limit-utilisation column: realized MTM over the oil window as % of Tier 1 against each cap.
-  - Add a "next-quarter monitoring" table: the Table 4 metrics recomputed at 31 Mar and 30 Jun 2026 with that date's curve and USB-reported balances.
-  - Add one sentence observing that USB's AFS Treasury line was unchanged at 2Q26 (Observed), labelled as consistent with, not evidence for, the recommendation.
-  - Re-label V3 as a pricing check, not validation of the scenario set.
-  - A rolling quarterly curve-only backtest remains the stronger fix if time allows (cut-order permitting).
+  - ADAPT: say "about 2-4 times under our assumed MBS durations" in the abstract and Conclusion. In Sec. 6.3, add one sentence linking the 1.35x over-prediction to the ratio. Since the error ran both ways, the honest statement is that the direction of the bias is unknown, so the ratio is a model range, not a floor.
+  - Optionally have a script report the ratio with the MBS shock scaled by the realized/predicted factor, as a sensitivity.
 - **Tag:** ADAPT.
 
-### 7. Stressed coverage charges the full MTM loss, though U.S. rules and Fed facilities let Treasuries be monetised without sale
-- **Gap:** SC assumes buffer value is lost one-for-one with price. Repo, the discount window (Treasuries at "minimal haircut") and 249.22(a)(1) monetisation testing are not discussed. Nor is the pending LCR reform that would credit pre-positioned discount-window collateral.
+### 6. "Size matters more" compares a stock with a flow, rests on a Category II move that is conditional, and leaves the capital half of that move unsized
+- **Gap:** Sec. 4 l.75 and the abstract compare a one-off 12.5bn HQLA need with 0.031bn a year of income without a common metric. The Category II trigger is not computed (four-quarter average). The thesis omits that a Category II move would also end the AOCI opt-out (Sec. 3 l.65), the risk most directly tied to the buffer's unrealized losses.
 - **Why it matters:**
-  - Modelling soundness (30%).
-  - Practicality (30%): a supervisor will ask why a 10y Treasury that can be repoed loses liquidity value.
-  - Rows P10, M6, X2, S2, S5.
+  - Rubric 1 (framing) and rubric 3.
+  - Rows T3, R4, R5, S3.
+  - Thesis point 1.
 - **Evidence:**
-  - BCBS 2023 report PDF p. 30: HTM assets "can be monetised by repo" (reg_checklist row 57). The file is in References but not cited in the text.
-  - 12 CFR 249.22(a)(1)-(2) (local file l.741-751).
-  - lit_matrix row 21 (DW/FHLB, snippet).
-  - USB borrowing capacity 205,120 USD m (bank_profile l.14).
-  - Web (exist, not read):
-    - Fed discount-window securities margins table, effective 1 Jul 2026: https://www.frbdiscountwindow.org/generalpages/historical_margins/2026/07012026_securities_table
-    - Jefferson, 22 Sep 2026: https://www.federalreserve.gov/newsevents/speech/jefferson20260922a.htm
-    - Barr, Sep 2024 (securities' rate and liquidity risk; reserves and Treasury repo as near substitutes): https://www.bis.org/review/r241001b.htm
-    - LCR reform still expected, not proposed: https://www.centralbanking.com/regulation/7977452/imminent-us-shake-up-of-lcr-slated-to-include-discount-window ; Treasury remarks: https://content.govdelivery.com/accounts/USTREAS/bulletins/40c6d87
-  - The counter-argument, also in the repo: SVB "could not monetise securities quickly" (reg_checklist row 56), and Reg YY requires a volatility discount (252.35(b)(3)(iii)).
+  - category2_shortfall.csv (12.5bn at 4Q25; 10.0bn at 3Q26).
+  - Q2 2026 average assets 694.7bn, spot 725.9bn (Sec. 3). 249.30(d)(1) lag.
+  - Bank AOCI loss 6.789bn (Sec. 4 l.92; RC-R). 217.22(b)(2)(i).
+  - Currency: in June 2026 ABA and BPI asked the Fed to recalibrate and index the tailoring thresholds (exists, not read: https://bankingjournal.aba.com/2026/06/aba-bpi-urge-fed-to-modernize-regulatory-tailoring-thresholds/ ; https://bpi.com/bpi-aba-urge-federal-reserve-to-adjust-tailoring-rule-thresholds/). Search found no Fed proposal re-indexing the $700bn line. The March 2026 proposals index other thresholds (exists, not read: https://www.fdic.gov/news/financial-institution-letters/2026/regulatory-capital-rule-category-i-and-ii-banking).
 - **Suggested fix:**
-  - FILL: read the DW margins table and one Fed source. Add a reg_checklist row.
-  - ADAPT: in Sec. 5.4 and 9, state that SC is a sale-based upper bound on lost liquidity value, and that a repo or DW route would cut it to the haircut. Optionally add an SC variant that charges the DW haircut instead of MTM.
-- **Tag:** FILL + ADAPT.
+  - ADAPT: by script, add (a) the four-quarter average total assets from the 10-Qs held; (b) a pro forma CET1 ratio with AOCI included (holding-company AOCI if sourced, else the bank figure, labelled); (c) an annual carry cost of closing the shortfall at a stated, labelled spread, so the comparison with 0.031bn/yr is like for like. Otherwise drop the "against 0.031bn a year" comparison.
+  - FILL: the regulatory agent reads the ABA/BPI letter and checks the Fed proposals page for any threshold-indexing proposal, then adds a reg_checklist row.
+- **Tag:** ADAPT + FILL.
 
-### 8. The reported-mix placement ignores a disclosed maturity split, and the near-efficiency verdict is close to circular
-- **Gap:** x0 puts all 20.647bn of notes in the 5y bucket (A-01/A-05). EX-13 Note 4 gives a maturity split of the AFS Treasury-and-agency line, with 6,894 USD m fair value in 5-10y and nil above 10y (bank_profile l.67, Unverified). The paper itself says the 1.4% gap "reflects our placement assumption as much as USB's choice".
+### 7. The recommendation "keep the reported mix's duration" has no decision criterion, and the paper's own evidence leans the other way
+- **Gap:** Sec. 8 l.285 justifies keeping x0's duration because "the 2026 replays do not settle that bet". An unsettled bet supports any duration, and the two term-premium estimates the paper cites are positive.
 - **Why it matters:**
-  - Modelling soundness (30%).
-  - S1 item 1 rests on this verdict.
-  - Rows M1, X3, S1.
-- **Evidence:** reported_mix.csv rows 1-3 (gap 1.378%, 1.457%, 0.006%). bank_profile l.67.
+  - Rubric 3 (logical consistency).
+  - Rubric 1: the RQ asks *how* to allocate. Rows T2, T9, T14.
+- **Evidence:**
+  - Sec. 5.2 l.114: ACM 0.75pp, Kim-Wright 0.57pp at the freeze.
+  - tr_static_vs_fwd.csv: total return is flat under forwards and rises with duration on a static curve.
+  - Table 4: no allocation wins every window.
 - **Suggested fix:**
-  - FILL: Verifier checks the Note 4 maturity rows.
-  - ADAPT: build x0 from the disclosed buckets (1-5y and 5-10y), or present the three placements as a band and drop "near-efficient" as a headline. Combine with finding 1, since the verdict is on accrual only.
-- **Tag:** FILL + ADAPT.
+  - ADAPT: state the criterion. For example: "the board's risk appetite, revealed by x0 at about 3% of Tier 1 for this pool, is the binding choice. Within it, extra duration earns a model-estimated positive but unproven term premium, and the gain (0.19% of NII) is within our placement uncertainty, so we do not recommend moving."
+  - Give the concrete frontier allocation at x0's loss beside it (reported_mix.csv `frontier_income_nocov`; frontier_base.csv), so the RQ gets a direct answer before the paper argues it is small.
+- **Tag:** ADAPT.
 
-### 9. Regulatory and entity facts are left half-finished in the text
+### 8. Next-quarter monitoring skips the thesis's own key metric, and the 2Q26 data show that the pool the thesis says matters grew
+- **Gap:** "The gate six months on" re-runs the earn-back, and Sec. 8 monitors the LCR and the Category II shortfall. The whole-AFS-buffer loss (Table 5's new row) is not recomputed at 30 Jun 2026. The 10-Q shows AFS MBS up to 47.296bn FV with WAM up from 5.8 to 6.3 years.
+- **Why it matters:**
+  - Brief "Results Validation" ("monitor the actual results ... for the next quarter").
+  - Rubric 2 and 3.
+  - Rows T13, S5, Q3.
+- **Evidence:**
+  - bank_profile D1 (Verified).
+  - Table 5 trigger "rise of 1 point from 31 Dec 2025 (12.04% unhedged)" (l.295).
+  - The Treasury-pool roll-down to 2.74% at 30 Jun 2026 is reported (l.294), so the machinery exists.
+- **Suggested fix:**
+  - ADAPT: a script recomputes the whole-buffer worst loss and the hedge band at 30 Jun 2026 (2Q26 AFS MBS, the 2026-06-30 curve, Tier 1 60.802 per bank_profile X2, hedged AFS 22.882 per H3), labelled as post-freeze monitoring, not a re-optimisation.
+  - Report the result against the +1pt trigger.
+- **Tag:** ADAPT.
+
+### 9. The thesis's central claim rests on the Lead's model alone; literature that would support or test it is held or easy to name but not used
+- **Gap:**
+  - No source is cited for "the composition within Level 1 matters little" or for "the MBS pool carries the risk".
+  - Hanson et al. (2024, p. 29), already cited in Sec. 2, proposes tightening the agency-MBS limit and a duration haircut. That is direct support for thesis point 2, but it is not linked in Sec. 6.3 or 8.
+  - The paper cites "press reports" for the LCR discount-window review although the Bowman speech and testimony are held locally (reg_checklist l.189).
+- **Why it matters:**
+  - Rubric 1 and documentation (10%).
+  - Rows T1, T5, T7, R6.
+  - Matrix section J.
+- **Evidence:**
+  - lit_synthesis / paper Sec. 2 l.45 (Hanson).
+  - inputs/regulations/fed_bowman_speech_liquidity_2026-03-03.pdf and fed_bowman_testimony_2026-06-04.pdf.
+  - Newer items (exist, not read):
+    - Fed Senior Financial Officer Survey, Sep 2025 (return on reserves vs other HQLA "mildly important"): https://www.federalreserve.gov/data/sfos/files/senior-financial-officer-survey-202509.pdf
+    - BIS Quarterly Review Sep 2025, Box A: https://www.bis.org/publications/qr-202509/international-liquidity-standards-and-banks-demand-central-bank-reserves
+    - Dallas Fed WP 2525 (2025), income vs MTM across maturity ladders: https://www.dallasfed.org/~/media/documents/research/papers/2025/wp2525.pdf
+    - LCR discount-window proposal expected in Q4 2026 (risk.net): https://www.risk.net/regulation/7964255/imminent-us-shake-up-of-lcr-slated-to-include-discount-window
+- **Suggested fix:**
+  - FILL: literature-triage reads the SFOS 2025 and BIS Box A pages (and optionally the Dallas Fed paper) and adds lit_matrix rows.
+  - The Lead links Hanson p. 29 in Sec. 6.3 and 8.
+  - Replace "press reports" with the Bowman citations.
+  - Cite or drop SRP98, LCR20 and LCR40 (References only).
+- **Tag:** FILL.
+
+### 10. Documentation and presentation: length, a misdescribed replay in the abstract, and stale companion files
 - **Gap:** Four items:
-  - "USB's 2025 Annual Report reportedly says ..." is an unverified claim in a paper.
-  - The OCC 250bn exam scope (which covers USB) is called "inconsistent" without saying where USB falls.
-  - The AOCI opt-out cited is the bank subsidiary's, while the cap uses consolidated Tier 1.
-  - The HTM "unrealized loss of about $9.1 billion" is a subtraction written in the prose, which runs against the anti-goal of LLM-produced numbers.
-- **Why it matters:**
-  - Documentation (10%).
-  - Problem formulation (20%): the regulatory framing.
-  - Rows R4, R5, R6, B3.
-- **Evidence:**
-  - Paper Sec. 3, "Category risk" and "Basel IRRBB" paragraphs.
-  - reg_checklist rows 112, 116 (31 Dec 2025 total assets 692,345 USD m) and row 117 (category statement unresolved).
-  - F22 (USBNA RC-R).
-  - Paper l.71 comment (Verifier check pending).
-  - Web: AR and 3Q26 10-Q exist, not read (finding 5 links; https://s203.q4cdn.com/711684571/files/doc_financials/2026/q3/USB-3Q26-10-Q.pdf).
+  - The PDF is 25 pages against a 12-15 target (handoff step 0).
+  - The abstract says the "frozen 31 December 2025 allocations" were replayed "through 2026 and March 2023". The actual-balance-sheet 2023 test uses 4Q22 frontiers (Sec. 7 l.275; global_plan addenda).
+  - `docs/decision_rule_repositioning.md` still shows earn-back 4.1y (base) and 2.9y (all 10y), against 4.6y and 3.2y in the paper.
+  - "TEAM: author names" and D1 remain open.
+- **Why it matters:** Rubric 4-5 (20%). Rows V3, Q7.
+- **Evidence:** as cited above. adverse_results_2026-12-08.md header notes the 4.6y change.
 - **Suggested fix:**
-  - FILL: bank-data-extractor reads the AR page and the 3Q26 10-Q category text, and the consolidated AOCI election (FR Y-9C or 10-K).
-  - Have a script produce the four-quarter average total assets from the 10-Qs.
-  - Have a script emit the HTM difference, or drop it and keep the two reported cells.
-  - ADAPT wording: "OCC exam procedures name the six scenarios for banks of USB's size (over 250bn)".
-- **Tag:** FILL.
-
-### 10. No duration or duration-gap metric, although the brief names it and Sec. 8 promises it
-- **Gap:** Sec. 8 monitoring item (iii) is "the pool's duration and the gap to the duration of the funding it backs". No duration-gap definition, number or script exists.
-- **Why it matters:**
-  - The brief lists "duration gap" as an example risk metric (brief l.24).
-  - Practicality (30%): a monitoring item nobody can compute.
-  - Rows S4, Q1.
-- **Evidence:** grep of `workspace/` for "duration gap" / "deposit": no hits. asset_risk.csv already holds per-asset durations.
-- **Suggested fix:**
-  - ADAPT: add pool modified duration for each frozen allocation and x0 (from asset_risk.csv weights; script).
-  - Either define a pool-versus-30-day-outflow gap or delete the "gap to funding" phrase.
-  - Say that a whole-bank duration gap needs deposit durations the paper does not have (DSS 2018).
+  - ADAPT: fix the abstract sentence.
+  - Add a dated "superseded figures" note to the decision-rule doc rather than editing history.
+  - When cutting to 15 pages, keep the thesis evidence (Tables 2, 5, the 6.3 hedge band) and move the variants, the MBS sales sensitivities and the 2023 detail to an appendix.
 - **Tag:** ADAPT.
 
-### 11. Literature and regulatory sources held in the repo do no work in the paper; several claims rest on one dated source
-- **Gap:** Sources that support nothing in the text:
-  - SR 10-6 and the July 2023 contingency-funding addendum;
-  - the BCBS 2023 report (References only);
-  - DIS70 and SRP98 (References only);
-  - the FDIC OIG case study (reg_checklist row 39);
-  - BCBS d578.
-
-  "One-period is standard" rests on Halaj 2013 alone. Novelty rests on five web searches.
-- **Why it matters:**
-  - Documentation (10%).
-  - Problem formulation (20%).
-  - Matrix sections J and K; rows P5, P6, S3.
-- **Evidence:** claim_evidence_matrix.md section J; lit_matrix rows 15-16.
-- **Suggested fix:**
-  - FILL: cite SR 10-6 and the addendum in Sec. 8 (owner and process, contingency funding, monetisation tests).
-  - Cite BCBS 2023 p. 29-30 in Sec. 3 and 5.4.
-  - Cite DIS70.4/70.5 for the EVE and NII conventions in Sec. 5.
-  - Cite the FDIC OIG case study for two-sided limits.
-  - Add one current source for the static single-period form, or soften to "we use a one-period form for tractability, as Halaj (2013) and Ihrig et al. (2018) do".
-  - Drop uncited items from References or cite them.
-- **Tag:** FILL.
-
-## Three readers: what each would ask that the repo does not answer
+## Three readers: what each would ask that nothing in the repo answers
 
 **Skeptical bank risk practitioner**
-- Are these AFS Treasuries swapped to floating? If 25bn is hedged, your x0 risk and your "sell everything" frontier are wrong. (Finding 2)
-- Your payback ignores the book-yield pickup. Why did dozens of banks reposition in 2023-25 if earn-back takes a decade? (Finding 3)
-- Your "income" gain is all term premium under your own forwards. What is the expected total return? (Finding 1)
-- I would repo the 10-year, not sell it. Why does your coverage measure charge the full MTM? (Finding 7)
-- Your early-warning triggers are red on day one. What does ALCO do on Monday? (Finding 4)
+- Your coupon-reset earn-back is basically remaining maturity. Why would a 3-year gate ever let me sell the long, deep-discount bonds, and why compare it with peers who bought something different? (Finding 2)
+- "Whole buffer" includes 24bn you say isn't HQLA and leaves out 66bn of HTM MBS that is. Which number goes in my limit report? (Finding 3)
+- You limit the Treasury sleeve at 4% and leave the MBS sleeve, at three or four times the risk, without a number. Which limit would ALCO actually breach first? (Finding 4)
+- Your income cost of selling MBS uses a 5.50% yield on bonds I carry at 3.91%. What is the cost on my books? (Finding 4)
+- AFS MBS grew and lengthened in 1H26. What did your whole-buffer metric read at June? (Finding 8)
 
 **U.S. supervisor**
-- 249.22(a)(3) adjusts hedged HQLA. Did you apply it? (Finding 2)
-- 252.35(b)(3)(ii) requires the buffer to be unencumbered, and 17.2bn is pledged. Which part? (Matrix R2; the earlier E4 range exists but is unused)
-- USB says it is close to Category II. Then your fixed buffer is short. By how much, and by when (249.30(d) transition)? (Finding 5)
-- OCC exam procedures cover banks over 250bn. Your bank is inside that scope; say so. (Finding 9)
-- Where are the contingency funding plan and the discount-window readiness that SR 10-6 and the 2023 addendum expect? (Finding 11)
+- SVB's problem was HTM. Your pool-naming argument stops at AFS. Where is the HTM MBS rate risk relative to HQLA? (Finding 3)
+- You say Category II "would" open a 12.5bn gap. What is the four-quarter average today, when does 249.30(d) bite, and what happens to CET1 when the opt-out ends? (Finding 6)
+- The OCC's yardstick for a bank your size is whole-bank EVE. Why should a buffer-level limit, on either pool, carry weight? (R3; the paper labels its limits as the authors' own, which is the right answer, but it should say so in Sec. 8 rather than leaning on "OCC 15% whole-bank scale" in Table 5's justification column.)
+- You cite press reports on an LCR change when you hold the Governor's speech. (Finding 9)
 
 **Course professor (rubric and brief)**
-- The project is "Funding Liquidity and Interest Rate Risk". Where is funding liquidity: deposits, outflows, demand and supply? (Finding 5; 20%)
-- You maximise accrual. Is that profit? (Finding 1; 30%)
-- I asked you to monitor the strategy for the next quarter. You have 1Q26-3Q26 data. Where is the run? (Finding 6; 30%)
-- The brief names duration gap and industry benchmarks. Where are they? (Findings 10 and 6, Q3)
-- Is the recommendation consistent with your own limits table? (Finding 4)
+- Your question asks how to allocate the buffer. Your answer is "keep what they have and govern elsewhere". Where did you re-scope the question, and on what criterion is "keep" optimal? (Findings 1, 7; rubric 1, 20%)
+- Is "the mix matters little" a result, or a consequence of measuring on one axis and dividing by whole-bank NII? (Finding 1; rubric 2, 30%)
+- Your proposal's most important limit has no level. Is that feasible and effective? (Finding 4; rubric 3, 30%)
+- You were asked to monitor the next quarter. You did, for the gate and the LCR. Why not for the metric your thesis rests on? (Finding 8)
+- Fifteen pages, please. (Finding 10)
 
 ## What is solid (do not redo)
-- **LCR form and regime:** HQLA >= 0.85 x TNCO, published LCR >= 100%, from 249.30(c), 249.10(a) and 50.30. USB's inputs come from 11 local disclosures (R1, B1). The zero-coefficient argument for the regulatory LCR row is rule- and literature-backed (P3, M5); add only the hedged-asset caveat.
-- **Basel IRRBB status in the U.S.:** a benchmark, not a rule. Shock sizes 200/300/225bp and the 15% threshold are correctly labelled as borrowed (P4, R3, M4).
-- **Reg YY anchors** for quarterly approval of buffer composition and the volatility discount (R2).
-- **Literature section:** accurately cited and balanced. Deposit-franchise caveat, post-SVB behaviour, HTM fixed, liquidity-as-price-risk (P2, P7-P10). It was Verifier-checked; only additions are needed.
-- **Pricing method:** duration-convexity at maturity points, with the error measured against full repricing (M3).
-- **No-lookahead discipline:** allocation freeze by hash, enforced in code (M9). In-sample and held-out results are kept separate.
-- **Honest labelling throughout:** model figures are never called USB's; assumptions are tagged A-xx; the authors' choices are flagged (D1, Table 4); the comparisons with USB's LCR and NII are called context, not validation (V4).
-- **Reinvest-only results and switch tables** (X6, X7), Verifier 426/426.
-- **Reproducibility apparatus:** MANIFEST, `make all`, formula provenance and Appendix A (documentation, 10%).
+- **Size facts:** the LCR series and 7.2bn headroom, the Category II shortfall arithmetic by script (category2_shortfall.csv), the 249.30(d) lag and the AOCI consequence of Category II from rule text (T3 facts, R1, R4, R5).
+- **Value-neutrality of a coupon reset and the two-decision split** (coupon reset vs duration add-on): Table 2 and reset_forward_return.csv (T10, X3). The capital-gate arithmetic (pro_forma_cet1.csv, T12).
+- **Hedge treatment:** the hedged-share bands for x0 and the whole AFS book, conventions stated, Verified inputs (T15, X4, B4).
+- **Accrual vs total return:** reported, defended for an opt-out bank, and the term-premium estimates sourced (M2, T2).
+- **The fact that AFS MBS carry more modelled rate risk than the AFS Treasury pool at x0** (9.00% vs 3.03% of Tier 1 at base A-17; MBS alone never below 4.07% even fully hedged). The direction is robust across the tested range. Only the ratio's precision (Finding 5) and the pool's naming (Finding 3) need work.
+- **Discipline:** the freeze by hash, in-sample vs held-out separation, the adverse-results inventory (which already lists items 17, 19 and 23), honest labelling of model vs USB figures, and the reproducibility apparatus (M9, V2, V4, Appendix A).
+- **The funding profile and uninsured-share trigger** (B2, S2), and the re-based SC/m* triggers (S6).
+
+Sources (web, 2026-12-08; all exist, not read):
+- [ABA Banking Journal, ABA-BPI urge Fed to modernize tailoring thresholds](https://bankingjournal.aba.com/2026/06/aba-bpi-urge-fed-to-modernize-regulatory-tailoring-thresholds/)
+- [BPI, BPI and ABA urge Federal Reserve to adjust tailoring rule thresholds](https://bpi.com/bpi-aba-urge-federal-reserve-to-adjust-tailoring-rule-thresholds/)
+- [FDIC FIL 2026, Regulatory capital rule, Category I and II](https://www.fdic.gov/news/financial-institution-letters/2026/regulatory-capital-rule-category-i-and-ii-banking)
+- [Risk.net, Imminent US shake-up of LCR slated to include discount window](https://www.risk.net/regulation/7964255/imminent-us-shake-up-of-lcr-slated-to-include-discount-window)
+- [Fed Senior Financial Officer Survey, Sep 2025](https://www.federalreserve.gov/data/sfos/files/senior-financial-officer-survey-202509.pdf)
+- [BIS Quarterly Review Sep 2025, international liquidity standards and reserve demand](https://www.bis.org/publications/qr-202509/international-liquidity-standards-and-banks-demand-central-bank-reserves)
+- [Dallas Fed Working Paper 2525 (2025)](https://www.dallasfed.org/~/media/documents/research/papers/2025/wp2525.pdf)
