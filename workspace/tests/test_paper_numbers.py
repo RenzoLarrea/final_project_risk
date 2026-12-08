@@ -295,3 +295,25 @@ def test_bills_keys(reg):
     assert reg["bills.base_5y.no_bills.gap_usd_bn"].value == pytest.approx(
         d[(d.bill_case == "no_bills") & (d.placement == "base_5y")].gap_usd_bn.iloc[0])
     assert len([k for k in reg if k.startswith("bills.")]) >= 3 * 3 * 8
+
+
+def test_mbshedge_nii_gate_keys(reg):
+    b = pd.read_csv(OUT / "mbs_hedged_band.csv")
+    r = b[(b.placement == "base_5y") & (b.attribution == "mbs") & (b.floating_proxy == "bills") & (b.hedged_share == 0.5)].iloc[0]
+    assert reg["mbshedge.base_5y.mbs.bills.h50.worst_loss_pct_tier1"].value == pytest.approx(r.worst_loss_pct_tier1)
+    assert reg["mbshedge.base_5y.mbs.bills.h50.ratio"].value == pytest.approx(r.ratio_to_treasury_pool_unhedged)
+    assert reg["mbshedge.base_5y.mbs.bills.h0.worst_loss_pct_tier1"].value == pytest.approx(12.037074171446223)
+    assert reg["mbshedge.ref.treasury_pool_pct"].value == pytest.approx(3.032211058932007)
+    s = pd.read_csv(OUT / "mbs_hedged_band_summary.csv")
+    x = s[(s.variant == "M_Dp1") & (s.hedged_share == 1.0)].iloc[0]
+    assert reg["mbshedge.a17.M_Dp1.h100.mbs_only_pct"].value == pytest.approx(x.mbs_only_worst_loss_pct_tier1)
+    g = pd.read_csv(OUT / "income_gap_share.csv").set_index("case")
+    assert reg["nii.gap.base_frontier_x0_5y.pct"].value == pytest.approx(g.loc["base_frontier_x0_5y", "gap_pct_of_nii"])
+    assert reg["nii.gap.bills_capped_x13_le1y_5y.usd_bn"].value == pytest.approx(g.loc["bills_capped_x13_le1y_5y", "gap_usd_bn"])
+    assert reg["nii.gap.mbs_aware_M0_cap5.pct"].value < 0
+    e = pd.read_csv(OUT / "gate_2q26.csv")
+    j = e[(e.section == "bucket") & (e.as_of == "2026-06-30") & (e.bucket == "1-5y")].iloc[0]
+    assert reg["gate26.jun.1_5y.earnback"].value == pytest.approx(j.earnback_years)
+    assert reg["gate26.jun.1_5y.pass_3_0"].value == 0 and reg["gate26.jun.1_5y.pass_3_5"].value == 1
+    assert reg["gate26.ctx.sales_1h26"].value == pytest.approx(8.146)
+    assert len([k for k in reg if k.startswith("mbshedge.")]) > 100

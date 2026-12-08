@@ -815,8 +815,262 @@ def main_bills_cap(out: Path = OUT, src: Path = OUT):
     return d
 
 
+# =====================================================================================================================
+# 2026-12-08 additions (request: MBS hedged-share band, income gap as share of NII, repositioning gate at 30 Jun 2026).
+# Four NEW outputs: mbs_hedged_band.csv, mbs_hedged_band_summary.csv, income_gap_share.csv, gate_2q26.csv.
+# Reporting only: no model, constraint or snapshot change; nothing frozen is rewritten (validate.check_freeze runs first).
+# Formula sources: swap convention as hedged_band() (custom, model_spec s.3 repricing via optimize.losses); MBS pool and
+# A-16..A-19 as model_spec s.13; earn-back = loss / pickup, proceeds basis, as bucket_earnback (custom); ratios custom.
+# =====================================================================================================================
+MBS_ATTRIBUTIONS = ("mbs", "treasuries", "pro_rata_fv")
+MBS_BAND_SHARES = HEDGE_SHARES
+A17_VARIANTS = (("M0", "base: Fuster Table A.4 D 4.68 / 6.03, C -1.03 / -0.20 (A-17)"), ("M_C0", "convexity set to 0 (A-17 range)"),
+                ("M_Dp1", "duration +1.0y (A-17 range)"), ("M_Dm1", "duration -1.0y (A-17 range)"))
+SUMMARY_SHARES = (0.0, 0.5, 1.0)
+MBS_HEDGE_NOTE = ("PRE-TAX accrual at market yields. Whole AFS buffer = Treasury pool (reserves, bills, Treasuries) + AFS agency MBS "
+                  "sleeves L1/L2A/non-HQLA at x0 (mbs.py variant M0 inputs, 31 Dec 2025, A-16..A-19); worst loss = max over the six "
+                  "Basel scenarios of optimize.losses (model_spec s.3). Hedged AFS carrying amount 25.062 (bank_profile X10) x share "
+                  "is attributed per `attribution`: 'mbs' = pro rata across the three MBS sleeves (cap = MBS amount), 'treasuries' = "
+                  "pro rata across the Treasury buckets (cap = Treasury amount, as hedged_band), 'pro_rata_fv' = split between "
+                  "Treasuries and MBS by fair value, then pro rata within each. CONVENTION as hedged_band(): the hedged notional is "
+                  "converted to floating by a pay-fixed swap, so it reprices like the floating proxy ('bills' = 3-month bill asset, "
+                  "'reserves' = reserve asset); swap spread, basis risk and the 75m hedge adjustment ignored. The hedged asset class is "
+                  "not disclosed (X9), so every share is a band, not an estimate. Prepayment option and convexity of hedged MBS layers "
+                  "are not modelled beyond A-17. ratio_to_treasury_pool_unhedged = whole-buffer worst loss / worst loss of the "
+                  "Treasury-only x0 pool at the same placement (3.03% of Tier 1 at base_5y)")
+
+
+def _masks(inp: dict):
+    kinds = inp["asset_kinds"]
+    return (np.array([k == "treasury" for k in kinds]), np.array([k == "mbs" for k in kinds]))
+
+
+def _hedge_x(inp: dict, x0: np.ndarray, hedged_usd_bn: float, attribution: str, proxy_index: int):
+    """x after moving the attributed hedged notional into the floating proxy asset. Returns (x, (attributed_mbs, attributed_treasuries))."""
+    ust, mb = _masks(inp)
+    t_tot, m_tot = float(x0[ust].sum()), float(x0[mb].sum())
+    if attribution == "mbs":
+        a_m, a_t = min(hedged_usd_bn, m_tot), 0.0
+    elif attribution == "treasuries":
+        a_m, a_t = 0.0, min(hedged_usd_bn, t_tot)
+    elif attribution == "pro_rata_fv":
+        a_m = min(hedged_usd_bn * m_tot / (m_tot + t_tot), m_tot)
+        a_t = min(hedged_usd_bn * t_tot / (m_tot + t_tot), t_tot)
+    else:
+        raise ValueError(attribution)
+    x = x0.copy()
+    x[mb] = x0[mb] * (1 - a_m / m_tot)
+    x[ust] = x0[ust] * (1 - a_t / t_tot)
+    x[proxy_index] += a_m + a_t
+    return x, (a_m, a_t)
+
+
+def _whole_metrics(inp: dict, x: np.ndarray) -> dict:
+    L = optimize.losses(inp, x)
+    km = [i for i, k in enumerate(inp["asset_kinds"]) if k == "mbs"]
+    lm = -np.asarray(inp["dpv_per_usd"], float)[:, km] @ x[km]
+    t1 = inp["tier1_usd_bn"]
+    return dict(worst_loss_usd_bn=float(L.max()), worst_scenario=inp["scenarios"][int(L.argmax())],
+                worst_loss_pct_tier1=100 * float(L.max()) / t1,
+                mbs_only_worst_loss_pct_tier1=100 * float(lm.max()) / t1,
+                pool_duration_years=float(x @ np.asarray(inp["durations"], float) / x.sum()),
+                income_usd_bn=float(np.asarray(inp["income_rate"], float) @ x))
+
+
+def _treasury_pool_ref_pct(kw: dict) -> float:
+    base = assets.build_inputs(**kw)
+    return 100 * float(optimize.losses(base, np.asarray(base["reported_mix_usd_bn"], float)).max()) / base["tier1_usd_bn"]
+
+
+def mbs_hedged_band() -> pd.DataFrame:
+    rows = []
+    for pname, kw in PLACEMENTS:
+        inp = assets.build_inputs(include_mbs=True, **kw)
+        x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+        kinds = inp["asset_kinds"]
+        ref_t = _treasury_pool_ref_pct(kw)
+        for att in MBS_ATTRIBUTIONS:
+            for proxy, j in (("bills", kinds.index("tbill")), ("reserves", kinds.index("reserves"))):
+                ref = None
+                for f in MBS_BAND_SHARES:
+                    want = f * HEDGED_AFS_CARRYING_USD_BN
+                    x, (a_m, a_t) = _hedge_x(inp, x0, want, att, j)
+                    m = dict(placement=pname, attribution=att, floating_proxy=proxy, hedged_share=f,
+                             hedged_total_usd_bn=want, attributed_mbs_usd_bn=a_m, attributed_treasuries_usd_bn=a_t,
+                             capped=bool(a_m + a_t < want - 1e-12), **_whole_metrics(inp, x))
+                    m["treasury_pool_unhedged_worst_pct_tier1"] = ref_t
+                    m["ratio_to_treasury_pool_unhedged"] = m["worst_loss_pct_tier1"] / ref_t
+                    ref = ref or m
+                    m["change_worst_loss_pp_tier1"] = m["worst_loss_pct_tier1"] - ref["worst_loss_pct_tier1"]
+                    m["change_income_usd_bn"] = m["income_usd_bn"] - ref["income_usd_bn"]
+                    m["note"] = MBS_HEDGE_NOTE
+                    rows.append(m)
+    return pd.DataFrame(rows)
+
+
+def mbs_hedged_summary() -> pd.DataFrame:
+    """A-17 sensitivities that already exist in mbs.py (MBS_VARIANTS M_C0, M_Dp1, M_Dm1 plus base M0): x0 MBS-only and whole-buffer
+    worst loss with 0 / 50 / 100% of the hedged AFS attributed to the MBS (bills proxy, base_5y). No variant had to be added."""
+    import mbs
+    ref_t = _treasury_pool_ref_pct({})
+    rows = []
+    for v, label in A17_VARIANTS:
+        assert v in mbs.MBS_VARIANTS            # defined in mbs.py (line ~30); nothing added here
+        inp = assets.build_inputs(include_mbs=True, **mbs.MBS_VARIANTS[v])
+        x0 = np.asarray(inp["reported_mix_usd_bn"], float)
+        j = inp["asset_kinds"].index("tbill")
+        km = inp["asset_kinds"].index("mbs")
+        for f in SUMMARY_SHARES:
+            x, (a_m, _) = _hedge_x(inp, x0, f * HEDGED_AFS_CARRYING_USD_BN, "mbs", j)
+            m = _whole_metrics(inp, x)
+            rows.append(dict(variant=v, sensitivity=label, exists_in_mbs_py=True, mbs_duration_used=float(inp["durations"][km]),
+                             mbs_convexity_used=float(inp["convexities"][km]), placement="base_5y", attribution="mbs",
+                             floating_proxy="bills", hedged_share=f, attributed_mbs_usd_bn=a_m,
+                             mbs_only_worst_loss_pct_tier1=m["mbs_only_worst_loss_pct_tier1"],
+                             whole_buffer_worst_loss_pct_tier1=m["worst_loss_pct_tier1"], worst_scenario=m["worst_scenario"],
+                             treasury_pool_unhedged_worst_pct_tier1=ref_t,
+                             ratio_to_treasury_pool_unhedged=m["worst_loss_pct_tier1"] / ref_t,
+                             pool_duration_years=m["pool_duration_years"], income_usd_bn=m["income_usd_bn"], note=MBS_HEDGE_NOTE))
+    return pd.DataFrame(rows)
+
+
+def main_mbs_hedge(out: Path = OUT, src: Path = OUT):
+    validate.check_freeze()
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    a, s = mbs_hedged_band(), mbs_hedged_summary()
+    a.to_csv(out / "mbs_hedged_band.csv", index=False)
+    s.to_csv(out / "mbs_hedged_band_summary.csv", index=False)
+    return a, s
+
+
+# ---------------------------------------------------------------- income gap as share of NII
+GAP_SHARE_NOTE = ("gap = frontier income (V0, theta none, same pool, loss cap = the x0 worst loss) minus x0 market income, pre-tax, "
+                  "copied from the named source file (no recomputation); share = gap / USB FY2025 NII x 100; USB_NII_FY2025 = 16.765 "
+                  "USD bn (validate.py; taxable-equivalent, Unverified in bank_profile). Custom ratio. 'mbs_aware_M0_cap<c>' is the "
+                  "income gain over x0 of the MBS-aware optimum at a c% cap on the whole AFS buffer (mbs_summary.csv); it is NEGATIVE "
+                  "(income given up) because x0 breaches caps below its own 12.04% worst loss and the optimum must sell MBS; a "
+                  "different construction from the three gap-to-frontier rows (which hold the loss at x0's own level)")
+
+
+def income_gap_share(src: Path = OUT) -> pd.DataFrame:
+    src = Path(src)
+    nii = validate.USB_NII_FY2025
+    rmx = pd.read_csv(src / "reported_mix.csv").iloc[0]
+    bc = pd.read_csv(src / "x0_bills_cap.csv")
+    ms = pd.read_csv(src / "mbs_summary.csv")
+    rows = [("base_frontier_x0_5y", float(rmx.gap_to_frontier_nocov), "reported_mix.csv", "row 1 (x0 all Treasuries in 5y), gap_to_frontier_nocov")]
+    for case, label in (("x13_le1y_fv", "bills_capped_x13_le1y_5y"), ("no_bills", "no_bills_5y")):
+        r = bc[(bc.placement == "base_5y") & (bc.bill_case == case)].iloc[0]
+        rows.append((label, float(r.gap_usd_bn), "x0_bills_cap.csv", f"placement=base_5y;bill_case={case}, gap_usd_bn"))
+    for cap in (3, 5, 10):
+        m0 = ms[(ms.variant == "M0") & ms.theta.isna() & (ms.cap_pct_tier1 == cap)].iloc[0]
+        rows.append((f"mbs_aware_M0_cap{cap}", float(m0.income_gain), "mbs_summary.csv",
+                     f"variant=M0;theta=;cap_pct_tier1={cap}, income_gain"))
+    return pd.DataFrame([dict(case=c, gap_usd_bn=g, nii_fy2025_usd_bn=nii, gap_pct_of_nii=100 * g / nii, source_file=f,
+                              selector=sel, note=GAP_SHARE_NOTE) for c, g, f, sel in rows])
+
+
+def main_income_gap_share(out: Path = OUT, src: Path = OUT):
+    validate.check_freeze()
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    d = income_gap_share(Path(src))
+    d.to_csv(out / "income_gap_share.csv", index=False)
+    return d
+
+
+# ---------------------------------------------------------------- repositioning gate re-run at 30 Jun 2026
+GATE_DATE = "2026-06-30"
+GATE_LEVELS = (3.0, 3.5)
+# bank_profile.md rows X8-locator-corrected (10-Q 2Q26 PDF p.35 cash flow statement; sales 8.146 is also in usb_gap_items) and row at
+# line ~127 (10-Q Table 4 p.8: AFS Treasury and agencies 30,120 / 28,755 / 4.0 / 3.11%; 31 Dec 2025 2.61%); checked by a test
+AFS_SALES_1H25_USD_BN = 3.525
+AFS_PURCHASES_USD_BN = {"2026": 12.216, "2025": 9.478}
+AFS_UST_BOOK_YIELD_2Q26 = 0.0311
+GATE_NOTE = ("PRE-TAX. Same construction as bucket_earnback.csv, re-evaluated at 30 Jun 2026 with data dated on or before that date "
+             "only: buckets = 10-Q 2Q26 Note 4 maturity table (bank_profile X14; PDF p.39), market yield = Treasury par curve of "
+             "2026-06-30 at the bucket WAM, CET1 53.575 and RWA 496.488 at 30 Jun 2026 (10-Q Table 10). loss = amortized cost - fair "
+             "value; pickup (proceeds basis) = FV x market yield - cost x book yield; earn-back = loss / pickup; pass = no loss, or "
+             "pickup > 0 and earn-back <= level (3.0 and 3.5 years, ASSUMPTION range 2-5). LINE-LEVEL: the line 'U.S. Treasury and "
+             "agencies' includes agency debt (no split, maturity a GAP), Treasury par curve without agency spread. This is a gate "
+             "on the portfolio as it stood at 30 Jun 2026, NOT an estimate of USB's own trade: the amount sold for the repositioning "
+             "is not disclosed (GAP, bank_profile X8-locator-corrected) and no earn-back is inferred for it. The 31 Dec 2025 rows "
+             "reproduce bucket_earnback.csv for comparison")
+
+
+def _bucket_table(src: Path, label: str) -> pd.DataFrame:
+    df = pd.read_csv(Path(src) / "usb_gap_items_2026-12-07.csv")
+    rows = []
+    for b in BUCKETS:
+        m = df[df["item"].str.startswith(f"AFS U.S. Treasury and agencies {b} amortized cost, {label}")]
+        if len(m) != 1:
+            raise ValueError(f"bucket {b} {label}: {len(m)} rows")
+        r = m.iloc[0]
+        fv = re.search(r"FV ([\d.]+); ([\d.]+) yrs; ([\d.]+)%", str(r["source"]))
+        if float(r["amount_usd_bn"]) > 0:
+            rows.append(dict(bucket=b, cost_usd_bn=float(r["amount_usd_bn"]), fv_usd_bn=float(fv[1]), wam_years=float(fv[2]),
+                             book_yield=float(fv[3]) / 100.0))
+    return pd.DataFrame(rows)
+
+
+def _item(src: Path, prefix: str) -> float:
+    df = pd.read_csv(Path(src) / "usb_gap_items_2026-12-07.csv")
+    m = df[df["item"].str.startswith(prefix)]
+    if len(m) != 1:
+        raise ValueError(f"{prefix!r}: {len(m)} rows")
+    return float(m.iloc[0]["amount_usd_bn"])
+
+
+def gate_2q26(src: Path = OUT) -> pd.DataFrame:
+    src = Path(src)
+    parts = []
+    for as_of, label, cdate, cet1_p, rwa_p in (
+            (GATE_DATE, "30 Jun 2026", GATE_DATE, "CET1 capital, consolidated, 30 Jun 2026", "Risk-weighted assets, standardized, consolidated, 30 Jun 2026"),
+            (FREEZE, "31 Dec 2025", FREEZE, "CET1 capital, consolidated, 31 Dec 2025", "Risk-weighted assets, standardized, consolidated, 31 Dec 2025")):
+        e = bucket_earnback(_bucket_table(src, label), curves.load_curve(cdate))
+        e = e[e.section == "bucket"].copy()
+        cet1, rwa = _item(src, cet1_p), _item(src, rwa_p)
+        e.insert(1, "as_of", as_of)
+        e["curve_date"] = cdate
+        e["cet1_usd_bn"], e["rwa_usd_bn"] = cet1, rwa
+        e["cet1_ratio_pct_unadjusted"] = 100 * cet1 / rwa
+        e["cet1_ratio_pct_after_t0"] = 100 * (cet1 - e.realized_loss_usd_bn) / rwa
+        for lv in GATE_LEVELS:
+            tag = f"pass_{lv:.1f}y".replace(".", "_")
+            e[tag] = [bool(l <= 0 or (p > 0 and l / p <= lv)) for l, p in zip(e.realized_loss_usd_bn, e.pickup_usd_bn)]
+        parts.append(e[["section", "as_of", "curve_date", "bucket", "cost_usd_bn", "fv_usd_bn", "wam_years", "book_yield",
+                        "market_yield_at_wam", "realized_loss_usd_bn", "loss_pct_cost", "pickup_usd_bn", "earnback_years",
+                        "pickup_cost_basis_usd_bn", "earnback_cost_basis_years", "pass_3_0y", "pass_3_5y", "cet1_usd_bn",
+                        "rwa_usd_bn", "cet1_ratio_pct_unadjusted", "cet1_ratio_pct_after_t0"]])
+    sales26 = _item(src, "Proceeds from sales of AFS securities, six months 2026")
+    nsl = _item(src, "Net securities gains (losses), six months 2026")
+    ctx = [("AFS sale proceeds, six months 2026", sales26, "", "USD bn", "bank_profile X8-locator-corrected; usb_gap_items; 10-Q PDF p.35 (all AFS sales, not the repositioning alone)"),
+           ("AFS sale proceeds, six months 2025", AFS_SALES_1H25_USD_BN, "", "USD bn", "bank_profile X8-locator-corrected; 10-Q PDF p.35"),
+           ("AFS purchases, six months 2026", AFS_PURCHASES_USD_BN["2026"], "", "USD bn", "bank_profile X8-locator-corrected; 10-Q PDF p.35"),
+           ("AFS purchases, six months 2025", AFS_PURCHASES_USD_BN["2025"], "", "USD bn", "bank_profile X8-locator-corrected; 10-Q PDF p.35"),
+           ("Net securities gains (losses), six months 2026", nsl, "", "USD bn", "usb_gap_items; 10-Q PDF p.7, p.38"),
+           ("AFS Treasury and agencies book yield, 31 Dec 2025", assets.BOOK_YIELD, "", "fraction", "EX-13 Table 8 p.29 (F13)"),
+           ("AFS Treasury and agencies book yield, 30 Jun 2026", AFS_UST_BOOK_YIELD_2Q26, "", "fraction", "10-Q Table 4 p.8 (bank_profile line ~127)"),
+           ("Amount sold for the repositioning", float("nan"), "GAP: not disclosed (bank_profile X8-locator-corrected)", "", "10-Q, releases, call decks"),
+           ("USB earn-back for the repositioning", float("nan"), "GAP: not disclosed; none inferred here", "", "bank_profile X8-locator-corrected")]
+    c = pd.DataFrame([dict(section="context_observed", as_of=GATE_DATE, item=i, value=v, value_text=t, unit=u, source=s) for i, v, t, u, s in ctx])
+    out = pd.concat(parts + [c], ignore_index=True)
+    out["note"] = GATE_NOTE
+    return out
+
+
+def main_gate_2q26(out: Path = OUT, src: Path = OUT):
+    validate.check_freeze()
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    d = gate_2q26(Path(src))
+    d.to_csv(out / "gate_2q26.csv", index=False)
+    return d
+
+
 if __name__ == "__main__":
     main()
     main_draft3()
     main_bills_cap()
+    main_mbs_hedge()
+    main_income_gap_share()
+    main_gate_2q26()
     print("review outputs written to", OUT)

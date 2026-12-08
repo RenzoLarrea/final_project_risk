@@ -1,8 +1,8 @@
 PY := .venv/bin/python
 
 ## acm prints the ACM / Kim-Wright term premia (stdout only, no output file)
-.PHONY: acm all billscap test check-memory check-outputs lcr model switches mbs switchreplay mbsreplay validate s4tables paper paper-numbers
-all: lcr model switches mbs validate mbsreplay switchreplay review billscap s4tables check-outputs
+.PHONY: acm all billscap mbshedge gapshare gate2q26 test check-memory check-outputs lcr model switches mbs switchreplay mbsreplay validate s4tables paper paper-numbers
+all: lcr model switches mbs validate mbsreplay switchreplay review billscap mbshedge gapshare gate2q26 s4tables check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -30,6 +30,18 @@ review:
 ## billscap: reported-mix sensitivity to the bills cap (x0_bills_cap.csv); reporting only
 billscap:
 	$(PY) -c "import sys; sys.path.insert(0,'workspace/scripts'); import review_metrics as r; r.main_bills_cap()"
+
+## mbshedge: whole AFS buffer (Treasury pool + AFS agency MBS) worst loss under hedged-share attributions (mbs_hedged_band*.csv); reporting only
+mbshedge:
+	$(PY) -c "import sys; sys.path.insert(0,'workspace/scripts'); import review_metrics as r; r.main_mbs_hedge()"
+
+## gapshare: income gap to frontier as % of FY2025 NII (income_gap_share.csv); reporting only
+gapshare:
+	$(PY) -c "import sys; sys.path.insert(0,'workspace/scripts'); import review_metrics as r; r.main_income_gap_share()"
+
+## gate2q26: repositioning earn-back gate re-run at 30 Jun 2026 (gate_2q26.csv); reporting only
+gate2q26:
+	$(PY) -c "import sys; sys.path.insert(0,'workspace/scripts'); import review_metrics as r; r.main_gate_2q26()"
 
 test:
 	$(PY) -m pytest workspace/tests -v

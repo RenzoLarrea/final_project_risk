@@ -135,6 +135,9 @@ def build_registry(out_dir=OUT):
     _draft3(b)
     _bills(b)
     _mbs(b)
+    _mbs_hedge(b)
+    _nii_gap(b)
+    _gate26(b)
     return list(b.entries.values())
 
 
@@ -625,6 +628,72 @@ def _mbs(b):
             b.csv(f"mbs.tr.r23.stress.{v}.cap{cap}.net_minus_x0", f,
                   f"panel=2023_curve_only;window=stress_feb28_mar31;variant={v};theta=;cap_pct_tier1={cap}",
                   "net_minus_x0_tr_usd_bn", "d3")
+
+
+# ---------------------------------------------------------------- 2026-12-08 additions (readouts of the new CSVs)
+def _mbs_hedge(b):
+    """mbshedge.* keys: whole AFS buffer (Treasury pool + AFS agency MBS) worst loss under hedge attributions (mbs_hedged_band.csv)."""
+    f = "mbs_hedged_band.csv"
+    cols = [("worst_loss_pct_tier1", "worst_loss_pct_tier1", "d2"), ("ratio", "ratio_to_treasury_pool_unhedged", "d2"),
+            ("mbs_only_pct", "mbs_only_worst_loss_pct_tier1", "d2"), ("duration", "pool_duration_years", "d2"),
+            ("income", "income_usd_bn", "d3")]
+    for h in (0, 25, 50, 75, 100):
+        for att in ("mbs", "treasuries", "pro_rata_fv"):
+            for proxy in ("bills", "reserves"):
+                s = f"placement=base_5y;attribution={att};floating_proxy={proxy};hedged_share={h / 100}"
+                for alias, col, fm in cols:
+                    b.csv(f"mbshedge.base_5y.{att}.{proxy}.h{h}.{alias}", f, s, col, fm)
+    for pl in ("split_2y_5y", "all_10y"):
+        for h in (0, 50, 100):
+            s = f"placement={pl};attribution=mbs;floating_proxy=bills;hedged_share={h / 100}"
+            for alias, col, fm in cols[:3]:
+                b.csv(f"mbshedge.{pl}.mbs.bills.h{h}.{alias}", f, s, col, fm)
+    b.csv("mbshedge.ref.treasury_pool_pct", f, "placement=base_5y;attribution=mbs;floating_proxy=bills;hedged_share=0.0",
+          "treasury_pool_unhedged_worst_pct_tier1", "d2")
+    b.csv("mbshedge.base_5y.treasuries.bills.h100.capped", f,
+          "placement=base_5y;attribution=treasuries;floating_proxy=bills;hedged_share=1.0", "capped", "d0")
+    f = "mbs_hedged_band_summary.csv"
+    for v in ("M0", "M_C0", "M_Dp1", "M_Dm1"):
+        for h in (0, 50, 100):
+            s = f"variant={v};hedged_share={h / 100}"
+            for alias, col, fm in (("mbs_only_pct", "mbs_only_worst_loss_pct_tier1", "d2"),
+                                   ("whole_pct", "whole_buffer_worst_loss_pct_tier1", "d2"),
+                                   ("ratio", "ratio_to_treasury_pool_unhedged", "d2")):
+                b.csv(f"mbshedge.a17.{v}.h{h}.{alias}", f, s, col, fm)
+
+
+def _nii_gap(b):
+    """nii.* keys: income gap and MBS-aware gain as a share of FY2025 NII (income_gap_share.csv)."""
+    import validate  # imported late: heavy module
+    f = "income_gap_share.csv"
+    b.const("nii.fy2025_usd_bn", validate.USB_NII_FY2025, "d3", "validate.py", "constant=USB_NII_FY2025")
+    for case in ("base_frontier_x0_5y", "bills_capped_x13_le1y_5y", "no_bills_5y", "mbs_aware_M0_cap3", "mbs_aware_M0_cap5",
+                 "mbs_aware_M0_cap10"):
+        b.csv(f"nii.gap.{case}.usd_bn", f, f"case={case}", "gap_usd_bn", "d3")
+        b.csv(f"nii.gap.{case}.pct", f, f"case={case}", "gap_pct_of_nii", "d2")
+
+
+def _gate26(b):
+    """gate26.* keys: repositioning gate re-run at 30 Jun 2026 and the 31 Dec 2025 comparison (gate_2q26.csv)."""
+    f = "gate_2q26.csv"
+    for tag, dt in (("jun", "2026-06-30"), ("dec", "2025-12-31")):
+        for bk in ("<=1y", "1-5y", "5-10y", "total"):
+            s = f"section=bucket;as_of={dt};bucket={bk}"
+            k = f"gate26.{tag}.{_tag(bk)}"
+            for alias, col, fm in (("cost", "cost_usd_bn", "d3"), ("fv", "fv_usd_bn", "d3"), ("loss", "realized_loss_usd_bn", "d3"),
+                                   ("pickup", "pickup_usd_bn", "d3"), ("earnback", "earnback_years", "d2"),
+                                   ("pass_3_0", "pass_3_0y", "d0"), ("pass_3_5", "pass_3_5y", "d0"),
+                                   ("cet1_after_t0", "cet1_ratio_pct_after_t0", "d2"), ("market_yield", "market_yield_at_wam", "pct2")):
+                b.csv(f"{k}.{alias}", f, s, col, fm)
+    b.csv("gate26.jun.cet1_unadjusted", f, "section=bucket;as_of=2026-06-30;bucket=total", "cet1_ratio_pct_unadjusted", "d2")
+    for key, item in (("sales_1h26", "AFS sale proceeds, six months 2026"), ("sales_1h25", "AFS sale proceeds, six months 2025"),
+                      ("purch_1h26", "AFS purchases, six months 2026"), ("purch_1h25", "AFS purchases, six months 2025"),
+                      ("netloss_1h26", "Net securities gains (losses), six months 2026")):
+        b.csv(f"gate26.ctx.{key}", f, f"section=context_observed;item={item}", "value", "d3")
+    b.csv("gate26.ctx.book_yield_dec25", f, "section=context_observed;item=AFS Treasury and agencies book yield, 31 Dec 2025",
+          "value", "pct2")
+    b.csv("gate26.ctx.book_yield_jun26", f, "section=context_observed;item=AFS Treasury and agencies book yield, 30 Jun 2026",
+          "value", "pct2")
 
 
 def write_csv(entries, path):
