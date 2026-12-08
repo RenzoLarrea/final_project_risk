@@ -59,12 +59,31 @@ Papers: literature-triage downloaded Ihrig et al. (FEDS 2017-092r1) and Feinstei
 - docs/methodology.md not Verifier-checked. Asset expansion (agencies) deferred by the user, not dropped.
 
 ## Next steps (updated 2026-12-08, later session)
-0. **Thesis rewrite (draft written 2026-12-08, Verifier-checked, awaiting the user's review):** abstract, Section 1 "Our argument", Section 6.3 hedge band and MBS-aware income cost, "The gate six months on" (6.2), Section 8 answer paragraph, new Table 5 whole-AFS-buffer row (level = team decision D2), Conclusion. Verifier's 8 findings applied (ratio stated at base A-17 with 2.2x floor; capped Treasuries row; 45.759 all AFS MBS vs 45.752 agency; line-level 5.01/5.13 vs 4.6 earn-back explained). PDF now 25 pages. Next: the user approves the framing, then cut to about 15 pages (move non-thesis material to an appendix), then step 1.
-1. **Gap re-check** of the sections changed since draft 2 (6.1-6.3, 8 Table 5, 9) with the gap-review skill (gap-analyst + adversarial-reviewer), then route FILL/ADAPT.
-2. **Adverse-results inventory** docs/review/adverse_results_2026-12-07.md: add x0 m* near-miss, hedged-share range, bills overstatement (and the bills sensitivity), MBS: 12.04% whole-buffer loss, pledged-MBS sales ignored, MBS yield proxy above MBB payout, 1.35x MBS loss over-prediction, 2023 stress underperformance.
+0. **START HERE: the review of the thesis rewrite is done; waiting on the user's decisions (2026-12-08).** Full list: docs/review/review_2026-12-08.md (baseline 22385aa, committed 14c7b06; inputs: gap_report.md, adversarial_review.md, claim_evidence_matrix.md, adverse_results_2026-12-08.md). The paper has NOT been changed since 22385aa. Ask the user for:
+   - **R1, thesis framing.** "Treasury mix matters little" is one-axis, depends on placement and one date, and 2 of the 3 "matters more" points are disclosure arithmetic, not the LP. Lead recommends (a): narrow the claim to "the optimizer adds little at the risk USB already takes in this pool", re-scope the question openly in Sec. 1 (which levers come from optimization and which from disclosures), and re-run the gap on the 30 Jun 2026 curve. Alternatives: (b) make the MBS-aware LP the main model; (c) keep as is.
+   - **R2, repositioning gate.** Proceeds-basis earn-back is close to remaining maturity (1-5y WAM 3.3/EB 3.26, then 3.1/3.10), so the 3-year gate acts as a maturity rule. On the cost basis the 1-5y bucket passes (2.92 / 2.75; gate_2q26.csv earnback_cost_basis_years). decision_rule_repositioning.md l.49 says "book basis", which is ambiguous: ask which the user meant. Lead recommends (a): keep the proceeds basis, call it a capital-timing rule, show the cost basis and WAM beside every earn-back, and FILL how peers computed theirs. Alternatives: (b) switch to the cost basis, which flips the verdict to "reposition 1-5y now"; (c) total-return basis.
+   - **R3, presentation.** Rubric line 4 grades a talk: rough deck or not? The cut to about 15 pages (PDF now 25) waits for R1.
+   - **D2 (team).** The whole-AFS-buffer row has no level. The Lead adds options to team_decisions.md: hedge band 7.31-12.04%, 15% whole-bank scale (labelled), no-increase ratchet.
+1. **After R1/R2, route the ADAPT/FILL items A1-A10** in review_2026-12-08.md:
+   - A1: rename the pool, add HQLA-only and HTM MBS loss rows, fix the abstract's Level 1/2A sentence.
+   - A2: MBS ratio as a model range, linked to the 1.35x miss against the paper's 10% review threshold.
+   - A3: MBS income cost on the book basis, labelled an upper bound; add a remedy other than forced sales.
+   - A4: Category II four-quarter average assets, AOCI-inclusive CET1, carry cost of the shortfall, ABA/BPI letter.
+   - A5: whole-buffer loss at 30 Jun 2026.
+   - A6: decision criterion for keeping duration.
+   - A7: triggers tied to a stated tolerance, cascade from NII limits.
+   - A8: backtest of the triggers through 2022-23.
+   - A9: literature (Hanson, Feldberg, local Bowman speech and testimony, BCBS IRRBB consultation).
+   - A10: inconsistencies.
+   Pending Verifier fixes, not yet applied:
+   - Scope the "never below 2.2x" floor to the base placement and bills proxy (all-10y gives 1.7x; the reserves proxy gives 2.34).
+   - Earn-back wording: the 4.6y figure is Treasury-only, all-5y and line-average; the line-level figure includes agency debt and the <=1y bucket with bucket-specific yields.
+   - Separate the model's 5.1y (2y/5y placement) from the line-level 5.13y.
+   Then re-run gap-analyst on the changed areas (gap-review step 7) and log in global_plan.md and learning_log.md.
+2. (done 2026-12-08) Gap re-check and adverse-results inventory: see step 0.
 3. **docs/team_decisions.md D2:** add the uninsured-share trigger (+2 points), the 3.5y earn-back gate alternative (it decides the verdict at both 4Q25 and 2Q26, gate_2q26.csv), and "loss limit must name its pool" (4% Treasury pool vs 12.04% whole AFS buffer).
 4. **Reserve requirement (Reg D 0%):** GAP row reg_checklist MBS-6-regD. User will decide on downloading 12 CFR 204 "when needed"; it does not affect results (Level 2 cap slack 17.9bn). Do not fetch without asking.
-5. Final regulatory re-check, whole-repo review, page count (PDF is 23 pages vs the 12-15 target; see step 0).
+5. Final regulatory re-check (including 91 FR 15332 status after 7 Dec), whole-repo review, page count (PDF is 25 pages vs the 12-15 target; see step 0 R3).
 6. Near the end: user presents to the team -> fill TEAM DECISION spots (variant; D1; Table 5 levels) -> finalize; optional rough slides.
 7. Blind folder (standing rule, user 2026-12-08): after every verified commit that touches inputs/, workspace/ or the Makefile, overlay it onto the blind copy without asking. Use the rebuild rule above: first diff against BUILT_FROM.txt, then git archive overlay, then run the tests. Raw work only: no paper, reviews, handoff, decisions or memories. The user syncs the blind agent's own reviews. Last overlay: 218263b (data only: treasury_par_yield_2024.csv, mbb_daily_yahoo_2026H2.csv, user-requested, not yet used by any script; 319 pass, 2 skip there). There, check-outputs flags only the excluded docs/s4_tables.md and docs/switch_tables.md (expected).
 
