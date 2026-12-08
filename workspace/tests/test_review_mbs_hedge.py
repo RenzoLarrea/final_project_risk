@@ -191,7 +191,7 @@ def test_gap_share_rows(share):
         assert r.loc[f"mbs_aware_M0_cap{cap}", "gap_pct_of_nii"] == pytest.approx(100 * m / nii)
         assert m < 0                                   # x0 breaches these caps on the whole buffer: income is given up
     assert 0.1 < r.loc["base_frontier_x0_5y", "gap_pct_of_nii"] < 0.3
-    assert "Unverified" in share.note.iloc[0] or "unverified" in share.note.iloc[0].lower()
+    assert "Verified in bank_profile" in share.note.iloc[0]   # NII level Verified 2026-12-08 (EX-13, taxable-equivalent)
 
 
 def test_gap_share_no_bills_row_present(share):

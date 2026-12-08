@@ -219,7 +219,7 @@ def benchmarks(inputs: dict) -> pd.DataFrame:
 
 WINDOWS = {"drift_dec31_feb27": ("2025-12-31", "2026-02-27"), "oil_feb27_jun30": ("2026-02-27", "2026-06-30"),
            "full_dec31_jun30": ("2025-12-31", "2026-06-30")}
-USB_NII_FY2025 = 16.765   # USD bn, taxable-equivalent; bank_profile.md (Unverified)
+USB_NII_FY2025 = 16.765   # USD bn, taxable-equivalent; bank_profile.md row "NII level, FY2025" (Verified 2026-12-08; EX-13 non-GAAP reconciliation; GAAP NII 16.649)
 USB_NII_SENS_4Q25 = {"p200": 0.80, "m200": -1.83, "p50": -0.07, "m50": -0.02}   # % of NII, bank_profile.md (Verified)
 USB_NII_SENS_2Q26 = {"p200": 0.29, "m200": 0.79, "p50": 0.0, "m50": 0.49}   # % of NII, 10-Q 2Q26 Table 9 p.20 (Verifier-confirmed)
 

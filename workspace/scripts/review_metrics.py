@@ -946,7 +946,7 @@ def main_mbs_hedge(out: Path = OUT, src: Path = OUT):
 # ---------------------------------------------------------------- income gap as share of NII
 GAP_SHARE_NOTE = ("gap = frontier income (V0, theta none, same pool, loss cap = the x0 worst loss) minus x0 market income, pre-tax, "
                   "copied from the named source file (no recomputation); share = gap / USB FY2025 NII x 100; USB_NII_FY2025 = 16.765 "
-                  "USD bn (validate.py; taxable-equivalent, Unverified in bank_profile). Custom ratio. 'mbs_aware_M0_cap<c>' is the "
+                  "USD bn (validate.py; taxable-equivalent, Verified in bank_profile). Custom ratio. 'mbs_aware_M0_cap<c>' is the "
                   "income gain over x0 of the MBS-aware optimum at a c% cap on the whole AFS buffer (mbs_summary.csv); it is NEGATIVE "
                   "(income given up) because x0 breaches caps below its own 12.04% worst loss and the optimum must sell MBS; a "
                   "different construction from the three gap-to-frontier rows (which hold the loss at x0's own level)")
@@ -986,7 +986,7 @@ GATE_LEVELS = (3.0, 3.5)
 AFS_SALES_1H25_USD_BN = 3.525
 AFS_PURCHASES_USD_BN = {"2026": 12.216, "2025": 9.478}
 AFS_UST_BOOK_YIELD_2Q26 = 0.0311
-GATE_NOTE = ("PRE-TAX. Same construction as bucket_earnback.csv, re-evaluated at 30 Jun 2026 with data dated on or before that date "
+GATE_NOTE = ("PRE-TAX. Same construction as bucket_earnback.csv, 30 Jun 2026 rows use data dated on or before that date "
              "only: buckets = 10-Q 2Q26 Note 4 maturity table (bank_profile X14; PDF p.39), market yield = Treasury par curve of "
              "2026-06-30 at the bucket WAM, CET1 53.575 and RWA 496.488 at 30 Jun 2026 (10-Q Table 10). loss = amortized cost - fair "
              "value; pickup (proceeds basis) = FV x market yield - cost x book yield; earn-back = loss / pickup; pass = no loss, or "
