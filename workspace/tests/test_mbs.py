@@ -81,3 +81,63 @@ def test_build_is_deterministic(built, tmp_path):
     p2 = mbs.build(tmp_path)
     for a, b in zip(paths, p2):
         assert hashlib.sha256(a.read_bytes()).hexdigest() == hashlib.sha256(b.read_bytes()).hexdigest()
+
+
+# ---- Task 6: replay ----
+def _tamper(tmp_path, name):
+    real = list(getattr(mbs.validate, name))[0]
+    t = tmp_path / real.name
+    t.write_bytes(real.read_bytes() + b"\n")
+    return {t: list(getattr(mbs.validate, name).values())[0]}
+
+
+def test_replay_refuses_on_hash_mismatch(tmp_path, monkeypatch):
+    monkeypatch.setattr(mbs.validate, "FROZEN_MBS", _tamper(tmp_path, "FROZEN_MBS"))
+    with pytest.raises(RuntimeError, match="freeze violated"):
+        mbs.run_replay(tmp_path)
+    assert not (tmp_path / "replay_mbs.csv").exists()
+
+
+def test_replay_2023_refuses_on_hash_mismatch(tmp_path, monkeypatch):
+    monkeypatch.setattr(mbs.validate, "FROZEN_MBS_2023", _tamper(tmp_path, "FROZEN_MBS_2023"))
+    with pytest.raises(RuntimeError, match="freeze violated"):
+        mbs.run_replay_2023(tmp_path)
+
+
+@pytest.fixture(scope="module")
+def replayed(tmp_path_factory):
+    out = tmp_path_factory.mktemp("mbs_replay")
+    return out, mbs.main(out, replay=True)
+
+
+def test_replay_rows(replayed):
+    out, _ = replayed
+    r = pd.read_csv(out / "replay_mbs.csv")
+    fr = pd.read_csv(mbs.validate.OUT / "frontier_mbs.csv")
+    n = len(fr[fr["variant"].isin(["M0", "M_BUY"]) & fr["cap_pct_tier1"].isin(mbs.SUMMARY_CAPS) & (fr["status"] == "optimal")])
+    assert len(r) == (n + 4) * 3 and set(r["window"]) == set(mbs.validate.WINDOWS)
+    assert set(r["variant"]) == {"M0", "M_BUY", "benchmark"}
+    r23 = pd.read_csv(out / "replay_mbs_2023.csv")
+    fr23 = pd.read_csv(mbs.validate.OUT / "frontier_mbs_2023.csv")
+    n23 = len(fr23[fr23["cap_pct_tier1"].isin(mbs.SUMMARY_CAPS) & (fr23["status"] == "optimal")])
+    assert len(r23) == (n23 + 4) * 3 and set(r23["window"]) == set(mbs.validate.WINDOWS_2023)
+
+
+def test_replay_summary_and_error_definition(replayed):
+    out, _ = replayed
+    s = pd.read_csv(out / "mbs_replay_summary.csv")
+    r = pd.read_csv(out / "replay_mbs.csv")
+    assert (s["mbs_prediction_error_usd_bn"] - (s["mtm_mbs_usd_bn"] - s["predicted_dpv_mbs_usd_bn"])).abs().max() < 1e-12
+    row = s.iloc[0]
+    src = r[(r["variant"] == row["variant"]) & (r["window"] == row["window"]) & (r["cap_pct_tier1"] == row["cap_pct_tier1"])
+            & (r["theta"].fillna(-1) == (-1 if pd.isna(row["theta"]) else row["theta"]))].iloc[0]
+    assert row["net_usd_bn"] == pytest.approx(src["total_return_usd_bn"])
+    assert s["rank_vs_x0"].min() >= 1
+
+
+def test_dividend_check_columns(replayed):
+    out, _ = replayed
+    d = pd.read_csv(out / "mbs_dividend_check.csv")
+    assert (d["mbb_dividends_per_share"] > 0).all()
+    assert (d["dividend_yield_window"] - d["mbb_dividends_per_share"] / d["close_start"]).abs().max() < 1e-12
+    assert (d["accrual_per_usd"] - d["g_mbs"] * d["tau"]).abs().max() < 1e-12

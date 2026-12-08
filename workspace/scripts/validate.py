@@ -17,6 +17,7 @@ import pandas as pd
 
 import assets
 import curves
+import mbs_data
 
 OUT = Path(__file__).resolve().parents[1] / "outputs"
 FROZEN = {   # SHA-256 recorded in memories/global_plan.md before this module existed
@@ -148,7 +149,8 @@ def replay(weights: np.ndarray, start: str, end: str, inputs: dict, curve_fn=cur
 
     Returns USD bn: mtm_change (clean value change of bonds + bills net of bill accretion), accrued_income,
     predicted_delta_pv (section 3 on the realized yield change), plus mtm_rate_effect / mtm_aging_effect
-    (bills' mtm is counted in the rate effect) and income by sleeve.
+    (bills' and MBS mtm are counted in the rate effect) and income by sleeve. Kind 'mbs' (model_spec 13, plan D10):
+    income_mbs / mtm_mbs / predicted_delta_pv_mbs and predicted_dy_tenor_mbs = assets.MBS_WAM.
     """
     iorb_fn = iorb_fn or _iorb
     w = np.asarray(weights, float)
@@ -159,6 +161,7 @@ def replay(weights: np.ndarray, start: str, end: str, inputs: dict, curve_fn=cur
     c_snap, c_s, c_e = (_curve_on_or_before(curve_fn, d) for d in (snap, s, e))
     kinds, mats = inputs["asset_kinds"], np.asarray(inputs["maturity_years"], float)
     inc_res = inc_bills = inc_bonds = mtm_bills = mtm_rate = mtm_age = 0.0
+    inc_mbs = mtm_mbs = 0.0
     dy = np.zeros(len(w))
     for i, (k, M) in enumerate(zip(kinds, mats)):
         x = w[i]
@@ -166,8 +169,13 @@ def replay(weights: np.ndarray, start: str, end: str, inputs: dict, curve_fn=cur
             days = pd.date_range(s, e - pd.Timedelta(days=1))
             inc_res += x * sum(iorb_fn(str(d)[:10]) for d in days) / 365.0
             continue
-        dy[i] = float(assets._y_at(c_e, M) - assets._y_at(c_s, M))
-        if k == "tbill":
+        dy[i] = float(assets._y_at(c_e, M) - assets._y_at(c_s, M))   # MBS: realized Treasury change at the 5.8y WAM
+        if k == "mbs":
+            # model_spec 13 / plan D10: MTM = x (MBB_close(end)/MBB_close(start) - 1), unadjusted closes (price return,
+            # distributions excluded); accrual = x g_mbs tau (income_rate = FRED 30y mortgage rate - wedge, A-18).
+            inc_mbs += x * float(inputs["income_rate"][i]) * tau
+            mtm_mbs += x * (mbs_data.mbb_close(end) / mbs_data.mbb_close(start) - 1.0)
+        elif k == "tbill":
             lad = _bill_ladder(x, snap, e, M, curve_fn)
             inc_bills += _bill_accreted(lad, e) - _bill_accreted(lad, s)
             mtm_bills += (_bill_mkt(lad, e, c_e) - _bill_mkt(lad, s, c_s)) - (_bill_accreted(lad, e) - _bill_accreted(lad, s))
@@ -182,9 +190,13 @@ def replay(weights: np.ndarray, start: str, end: str, inputs: dict, curve_fn=cur
             inc_bonds += x * cpn * tau
             mtm_age += v_aged - v_s
             mtm_rate += v_e - v_aged
-    mtm_rate += mtm_bills
-    pred = float(np.sum(w * (-np.asarray(inputs["durations"]) * dy + 0.5 * np.asarray(inputs["convexities"]) * dy ** 2)))
-    return dict(mtm_change=mtm_rate + mtm_age, accrued_income=inc_res + inc_bills + inc_bonds,
+    mtm_rate += mtm_bills + mtm_mbs
+    pi = w * (-np.asarray(inputs["durations"]) * dy + 0.5 * np.asarray(inputs["convexities"]) * dy ** 2)
+    pred = float(np.sum(pi))
+    ism = np.array([k == "mbs" for k in kinds])
+    return dict(mtm_change=mtm_rate + mtm_age, accrued_income=inc_res + inc_bills + inc_bonds + inc_mbs,
+                income_mbs=inc_mbs, mtm_mbs=mtm_mbs, predicted_delta_pv_mbs=float(pi[ism].sum()),
+                predicted_dy_tenor_mbs=assets.MBS_WAM,
                 predicted_delta_pv=pred, mtm_rate_effect=mtm_rate, mtm_aging_effect=mtm_age,
                 income_reserves=inc_res, income_bills=inc_bills, income_bonds=inc_bonds,
                 model_prorated_income=float(w @ np.asarray(inputs["income_rate"]) * tau))

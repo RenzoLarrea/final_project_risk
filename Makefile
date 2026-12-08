@@ -1,8 +1,8 @@
 PY := .venv/bin/python
 
 ## acm prints the ACM / Kim-Wright term premia (stdout only, no output file)
-.PHONY: acm all test check-memory check-outputs lcr model switches mbs switchreplay validate s4tables paper paper-numbers
-all: lcr model switches mbs validate switchreplay review s4tables check-outputs
+.PHONY: acm all test check-memory check-outputs lcr model switches mbs switchreplay mbsreplay validate s4tables paper paper-numbers
+all: lcr model switches mbs validate mbsreplay switchreplay review s4tables check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -13,6 +13,10 @@ switches:
 ## mbs: AFS agency MBS extension frontiers (model_spec 13); allocations only, no replay
 mbs:
 	$(PY) workspace/scripts/mbs.py
+
+## mbsreplay: replay of the frozen MBS frontiers (hash-checked first); never rebuilds them
+mbsreplay:
+	$(PY) workspace/scripts/mbs.py --replay
 
 switchreplay:
 	$(PY) workspace/scripts/switches.py --replay
