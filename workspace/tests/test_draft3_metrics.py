@@ -62,7 +62,10 @@ def test_x13_buckets_parse(items):
 
 
 def test_hedged_carrying_constant_is_in_bank_profile():
-    txt = (ROOT / "memories" / "bank_profile.md").read_text(encoding="utf-8")
+    path = ROOT / "memories" / "bank_profile.md"
+    if not path.exists():   # blind copies (docs/independent_review) omit memories/ by design
+        pytest.skip("memories/bank_profile.md absent (blind copy)")
+    txt = path.read_text(encoding="utf-8")
     assert "carrying amount of hedged AFS 25,062" in txt and rm.HEDGED_AFS_CARRYING_USD_BN == 25.062
     assert "CET1 10.8%" in txt and rm.DISCLOSED_CET1_RATIO_PCT == 10.8
 
