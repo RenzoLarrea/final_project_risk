@@ -35,6 +35,12 @@ FROZEN_SWITCHES = {OUT / "frontier_switches.csv": "b4b799ed794c3f66603b5117d840d
 FROZEN_SWITCHES_2023 = {OUT / "frontier_switches_2023.csv": "5664726c15495041c317d389289dd9364c9ab0a4f132d1db270f061294e18680"}   # V0-V5 on the 2022-12-30 curve (curve-only): SHA-256 recorded in memories/global_plan.md before its replay
 
 
+FROZEN_MBS = {OUT / "frontier_mbs.csv": "6a5f00cd296620e3f0924072e30e8051304bc055e48b1afee1d96b2f4c350f70"}   # model_spec 13 MBS extension (9 variants x theta x caps): SHA-256 recorded in memories/global_plan.md before any MBS replay code existed
+
+
+FROZEN_MBS_2023 = {OUT / "frontier_mbs_2023.csv": "20ad94138ed79b679b04b1fb0addf8d4b5e1057289ec263ce10c8e1c7cb9f230"}   # M0 and M_BUY on the 2022-12-30 curve (curve-only): SHA-256 recorded in memories/global_plan.md before any MBS replay code existed
+
+
 def build_frontier_2023(out: Path = OUT) -> Path:
     """CURVE-ONLY March 2023 frontier: optimal x*(cap), caps 0-15 step 0.5, no coverage row, on
     assets.build_inputs(snapshot_date="2022-12-30"). That applies the 2022-12-30 par curve and IORB (4.40%)

@@ -13,6 +13,11 @@ from scipy.optimize import linprog
 
 import liquidity
 
+# Level 2 cap, 12 CFR 249.21(d)(1) (reg_checklist MBS-5): Level 2 amount <= 0.40/0.60 x Level 1 amount (printed 0.6667;
+# 0.40/0.60 is the exact ratio and slightly stricter). Modelled as a hard row (model_spec 13; stricter than the rule's deduction).
+L2_CAP_RATIO = 0.40 / 0.60
+L2A_HAIRCUT_FACTOR = 0.85       # 249.21(b)(2), reg_checklist MBS-4
+
 BIND_RTOL = 1e-9    # slack tolerance = 1e-9 * P (model_spec 6); numerical floor below
 BIND_ATOL = 1e-8
 
@@ -34,10 +39,36 @@ def losses(inputs: dict, x: np.ndarray) -> np.ndarray:
     return -np.asarray(inputs["dpv_per_usd"], float) @ np.asarray(x, float)
 
 
+def _levels_mask(inputs: dict, level: str) -> np.ndarray:
+    """Boolean mask of assets at an LCR level; without `hqla_level`, factor 1 -> L1, 0.85 -> L2A, 0 -> none."""
+    if "hqla_level" in inputs:
+        return np.array([l == level for l in inputs["hqla_level"]])
+    f = np.asarray(inputs["hqla_factor"], float)
+    return {"L1": np.isclose(f, 1.0), "L2A": np.isclose(f, L2A_HAIRCUT_FACTOR), "none": np.isclose(f, 0.0)}[level]
+
+
+def _hqla_after_shock(inputs: dict, x: np.ndarray) -> np.ndarray:
+    """HQLA_w^s(x) per scenario with per-asset factors f: reported - f.x0 + fixed_dpv_s + (f(1+dpv_s)).x (model_spec 13)."""
+    f = np.asarray(inputs["hqla_factor"], float)
+    x0 = np.asarray(inputs["reported_mix_usd_bn"], float)
+    dpv = np.asarray(inputs["dpv_per_usd"], float)
+    return (inputs["hqla_weighted_usd_bn"] - f @ x0 + np.asarray(inputs["fixed_hqla_dpv_usd_bn"], float)
+            + (dpv + 1.0) @ (f * np.asarray(x, float)))
+
+
 def sc_by_scenario(inputs: dict, x: np.ndarray, m: float, level1_only: bool = False) -> np.ndarray:
     """Stressed coverage per scenario at outflow multiplier m (reported metric; m = 1.5 is not a constraint)."""
     tn = liquidity.tnco_at(inputs["tnco_usd_bn"], inputs["outflows_weighted_usd_bn"], m)
     den = inputs["outflow_adjustment"] * tn
+    if "hqla_factor" in inputs:           # MBS extension: per-asset HQLA factors
+        if level1_only:
+            k = _levels_mask(inputs, "L1")
+            x0 = np.asarray(inputs["reported_mix_usd_bn"], float)
+            dpv = np.asarray(inputs["dpv_per_usd"], float)
+            l1 = (inputs["level1_usd_bn"] - x0[k].sum() + np.asarray(inputs["fixed_level1_dpv_usd_bn"], float)
+                  + (dpv[:, k] + 1.0) @ np.asarray(x, float)[k])
+            return l1 / den
+        return _hqla_after_shock(inputs, x) / den
     L = losses(inputs, x)
     if level1_only and "level1_usd_bn" in inputs and "fixed_level1_dpv_usd_bn" in inputs:
         return (inputs["level1_usd_bn"] + np.asarray(inputs["fixed_level1_dpv_usd_bn"]) - L) / den
@@ -94,6 +125,22 @@ def solve(inputs: dict, cap_pct_tier1: float, coverage_min) -> dict:
         a = np.array([report_metrics(inputs, e)["dnii_m200_usd_bn"] for e in np.eye(n)])
         rows.append(-a[None, :]); rhs.append(np.array([-float(a @ np.asarray(inputs["reported_mix_usd_bn"], float))]))
         labels.append("nii_down")
+    gen = "hqla_factor" in inputs          # MBS extension: HQLA factors, LCR row, Level 2 cap row (model_spec 13, D9)
+    if gen:
+        f = np.asarray(inputs["hqla_factor"], float)
+        x0f = np.asarray(inputs["reported_mix_usd_bn"], float)
+        if H is not None:      # generalised coverage rows replace the H(s) rows; equal to them when every f = 1
+            rows[1] = -(1.0 + np.asarray(inputs["dpv_per_usd"], float)) * f[None, :]
+            rhs[1] = H - f @ x0f
+        rows.append(-f[None, :])        # LCR: HQLA_w(x) >= alpha*TNCO
+        rhs.append(np.array([inputs["hqla_weighted_usd_bn"] - f @ x0f - inputs["outflow_adjustment"] * inputs["tnco_usd_bn"]]))
+        labels.append("lcr")
+        if "fixed_level1_usd_bn" in inputs:     # 0.85 L2A_unw(x) <= ratio x L1(x)
+            m1, m2 = _levels_mask(inputs, "L1"), _levels_mask(inputs, "L2A")
+            rows.append((L2A_HAIRCUT_FACTOR * m2 - L2_CAP_RATIO * m1)[None, :].astype(float))
+            rhs.append(np.array([L2_CAP_RATIO * inputs["fixed_level1_usd_bn"]
+                                 - L2A_HAIRCUT_FACTOR * inputs["fixed_level2a_unw_usd_bn"]]))
+            labels.append("l2cap")
     A_ub, b_ub = np.vstack(rows), np.concatenate(rhs)
     res = linprog(-c_obj, A_ub=A_ub, b_ub=b_ub, A_eq=np.ones((1, n)), b_eq=[P],
                   bounds=bounds, method="highs")
@@ -119,7 +166,7 @@ def solve(inputs: dict, cap_pct_tier1: float, coverage_min) -> dict:
     return dict(status=status, reason="", weights=x, income=float(g @ x), binding=binding, restrictive=restrictive,
                 shadow_price=shadow, worst_scenario=scen[w_idx], losses=L, lcr_pub=lcr_pub,
                 sc_min=float(sc.min()),
-                implied_cap_pct_tier1=None if H is None else float(100.0 * H.min() / T1), at_bound=at_bound)
+                implied_cap_pct_tier1=None if (H is None or gen) else float(100.0 * H.min() / T1), at_bound=at_bound)
 
 
 def report_metrics(inputs: dict, x: np.ndarray) -> dict:
@@ -128,6 +175,8 @@ def report_metrics(inputs: dict, x: np.ndarray) -> dict:
     realized loss on AFS sold (UPPER BOUND): sum over Treasury assets only (bills and reserves excluded)
     of max(x0_i - x_i, 0) * book_loss_rate, where book_loss_rate = (cost - FV)/FV on the AFS Treasury
     and agencies line (F13); it applies the line-average rate to every Treasury sold.
+    MBS extension (model_spec 13, D7): sold MBS sleeves add (cost - FV)/FV of the AFS agency MBS lines
+    (book_loss_rate_by_asset); retained assets earn book_yield_by_asset when present.
     book-basis income: reserves at g_R; securities retained (min(x_i, x0_i)) at the 2.61% book yield,
     additions at the market yield g_i.
     """
@@ -142,9 +191,15 @@ def report_metrics(inputs: dict, x: np.ndarray) -> dict:
     retained = np.where(res, 0.0, np.minimum(x, x0))
     added = np.where(res, x, np.maximum(x - x0, 0.0))
     dpv = np.asarray(inputs["dpv_per_usd"], float)
+    by = np.asarray(inputs["book_yield_by_asset"], float) if "book_yield_by_asset" in inputs else None
+    mbs_loss = 0.0
+    if "book_loss_rate_by_asset" in inputs:       # MBS extension (D7): per-asset book loss rate on sold MBS
+        is_mbs = np.array([k == "mbs" for k in kinds])
+        mbs_loss = float((np.where(is_mbs, sold, 0.0) * np.asarray(inputs["book_loss_rate_by_asset"], float)).sum())
     out = dict(
-        realized_loss_ub_usd_bn=float(sold_ust.sum() * inputs["book_loss_rate"]),
-        book_income_usd_bn=float(retained.sum() * inputs["book_yield"] + (added * g).sum()),
+        realized_loss_ub_usd_bn=float(sold_ust.sum() * inputs["book_loss_rate"] + mbs_loss),
+        book_income_usd_bn=float((retained.sum() * inputs["book_yield"] if by is None else (retained * by).sum())
+                                 + (added * g).sum()),
         market_income_usd_bn=float(g @ x),
         sold_usd_bn=float(sold.sum()), sold_treasuries_usd_bn=float(sold_ust.sum()),
         incr_deve_worst_usd_bn=float(np.min(dpv @ (x - x0))),
@@ -159,6 +214,9 @@ def report_metrics(inputs: dict, x: np.ndarray) -> dict:
         out.update(loss_dur_only_worst=float(-dur_only.min()), loss_second_order_worst=float(-full.min()),
                    dur_only_gap_worst=float(-dur_only.min() + full.min()),
                    convexity_share_worst=float(conv_term[k] / abs(full[k])) if full[k] != 0 else 0.0)
+    if "book_loss_rate_by_asset" in inputs:
+        out["realized_loss_mbs_ub_usd_bn"] = mbs_loss
+        out["sold_mbs_usd_bn"] = float(sum(sold[i] for i, k in enumerate(kinds) if k == "mbs"))
     kinds = inputs.get("asset_kinds")
     if kinds is not None:
         # DeltaNII, constant balance sheet (DIS70.5 convention; spec 2): reserves + rolled bills reprice,
