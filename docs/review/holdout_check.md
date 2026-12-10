@@ -1,6 +1,6 @@
 # Holdout check of the critic agents (2026-12-07)
 
-Holdout set: five items from an independent read of the spec only (user, no repo access). Never passed to either agent, in prompts or in readable files; this file was written after `gap_report.md` and `adversarial_review.md` existed. Baseline repo state: commit 2dc13e2 (plus the new agent/skill files and `context/gradingRubric.md`).
+Holdout set: five items from an independent read of the spec only (user, no repo access). Never passed to either agent, in prompts or in readable files; this file was written after `gap_report.md` and `adversarial_review.md` existed. Baseline repo state: commit 80dc141 (plus the new agent/skill files and `context/gradingRubric.md`).
 
 Scoring rule, fixed by the Lead before the runs: **FOUND** = an agent raised the same point *and* the same implication; **PARTIAL** = same topic, different or weaker point (counts as MISSED for the revise threshold); **COVERED** = the repo already handled it at baseline (cite file); **MISSED** = none of these. Revise the agents if MISSED + PARTIAL >= 2.
 

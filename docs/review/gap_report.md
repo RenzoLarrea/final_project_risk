@@ -1,6 +1,6 @@
 # Gap report: S5 thesis rewrite (paper draft 3)
 
-Baseline commit **22385aa**. Gap Analyst, clean context, 2026-12-08. This file replaces the draft-1 gap report (baseline c65a221; in git history). Row IDs (T, P, R, B, M, X, V, S, Q) refer to `docs/review/claim_evidence_matrix.md`. Line numbers ("l.") refer to `docs/paper/build/paper.md`.
+Baseline commit **5174720**. Gap Analyst, clean context, 2026-12-08. This file replaces the draft-1 gap report (baseline ea64296; in git history). Row IDs (T, P, R, B, M, X, V, S, Q) refer to `docs/review/claim_evidence_matrix.md`. Line numbers ("l.") refer to `docs/paper/build/paper.md`.
 
 **Scope and limits**
 - I read the rewritten argument against three things: the spec s2 research question, `context/brief.txt` and `context/gradingRubric.md`. I also checked it against the Lead's adverse-results inventory (`docs/review/adverse_results_2026-12-08.md`).

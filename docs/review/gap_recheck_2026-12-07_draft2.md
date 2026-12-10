@@ -1,6 +1,6 @@
 # Gap re-check: paper draft 2 against the merged review (2026-12-07)
 
-Gap Analyst, clean context. Skill step 7 (scoped re-run). Baseline: commit 3646225. This file does not rewrite `gap_report.md` or `claim_evidence_matrix.md`.
+Gap Analyst, clean context. Skill step 7 (scoped re-run). Baseline: commit 321cd41. This file does not rewrite `gap_report.md` or `claim_evidence_matrix.md`.
 
 **Scope:**
 - Every item in `docs/review/review_2026-12-07_paper.md` (items 1-20, decisions U1/U2), checked against:

@@ -1,6 +1,6 @@
 # Adversarial review: S5 thesis rewrite (paper draft 3)
 
-- **Baseline commit:** 22385aa ("Paper: thesis rewrite ..."). The working tree also had uncommitted gap-review files and the adverse-results inventory, which were read as inputs.
+- **Baseline commit:** 5174720 ("Paper: thesis rewrite ..."). The working tree also had uncommitted gap-review files and the adverse-results inventory, which were read as inputs.
 - **Reviewer and date:** Adversarial Reviewer, clean context, 2026-12-08.
 - **This file replaces** the earlier adversarial review (in git history).
 - **Scope:** the rewritten argument in `docs/paper/paper.md`, read as rendered in `docs/paper/build/paper.md`:

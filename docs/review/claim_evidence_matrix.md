@@ -1,6 +1,6 @@
 # Claim-evidence matrix: paper draft 3 plus thesis rewrite (S5)
 
-Baseline commit **22385aa** ("Paper: thesis rewrite ..."). Gap Analyst, clean context, 2026-12-08. This file replaces the draft-1 matrix (baseline c65a221; in git history).
+Baseline commit **5174720** ("Paper: thesis rewrite ..."). Gap Analyst, clean context, 2026-12-08. This file replaces the draft-1 matrix (baseline ea64296; in git history).
 
 Scope: the rewritten argument in `docs/paper/paper.md`, read in its rendered form `docs/paper/build/paper.md`. That covers the YAML abstract, the Sec. 1 "Our argument" paragraph with points 1-3, Sec. 6.2 "The gate six months on", the Sec. 6.3 paragraphs "Hedges narrow the gap ..." and "The MBS-aware optimum costs income", the Sec. 8 "Answer to the research question" paragraph, the Table 5 whole-AFS-buffer row, and the Sec. 10 Conclusion. The rest of the paper is read as context. Line numbers ("l.") refer to `docs/paper/build/paper.md`.
 

@@ -1,6 +1,6 @@
 # Merged review: paper draft 1 (2026-12-07)
 
-Baseline: c65a221 (later commits 6f64e6a, 0b72524 changed wording and tooling only). Inputs: docs/review/gap_report.md (GA-1..11), docs/review/adversarial_review.md (PR-1..9, EX-1..8), docs/review/claim_evidence_matrix.md. Agents' wording kept for the gaps; ranking is the Lead's merge of the two rankings.
+Baseline: ea64296 (later commits 47b509d, c0057af changed wording and tooling only). Inputs: docs/review/gap_report.md (GA-1..11), docs/review/adversarial_review.md (PR-1..9, EX-1..8), docs/review/claim_evidence_matrix.md. Agents' wording kept for the gaps; ranking is the Lead's merge of the two rankings.
 
 Lead spot-checks (6, all confirmed): GA-1 tr_fwd 2.1882/2.1922/2.2003 vs accrual 2.1882/2.3330/2.6225 at caps 0/5/15 (frontier_switches.csv V0); GA-2 bank_profile H2-H3 hedged AFS 25,062 and pay-fixed notional 25,154 (31 Dec 2025), 12 CFR 249.22(a)(3) at ecfr line 753; GA-4 m* 0.989 at 5% and SC(x0) 99.89%; PR-3 V1 5% oil net -0.0796 (switch_tables.md); PR-2 full window 31 Dec-30 Jun: 5% optimum 0.8312 vs reported mix 0.7758 (replay_results.csv); EX-1 follows from paper Sec. 5.4 (LCR independent of x).
 

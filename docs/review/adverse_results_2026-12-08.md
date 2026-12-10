@@ -1,4 +1,4 @@
-# Adverse-results inventory: thesis rewrite (2026-12-08, baseline 22385aa)
+# Adverse-results inventory: thesis rewrite (2026-12-08, baseline 5174720)
 
 Lead, before the gap review of the rewritten sections. Items 1-16 of adverse_results_2026-12-07.md carry forward. They are still reported in the places listed there, and the section numbers are unchanged. Item 6's numbers changed since that file: the base-placement earn-back is now 4.6y and 2y/5y is 5.1y (repositioning_split.csv). Paper Table 4 is now Table 5. New items below, with the ones that cut against the new thesis first.
 
