@@ -3,3 +3,6 @@
 __pycache__/
 .pytest_cache/
 docs/paper/build/
+
+# Copyrighted textbook kept locally only
+context/*.pdf
