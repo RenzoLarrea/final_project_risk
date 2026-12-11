@@ -40,6 +40,7 @@ FROZEN_MBS = {OUT / "frontier_mbs.csv": "6a5f00cd296620e3f0924072e30e8051304bc05
 
 
 FROZEN_MBS_2023 = {OUT / "frontier_mbs_2023.csv": "20ad94138ed79b679b04b1fb0addf8d4b5e1057289ec263ce10c8e1c7cb9f230"}   # M0 and M_BUY on the 2022-12-30 curve (curve-only): SHA-256 recorded in memories/global_plan.md before any MBS replay code existed
+FROZEN_EVE = {OUT.parent / "inputs_model" / "eve_assumptions.csv": "d4c344435cd23ffb6eb9b761adb0ef5ece8ecc0d4ca8742f3883dd9ae1e3e43e"}   # whole-bank EVE assumptions (eve_method.md s5): SHA-256 recorded in memories/global_plan.md 2026-12-11 before any EVE number was computed
 
 
 def build_frontier_2023(out: Path = OUT) -> Path:
