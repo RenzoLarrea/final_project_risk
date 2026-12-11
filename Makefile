@@ -2,7 +2,7 @@ PY := .venv/bin/python
 
 ## acm prints the ACM / Kim-Wright term premia (stdout only, no output file)
 .PHONY: acm all billscap mbshedge gapshare gate2q26 test check-memory check-outputs lcr model switches mbs switchreplay mbsreplay validate s4tables paper paper-numbers
-all: lcr model switches mbs validate mbsreplay switchreplay review billscap mbshedge gapshare gate2q26 s4tables check-outputs
+all: lcr model switches mbs validate mbsreplay switchreplay review billscap mbshedge gapshare gate2q26 s4tables eveinputs check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -42,6 +42,10 @@ gapshare:
 ## gate2q26: repositioning earn-back gate re-run at 30 Jun 2026 (gate_2q26.csv); reporting only
 gate2q26:
 	$(PY) -c "import sys; sys.path.insert(0,'workspace/scripts'); import review_metrics as r; r.main_gate_2q26()"
+
+## eveinputs: whole-bank EVE phase 1 step 1a: USBNA balance-sheet input table, deposit mapping and NMD band table (no EVE result)
+eveinputs:
+	$(PY) workspace/scripts/eve_inputs.py
 
 test:
 	$(PY) -m pytest workspace/tests -v

@@ -57,7 +57,11 @@ Checking, savings and money-market deposits have no maturity date. How long they
   - **Base, (a) by business segment:** the wholesale share of every non-maturity product = the Wealth, Corporate, Commercial and Institutional Banking segment's share of average deposits (V14(a); FY2025 averages for 31 Dec 2025, 3Q26 averages for 30 Sep 2026, nearest available for 30 Jun 2026, labeled). The rest is retail: noninterest-bearing and interest checking are retail transactional; savings and money market are retail non-transactional. Leans toward wholesale (wealth clients are individuals), so it is the cautious choice.
   - **Band, (b) by owner:** money market and savings split by the Call Report's personal vs other accounts (V14(b), RC-E Memo 7); checking as in (a).
   - **Band, (c) insured vs uninsured:** uninsured deposits (V13) are wholesale, insured are retail, split by product as in (a).
-- **Deposit life band:** base = Basel caps (above). Low = OCC Fall 2025 25th-percentile average lives where below the caps. High = Drechsler et al. (2023) 10-year life, labeled as beyond Basel's caps (a sensitivity, not a Basel-consistent case).
+- **Deposit band (revised 2026-12-11 after the blind session's review, before the freeze).** Longer assumed deposit life makes USB's rate-up loss look smaller, so the caps are the friendliest end Basel allows; a band with base at the caps only extends one way. The OCC 2025 industry percentiles sit at or above the caps for several products, so they give no interior point. Per Basel category (stable share and average life):
+  - **High** = Basel caps (90% / 5y, 70% / 4.5y, 50% / 4y).
+  - **Low (stress)** = uninsured deposits treated as non-stable (reprice overnight), following the 2023 run evidence (Jiang et al. 2023; Drechsler et al. 2023); insured deposits at the caps, with average life at the OCC Fall 2025 25th percentile where that is below the cap.
+  - **Base** = midpoint of low and high, a rule fixed before any number is run.
+  - **Beyond caps:** Drechsler et al. (2023) 10-year life, a separate labeled sensitivity, not part of the band.
 - Non-core deposits reprice overnight; core deposits are placed so that their average life equals the case's value.
 
 ## 4b. Swap maturities (heuristic, user decision 2026-12-11)
@@ -75,13 +79,13 @@ USB discloses swap notionals but not their maturities or fixed rates (V18). Rule
 
 ## 5. Freezing (prevents tuning the answer)
 
-Before any 2026 number is computed, all assumptions (deposit mapping and band, prepayment speed, swap maturities per §4b, bucket durations) go into one assumptions file. Its SHA-256 hash is recorded in `memories/global_plan.md`, as was done for the frozen allocations. Any later change is logged as a change, with the reason.
+Before any 2026 number is computed, all assumptions (deposit mapping and band, prepayment speed, swap maturities per §4b, bucket durations) go into one assumptions file. The file is `workspace/inputs_model/eve_assumptions.csv`; its SHA-256 hash is recorded in `memories/global_plan.md` and in `validate.FROZEN_EVE`, and every script that computes a 2026 number checks the freeze first, as was done for the frozen allocations. Any later change is logged as a change, with the reason.
 
 ## 6. Dates and entities
 
-- **31 Dec 2025 (room):** consolidated USB, because the 10-K gives full detail at year-end.
-- **2026 shift (30 Jun, 30 Sep 2026):** the 10-Qs do not repeat the detail, so the change is measured on the bank subsidiary's (USBNA) Call Reports at both dates, on the same basis.
-- **Caveat:** USBNA is the bank, not the holding company. Labeled in the paper.
+- **One entity at every date: the bank, U.S. Bank N.A. (USBNA), from its Call Reports.** Tier 1 = USBNA Tier 1 (61,819,590 USD thousands at 31 Dec 2025; V19), as in the existing model (`assets.T1_USBNA`).
+- Changed 2026-12-11 from "consolidated at 31 Dec 2025, USBNA for 2026": using one entity removes the mismatch between the starting point and the change, and the blind session's build plan made the same choice.
+- Where the Call Report lacks an item (swap hedge types, segment deposit shares, long-term debt detail), the consolidated 10-K figure is used as a labeled proxy. The LCR stays consolidated (USB publishes it that way). Every output carries an `entity` column.
 
 ## 7. Known departures from the Basel standard method (go into Limitations)
 

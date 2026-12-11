@@ -1,0 +1,227 @@
+entity,date,line_key,product,band,side,role,amount_usd_bn,basis,source,page,prov_row,note
+USB consolidated,2025-12-31,cons_intchk,,total,,proxy,132.217,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Table 9 / Note 11,"printed p.30 (Table 9), p.95 (Note 11)",269,31 Dec 2025 ratio used at every date
+USB consolidated,2025-12-31,cons_mm,,total,,proxy,192.118,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Table 9 / Note 11,"printed p.30 (Table 9), p.95 (Note 11)",270,31 Dec 2025 ratio used at every date
+USB consolidated,2025-12-31,ltd_2026,,total,,proxy,15.402,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,316,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2025-12-31,ltd_2027,,total,,proxy,11.645,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,317,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2025-12-31,ltd_2028,,total,,proxy,5.773,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,318,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2025-12-31,ltd_2029,,total,,proxy,4.554,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,319,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2025-12-31,ltd_2030,,total,,proxy,4.264,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,320,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2025-12-31,ltd_thereafter,,total,,proxy,19.126,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,321,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2025-12-31,seg_cbb,,total,,proxy,220.684,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm segment table,printed p.52,390,
+USB consolidated,2025-12-31,seg_ps,,total,,proxy,2.619,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm segment table,printed p.52,391,
+USB consolidated,2025-12-31,seg_tcs,,total,,proxy,12.942,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm segment table,printed p.52,392,
+USB consolidated,2025-12-31,seg_wcci,,total,,proxy,272.873,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm segment table,printed p.52,389,
+USB consolidated,2025-12-31,sw_cf_payfix,,total,hedge,hedge,1.0,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 19,printed p.111,336,
+USB consolidated,2025-12-31,sw_cf_recfix,,total,hedge,hedge,25.35,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 19,printed p.111,335,
+USB consolidated,2025-12-31,sw_fv_payfix,,total,hedge,hedge,25.154,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 19,printed p.111,334,
+USB consolidated,2025-12-31,sw_fv_recfix,,total,hedge,hedge,7.95,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 19,printed p.111,333,
+USB consolidated,2025-12-31,sw_oth_payfix,,total,hedge,hedge,2.479,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 19,printed p.111,338,
+USB consolidated,2025-12-31,sw_oth_recfix,,total,hedge,hedge,5.318,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 19,printed p.111,337,
+USBNA,2025-12-31,borrow_fhlb,fhlb,1_3y,liability,position,3.5,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,175,
+USBNA,2025-12-31,borrow_fhlb,fhlb,3_5y,liability,position,0.0,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,176,
+USBNA,2025-12-31,borrow_fhlb,fhlb,gt5y,liability,position,0.0,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,177,
+USBNA,2025-12-31,borrow_fhlb,fhlb,le1y,liability,position,11.539766,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,174,
+USBNA,2025-12-31,borrow_item16,,total,,check,43.79324,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC and RC-M,"PDF pp.17,44",182,
+USBNA,2025-12-31,borrow_other,other_borrow,1_3y,liability,position,2.560217,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,179,
+USBNA,2025-12-31,borrow_other,other_borrow,3_5y,liability,position,0.032627,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,180,
+USBNA,2025-12-31,borrow_other,other_borrow,gt5y,liability,position,0.794965,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,181,
+USBNA,2025-12-31,borrow_other,other_borrow,le1y,liability,position,25.365665,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-M Memoranda,PDF p.44,178,
+USBNA,2025-12-31,borrow_sub,sub_notes,total,liability,position,4.6,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC,PDF p.17,183,
+USBNA,2025-12-31,dep_ib_rc,,total,,check,442.105033,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC,PDF p.17,77,
+USBNA,2025-12-31,dep_mmda_rce,,total,,check,342.960281,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,87,
+USBNA,2025-12-31,dep_nib_rc,,total,,check,85.407079,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC,PDF p.17,76,
+USBNA,2025-12-31,dep_sav_rce,,total,,check,65.7328,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,88,
+USBNA,2025-12-31,dep_total,,total,,check,527.512112,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC,PDF p.17,75,
+USBNA,2025-12-31,loan_other,other_loans,1_3y,asset,position,14.083165,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,41,
+USBNA,2025-12-31,loan_other,other_loans,3_12m,asset,position,7.022097,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,40,
+USBNA,2025-12-31,loan_other,other_loans,3_5y,asset,position,12.463382,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,42,
+USBNA,2025-12-31,loan_other,other_loans,5_15y,asset,position,17.532904,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,43,
+USBNA,2025-12-31,loan_other,other_loans,gt15y,asset,position,10.837178,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,44,
+USBNA,2025-12-31,loan_other,other_loans,le3m,asset,position,212.12219,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,39,
+USBNA,2025-12-31,loan_res_first,res_first,1_3y,asset,position,5.876999,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,35,
+USBNA,2025-12-31,loan_res_first,res_first,3_12m,asset,position,2.849521,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,34,
+USBNA,2025-12-31,loan_res_first,res_first,3_5y,asset,position,14.507815,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,36,
+USBNA,2025-12-31,loan_res_first,res_first,5_15y,asset,position,38.520862,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,37,
+USBNA,2025-12-31,loan_res_first,res_first,gt15y,asset,position,53.262556,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,38,
+USBNA,2025-12-31,loan_res_first,res_first,le3m,asset,position,3.247509,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Memoranda,PDF p.27,33,
+USBNA,2025-12-31,loan_total_rcc,,total,,check,393.873055,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-C Part I,PDF pp.25-26,10,
+USBNA,2025-12-31,m7_mm_personal,,total,,check,100.220066,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.35,101,
+USBNA,2025-12-31,m7_sav_personal,,total,,check,64.196655,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.35,103,
+USBNA,2025-12-31,nmd_intchk,intchk,total,liability,position,134.0412126266422,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2025-12-31,nmd_mm,mm,total,liability,position,194.76867337335776,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2025-12-31,nmd_nib,nib,total,liability,position,85.407079,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2025-12-31,nmd_sav,sav,total,liability,position,65.7328,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2025-12-31,sec_mbs_other,mbs,gt3y,asset,position,8.338795,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,157,
+USBNA,2025-12-31,sec_mbs_other,mbs,le3y,asset,position,1.163839,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,156,
+USBNA,2025-12-31,sec_mbs_pt,mbs,1_3y,asset,position,0.160135,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,152,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2025-12-31,sec_mbs_pt,mbs,3_12m,asset,position,0.004144,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,151,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2025-12-31,sec_mbs_pt,mbs,3_5y,asset,position,0.032322,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,153,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2025-12-31,sec_mbs_pt,mbs,5_15y,asset,position,1.722428,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,154,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2025-12-31,sec_mbs_pt,mbs,gt15y,asset,position,101.080867,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,155,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2025-12-31,sec_mbs_pt,mbs,le3m,asset,position,0.030485,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,150,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2025-12-31,sec_nonmbs,nonmbs,1_3y,asset,position,11.039114,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,146,
+USBNA,2025-12-31,sec_nonmbs,nonmbs,3_12m,asset,position,3.515046,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,145,
+USBNA,2025-12-31,sec_nonmbs,nonmbs,3_5y,asset,position,13.855619,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,147,
+USBNA,2025-12-31,sec_nonmbs,nonmbs,5_15y,asset,position,17.082725,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,148,
+USBNA,2025-12-31,sec_nonmbs,nonmbs,gt15y,asset,position,3.153757,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,149,
+USBNA,2025-12-31,sec_nonmbs,nonmbs,le3m,asset,position,5.155467,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-B Memoranda,PDF p.22,144,
+USBNA,2025-12-31,td_gt250,td_gt250,1_3y,liability,position,0.185025,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,98,
+USBNA,2025-12-31,td_gt250,td_gt250,3_12m,liability,position,5.796224,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,97,
+USBNA,2025-12-31,td_gt250,td_gt250,gt3y,liability,position,0.083416,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,99,
+USBNA,2025-12-31,td_gt250,td_gt250,le3m,liability,position,7.320355,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,96,
+USBNA,2025-12-31,td_le250,td_le250,1_3y,liability,position,0.631032,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,94,
+USBNA,2025-12-31,td_le250,td_le250,3_12m,liability,position,14.957328,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,93,
+USBNA,2025-12-31,td_le250,td_le250,gt3y,liability,position,0.259689,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,95,
+USBNA,2025-12-31,td_le250,td_le250,le3m,liability,position,18.329278,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,92,
+USBNA,2025-12-31,td_size_total,,100_250k,,check,15.953698,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,90,
+USBNA,2025-12-31,td_size_total,,gt250k,,check,13.38502,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,91,
+USBNA,2025-12-31,td_size_total,,lt100k,,check,18.223629,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-E,PDF p.34,89,
+USBNA,2025-12-31,tier1,,total,,capital,61.81959,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-R Part I,PDF p.63,204,
+USBNA,2025-12-31,unins_5597,,total,,check,275.368753,cited,inputs/bank_filings/USBNA-Call-Report-4Q25.pdf Schedule RC-O,PDF p.52,78,
+USB consolidated,2026-06-30,cons_intchk,,total,,proxy,132.217,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Table 9 / Note 11,"printed p.30 (Table 9), p.95 (Note 11)",269,31 Dec 2025 ratio used at every date
+USB consolidated,2026-06-30,cons_mm,,total,,proxy,192.118,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Table 9 / Note 11,"printed p.30 (Table 9), p.95 (Note 11)",270,31 Dec 2025 ratio used at every date
+USB consolidated,2026-06-30,ltd_2026,,total,,proxy,15.402,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,316,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-06-30,ltd_2027,,total,,proxy,11.645,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,317,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-06-30,ltd_2028,,total,,proxy,5.773,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,318,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-06-30,ltd_2029,,total,,proxy,4.554,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,319,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-06-30,ltd_2030,,total,,proxy,4.264,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,320,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-06-30,ltd_thereafter,,total,,proxy,19.126,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,321,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-06-30,seg_cbb,,total,,proxy,226.856,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,394,3Q26 segment averages used as nearest available
+USB consolidated,2026-06-30,seg_ps,,total,,proxy,2.473,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,395,3Q26 segment averages used as nearest available
+USB consolidated,2026-06-30,seg_tcs,,total,,proxy,1.52,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,396,3Q26 segment averages used as nearest available
+USB consolidated,2026-06-30,seg_wcci,,total,,proxy,295.753,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,393,3Q26 segment averages used as nearest available
+USB consolidated,2026-06-30,sw_cf_payfix,,all,hedge,position,,GAP,not in provenance CSV,n/a,-1,30 Jun 2026 swap notionals are in bank_profile H2 but not in the provenance CSV
+USB consolidated,2026-06-30,sw_cf_recfix,,all,hedge,position,,GAP,not in provenance CSV,n/a,-1,30 Jun 2026 swap notionals are in bank_profile H2 but not in the provenance CSV
+USB consolidated,2026-06-30,sw_fv_payfix,,all,hedge,position,,GAP,not in provenance CSV,n/a,-1,30 Jun 2026 swap notionals are in bank_profile H2 but not in the provenance CSV
+USB consolidated,2026-06-30,sw_fv_recfix,,all,hedge,position,,GAP,not in provenance CSV,n/a,-1,30 Jun 2026 swap notionals are in bank_profile H2 but not in the provenance CSV
+USB consolidated,2026-06-30,sw_oth_payfix,,all,hedge,position,,GAP,not in provenance CSV,n/a,-1,30 Jun 2026 swap notionals are in bank_profile H2 but not in the provenance CSV
+USB consolidated,2026-06-30,sw_oth_recfix,,all,hedge,position,,GAP,not in provenance CSV,n/a,-1,30 Jun 2026 swap notionals are in bank_profile H2 but not in the provenance CSV
+USBNA,2026-06-30,borrow_fhlb,fhlb,1_3y,liability,position,1.0,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,185,
+USBNA,2026-06-30,borrow_fhlb,fhlb,3_5y,liability,position,0.0,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,186,
+USBNA,2026-06-30,borrow_fhlb,fhlb,gt5y,liability,position,0.0,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,187,
+USBNA,2026-06-30,borrow_fhlb,fhlb,le1y,liability,position,26.001696,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,184,
+USBNA,2026-06-30,borrow_item16,,total,,check,63.70139,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC and RC-M,"PDF pp.17,44",192,
+USBNA,2026-06-30,borrow_other,other_borrow,1_3y,liability,position,4.10849,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,189,
+USBNA,2026-06-30,borrow_other,other_borrow,3_5y,liability,position,0.054328,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,190,
+USBNA,2026-06-30,borrow_other,other_borrow,gt5y,liability,position,1.444055,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,191,
+USBNA,2026-06-30,borrow_other,other_borrow,le1y,liability,position,31.092821,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-M Memoranda,PDF p.44,188,
+USBNA,2026-06-30,borrow_sub,sub_notes,total,liability,position,4.6,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC,PDF p.17,193,
+USBNA,2026-06-30,dep_ib_rc,,total,,check,445.756744,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC,PDF p.17,81,
+USBNA,2026-06-30,dep_mmda_rce,,total,,check,339.93201,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,106,
+USBNA,2026-06-30,dep_nib_rc,,total,,check,87.09665,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC,PDF p.17,80,
+USBNA,2026-06-30,dep_sav_rce,,total,,check,75.750891,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,107,
+USBNA,2026-06-30,dep_total,,total,,check,532.853394,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC,PDF p.17,79,
+USBNA,2026-06-30,loan_other,other_loans,1_3y,asset,position,13.856028,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,55,
+USBNA,2026-06-30,loan_other,other_loans,3_12m,asset,position,7.985424,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,54,
+USBNA,2026-06-30,loan_other,other_loans,3_5y,asset,position,12.248523,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,56,
+USBNA,2026-06-30,loan_other,other_loans,5_15y,asset,position,17.552177,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,57,
+USBNA,2026-06-30,loan_other,other_loans,gt15y,asset,position,10.586903,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,58,
+USBNA,2026-06-30,loan_other,other_loans,le3m,asset,position,229.871173,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,53,
+USBNA,2026-06-30,loan_res_first,res_first,1_3y,asset,position,6.348675,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,49,
+USBNA,2026-06-30,loan_res_first,res_first,3_12m,asset,position,3.32052,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,48,
+USBNA,2026-06-30,loan_res_first,res_first,3_5y,asset,position,17.245568,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,50,
+USBNA,2026-06-30,loan_res_first,res_first,5_15y,asset,position,37.286253,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,51,
+USBNA,2026-06-30,loan_res_first,res_first,gt15y,asset,position,51.818736,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,52,
+USBNA,2026-06-30,loan_res_first,res_first,le3m,asset,position,3.914922,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Memoranda,PDF p.27,47,
+USBNA,2026-06-30,loan_total_rcc,,total,,check,413.337467,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-C Part I,PDF pp.25-26,21,
+USBNA,2026-06-30,m7_mm_personal,,total,,check,93.687891,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.35,120,
+USBNA,2026-06-30,m7_sav_personal,,total,,check,74.265623,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.35,122,
+USBNA,2026-06-30,nmd_intchk,intchk,total,liability,position,132.4303922495383,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-06-30,nmd_mm,mm,total,liability,position,192.4280697504617,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-06-30,nmd_nib,nib,total,liability,position,87.09665,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-06-30,nmd_sav,sav,total,liability,position,75.750891,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-06-30,sec_mbs_other,,all,asset,position,,GAP,not in provenance CSV,n/a,-1,RC-B Memo 2 cells for 2Q26 are in bank_profile D2 and D4 but not in the provenance CSV
+USBNA,2026-06-30,sec_mbs_pt,,all,asset,position,,GAP,not in provenance CSV,n/a,-1,RC-B Memo 2 cells for 2Q26 are in bank_profile D2 and D4 but not in the provenance CSV
+USBNA,2026-06-30,sec_nonmbs,,all,asset,position,,GAP,not in provenance CSV,n/a,-1,RC-B Memo 2 cells for 2Q26 are in bank_profile D2 and D4 but not in the provenance CSV
+USBNA,2026-06-30,td_gt250,td_gt250,1_3y,liability,position,0.160611,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,117,
+USBNA,2026-06-30,td_gt250,td_gt250,3_12m,liability,position,5.01845,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,116,
+USBNA,2026-06-30,td_gt250,td_gt250,gt3y,liability,position,0.077768,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,118,
+USBNA,2026-06-30,td_gt250,td_gt250,le3m,liability,position,6.444662,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,115,
+USBNA,2026-06-30,td_le250,td_le250,1_3y,liability,position,0.457868,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,113,
+USBNA,2026-06-30,td_le250,td_le250,3_12m,liability,position,8.152341,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,112,
+USBNA,2026-06-30,td_le250,td_le250,gt3y,liability,position,0.152148,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,114,
+USBNA,2026-06-30,td_le250,td_le250,le3m,liability,position,24.683543,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,111,
+USBNA,2026-06-30,td_size_total,,100_250k,,check,16.334187,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,109,
+USBNA,2026-06-30,td_size_total,,gt250k,,check,11.701491,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,110,
+USBNA,2026-06-30,td_size_total,,lt100k,,check,17.111713,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-E,PDF p.34,108,
+USBNA,2026-06-30,tier1,,total,,capital,63.189592,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-R Part I,PDF p.63,206,
+USBNA,2026-06-30,unins_5597,,total,,check,282.876164,cited,inputs/bank_filings/USBNA-Call-Report-2Q26.pdf Schedule RC-O,PDF p.52,82,
+USB consolidated,2026-09-30,cons_intchk,,total,,proxy,132.217,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Table 9 / Note 11,"printed p.30 (Table 9), p.95 (Note 11)",269,31 Dec 2025 ratio used at every date
+USB consolidated,2026-09-30,cons_mm,,total,,proxy,192.118,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Table 9 / Note 11,"printed p.30 (Table 9), p.95 (Note 11)",270,31 Dec 2025 ratio used at every date
+USB consolidated,2026-09-30,ltd_2026,,total,,proxy,15.402,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,316,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-09-30,ltd_2027,,total,,proxy,11.645,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,317,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-09-30,ltd_2028,,total,,proxy,5.773,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,318,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-09-30,ltd_2029,,total,,proxy,4.554,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,319,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-09-30,ltd_2030,,total,,proxy,4.264,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,320,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-09-30,ltd_thereafter,,total,,proxy,19.126,consolidated proxy,inputs/bank_filings/USB-10-K-2025-Exhibit13.htm Note 13 maturities,printed p.96,321,31 Dec 2025 maturity profile used at every date (2026 schedule not disclosed)
+USB consolidated,2026-09-30,seg_cbb,,total,,proxy,226.856,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,394,
+USB consolidated,2026-09-30,seg_ps,,total,,proxy,2.473,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,395,
+USB consolidated,2026-09-30,seg_tcs,,total,,proxy,1.52,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,396,
+USB consolidated,2026-09-30,seg_wcci,,total,,proxy,295.753,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm segment table,printed p.25,393,
+USB consolidated,2026-09-30,sw_cf_payfix,,total,hedge,hedge,0.0,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm Note 12,printed p.56,343,
+USB consolidated,2026-09-30,sw_cf_recfix,,total,hedge,hedge,31.23,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm Note 12,printed p.56,342,
+USB consolidated,2026-09-30,sw_fv_payfix,,total,hedge,hedge,25.917,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm Note 12,printed p.56,341,
+USB consolidated,2026-09-30,sw_fv_recfix,,total,hedge,hedge,14.875,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm Note 12,printed p.56,340,
+USB consolidated,2026-09-30,sw_oth_payfix,,total,hedge,hedge,2.414,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm Note 12,printed p.56,345,
+USB consolidated,2026-09-30,sw_oth_recfix,,total,hedge,hedge,6.43,consolidated proxy,inputs/bank_filings/USB-10-Q-3Q26.htm Note 12,printed p.56,344,
+USBNA,2026-09-30,borrow_fhlb,fhlb,1_3y,liability,position,0.0,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,195,
+USBNA,2026-09-30,borrow_fhlb,fhlb,3_5y,liability,position,0.0,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,196,
+USBNA,2026-09-30,borrow_fhlb,fhlb,gt5y,liability,position,0.0,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,197,
+USBNA,2026-09-30,borrow_fhlb,fhlb,le1y,liability,position,7.0,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,194,
+USBNA,2026-09-30,borrow_item16,,total,,check,42.936114,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC and RC-M,"PDF pp.17,44",202,
+USBNA,2026-09-30,borrow_other,other_borrow,1_3y,liability,position,4.101632,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,199,
+USBNA,2026-09-30,borrow_other,other_borrow,3_5y,liability,position,0.120898,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,200,
+USBNA,2026-09-30,borrow_other,other_borrow,gt5y,liability,position,1.473622,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,201,
+USBNA,2026-09-30,borrow_other,other_borrow,le1y,liability,position,30.239962,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-M Memoranda,PDF p.44,198,
+USBNA,2026-09-30,borrow_sub,sub_notes,total,liability,position,4.6,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC,PDF p.17,203,
+USBNA,2026-09-30,dep_ib_rc,,total,,check,447.457339,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC,PDF p.17,85,
+USBNA,2026-09-30,dep_mmda_rce,,total,,check,343.797841,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,125,
+USBNA,2026-09-30,dep_nib_rc,,total,,check,86.808976,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC,PDF p.17,84,
+USBNA,2026-09-30,dep_sav_rce,,total,,check,81.593178,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,126,
+USBNA,2026-09-30,dep_total,,total,,check,534.266315,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC,PDF p.17,83,
+USBNA,2026-09-30,loan_other,other_loans,1_3y,asset,position,13.331888,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,69,
+USBNA,2026-09-30,loan_other,other_loans,3_12m,asset,position,7.881327,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,68,
+USBNA,2026-09-30,loan_other,other_loans,3_5y,asset,position,13.178763,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,70,
+USBNA,2026-09-30,loan_other,other_loans,5_15y,asset,position,17.069088,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,71,
+USBNA,2026-09-30,loan_other,other_loans,gt15y,asset,position,10.435889,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,72,
+USBNA,2026-09-30,loan_other,other_loans,le3m,asset,position,235.521119,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,67,
+USBNA,2026-09-30,loan_res_first,res_first,1_3y,asset,position,6.897715,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,63,
+USBNA,2026-09-30,loan_res_first,res_first,3_12m,asset,position,3.673825,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,62,
+USBNA,2026-09-30,loan_res_first,res_first,3_5y,asset,position,18.577739,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,64,
+USBNA,2026-09-30,loan_res_first,res_first,5_15y,asset,position,35.719216,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,65,
+USBNA,2026-09-30,loan_res_first,res_first,gt15y,asset,position,50.61812,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,66,
+USBNA,2026-09-30,loan_res_first,res_first,le3m,asset,position,3.484465,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Memoranda,PDF p.27,61,
+USBNA,2026-09-30,loan_total_rcc,,total,,check,417.672901,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-C Part I,PDF pp.25-26,32,
+USBNA,2026-09-30,m7_mm_personal,,total,,check,90.720097,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.35,139,
+USBNA,2026-09-30,m7_sav_personal,,total,,check,79.694393,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.35,141,
+USBNA,2026-09-30,nmd_intchk,intchk,total,liability,position,131.85219342990118,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-09-30,nmd_mm,mm,total,liability,position,191.5879175700988,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-09-30,nmd_nib,nib,total,liability,position,86.808976,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-09-30,nmd_sav,sav,total,liability,position,81.593178,derived,"USBNA Call Report RC 13.a, RC-E Memo 2; consolidated 10-K Table 9 ratio (proxy) for checking vs money market","see rows dep_*_rc, td_size_total, dep_sav_rce, cons_*",-1,formula: see eve_assumptions nmd_split_rule
+USBNA,2026-09-30,sec_mbs_other,mbs,gt3y,asset,position,8.135296,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,172,
+USBNA,2026-09-30,sec_mbs_other,mbs,le3y,asset,position,1.220598,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,171,
+USBNA,2026-09-30,sec_mbs_pt,mbs,1_3y,asset,position,0.079111,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,167,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2026-09-30,sec_mbs_pt,mbs,3_12m,asset,position,0.00857,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,166,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2026-09-30,sec_mbs_pt,mbs,3_5y,asset,position,0.07853,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,168,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2026-09-30,sec_mbs_pt,mbs,5_15y,asset,position,1.355917,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,169,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2026-09-30,sec_mbs_pt,mbs,gt15y,asset,position,98.61524,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,170,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2026-09-30,sec_mbs_pt,mbs,le3m,asset,position,0.024624,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,165,"contractual maturity bucket; the position is valued with the A-17 effective duration, not the bucket"
+USBNA,2026-09-30,sec_nonmbs,nonmbs,1_3y,asset,position,10.958969,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,161,
+USBNA,2026-09-30,sec_nonmbs,nonmbs,3_12m,asset,position,1.005513,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,160,
+USBNA,2026-09-30,sec_nonmbs,nonmbs,3_5y,asset,position,15.150166,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,162,
+USBNA,2026-09-30,sec_nonmbs,nonmbs,5_15y,asset,position,10.986765,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,163,
+USBNA,2026-09-30,sec_nonmbs,nonmbs,gt15y,asset,position,1.301514,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,164,
+USBNA,2026-09-30,sec_nonmbs,nonmbs,le3m,asset,position,3.576457,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-B Memoranda,PDF p.22,159,
+USBNA,2026-09-30,td_gt250,td_gt250,1_3y,liability,position,0.171934,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,136,
+USBNA,2026-09-30,td_gt250,td_gt250,3_12m,liability,position,5.177009,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,135,
+USBNA,2026-09-30,td_gt250,td_gt250,gt3y,liability,position,0.071604,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,137,
+USBNA,2026-09-30,td_gt250,td_gt250,le3m,liability,position,5.480847,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,134,
+USBNA,2026-09-30,td_le250,td_le250,1_3y,liability,position,0.475551,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,132,
+USBNA,2026-09-30,td_le250,td_le250,3_12m,liability,position,20.302007,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,131,
+USBNA,2026-09-30,td_le250,td_le250,gt3y,liability,position,0.135271,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,133,
+USBNA,2026-09-30,td_le250,td_le250,le3m,liability,position,10.609827,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,130,
+USBNA,2026-09-30,td_size_total,,100_250k,,check,15.599665,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,128,
+USBNA,2026-09-30,td_size_total,,gt250k,,check,10.901394,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,129,
+USBNA,2026-09-30,td_size_total,,lt100k,,check,15.922991,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-E,PDF p.34,127,
+USBNA,2026-09-30,tier1,,total,,capital,63.998634,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-R Part I,PDF p.63,208,
+USBNA,2026-09-30,unins_5597,,total,,check,287.218435,cited,inputs/bank_filings/USBNA-Call-Report-3Q26.pdf Schedule RC-O,PDF p.52,86,
