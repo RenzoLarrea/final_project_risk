@@ -1,0 +1,4 @@
+from_quarter,to_quarter,d_mbs_gnma,d_mbs_fnma_fhlmc,d_ust,d_reserves,d_mbs_fnma_fhlmc_amortized,d_lcr_level1,d_lcr_level2a_unweighted,purchase_share,purchase_share_fv,entity_note
+2025-12-31,2026-03-31,2.050457,-1.086214,1.418745,1.345430,-0.972008,-5.815000,10.503000,-0.092546,-0.103419,"d_mbs_*, d_ust, d_reserves: USBNA bank-only Call Report; d_lcr_*: consolidated U.S. Bancorp LCR disclosure; not the same entity"
+2026-03-31,2026-06-30,-0.376571,-1.298588,-1.354024,17.976230,-1.215923,-6.418000,8.496000,-0.143117,-0.152847,"d_mbs_*, d_ust, d_reserves: USBNA bank-only Call Report; d_lcr_*: consolidated U.S. Bancorp LCR disclosure; not the same entity"
+2026-06-30,2026-09-30,-2.132685,-4.389966,-3.387114,-16.310595,-1.229598,3.652000,1.940000,-0.633813,-2.262869,"d_mbs_*, d_ust, d_reserves: USBNA bank-only Call Report; d_lcr_*: consolidated U.S. Bancorp LCR disclosure; not the same entity"
