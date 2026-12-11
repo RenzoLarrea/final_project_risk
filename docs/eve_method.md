@@ -112,3 +112,13 @@ Built in this repo by `quant-backtester`, test first, then checked by the Verifi
 2. Balance-sheet input table built by script from the cited cells (`workspace/outputs/usb_eve_inputs_2026-12-11.csv`).
 3. Bucketed ΔEVE under the six shocks, low / base / high, at 31 Dec 2025.
 4. The same at 30 Jun and 30 Sep 2026 (USBNA), and the change attributable to the securities shift.
+
+## 10. Results status and issues found after the freeze (2026-12-11)
+
+- **31 Dec 2025 results** (USBNA, ESTIMATE): `workspace/outputs/eve_summary_2025-12-31.csv` (commit 89a9e07). Base worst loss 30.16% of Tier 1 (steepener); low 40.54%; high (Basel caps) 25.70%; beyond-caps 10y 25.86%; other sensitivities 26.7%-37.4%.
+- **Independent recompute** (separate agent, without reading the engine code): matches every block and scenario to within 0.0011 bn.
+- **Issues found, not changed in the frozen file** (changing it after seeing results would be a hindsight change; each is reported with its size instead):
+  1. *Where the shock is read for mortgages.* The frozen `placement_rule` says behavioral lives replace the band midpoint before duration is computed, but not where the shock is read. The engine (written before any result) reads it at the behavioral life. Other readings: at the band midpoint, base 33.27%; at the duration, base 29.07%. Reported as an interpretation range.
+  2. *Receive-fixed swaps hedging parent-company debt.* The consolidated receive-fixed notionals (fair value 7.95 bn, other 5.318 bn) hedge consolidated long-term debt, much of it issued by the parent, not USBNA. Counting them in a bank-only estimate may book a hedge without its hedged item. Their effect: -0.92 bn (parallel up), -0.52 bn (base steepener), i.e. under 1.5 points of Tier 1. Stated as a limitation.
+  3. *Foreign-office deposits omitted.* USBNA RC item 13.b (about 5.96 bn) is not in the inputs. Small; to be added as an input (inputs are not frozen) with the 2026 inputs.
+  4. Minor ambiguities with effects under 0.04 bn: yield for cash-flow-hedge fixed legs, time-deposit redemption form, subordinated-notes placement, uninsured-share approximation.
