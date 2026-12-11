@@ -25,10 +25,11 @@ Deliverable: a paper (Markdown rendered to PDF via pandoc or typst, about 12-15 
 - One decision (the buffer mix), a liquidity floor, DeltaNII and DeltaEVE/DeltaPV under Basel shocks, out-of-sample and out-of-period validation, and an efficient frontier of income against rate risk.
 - A "revealed behavior" profile of what USB appears to do, from public data.
 - A learning log with plain-language explanations and suggested readings.
+- (Added 2026-12-11) A labeled whole-bank EVE estimate from cited filings, with deposit assumptions fixed in advance and reported as a range, so the buffer's loss can be read as a share of the bank's room against the Basel/OCC 15%-of-Tier-1 scale.
 
 **Non-goals**
 - Deposit forecasting (Ridge/XGBoost), the daily/60-90 day cash-survival engine, and comparisons of swaps, secured funding and deposit pricing.
-- Whole-bank EVE (needs full-balance-sheet cash flows).
+- ~~Whole-bank EVE (needs full-balance-sheet cash flows).~~ Moved to goals 2026-12-11 (user decision, docs/decisions.md): built as a labeled estimate.
 - Multi-period dynamic selling/funding response.
 - Slides (for now).
 
@@ -36,7 +37,7 @@ Deliverable: a paper (Markdown rendered to PDF via pandoc or typst, about 12-15 
 - Claiming USB actually runs this optimization, or presenting inference as fact.
 - Presenting synthetic or assumed numbers as USB estimates.
 - An allocation chosen with knowledge of the shock it is tested on.
-- A whole-bank EVE claim without whole-bank cash flows.
+- A whole-bank EVE figure presented as USB's own, or as a regulatory outlier-test result, or built with behavioral (deposit) assumptions chosen after seeing the output. (Changed 2026-12-11 from "A whole-bank EVE claim without whole-bank cash flows"; labeled estimates from cited inputs are now a goal.)
 - Any financial number produced by an LLM instead of a deterministic script.
 
 ## 4. Approaches considered

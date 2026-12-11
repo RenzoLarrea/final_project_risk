@@ -13,7 +13,7 @@ This file gives the project's goals and integrity rules only. It deliberately le
 - Do not claim USB runs any model built here, and do not present inference as fact.
 - Do not present assumed or model numbers as USB's own figures.
 - Do not choose an allocation or policy with knowledge of the period it is tested on.
-- No whole-bank economic-value claim without whole-bank cash flows.
+- Whole-bank EVE, NII and duration-gap figures are allowed only as labeled estimates: every input is backed by a cited filing or source, deposit and other behavioral assumptions are fixed before the run and shown as a range, and the figures are never presented as USB's actual cash flows or figures, nor as a regulatory outlier-test result. (Changed 2026-12-11 by user decision; replaces "No whole-bank economic-value claim without whole-bank cash flows".)
 - Every financial number must come from a deterministic script or a cited filing, not from mental arithmetic.
 
 ## What is in this copy

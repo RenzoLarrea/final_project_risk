@@ -74,7 +74,7 @@ Portfolio and incremental measures (USD bn):
 - Pool DeltaPV: DeltaPV(x, s) = sum_i x_i·dPV_i(s)
 - Pool loss: L(x, s) = -DeltaPV(x, s). A gain is a negative loss.
 - Incremental DeltaEVE against the reported mix x0 (rest of bank fixed): DeltaEVE_incr(x, s) = sum_i (x_i - x0_i)·dPV_i(s)
-- Whole-bank DeltaEVE(x, s) = DeltaEVE_rest(s) + DeltaPV(x, s). DeltaEVE_rest is a GAP: no whole-bank cash flows, and no USB-disclosed EVE has been retrieved. Hence only the incremental term is reported (anti-goal: no whole-bank EVE claim). The Basel EVE convention is run-off, excluding own equity (DIS70.4, F31). For a fixed pool of bullet bonds, our repricing is run-off by construction.
+- Whole-bank DeltaEVE(x, s) = DeltaEVE_rest(s) + DeltaPV(x, s). DeltaEVE_rest is a GAP: no whole-bank cash flows, and no USB-disclosed EVE has been retrieved. Hence only the incremental term is reported (anti-goal: no whole-bank EVE claim). [2026-12-11: user decided to build DeltaEVE_rest as a labeled estimate; spec §3 anti-goal changed; design pending in plan mode Step 2.] The Basel EVE convention is run-off, excluding own equity (DIS70.4, F31). For a fixed pool of bullet bonds, our repricing is run-off by construction.
 
 ## 4. Liquidity: regulatory LCR and stressed coverage
 
@@ -222,7 +222,7 @@ Sensitivity design:
 
 ## 10. What the model cannot claim
 
-- Portfolio-only. The DeltaPV and loss cap cover the movable pool. No whole-bank EVE, and no regulatory outlier test (F04, F31).
+- Portfolio-only. The DeltaPV and loss cap cover the movable pool. No whole-bank EVE, and no regulatory outlier test (F04, F31). [2026-12-11: a labeled whole-bank EVE estimate will be added; still no regulatory outlier-test claim.]
 - No deposit behavior. Outflows are the regulatory weighted figures (F09), scaled 1.5x as our own sensitivity. There are no betas, runoff dynamics or funding responses.
 - Constant balance sheet for NII and a one-period decision. There is no rebalancing during the year and no dynamic liquidation (spec non-goals).
 - It does not say that USB runs this optimization or that x* is USB's policy (anti-goal). The revealed mix x0 is one point compared against the frontier.
