@@ -1,8 +1,8 @@
 PY := .venv/bin/python
 
 ## acm prints the ACM / Kim-Wright term premia (stdout only, no output file)
-.PHONY: acm all billscap mbshedge gapshare gate2q26 test check-memory check-outputs lcr model switches mbs switchreplay mbsreplay validate s4tables paper paper-numbers
-all: lcr model switches mbs validate mbsreplay switchreplay review billscap mbshedge gapshare gate2q26 s4tables eveinputs check-outputs
+.PHONY: acm all billscap mbshedge gapshare gate2q26 test check-memory check-outputs lcr rcb model switches mbs switchreplay mbsreplay validate s4tables eveinputs paper paper-numbers
+all: lcr rcb model switches mbs validate mbsreplay switchreplay review billscap mbshedge gapshare gate2q26 s4tables eveinputs check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -59,6 +59,10 @@ check-outputs:
 lcr:
 	$(PY) workspace/scripts/extract_lcr.py
 	$(PY) workspace/scripts/extract_lcr.py --2022-23
+
+## rcb: RC-B holdings by type per quarter and the 4Q25-3Q26 shift trace (rcb_holdings.csv, shift_trace.csv)
+rcb:
+	$(PY) workspace/scripts/extract_rcb.py
 
 validate:
 	$(PY) workspace/scripts/validate.py --build-2023
