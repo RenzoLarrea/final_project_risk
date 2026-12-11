@@ -29,3 +29,11 @@ These choices are ours, the authors', and not USB's or a regulator's. The model 
 | Liquidity triggers | Changes from the 31 Dec 2025 values | Absolute levels (m* < 1, SC < 100%): breached on day one under base assumptions | Absolute levels would put the bank in the warning zone at the start. |
 
 **Decision:** the Lead's levels are in the paper draft; the team may replace any of them before submission. The paper labels all levels as the authors' proposals.
+
+## D3. EVE method: bucketed duration gap instead of Basel's 19-bucket cash-flow method (decided 2026-12-11)
+
+**Issue.** Basel's standardised EVE method (SRP31.95-31.129) slots each position's contractual repricing cash flows into 19 time buckets and discounts them under each shock. Those cash flows are internal to USB. Public filings give balances in a few maturity or repricing bands (Call Report: <=3m, 3-12m, 1-3y, 3-5y, 5-15y, >15y; 10-K Table 7 and Note 13), not cash flows.
+
+**Decision (user, 2026-12-11).** Use a duration-gap estimate computed band by band: each band's value change = -(band duration) x (amount) x (Basel shock at that maturity), summed over assets, liabilities and hedges. It keeps Basel's six shocks, the 15%-of-Tier-1 line, the exclusion of equity and the deposit caps; it replaces only the cash-flow slotting. The OCC handbook (2020, p.22) names duration-based EVE models as a standard approach. Method: [eve_method.md](eve_method.md) §2; departures from the standard: §7.
+
+**Paper wording (sidenote, our decision):** "Because the contractual cash flows Basel's standardised method requires are not public, we apply Basel's shocks and deposit caps with a duration-based method on the maturity bands USB discloses. This is our choice, not a regulatory method, and the result is our estimate, not USB's figure."
