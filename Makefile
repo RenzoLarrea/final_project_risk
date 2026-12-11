@@ -1,8 +1,8 @@
 PY := .venv/bin/python
 
 ## acm prints the ACM / Kim-Wright term premia (stdout only, no output file)
-.PHONY: acm all billscap mbshedge gapshare gate2q26 test check-memory check-outputs lcr rcb model switches mbs switchreplay mbsreplay validate s4tables eveinputs paper paper-numbers
-all: lcr rcb model switches mbs validate mbsreplay switchreplay review billscap mbshedge gapshare gate2q26 s4tables eveinputs check-outputs
+.PHONY: acm all billscap mbshedge gapshare gate2q26 test check-memory check-outputs lcr rcb model switches mbs switchreplay mbsreplay validate s4tables eveinputs evedelta paper paper-numbers
+all: lcr rcb model switches mbs validate mbsreplay switchreplay review billscap mbshedge gapshare gate2q26 s4tables eveinputs evedelta check-outputs
 
 model:
 	$(PY) workspace/scripts/frontier.py
@@ -46,6 +46,10 @@ gate2q26:
 ## eveinputs: whole-bank EVE phase 1 step 1a: USBNA balance-sheet input table, deposit mapping and NMD band table (no EVE result)
 eveinputs:
 	$(PY) workspace/scripts/eve_inputs.py
+
+## evedelta: whole-bank EVE phase 1 step 1b: USBNA change in EVE at 31 Dec 2025, six shocks x 18 cases (ESTIMATE; hash-checks FROZEN_EVE first)
+evedelta:
+	$(PY) workspace/scripts/eve_engine.py
 
 test:
 	$(PY) -m pytest workspace/tests -v
